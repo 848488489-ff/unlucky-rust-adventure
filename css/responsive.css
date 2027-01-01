@@ -95,12 +95,6 @@
     width: 100%;
   }
 
-  .menu-panel {
-    top: calc(100% - 2px);
-    right: auto;
-    left: 0;
-  }
-
   .ending-screen {
     padding: 88px 16px 40px;
   }
@@ -259,5 +253,28 @@
 
   .sim-title {
     font-size: 0.66rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .settings-modal {
+    padding: 14px;
+  }
+
+  .settings-card {
+    padding: 22px 18px 20px;
+    border-radius: 20px;
+  }
+
+  .settings-foot {
+    flex-wrap: wrap;
+  }
+
+  .settings-foot .btn {
+    flex: 1 1 auto;
+  }
+
+  .sim[data-app="browser"] .sim-url {
+    padding-left: 68px;
   }
 }

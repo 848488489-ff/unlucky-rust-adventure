@@ -99,7 +99,8 @@ a:focus-visible {
   box-shadow: 0 2px 0 var(--edge);
 }
 
-.theme-toggle {
+.theme-toggle,
+.settings-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -116,17 +117,20 @@ a:focus-visible {
   transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.14s ease;
 }
 
-.theme-toggle:hover {
+.theme-toggle:hover,
+.settings-toggle:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 0 var(--shadow);
 }
 
-.theme-toggle:active {
+.theme-toggle:active,
+.settings-toggle:active {
   transform: translateY(3px);
   box-shadow: 0 1px 0 var(--shadow);
 }
 
-.theme-toggle svg {
+.theme-toggle svg,
+.settings-toggle svg {
   width: 19px;
   height: 19px;
   fill: none;
@@ -189,6 +193,17 @@ a:focus-visible {
 
 .btn-ghost:hover {
   background: var(--panel-2);
+}
+
+.btn-danger {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.btn-danger:hover {
+  border-color: var(--edge);
+  background: var(--red-solid);
+  color: #ffffff;
 }
 
 .btn-locked,

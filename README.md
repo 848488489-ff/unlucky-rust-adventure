@@ -17,7 +17,9 @@ No install, no build step, no dependencies. Open `index.html` and play.
 3. Pick a chapter on the chapter select screen. Chapter 02 unlocks after you finish Chapter 01, even if you failed it.
 4. Read the dialogue, pick an option, and try to get every choice right.
 
-As you play, a **simulated screen** shows what is on the monitor at that moment — PowerShell, Command Prompt, VS Code, a browser, an installer, a security scan, and so on. It stays visible until a later scene replaces it, so terminal output and code live on the screen while the dialogue reacts to them.
+As you play, a **simulated screen** shows what is on the monitor at that moment — PowerShell, Command Prompt, VS Code, a Chrome-style browser window, Windows Task Manager, an installer, a security scan, and so on. It stays visible until a later scene replaces it, so terminal output and code live on the screen while the dialogue reacts to them.
+
+The gear button on every screen opens **Settings**: switch language, switch between the white and dark theme, jump to Chapter Select or restart the current run (in game), or reset all progress.
 
 The whole game is these files:
 
@@ -26,7 +28,7 @@ index.html          page shell
 css/                tokens.css · base.css · screens.css · responsive.css
 data/               story.zh.js · story.en.js (JSON data for both languages)
 js/core/            state.js · dom.js · i18n.js · theme.js · storage.js
-js/ui/              render.js · sim.js (the simulated screen)
+js/ui/              render.js · sim.js (the simulated screen) · settings.js (settings dialog)
 js/story.js         merges the two data files into one story object
 js/flow.js          game flow: choices, chapters, endings
 js/main.js          boot and event wiring
@@ -47,7 +49,7 @@ The default language setting is **Auto**. It follows your browser / system langu
 - browser language starts with `zh` → Chinese
 - anything else → English
 
-At any time, use the `Auto · Chinese · English` buttons (on the start screen, on the chapter select screen, in the game top bar, and on the ending screen) to switch to Chinese or English immediately. Your choice is remembered in `localStorage`. Choosing `Auto` again returns control to the browser language.
+At any time, use the `Auto · Chinese · English` buttons (on the start screen, on the chapter select screen, in the game top bar, on the ending screen, and inside Settings) to switch to Chinese or English immediately. Your choice is remembered in `localStorage`. Choosing `Auto` again returns control to the browser language.
 
 Every piece of UI, story text and simulated-screen text exists in both Chinese and English.
 
@@ -55,7 +57,7 @@ Every piece of UI, story text and simulated-screen text exists in both Chinese a
 
 ## Theme: white by default
 
-The game opens in the **pure white** theme. Click the moon / sun button next to the language switch (on every screen) to toggle the **dark** theme; the choice is remembered in `localStorage` (`unlucky-rust-theme-v1`). Both themes share one set of stylesheets: the colours are CSS variables in `css/tokens.css` — `:root` for the white theme, `[data-theme="dark"]` for the dark one.
+The game opens in the **pure white** theme. Click the moon / sun button next to the language switch (on every screen), or pick a theme in **Settings**, to toggle the **dark** theme; the choice is remembered in `localStorage` (`unlucky-rust-theme-v1`). Both themes share one set of stylesheets: the colours are CSS variables in `css/tokens.css` — `:root` for the white theme, `[data-theme="dark"]` for the dark one.
 
 ---
 
@@ -85,7 +87,7 @@ The game opens in the **pure white** theme. Click the moon / sun button next to 
 - A chapter is **cleared** only when every choice in it was correct. The **Good Ending** (`CLEARED`) requires **all ten chapters cleared**.
 - The start screen shows a `CLEARED` badge once all ten chapters are cleared.
 - Wrong choices add small detours and change your **Sanity**; they do not block the story.
-- Progress is stored in your browser's `localStorage`: the current run (`unlucky-rust-save-v1`), per-chapter results and unlocks (`unlucky-rust-progress-v1`), the language preference (`unlucky-rust-lang-v2`), and the theme (`unlucky-rust-theme-v1`). Use **Start Over** (or the menu) to reset the run.
+- Progress is stored in your browser's `localStorage`: the current run (`unlucky-rust-save-v1`), per-chapter results and unlocks (`unlucky-rust-progress-v1`), the language preference (`unlucky-rust-lang-v2`), and the theme (`unlucky-rust-theme-v1`). Use **Start Over** to reset the run, or **Settings → Reset All Progress** to clear unlocks, clear records and the current save (language and theme are kept).
 
 ---
 
@@ -100,7 +102,7 @@ Keyboard shortcuts:
 
 - `1` `2` `3` — pick a choice
 - `Enter` / `Space` — continue, enter a chapter, advance a chapter card
-- `Esc` — close the menu
+- `Esc` — close Settings
 
 ---
 
@@ -182,7 +184,7 @@ A simulated screen (`chapter.screens`, keyed by the node id where it appears):
 
 - Line kinds: `cmd`, `out`, `ok`, `err`, `warn`, `dim`, `bar`.
 - `cmd` lines are split at the first `>` or `$ ` into a prompt and the command; `bar` lines start with `NN% label` and render a progress bar.
-- `app` picks the terminal palette (`powershell`, `cmd`, `bash`, `vscode`, `browser`, `claude`, `installer`, `uac`, `security`, `explorer`, `log`, ...).
+- `app` picks the look of the simulated window (`powershell`, `cmd`, `bash`, `vscode`, `claude`, `installer`, `uac`, `security`, `explorer`, `log`, ...). `browser` renders as a light Chrome-style window with a tab and address bar (using `url`), and `taskmgr` renders as a Windows Task Manager process list.
 - A screen stays on the monitor until a later node defines its own screen. The current screen is saved with the run.
 
 Useful details:

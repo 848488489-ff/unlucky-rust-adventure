@@ -26,19 +26,30 @@
       button.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
     });
 
+    document.querySelectorAll(".js-theme-option").forEach((button) => {
+      const active = button.dataset.themeOption === theme;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", theme === "dark" ? "#0f1124" : "#ffffff");
   }
 
-  function toggleTheme() {
-    UR.state.theme = UR.state.theme === "light" ? "dark" : "light";
+  function setTheme(theme) {
+    if (theme !== "light" && theme !== "dark") return;
+    UR.state.theme = theme;
     try {
-      localStorage.setItem(UR.KEYS.theme, UR.state.theme);
+      localStorage.setItem(UR.KEYS.theme, theme);
     } catch (error) {
       /* Ignore. */
     }
     applyTheme();
   }
 
-  UR.theme = { loadTheme, applyTheme, toggleTheme };
+  function toggleTheme() {
+    setTheme(UR.state.theme === "light" ? "dark" : "light");
+  }
+
+  UR.theme = { loadTheme, applyTheme, setTheme, toggleTheme };
 })((window.UR = window.UR || {}));

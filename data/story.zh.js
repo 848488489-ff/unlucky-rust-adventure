@@ -78,13 +78,25 @@ window.UNLUCKY_DATA_ZH = {
     "correctChoice": "正确答案",
     "endingMissing": "还没通关的章节",
     "menuSelect": "选择章节",
-    "menuTitle": "回到标题",
     "menuRestart": "重新开始",
+    "settingsGame": "当前冒险",
     "confirmNew": "从头开始会覆盖当前存档。确定吗？",
     "confirmRestart": "确定要重新开始吗？当前进度会被覆盖。",
     "windowTitle": "unlucky-rust.exe — 第 {n} 章",
     "keyboardHint": "数字键选择 · Enter 继续",
-    "saved": "自动存档"
+    "saved": "自动存档",
+    "settings": "设置",
+    "settingsEyebrow": "选项",
+    "settingsLanguage": "语言",
+    "settingsTheme": "主题",
+    "themeLight": "白色",
+    "themeDark": "深色",
+    "settingsProgress": "进度",
+    "resetProgressHint": "清除所有章节解锁、通关记录和当前存档。语言与主题设置会保留。",
+    "resetProgress": "重置所有进度",
+    "confirmResetProgress": "确定要重置所有进度吗？所有章节会重新锁定，当前冒险也会被清除。",
+    "settingsClose": "关闭设置",
+    "settingsDone": "完成"
   },
   "cast": {
     "narrator": {
@@ -251,21 +263,29 @@ window.UNLUCKY_DATA_ZH = {
           ]
         },
         "ch1-023": {
-          "app": "desktop",
-          "badge": "PC",
-          "title": "任务栏",
+          "app": "taskmgr",
+          "badge": "CPU",
+          "title": "任务管理器",
           "lines": [
             [
-              "err",
-              "CPU 100%   风扇 7000 RPM"
+              "out",
+              "名称                    CPU    内存"
             ],
             [
-              "warn",
-              "后台进程: 17 个不认识的进程"
+              "err",
+              "Claude_Code_Setup…      98%    1.4 GB"
             ],
             [
               "dim",
-              "壁纸: 一只猫 · “正在挖矿，勿扰”"
+              "explorer.exe             1%    112 MB"
+            ],
+            [
+              "dim",
+              "MsMpEng.exe              0%    186 MB"
+            ],
+            [
+              "warn",
+              "后台进程：17 个不认识的进程"
             ]
           ]
         },
@@ -798,7 +818,7 @@ window.UNLUCKY_DATA_ZH = {
         },
         "ch1-023": {
           "speaker": "narrator",
-          "text": "十分钟后，电脑开始卡顿。风扇像直升机一样起飞，任务栏多出三个不认识的图标。\n你的壁纸变成了一只猫，猫的下面有一行小字：`正在挖矿，勿扰`。",
+          "text": "十分钟后，电脑开始卡顿。你按下 `Ctrl+Shift+Esc`，任务管理器里，一个叫 `Claude_Code_Setup_Free_v2.exe` 的进程正把 CPU 吃到 98%。\n退回桌面喘口气的时候，你发现壁纸变成了一只猫，下面还有一行小字：`正在挖矿，勿扰`。",
           "next": "ch1-024"
         },
         "ch1-024": {
@@ -3747,7 +3767,7 @@ window.UNLUCKY_DATA_ZH = {
           "url": "http://127.0.0.1:3000/api/users",
           "lines": [
             [
-              "ok",
+              "out",
               "[{\"id\":1,\"name\":\"alice\"}]"
             ],
             [
@@ -4173,7 +4193,7 @@ window.UNLUCKY_DATA_ZH = {
           "url": "http://127.0.0.1:3000/api/users",
           "lines": [
             [
-              "ok",
+              "out",
               "[{\"id\":1,\"name\":\"alice\"},{\"id\":2,\"name\":\"bob\"}]"
             ]
           ]
@@ -5440,7 +5460,7 @@ window.UNLUCKY_DATA_ZH = {
           "url": "http://服务器IP/health",
           "lines": [
             [
-              "ok",
+              "out",
               "{\"status\":\"ok\"}"
             ],
             [

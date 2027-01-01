@@ -387,9 +387,7 @@
     if (S.screen === "game") renderGame();
     if (S.screen === "ending") renderEnding();
 
-    const showMenu = S.screen === "game" && S.menuOpen;
-    els.menuPanel.hidden = !showMenu;
-    els.menuToggle.setAttribute("aria-expanded", showMenu ? "true" : "false");
+    UR.settings.render();
   }
 
   UR.renderAll = renderAll;

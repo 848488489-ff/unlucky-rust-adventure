@@ -46,6 +46,10 @@
       button.addEventListener("click", UR.theme.toggleTheme);
     });
 
+    document.querySelectorAll(".js-theme-option").forEach((button) => {
+      button.addEventListener("click", () => UR.theme.setTheme(button.dataset.themeOption));
+    });
+
     window.addEventListener("languagechange", () => {
       if (S.langPref !== "auto") return;
       S.lang = UR.i18n.resolveLang("auto");
@@ -55,28 +59,6 @@
     els.brandHome.addEventListener("click", (event) => {
       event.preventDefault();
       flow.backToTitle();
-    });
-
-    els.menuToggle.addEventListener("click", (event) => {
-      event.stopPropagation();
-      S.menuOpen = !S.menuOpen;
-      UR.renderAll();
-    });
-
-    document.addEventListener("click", (event) => {
-      if (!S.menuOpen) return;
-      if (els.menuPanel.contains(event.target) || els.menuToggle.contains(event.target)) return;
-      S.menuOpen = false;
-      UR.renderAll();
-    });
-
-    els.menuSelect.addEventListener("click", flow.goToSelect);
-    els.menuTitle.addEventListener("click", flow.backToTitle);
-
-    els.menuRestart.addEventListener("click", () => {
-      S.menuOpen = false;
-      if (window.confirm(t(ui.confirmRestart))) flow.startNewGame();
-      else UR.renderAll();
     });
 
     els.btnEndingAgain.addEventListener("click", flow.startNewGame);
@@ -95,9 +77,11 @@
     });
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && S.menuOpen) {
-        S.menuOpen = false;
-        UR.renderAll();
+      if (S.settingsOpen) {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          UR.settings.close();
+        }
         return;
       }
 
@@ -166,6 +150,7 @@
     S.theme = UR.theme.loadTheme();
 
     bindEvents();
+    UR.settings.bind();
     UR.renderAll();
   }
 

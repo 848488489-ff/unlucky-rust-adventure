@@ -171,5 +171,14 @@
     }
   }
 
-  UR.storage = { loadProgress, saveProgress, recordChapterResult, readSave, save, clearSave };
+  function resetAll() {
+    try {
+      localStorage.removeItem(UR.KEYS.save);
+      localStorage.removeItem(UR.KEYS.progress);
+    } catch (error) {
+      /* Ignore. */
+    }
+  }
+
+  UR.storage = { loadProgress, saveProgress, recordChapterResult, readSave, save, clearSave, resetAll };
 })((window.UR = window.UR || {}));

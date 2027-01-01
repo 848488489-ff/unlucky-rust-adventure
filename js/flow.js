@@ -146,7 +146,6 @@
     };
     S.overlay = { type: "chapterIntro", chapterIndex: index };
     S.screen = "game";
-    S.menuOpen = false;
     UR.storage.save();
     UR.renderAll();
   }
@@ -172,12 +171,10 @@
     };
     S.overlay = saved.overlay;
     S.screen = "game";
-    S.menuOpen = false;
     UR.renderAll();
   }
 
   function goToSelect() {
-    S.menuOpen = false;
     S.screen = "select";
     UR.renderAll();
   }
@@ -222,7 +219,6 @@
   }
 
   function backToTitle() {
-    S.menuOpen = false;
     S.screen = "start";
     UR.renderAll();
   }

@@ -17,7 +17,9 @@
 3. 在选关界面挑一章开始。打完第一章后第二章就会解锁，就算第一章失败也一样。
 4. 读剧情、做选择，尽量把每个选择都选对。
 
-游玩过程中，游戏会用一块 **模拟画面** 显示当前显示器上的内容——PowerShell、命令提示符、VS Code、浏览器、安装程序、杀毒扫描等等。它会一直停留到后面的场景把它换掉，所以终端输出和代码显示在模拟画面里，对白只负责反应和吐槽。
+游玩过程中，游戏会用一块 **模拟画面** 显示当前显示器上的内容——PowerShell、命令提示符、VS Code、Chrome 风格的浏览器窗口、Windows 任务管理器、安装程序、杀毒扫描等等。它会一直停留到后面的场景把它换掉，所以终端输出和代码显示在模拟画面里，对白只负责反应和吐槽。
+
+每个界面右上角的齿轮按钮会打开 **设置**：切换语言、切换白色 / 深色主题、跳到选关或重新开始当前冒险（游戏中），以及重置所有进度。
 
 整个游戏只有这些文件：
 
@@ -26,7 +28,7 @@ index.html          页面骨架
 css/                tokens.css · base.css · screens.css · responsive.css
 data/               story.zh.js · story.en.js（中英两份 JSON 数据）
 js/core/            state.js · dom.js · i18n.js · theme.js · storage.js
-js/ui/              render.js · sim.js（模拟画面）
+js/ui/              render.js · sim.js（模拟画面）· settings.js（设置对话框）
 js/story.js         把两份数据合并成一个剧情对象
 js/flow.js          游戏流程：选项、章节、结局
 js/main.js          启动与事件绑定
@@ -47,7 +49,7 @@ LICENSE             The Unlicense
 - 浏览器语言以 `zh` 开头 → 中文
 - 其他情况 → 英文
 
-任何时候都可以点 `Auto · Chinese · English` 按钮（开始界面、选关界面、游戏顶栏、结局界面都有）立刻切换到中文或英文。你的选择会保存在 `localStorage` 里；再点 `Auto` 就会重新跟随浏览器语言。
+任何时候都可以点 `Auto · Chinese · English` 按钮（开始界面、选关界面、游戏顶栏、结局界面和设置里都有）立刻切换到中文或英文。你的选择会保存在 `localStorage` 里；再点 `Auto` 就会重新跟随浏览器语言。
 
 所有界面文字、剧情文本和模拟画面里的文字都同时提供中文和英文。
 
@@ -55,7 +57,7 @@ LICENSE             The Unlicense
 
 ## 主题：默认白色
 
-游戏打开就是 **纯白** 主题。点语言切换旁边的月亮 / 太阳按钮（每个界面都有）即可切换 **深色** 主题，选择会记在 `localStorage`（`unlucky-rust-theme-v1`）。两套主题共用一组样式表：颜色全部是 `css/tokens.css` 里的 CSS 变量，白色在 `:root`，深色在 `[data-theme="dark"]`。
+游戏打开就是 **纯白** 主题。点语言切换旁边的月亮 / 太阳按钮（每个界面都有），或者在 **设置** 里选择，即可切换 **深色** 主题，选择会记在 `localStorage`（`unlucky-rust-theme-v1`）。两套主题共用一组样式表：颜色全部是 `css/tokens.css` 里的 CSS 变量，白色在 `:root`，深色在 `[data-theme="dark"]`。
 
 ---
 
@@ -85,7 +87,7 @@ LICENSE             The Unlicense
 - 一章里所有选择都选对，本章才算 **通关**。只有 **十章全部通关**，才会进入 **好结局**（`已通关`）。
 - 十章全部通关后，开始界面会显示 `已通关` 徽章。
 - 错误选项只会增加一些小插曲并改变 **理智值**，不会卡住剧情。
-- 进度存在浏览器的 `localStorage` 里：当前冒险（`unlucky-rust-save-v1`）、各章结果与解锁（`unlucky-rust-progress-v1`）、语言偏好（`unlucky-rust-lang-v2`）、主题（`unlucky-rust-theme-v1`）。想重来就用 **从头再来**（或菜单里的“重新开始”）。
+- 进度存在浏览器的 `localStorage` 里：当前冒险（`unlucky-rust-save-v1`）、各章结果与解锁（`unlucky-rust-progress-v1`）、语言偏好（`unlucky-rust-lang-v2`）、主题（`unlucky-rust-theme-v1`）。想重来就用 **从头再来**；想清空解锁、通关记录和当前存档，就用 **设置 → 重置所有进度**（语言和主题设置会保留）。
 
 ---
 
@@ -100,7 +102,7 @@ LICENSE             The Unlicense
 
 - `1` `2` `3` —— 选择选项
 - `Enter` / `空格` —— 继续、进入章节、推进章节结算
-- `Esc` —— 关闭菜单
+- `Esc` —— 关闭设置
 
 ---
 
@@ -182,7 +184,7 @@ window.UNLUCKY_DATA_ZH = { ... };
 
 - 行的类型：`cmd`、`out`、`ok`、`err`、`warn`、`dim`、`bar`。
 - `cmd` 行会在第一个 `>` 或 `$ ` 处拆成提示符和命令；`bar` 行以 `NN% 文字` 开头，渲染成进度条。
-- `app` 决定终端配色（`powershell`、`cmd`、`bash`、`vscode`、`browser`、`claude`、`installer`、`uac`、`security`、`explorer`、`log` 等）。
+- `app` 决定模拟窗口的外观（`powershell`、`cmd`、`bash`、`vscode`、`claude`、`installer`、`uac`、`security`、`explorer`、`log` 等）。`browser` 会渲染成浅色的 Chrome 风格窗口，带标签页和地址栏（使用 `url`）；`taskmgr` 会渲染成 Windows 任务管理器的进程列表。
 - 一个画面会一直留在显示器上，直到后面的节点定义了自己的画面；当前画面会随存档一起保存。
 
 几个要点：

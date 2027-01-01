@@ -78,13 +78,25 @@ window.UNLUCKY_DATA_EN = {
     "correctChoice": "Correct answer",
     "endingMissing": "Chapters not cleared yet",
     "menuSelect": "Select Chapter",
-    "menuTitle": "Back to Title",
     "menuRestart": "Restart",
+    "settingsGame": "Current Run",
     "confirmNew": "Starting over will overwrite your current save. Continue?",
     "confirmRestart": "Restart from the beginning? Current progress will be overwritten.",
     "windowTitle": "unlucky-rust.exe — Chapter {n}",
     "keyboardHint": "Number keys to choose · Enter to continue",
-    "saved": "Autosaved"
+    "saved": "Autosaved",
+    "settings": "Settings",
+    "settingsEyebrow": "Options",
+    "settingsLanguage": "Language",
+    "settingsTheme": "Theme",
+    "themeLight": "White",
+    "themeDark": "Dark",
+    "settingsProgress": "Progress",
+    "resetProgressHint": "Clears every chapter unlock, clear record, and the current save. Language and theme are kept.",
+    "resetProgress": "Reset All Progress",
+    "confirmResetProgress": "Reset all progress? Every chapter will be locked again and your current run will be deleted.",
+    "settingsClose": "Close settings",
+    "settingsDone": "Done"
   },
   "cast": {
     "narrator": {
@@ -251,21 +263,29 @@ window.UNLUCKY_DATA_EN = {
           ]
         },
         "ch1-023": {
-          "app": "desktop",
-          "badge": "PC",
-          "title": "Taskbar",
+          "app": "taskmgr",
+          "badge": "CPU",
+          "title": "Task Manager",
           "lines": [
             [
-              "err",
-              "CPU 100%   Fan 7000 RPM"
+              "out",
+              "Name                    CPU    Memory"
             ],
             [
-              "warn",
-              "Background: 17 unknown processes"
+              "err",
+              "Claude_Code_Setup…      98%    1.4 GB"
             ],
             [
               "dim",
-              "Wallpaper: a cat · 'mining, do not disturb'"
+              "explorer.exe             1%    112 MB"
+            ],
+            [
+              "dim",
+              "MsMpEng.exe              0%    186 MB"
+            ],
+            [
+              "warn",
+              "Background processes: 17 unknown"
             ]
           ]
         },
@@ -798,7 +818,7 @@ window.UNLUCKY_DATA_EN = {
         },
         "ch1-023": {
           "speaker": "narrator",
-          "text": "Ten minutes later, the computer starts lagging. The fan takes off like a helicopter, and three unfamiliar icons appear in the taskbar.\nYour wallpaper is now a cat. Under the cat, tiny text reads: `Mining. Do not disturb.`",
+          "text": "Ten minutes later, the computer starts lagging. You press `Ctrl+Shift+Esc` and find `Claude_Code_Setup_Free_v2.exe` at the top of Task Manager, eating 98% of the CPU.\nBack on the desktop, you notice the wallpaper is now a cat, with tiny text underneath: `Mining. Do not disturb.`",
           "next": "ch1-024"
         },
         "ch1-024": {
@@ -3747,7 +3767,7 @@ window.UNLUCKY_DATA_EN = {
           "url": "http://127.0.0.1:3000/api/users",
           "lines": [
             [
-              "ok",
+              "out",
               "[{\"id\":1,\"name\":\"alice\"}]"
             ],
             [
@@ -4173,7 +4193,7 @@ window.UNLUCKY_DATA_EN = {
           "url": "http://127.0.0.1:3000/api/users",
           "lines": [
             [
-              "ok",
+              "out",
               "[{\"id\":1,\"name\":\"alice\"},{\"id\":2,\"name\":\"bob\"}]"
             ]
           ]
@@ -5440,7 +5460,7 @@ window.UNLUCKY_DATA_EN = {
           "url": "http://SERVER_IP/health",
           "lines": [
             [
-              "ok",
+              "out",
               "{\"status\":\"ok\"}"
             ],
             [

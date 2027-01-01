@@ -19,6 +19,6 @@
     screen: "start", // "start" | "select" | "game" | "ending"
     run: null, // { chapterIndex, nodeId, sanity, time, log, mistakes, screenNode }
     overlay: null, // { type: "chapterIntro" | "chapterEnd", chapterIndex }
-    menuOpen: false
+    settingsOpen: false
   };
 })((window.UR = window.UR || {}));
