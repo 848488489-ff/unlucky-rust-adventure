@@ -166,3 +166,7 @@ node -e "const fs=require('fs'),vm=require('vm');const c={window:{}};vm.createCo
 - 这是一个喜剧。“正确选项”是能让这条倒霉但标准的路线继续走下去的选项；错误选项是看起来很诱人、但会让本次冒险无法通关的岔路——不过后面的章节仍然会解锁，而且每个错误都会告诉你错在哪。
 - 背景图是写在 `index.html` 里的内联 SVG（没有图片文件，也没有网络请求）。
 - 英文说明：[README.md](README.md)
+
+## 许可
+
+[The Unlicense](LICENSE) —— 公有领域，随便拿去用。

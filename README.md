@@ -166,3 +166,7 @@ node -e "const fs=require('fs'),vm=require('vm');const c={window:{}};vm.createCo
 - The story is a comedy; the "correct" choices are the ones that keep the canonical, very unlucky path on track. Wrong choices are tempting detours that still unlock the next chapter but prevent a clear — and each one explains itself.
 - The background art is inline SVG in `index.html` (no image files, no network).
 - Chinese README: [README.zh.md](README.zh.md)
+
+## License
+
+[The Unlicense](LICENSE) — public domain. Do whatever you want with it.
