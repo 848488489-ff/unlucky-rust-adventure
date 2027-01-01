@@ -1,0 +1,214 @@
+{
+  "chapters": [
+    {
+      "id": "ch281", "num": "281",
+      "title": ["维护成本", "Maintenance Cost"],
+      "tagline": ["你算了一笔账：Rust 版每次发布要维护 3 个平台、2 套构建、1 套 JNI 绑定，而收益几乎为零。", "You do the math: the Rust build needs 3 platforms, 2 build systems, and 1 JNI binding layer for near-zero benefit."],
+      "goal": ["量化维护成本，为停止 Rust 方案提供依据。", "Quantify maintenance cost to justify dropping the Rust approach."],
+      "steps": [
+        {"prompt": ["怎么算维护成本，你决定——", "How do you estimate maintenance cost? You decide —"],
+         "correct": {"text": ["统计每次发布在 Rust 相关构建、调试和兼容性上花的时间，对比带来的收益", "Track time spent per release on Rust builds, debugging, and compatibility versus gains"], "why": ["具体数据能把“感觉很麻烦”变成可讨论的事实。", "Concrete data turns 'feels troublesome' into a discussable fact."]},
+         "wrong": [{"text": ["凭印象觉得还能接受", "Guess by impression that it's acceptable"], "why": ["印象往往低估隐藏成本，问题持续累积。", "Impressions underestimate hidden costs that keep accumulating."]},
+                  {"text": ["只算开发时间，不算调试和分发", "Count only dev time, not debugging and distribution"], "why": ["调试和分发往往占大头，漏算会严重低估。", "Debugging and distribution often dominate; omitting them badly underestimates."]}]},
+        {"prompt": ["数据出来后怎么决策，你决定——", "How do you decide with the data? You decide —"],
+         "correct": {"text": ["如果维护成本高且无显著收益，就停止投入，把精力放回 Java 版功能", "If cost is high with no clear benefit, stop investing and refocus on Java features"], "why": ["资源有限，应该投在用户真正能感知价值的地方。", "Resources are limited and belong where users feel value."]},
+         "wrong": [{"text": ["继续维护，万一以后有用", "Keep maintaining just in case"], "why": ["“万一”不是理由，持续成本是确定的。", "'Just in case' isn't a reason; ongoing cost is certain."]},
+                  {"text": ["把维护工作丢给别人", "Hand maintenance to someone else"], "why": ["转移负担不解决问题，团队整体效率下降。", "Shifting the burden doesn't solve it and lowers team efficiency."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "Rust overhead: 60% of release time, 0% FPS gain", "Rust overhead: 60% of release time, 0% FPS gain"], ["dim", "（成本高收益低）", "(high cost, no gain)"]]},
+        {"app": "vscode", "lines": [["ok", "release checklist: drop native builds", "release checklist: drop native builds"], ["dim", "（简化发布）", "(simpler releases)"]]},
+        {"app": "log", "lines": [["ok", "focus back on Java features", "focus back on Java features"], ["dim", "（回归 Java）", "(back to Java)"]]}
+      ]
+    },
+    {
+      "id": "ch282", "num": "282",
+      "title": ["社区反馈", "Community Feedback"],
+      "tagline": ["社区投票：“你最想要什么功能？”结果没人要 Rust，大家都在要修复卡顿和兼容性。", "The community poll asks what feature they want most; nobody wants Rust, everyone wants lag fixes and compatibility."],
+      "goal": ["倾听社区真实需求，调整开发优先级。", "Listen to real community needs and adjust priorities."],
+      "steps": [
+        {"prompt": ["社区需求很明确，你决定——", "Community needs are clear. You decide —"],
+         "correct": {"text": ["按投票结果优先修稳定性和兼容性，暂停 Rust 相关开发", "Prioritize stability and compatibility by vote and pause Rust work"], "why": ["用户投票直接反映痛点，跟着需求走才能提升满意度。", "Votes reflect pain points; following them raises satisfaction."]},
+         "wrong": [{"text": ["坚持自己的技术兴趣，继续 Rust", "Stick to your technical interests and continue Rust"], "why": ["做没人要的功能，用户会流失。", "Building what nobody wants loses users."]},
+                  {"text": ["忽略投票，按自己想法排优先级", "Ignore votes and prioritize by your own ideas"], "why": ["闭门造车容易做出错误判断。", "Working in isolation leads to wrong judgments."]}]},
+        {"prompt": ["怎么回应社区，你决定——", "How do you respond to the community? You decide —"],
+         "correct": {"text": ["公开说明优先级调整和原因，定期更新进展，邀请用户参与测试", "Publicly explain the priority change and reasons, update progress regularly, and invite users to test"], "why": ["透明和参与感能建立信任，也能提前发现问题。", "Transparency and involvement build trust and surface issues early."]},
+         "wrong": [{"text": ["不回应，默默改", "Say nothing and change quietly"], "why": ["用户不知道为什么变化，可能误解为放弃维护。", "Users don't know why things changed and may think it's abandoned."]},
+                  {"text": ["只回复好评，忽略差评", "Reply only to praise and ignore criticism"], "why": ["差评里往往藏着最重要的改进信息。", "Criticism often holds the most valuable improvement info."]}]}
+      ],
+      "screens": [
+        {"app": "browser", "lines": [["out", "Poll: fix lag (61%), compatibility (28%), Rust (2%)", "Poll: fix lag (61%), compatibility (28%), Rust (2%)"], ["dim", "（用户投票）", "(community votes)"]]},
+        {"app": "vscode", "lines": [["ok", "roadmap: stability > compatibility > features", "roadmap: stability > compatibility > features"], ["dim", "（调整优先级）", "(priority adjusted)"]]},
+        {"app": "log", "lines": [["ok", "roadmap published", "roadmap published"], ["dim", "（公开路线图）", "(public roadmap)"]]}
+      ]
+    },
+    {
+      "id": "ch283", "num": "283",
+      "title": ["官方优化对比", "Official Optimization"],
+      "tagline": ["你发现 Minecraft 1.8.9 社区早有成熟的优化 Mod，功能比你多，兼容性比你好，还免费。", "You find the 1.8.9 community already has mature optimization mods with more features, better compatibility, and free."],
+      "goal": ["正视竞品和社区成果，避免重复造轮子。", "Face competitors and community work and avoid reinventing wheels."],
+      "steps": [
+        {"prompt": ["发现已有成熟方案，你决定——", "Mature alternatives already exist. You decide —"],
+         "correct": {"text": ["研究它们的设计和兼容性，复用可行思路或直接推荐用户使用", "Study their design and compatibility, reuse viable ideas, or recommend them to users"], "why": ["成熟方案经过大量用户验证，重复实现很难超越。", "Mature solutions are battle-tested; reimplementation rarely beats them."]},
+         "wrong": [{"text": ["假装没看见，继续自己的方案", "Ignore them and continue your approach"], "why": ["用户会发现更好的替代品，你的 Mod 会被抛弃。", "Users find better alternatives and abandon your mod."]},
+                  {"text": ["贬低其他 Mod 来抬高自己", "Belittle other mods to promote yours"], "why": ["社区反感这种态度，口碑受损。", "The community dislikes it and reputation suffers."]}]},
+        {"prompt": ["要不要直接基于现有优化 Mod 做扩展，你决定——", "Should you extend existing optimization mods? You decide —"],
+         "correct": {"text": ["如果目标一致，考虑做兼容扩展或贡献代码，而不是另起炉灶", "If goals align, build compatible extensions or contribute code instead of starting over"], "why": ["协作能减少重复劳动，用户也能获得更好的整体体验。", "Collaboration cuts duplicated work and gives users a better whole."]},
+         "wrong": [{"text": ["另起炉灶重写所有优化", "Rewrite all optimizations from scratch"], "why": ["重复劳动且兼容性差，用户需要二选一。", "Duplicated work with poor compatibility forces users to choose."]},
+                  {"text": ["完全放弃，什么都不做", "Give up entirely"], "why": ["可能错过差异化的小功能，仍有价值。", "You may miss niche features that still add value."]}]}
+      ],
+      "screens": [
+        {"app": "browser", "lines": [["out", "Community optimization mod: 1.2M downloads, 1.8.9", "Community optimization mod: 1.2M downloads, 1.8.9"], ["dim", "（成熟方案）", "(mature solution)"]]},
+        {"app": "vscode", "lines": [["ok", "study compatibility layer, reuse ideas", "study compatibility layer, reuse ideas"], ["dim", "（学习而非重复）", "(learn, don't duplicate)"]]},
+        {"app": "log", "lines": [["ok", "users recommend existing mod + our niche feature", "users recommend existing mod + our niche feature"], ["dim", "（差异化定位）", "(niche positioning)"]]}
+      ]
+    },
+    {
+      "id": "ch284", "num": "284",
+      "title": ["OptiFine 兼容", "OptiFine Compat"],
+      "tagline": ["八成 PVP 玩家都装 OptiFine，你的 Mod 和它同时装时画面闪烁，偶尔崩溃。", "80% of PVP players run OptiFine; with both installed the screen flickers and occasionally crashes."],
+      "goal": ["处理与 OptiFine 的兼容问题，优先保证不冲突。", "Handle OptiFine compatibility and prioritize not conflicting."],
+      "steps": [
+        {"prompt": ["和 OptiFine 冲突，你决定——", "Conflict with OptiFine. You decide —"],
+         "correct": {"text": ["检测到 OptiFine 时禁用重叠功能，只保留不冲突的材质市场部分", "When OptiFine is detected, disable overlapping features and keep only non-conflicting market parts"], "why": ["OptiFine 覆盖面广，避开重叠功能比强行兼容更可靠。", "OptiFine covers a lot; avoiding overlap is more reliable than forced compatibility."]},
+         "wrong": [{"text": ["强行共存，冲突时让用户自己关", "Force coexistence and let users disable things"], "why": ["大多数用户不会排查，只会认为 Mod 坏了。", "Most users won't debug and will think the mod is broken."]},
+                  {"text": ["要求用户卸载 OptiFine", "Require users to uninstall OptiFine"], "why": ["多数玩家离不开 OptiFine，等于放弃用户。", "Most players rely on OptiFine, so you lose users."]}]},
+        {"prompt": ["怎么验证兼容性，你决定——", "How do you verify compatibility? You decide —"],
+         "correct": {"text": ["在装了 OptiFine 的干净环境测试常见功能组合，并记录兼容矩阵", "Test common feature combinations in a clean OptiFine environment and record a compatibility matrix"], "why": ["兼容矩阵让用户知道哪些功能可用，减少困惑和差评。", "A matrix tells users what works, reducing confusion and bad reviews."]},
+         "wrong": [{"text": ["只在不装 OptiFine 的环境测试", "Test only without OptiFine"], "why": ["最主流的用户环境没测，问题必然出现。", "The most common setup is untested, so issues are guaranteed."]},
+                  {"text": ["让用户报告后再处理", "Wait for user reports"], "why": ["大量崩溃会快速拉低评分。", "Widespread crashes tank ratings quickly."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "flicker with OptiFine: conflicting render hooks", "flicker with OptiFine: conflicting render hooks"], ["dim", "（冲突）", "(conflict)"]]},
+        {"app": "vscode", "lines": [["ok", "if (hasOptiFine()) disable(autoQuality)", "if (hasOptiFine()) disable(autoQuality)"], ["dim", "（禁用重叠功能）", "(disable overlap)"]]},
+        {"app": "log", "lines": [["ok", "OptiFine + market: no crash", "OptiFine + market: no crash"], ["dim", "（可共存）", "(compatible)"]]}
+      ]
+    },
+    {
+      "id": "ch285", "num": "285",
+      "title": ["共存失败", "Coexistence Failed"],
+      "tagline": ["即使禁用了重叠功能，OptiFine 的渲染钩子还是和材质市场的界面冲突，打开界面就黑屏。", "Even with overlapping features disabled, OptiFine's render hooks conflict with the market UI and opening it shows a black screen."],
+      "goal": ["判断是否值得继续解决兼容问题，接受现实限制。", "Decide whether fixing compatibility is worthwhile and accept real limits."],
+      "steps": [
+        {"prompt": ["共存问题反复出现，你决定——", "Coexistence issues keep appearing. You decide —"],
+         "correct": {"text": ["承认在 1.8.9 渲染管线中无法可靠共存，把材质市场做成独立界面或外部工具", "Accept reliable coexistence isn't possible in 1.8.9's pipeline and move the market to a standalone UI or external tool"], "why": ["继续对抗底层渲染限制成本高且不稳定，换形态更现实。", "Fighting low-level render limits is costly and unstable; changing form is realistic."]},
+         "wrong": [{"text": ["继续修补兼容性，不信做不好", "Keep patching compatibility out of stubbornness"], "why": ["底层钩子冲突无法完全控制，问题会不断出现。", "Low-level hook conflicts can't be fully controlled; issues recur."]},
+                  {"text": ["直接移除材质市场", "Remove the market entirely"], "why": ["另一个核心功能被砍，用户期待落空。", "Another core feature is cut and user expectations are dashed."]}]},
+        {"prompt": ["改成外部工具后，玩家觉得不方便，你决定——", "The external tool is inconvenient. You decide —"],
+         "correct": {"text": ["提供轻量游戏内入口，点击后打开外部浏览器或独立程序，避免在游戏内渲染", "Offer a lightweight in-game entry that opens an external browser or app, avoiding in-game rendering"], "why": ["用系统浏览器承担渲染和下载，绕开游戏内 GUI 冲突。", "A system browser handles rendering and downloads, avoiding in-game GUI conflicts."]},
+         "wrong": [{"text": ["强制玩家离开游戏用网页", "Force players to leave the game for a web page"], "why": ["体验割裂，很多人不会用。", "The experience is fragmented and many won't bother."]},
+                  {"text": ["放弃材质市场功能", "Drop the market feature"], "why": ["功能价值仍在，放弃太可惜。", "The feature still has value; dropping it is a shame."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "black screen: OptiFine hook conflict", "black screen: OptiFine hook conflict"], ["dim", "（无法共存）", "(can't coexist)"]]},
+        {"app": "browser", "lines": [["ok", "Open market in browser: http://localhost:8787", "Open market in browser: http://localhost:8787"], ["dim", "（外部界面）", "(external UI)"]]},
+        {"app": "log", "lines": [["ok", "market works without touching game renderer", "market works without touching game renderer"], ["dim", "（绕开冲突）", "(conflict bypassed)"]]}
+      ]
+    },
+    {
+      "id": "ch286", "num": "286",
+      "title": ["测试服延迟", "Server Latency"],
+      "tagline": ["你在测试服和朋友 PVP，装了 Mod 后延迟从 40ms 涨到 120ms，大家以为是服务器问题。", "You PVP with friends on a test server; after installing the mod ping rises from 40ms to 120ms and everyone blames the server."],
+      "goal": ["确认 Mod 是否影响网络延迟，避免误判。", "Confirm whether the mod affects network latency and avoid misdiagnosis."],
+      "steps": [
+        {"prompt": ["延迟变高，你决定——", "Ping went up. You decide —"],
+         "correct": {"text": ["在相同网络下对比装和不装 Mod 的延迟与丢包，确认是否是 Mod 占用带宽", "Compare latency and packet loss with and without the mod on the same network to see if the mod uses bandwidth"], "why": ["对比测试能区分服务器问题和本地 Mod 影响。", "A comparison separates server issues from local mod impact."]},
+         "wrong": [{"text": ["直接怪服务器，要求管理员检查", "Blame the server and ask admins to check"], "why": ["如果问题在自己这边，会浪费别人时间并显得不专业。", "If the cause is local, it wastes others' time and looks unprofessional."]},
+                  {"text": ["忽略延迟，只关注帧率", "Ignore latency and focus on FPS"], "why": ["PVP 手感同时受延迟影响，忽略会误判效果。", "PVP feel depends on latency too; ignoring it misjudges results."]}]},
+        {"prompt": ["确认是后台下载占带宽，你决定——", "Confirmed background downloads use bandwidth. You decide —"],
+         "correct": {"text": ["检测到多人游戏时暂停或限速下载，单机时再继续", "Pause or throttle downloads during multiplayer and resume in singleplayer"], "why": ["下载占满带宽会直接推高延迟，游戏时暂停最有效。", "Downloads saturating bandwidth raise ping; pausing during play is most effective."]},
+         "wrong": [{"text": ["让玩家升级网络", "Tell players to upgrade their internet"], "why": ["Mod 自身行为导致的问题，不该推给用户。", "The mod causes it; don't push it onto users."]},
+                  {"text": ["减少下载线程但不暂停", "Reduce threads but don't pause"], "why": ["带宽仍被占用，延迟只是略好。", "Bandwidth is still used; latency only improves slightly."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "ping 40ms -> 120ms with mod", "ping 40ms -> 120ms with mod"], ["dim", "（延迟升高）", "(ping higher)"]]},
+        {"app": "vscode", "lines": [["ok", "if (inMultiplayer()) pauseDownloads();", "if (inMultiplayer()) pauseDownloads();"], ["dim", "（游戏时暂停）", "(pause while playing)"]]},
+        {"app": "log", "lines": [["ok", "ping back to 40ms", "ping back to 40ms"], ["dim", "（恢复）", "(restored)"]]}
+      ]
+    },
+    {
+      "id": "ch287", "num": "287",
+      "title": ["帧率对比", "FPS Comparison"],
+      "tagline": ["你认真做了最终对比测试：原版、纯 Java Mod、Rust 版，在同一台机器同一场景下跑 30 分钟。", "You run the final comparison on one machine and scene for 30 minutes: vanilla, Java mod, and Rust build."],
+      "goal": ["用最终数据决定 Rust 方案的去留。", "Use final data to decide the fate of the Rust approach."],
+      "steps": [
+        {"prompt": ["最终对比结果怎么解读，你决定——", "How do you read the final results? You decide —"],
+         "correct": {"text": ["比较平均帧率、1% low、崩溃率和内存占用，综合判断 Rust 是否值得保留", "Compare average FPS, 1% low, crash rate, and memory to judge whether Rust is worth keeping"], "why": ["单一指标会误导，综合指标才能反映真实用户体验。", "Single metrics mislead; combined metrics reflect real UX."]},
+         "wrong": [{"text": ["只看最高帧率那一项", "Look only at peak FPS"], "why": ["峰值容易被偶发情况拉高，不代表稳定体验。", "Peaks are easily inflated and don't represent steady experience."]},
+                  {"text": ["只看自己机器上的结果", "Use only your own machine"], "why": ["单台机器没有代表性，需要覆盖不同配置。", "One machine isn't representative; multiple configs are needed."]}]},
+        {"prompt": ["数据显示 Rust 版没有任何优势，你决定——", "Data shows the Rust build has no advantage. You decide —"],
+         "correct": {"text": ["接受结论，停止 Rust 方案，保留纯 Java 版本", "Accept the conclusion, stop the Rust approach, and keep the pure Java version"], "why": ["数据已经证明没有收益，继续投入只会增加负担。", "Data proves no benefit; continuing only adds burden."]},
+         "wrong": [{"text": ["再优化一版试试", "Optimize one more version"], "why": ["已经多轮优化无果，重复投入没有意义。", "Multiple rounds failed; repeating has no point."]},
+                  {"text": ["把 Rust 版作为隐藏功能保留", "Keep the Rust build as a hidden feature"], "why": ["仍需维护和分发，成本和风险还在。", "It still needs maintenance and distribution, with costs and risks."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["out", "vanilla: 118 FPS / Java mod: 121 / Rust: 112", "vanilla: 118 FPS / Java mod: 121 / Rust: 112"], ["dim", "（Rust 更慢）", "(Rust slower)"]]},
+        {"app": "log", "lines": [["warn", "Rust: crash 5%, memory +200MB", "Rust: crash 5%, memory +200MB"], ["dim", "（劣势明显）", "(clear disadvantage)"]]},
+        {"app": "vscode", "lines": [["ok", "decision: keep Java only", "decision: keep Java only"], ["dim", "（只保留 Java）", "(Java only)"]]}
+      ]
+    },
+    {
+      "id": "ch288", "num": "288",
+      "title": ["数据分析", "Data Analysis"],
+      "tagline": ["你整理了所有实验数据，发现从头到尾，Rust 带来的收益从未超过 2%。", "You organize all experiment data and find Rust's gains never exceeded 2%."],
+      "goal": ["总结实验数据，形成可复用的结论。", "Summarize experiment data into reusable conclusions."],
+      "steps": [
+        {"prompt": ["怎么整理结论，你决定——", "How do you organize the conclusions? You decide —"],
+         "correct": {"text": ["记录假设、实验方法、数据结果和结论，明确哪些假设被证伪", "Record hypotheses, methods, data, and conclusions, and state which hypotheses were falsified"], "why": ["完整记录让结论可信，也帮助别人避免重复同样的实验。", "Complete records build trust and prevent others repeating the same experiments."]},
+         "wrong": [{"text": ["只记一句“Rust 不行”", "Write one line: 'Rust doesn't work'"], "why": ["没有依据的结论无法说服别人，也无法指导未来。", "Unsupported conclusions persuade nobody and guide nothing."]},
+                  {"text": ["删掉失败数据，只留成功部分", "Delete failure data and keep only successes"], "why": ["失败数据最有价值，删掉等于浪费实验。", "Failure data is most valuable; deleting it wastes the experiment."]}]},
+        {"prompt": ["结论怎么分享，你决定——", "How do you share the conclusions? You decide —"],
+         "correct": {"text": ["写成技术文章或复盘，分享给社区和团队，说明边界条件和适用场景", "Write a tech article or retro for community and team, noting boundaries and applicable cases"], "why": ["分享能帮助别人少走弯路，也能建立个人和项目信誉。", "Sharing helps others avoid detours and builds credibility."]},
+         "wrong": [{"text": ["藏着不告诉别人", "Hide it from others"], "why": ["别人可能重复踩坑，社区整体效率降低。", "Others repeat the trap and community efficiency drops."]},
+                  {"text": ["夸大失败，说 Rust 一无是处", "Exaggerate and say Rust is useless"], "why": ["结论过度泛化，Rust 在其他场景依然有价值。", "Overgeneralizing ignores Rust's value in other contexts."]}]}
+      ],
+      "screens": [
+        {"app": "vscode", "lines": [["out", "## Rust vs Java experiment", "## Rust vs Java experiment"], ["ok", "Max gain: 2%. Crash rate: 5% vs 0.2%.", "Max gain: 2%. Crash rate: 5% vs 0.2%."]]},
+        {"app": "browser", "lines": [["ok", "Tech article published", "Tech article published"], ["dim", "（分享经验）", "(shared lessons)"]]},
+        {"app": "log", "lines": [["ok", "conclusion: JNI overhead dominates", "conclusion: JNI overhead dominates"], ["dim", "（根因明确）", "(clear root cause)"]]}
+      ]
+    },
+    {
+      "id": "ch289", "num": "289",
+      "title": ["团队会议", "Team Meeting"],
+      "tagline": ["周会上老板问：“Minecraft Mod 的 Rust 重写进展怎么样？”你深吸一口气。", "In the weekly meeting your boss asks: 'How's the Rust rewrite of the Minecraft mod going?' You take a deep breath."],
+      "goal": ["诚实汇报结果并给出清晰建议。", "Report results honestly and give clear recommendations."],
+      "steps": [
+        {"prompt": ["怎么汇报，你决定——", "How do you report? You decide —"],
+         "correct": {"text": ["如实说明数据、失败原因和建议停止，展示下一步的 Java 版本计划", "Honestly present data, failure causes, and a stop recommendation, plus the next Java plan"], "why": ["诚实汇报让团队基于事实决策，也能避免继续浪费资源。", "Honest reporting lets the team decide on facts and avoids more waste."]},
+         "wrong": [{"text": ["夸大成果，说还在优化中", "Exaggerate progress and say it's still improving"], "why": ["继续投入没有结果的方案，浪费团队资源。", "Continuing a failing approach wastes team resources."]},
+                  {"text": ["隐瞒失败，偷偷继续", "Hide the failure and continue secretly"], "why": ["问题迟早暴露，信任受损更严重。", "It surfaces eventually and trust damage is worse."]}]},
+        {"prompt": ["团队决定停止 Rust 方案，你决定——", "The team decides to stop Rust. You decide —"],
+         "correct": {"text": ["制定清晰的收尾计划：归档代码、清理构建、更新文档、给用户说明", "Plan the wind-down: archive code, clean builds, update docs, and tell users"], "why": ["有序收尾避免留下半成品和混乱，也给用户明确交代。", "Orderly wind-down avoids half-finished leftovers and gives users clarity."]},
+         "wrong": [{"text": ["直接不管，放着烂掉", "Drop it and let it rot"], "why": ["仓库和 CI 里残留的 native 构建会持续带来问题。", "Leftover native builds in repo and CI keep causing issues."]},
+                  {"text": ["删除所有记录，当没发生过", "Delete all records as if it never happened"], "why": ["失去宝贵的经验教训，以后可能重蹈覆辙。", "Valuable lessons are lost and may be repeated."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "meeting: Rust rewrite status?", "meeting: Rust rewrite status?"], ["dim", "（汇报）", "(reporting)"]]},
+        {"app": "vscode", "lines": [["ok", "decision: stop Rust, keep Java", "decision: stop Rust, keep Java"], ["dim", "（明确决定）", "(clear decision)"]]},
+        {"app": "log", "lines": [["ok", "wind-down plan assigned", "wind-down plan assigned"], ["dim", "（收尾计划）", "(wind-down plan)"]]}
+      ]
+    },
+    {
+      "id": "ch290", "num": "290",
+      "title": ["决定停止", "Decision to Stop"],
+      "tagline": ["你在团队文档里写下最终决定：“停止 Rust 重写，Mod 回归纯 Java，专注稳定性。”", "You write the final decision: 'Stop the Rust rewrite, return the mod to pure Java, focus on stability.'"],
+      "goal": ["正式结束 Rust 重写，记录决策依据。", "Formally end the Rust rewrite and record the rationale."],
+      "steps": [
+        {"prompt": ["最终决定怎么写，你决定——", "How do you write the final decision? You decide —"],
+         "correct": {"text": ["记录决定、数据依据、替代方案和停止日期，归档 Rust 代码和构建产物", "Record the decision, data, alternatives, and stop date; archive Rust code and build artifacts"], "why": ["正式记录让决定可追溯，归档防止误用。", "Formal records make decisions traceable and archives prevent misuse."]},
+         "wrong": [{"text": ["只在口头说一声", "Just say it verbally"], "why": ["口头决定容易被遗忘或误解，后续仍有人尝试。", "Verbal decisions get forgotten or misunderstood and people retry."]},
+                  {"text": ["把代码全删掉，不留记录", "Delete all code with no record"], "why": ["失去参考价值，也无法解释为什么不做。", "Loses reference value and explains nothing."]}]},
+        {"prompt": ["停止后精力放哪，你决定——", "Where does effort go after stopping? You decide —"],
+         "correct": {"text": ["专注纯 Java 版的核心功能、稳定性和兼容性，按社区需求迭代", "Focus on pure Java core features, stability, and compatibility, iterating by community needs"], "why": ["把资源投到用户真正需要的地方，项目才能持续。", "Investing where users need it keeps the project sustainable."]},
+         "wrong": [{"text": ["马上开始下一个重写项目", "Start another rewrite project immediately"], "why": ["没有反思就换目标，容易重复同样的问题。", "Switching without reflection repeats the same mistakes."]},
+                  {"text": ["停止所有维护", "Stop all maintenance"], "why": ["现有用户还在用，完全放弃不负责任。", "Existing users still rely on it; abandoning them is irresponsible."]}]}
+      ],
+      "screens": [
+        {"app": "vscode", "lines": [["out", "## Decision: stop Rust rewrite", "## Decision: stop Rust rewrite"], ["ok", "Date: 2026-03-15. Archived: native/, jni/, rust-core/", "Date: 2026-03-15. Archived: native/, jni/, rust-core/"]]},
+        {"app": "log", "lines": [["ok", "decision recorded", "decision recorded"], ["dim", "（正式决定）", "(formal decision)"]]},
+        {"app": "vscode", "lines": [["ok", "roadmap: Java stability + compatibility", "roadmap: Java stability + compatibility"], ["dim", "（新重点）", "(new focus)"]]}
+      ]
+    }
+  ]
+}

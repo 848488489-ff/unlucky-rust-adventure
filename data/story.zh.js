@@ -44018,6 +44018,32692 @@ window.UNLUCKY_DATA_ZH = {
           }
         }
       }
+    },
+    {
+      "id": "ch161",
+      "number": "161",
+      "title": "权限过宽",
+      "tagline": "你为了省事给 Claude Code 开了全部权限，它为了跑测试直接执行了 `docker system prune -a`。",
+      "goal": "最小权限使用 AI 工具，避免误操作影响本机和服务器。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch161-001",
+      "complete": {
+        "title": "过关：权限过宽",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch161-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "权限过宽",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend$ docker system prune -a"
+            ],
+            [
+              "err",
+              "deleted: 14 images, 3 volumes"
+            ]
+          ]
+        },
+        "ch161-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "权限过宽",
+          "lines": [
+            [
+              "ok",
+              "\"deny\": [\"Bash(docker prune:*)\", \"Bash(rm:*)\"]"
+            ],
+            [
+              "dim",
+              "（危险命令拒绝）"
+            ]
+          ]
+        },
+        "ch161-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "权限过宽",
+          "lines": [
+            [
+              "ok",
+              "permission mode: ask"
+            ],
+            [
+              "dim",
+              "（人工确认）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch161-001": {
+          "speaker": "narrator",
+          "text": "你为了省事给 Claude Code 开了全部权限，它为了跑测试直接执行了 `docker system prune -a`。\n问题就摆在眼前。",
+          "next": "ch161-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch161-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：最小权限使用 AI 工具，避免误操作影响本机和服务器。",
+          "next": "ch161-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch161-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch161-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch161-005a": {
+          "speaker": "narrator",
+          "text": "你选了：撤销自动执行权限，使用允许/拒绝列表，危险命令必须人工确认。\n这一步稳住了。",
+          "next": "ch161-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch161-005b": {
+          "speaker": "narrator",
+          "text": "你选了：继续全权限，只是提醒它小心点。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch161-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch161-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把项目移到服务器上跑，眼不见为净。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch161-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch161-004": {
+          "speaker": "narrator",
+          "text": "AI 执行了危险命令，你决定——",
+          "choices": [
+            {
+              "text": "撤销自动执行权限，使用允许/拒绝列表，危险命令必须人工确认",
+              "next": "ch161-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：撤销自动执行权限，使用允许/拒绝列表，危险命令必须人工确认",
+              "why": "AI 不理解你的环境边界，权限限制是防止灾难的最后一道闸。"
+            },
+            {
+              "text": "继续全权限，只是提醒它小心点",
+              "next": "ch161-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：继续全权限，只是提醒它小心点",
+              "why": "提醒无法约束模型行为，下一次它还会尝试类似命令。"
+            },
+            {
+              "text": "把项目移到服务器上跑，眼不见为净",
+              "next": "ch161-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把项目移到服务器上跑，眼不见为净",
+              "why": "服务器上误操作影响更大，权限问题没有解决。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch161-008a": {
+          "speaker": "narrator",
+          "text": "你选了：只允许读文件和运行测试，写入限定在项目目录，网络和删除命令默认拒绝。\n这一步稳住了。",
+          "next": "ch161-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch161-008b": {
+          "speaker": "narrator",
+          "text": "你选了：允许所有 bash 命令，方便。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch161-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch161-008c": {
+          "speaker": "narrator",
+          "text": "你选了：完全不运行命令，只聊天。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch161-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch161-007": {
+          "speaker": "narrator",
+          "text": "怎么配置权限最合适，你决定——",
+          "choices": [
+            {
+              "text": "只允许读文件和运行测试，写入限定在项目目录，网络和删除命令默认拒绝",
+              "next": "ch161-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：只允许读文件和运行测试，写入限定在项目目录，网络和删除命令默认拒绝",
+              "why": "最小权限满足日常开发，同时把破坏性操作挡在外面。"
+            },
+            {
+              "text": "允许所有 bash 命令，方便",
+              "next": "ch161-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：允许所有 bash 命令，方便",
+              "why": "任意命令意味着它可以删库、改配置或上传数据。"
+            },
+            {
+              "text": "完全不运行命令，只聊天",
+              "next": "ch161-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：完全不运行命令，只聊天",
+              "why": "不能跑测试和编译，AI 无法验证自己的改动。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch161-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch161-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch161-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch162",
+      "number": "162",
+      "title": "安全审查",
+      "tagline": "Claude Code 写的文件下载功能，拼路径时直接用了用户输入，路径穿越漏洞上线了。",
+      "goal": "对 AI 生成的代码做安全审查，不能默认安全。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch162-001",
+      "complete": {
+        "title": "过关：安全审查",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch162-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "安全审查",
+          "lines": [
+            [
+              "err",
+              "let path = root.join(user_input); // traversal"
+            ],
+            [
+              "dim",
+              "（AI 生成的下载功能）"
+            ]
+          ]
+        },
+        "ch162-004": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "安全审查",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend$ cargo clippy -- -D warnings"
+            ],
+            [
+              "warn",
+              "clippy: path traversal risk"
+            ]
+          ]
+        },
+        "ch162-007": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "安全审查",
+          "lines": [
+            [
+              "ok",
+              "if !path.starts_with(&root) { return Err(Forbidden); }"
+            ],
+            [
+              "dim",
+              "（修复后）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch162-001": {
+          "speaker": "narrator",
+          "text": "Claude Code 写的文件下载功能，拼路径时直接用了用户输入，路径穿越漏洞上线了。\n问题就摆在眼前。",
+          "next": "ch162-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch162-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：对 AI 生成的代码做安全审查，不能默认安全。",
+          "next": "ch162-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch162-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch162-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch162-005a": {
+          "speaker": "narrator",
+          "text": "你选了：对 AI 改动跑静态扫描和依赖审计，重点检查输入校验、权限和错误信息泄露。\n这一步稳住了。",
+          "next": "ch162-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch162-005b": {
+          "speaker": "narrator",
+          "text": "你选了：AI 写的应该比人安全，直接上线。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch162-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch162-005c": {
+          "speaker": "narrator",
+          "text": "你选了：只靠人工看一眼，不用工具。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch162-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch162-004": {
+          "speaker": "narrator",
+          "text": "AI 代码出现安全漏洞，你决定——",
+          "choices": [
+            {
+              "text": "对 AI 改动跑静态扫描和依赖审计，重点检查输入校验、权限和错误信息泄露",
+              "next": "ch162-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：对 AI 改动跑静态扫描和依赖审计，重点检查输入校验、权限和错误信息泄露",
+              "why": "AI 容易写出功能正确但不安全的代码，安全审查必须成为流程一部分。"
+            },
+            {
+              "text": "AI 写的应该比人安全，直接上线",
+              "next": "ch162-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：AI 写的应该比人安全，直接上线",
+              "why": "AI 没有安全上下文，常见的注入和越权问题照样会出现。"
+            },
+            {
+              "text": "只靠人工看一眼，不用工具",
+              "next": "ch162-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：只靠人工看一眼，不用工具",
+              "why": "人工容易漏掉细节，工具能稳定覆盖已知模式。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch162-008a": {
+          "speaker": "narrator",
+          "text": "你选了：在提示中要求安全约束（参数化查询、输入校验、最小权限）并在评审中逐项核对。\n这一步稳住了。",
+          "next": "ch162-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch162-008b": {
+          "speaker": "narrator",
+          "text": "你选了：让 AI 自己决定安全策略。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch162-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch162-008c": {
+          "speaker": "narrator",
+          "text": "你选了：上线后再做渗透测试。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch162-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch162-007": {
+          "speaker": "narrator",
+          "text": "怎么让 AI 写得更安全，你决定——",
+          "choices": [
+            {
+              "text": "在提示中要求安全约束（参数化查询、输入校验、最小权限）并在评审中逐项核对",
+              "next": "ch162-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在提示中要求安全约束（参数化查询、输入校验、最小权限）并在评审中逐项核对",
+              "why": "明确的安全要求能减少低级错误，评审负责最终把关。"
+            },
+            {
+              "text": "让 AI 自己决定安全策略",
+              "next": "ch162-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：让 AI 自己决定安全策略",
+              "why": "安全策略需要业务上下文和威胁模型，AI 无法替你决定。"
+            },
+            {
+              "text": "上线后再做渗透测试",
+              "next": "ch162-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：上线后再做渗透测试",
+              "why": "漏洞可能已经在被利用，事后测试代价太高。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch162-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch162-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch162-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch163",
+      "number": "163",
+      "title": "提交历史",
+      "tagline": "AI 生成的 200 个提交全是“update”，`git bisect` 找不到是哪次引入的 bug。",
+      "goal": "让 AI 生成的提交历史可读、可追溯。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch163-001",
+      "complete": {
+        "title": "过关：提交历史",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch163-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "提交历史",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend$ git log --oneline -5"
+            ],
+            [
+              "err",
+              "update  update  update  update  update"
+            ]
+          ]
+        },
+        "ch163-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "提交历史",
+          "lines": [
+            [
+              "ok",
+              "fix(api): validate pagination params"
+            ],
+            [
+              "ok",
+              "test(api): add pagination edge cases"
+            ]
+          ]
+        },
+        "ch163-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "提交历史",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend$ git bisect good"
+            ],
+            [
+              "ok",
+              "first bad commit: a1b2c3"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch163-001": {
+          "speaker": "narrator",
+          "text": "AI 生成的 200 个提交全是“update”，`git bisect` 找不到是哪次引入的 bug。\n问题就摆在眼前。",
+          "next": "ch163-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch163-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：让 AI 生成的提交历史可读、可追溯。",
+          "next": "ch163-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch163-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch163-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch163-005a": {
+          "speaker": "narrator",
+          "text": "你选了：要求每个提交说明改了什么和为什么，一个逻辑改动一个提交。\n这一步稳住了。",
+          "next": "ch163-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch163-005b": {
+          "speaker": "narrator",
+          "text": "你选了：全部压缩成一个提交，省事。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch163-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch163-005c": {
+          "speaker": "narrator",
+          "text": "你选了：提交信息让 AI 随便写。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch163-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch163-004": {
+          "speaker": "narrator",
+          "text": "提交信息混乱，你决定——",
+          "choices": [
+            {
+              "text": "要求每个提交说明改了什么和为什么，一个逻辑改动一个提交",
+              "next": "ch163-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：要求每个提交说明改了什么和为什么，一个逻辑改动一个提交",
+              "why": "清晰的提交历史让 bisect、回滚和评审都变得可行。"
+            },
+            {
+              "text": "全部压缩成一个提交，省事",
+              "next": "ch163-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：全部压缩成一个提交，省事",
+              "why": "出问题时无法定位具体改动，回滚只能全退。"
+            },
+            {
+              "text": "提交信息让 AI 随便写",
+              "next": "ch163-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：提交信息让 AI 随便写",
+              "why": "模型倾向写空泛的“update”，历史没有信息量。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch163-008a": {
+          "speaker": "narrator",
+          "text": "你选了：提交前先 `git diff` 审阅，按功能拆分提交，发现问题精确 `revert` 对应提交。\n这一步稳住了。",
+          "next": "ch163-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch163-008b": {
+          "speaker": "narrator",
+          "text": "你选了：每次直接 `git reset --hard` 回退所有。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch163-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch163-008c": {
+          "speaker": "narrator",
+          "text": "你选了：不提交，全部留在工作区。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch163-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch163-007": {
+          "speaker": "narrator",
+          "text": "AI 改错代码怎么回滚，你决定——",
+          "choices": [
+            {
+              "text": "提交前先 `git diff` 审阅，按功能拆分提交，发现问题精确 `revert` 对应提交",
+              "next": "ch163-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：提交前先 `git diff` 审阅，按功能拆分提交，发现问题精确 `revert` 对应提交",
+              "why": "细粒度提交让回滚精准，不会把好改动一起退掉。"
+            },
+            {
+              "text": "每次直接 `git reset --hard` 回退所有",
+              "next": "ch163-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：每次直接 `git reset --hard` 回退所有",
+              "why": "会丢掉所有未保存和好的改动，风险很大。"
+            },
+            {
+              "text": "不提交，全部留在工作区",
+              "next": "ch163-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：不提交，全部留在工作区",
+              "why": "没有历史记录，出错时无法回到之前的版本。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch163-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch163-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch163-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch164",
+      "number": "164",
+      "title": "代码风格",
+      "tagline": "AI 写的代码能跑，但变量全是 `data1`、`temp`、`foo`，和项目风格格格不入。",
+      "goal": "用工具和规范约束 AI 代码风格，保持一致性。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch164-001",
+      "complete": {
+        "title": "过关：代码风格",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch164-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "代码风格",
+          "lines": [
+            [
+              "err",
+              "let data1 = foo(); let temp = bar();"
+            ],
+            [
+              "dim",
+              "（风格混乱）"
+            ]
+          ]
+        },
+        "ch164-004": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "代码风格",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo fmt --check"
+            ],
+            [
+              "err",
+              "Diff in src/users.rs"
+            ]
+          ]
+        },
+        "ch164-007": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "代码风格",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo fmt && cargo clippy -- -D warnings"
+            ],
+            [
+              "ok",
+              "Finished, 0 warnings"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch164-001": {
+          "speaker": "narrator",
+          "text": "AI 写的代码能跑，但变量全是 `data1`、`temp`、`foo`，和项目风格格格不入。\n问题就摆在眼前。",
+          "next": "ch164-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch164-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：用工具和规范约束 AI 代码风格，保持一致性。",
+          "next": "ch164-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch164-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch164-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch164-005a": {
+          "speaker": "narrator",
+          "text": "你选了：用 `rustfmt` 和 `clippy` 强制格式与常见问题，CI 不通过不允许合并。\n这一步稳住了。",
+          "next": "ch164-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch164-005b": {
+          "speaker": "narrator",
+          "text": "你选了：发一份代码规范文档，让大家自觉遵守。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch164-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch164-005c": {
+          "speaker": "narrator",
+          "text": "你选了：格式不重要，能跑就行。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch164-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch164-004": {
+          "speaker": "narrator",
+          "text": "AI 代码风格不统一，你决定——",
+          "choices": [
+            {
+              "text": "用 `rustfmt` 和 `clippy` 强制格式与常见问题，CI 不通过不允许合并",
+              "next": "ch164-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用 `rustfmt` 和 `clippy` 强制格式与常见问题，CI 不通过不允许合并",
+              "why": "自动化工具让风格不依赖人的记性，AI 也会按工具反馈自动修正。"
+            },
+            {
+              "text": "发一份代码规范文档，让大家自觉遵守",
+              "next": "ch164-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：发一份代码规范文档，让大家自觉遵守",
+              "why": "文档没人细读，AI 更不会主动遵守。"
+            },
+            {
+              "text": "格式不重要，能跑就行",
+              "next": "ch164-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：格式不重要，能跑就行",
+              "why": "风格混乱让评审和搜索变慢，长期维护成本上升。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch164-008a": {
+          "speaker": "narrator",
+          "text": "你选了：在项目说明中写清命名约定和禁止事项，评审时检查可读性。\n这一步稳住了。",
+          "next": "ch164-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch164-008b": {
+          "speaker": "narrator",
+          "text": "你选了：让 AI 自己总结项目风格。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch164-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch164-008c": {
+          "speaker": "narrator",
+          "text": "你选了：所有变量都用单字母，简洁。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch164-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch164-007": {
+          "speaker": "narrator",
+          "text": "命名风格怎么统一，你决定——",
+          "choices": [
+            {
+              "text": "在项目说明中写清命名约定和禁止事项，评审时检查可读性",
+              "next": "ch164-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在项目说明中写清命名约定和禁止事项，评审时检查可读性",
+              "why": "明确约定让 AI 有依据，评审保证落地。"
+            },
+            {
+              "text": "让 AI 自己总结项目风格",
+              "next": "ch164-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：让 AI 自己总结项目风格",
+              "why": "总结可能不准确，尤其是边界情况。"
+            },
+            {
+              "text": "所有变量都用单字母，简洁",
+              "next": "ch164-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：所有变量都用单字母，简洁",
+              "why": "可读性大幅下降，评审和维护都很痛苦。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch164-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch164-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch164-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch165",
+      "number": "165",
+      "title": "评审成本",
+      "tagline": "AI 写代码很快，但你评审它的代码花的时间比你自己写还多。",
+      "goal": "优化 AI 协作流程，降低评审成本而不是放弃评审。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch165-001",
+      "complete": {
+        "title": "过关：评审成本",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch165-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "评审成本",
+          "lines": [
+            [
+              "warn",
+              "review time: 2h for a 40-line AI PR"
+            ],
+            [
+              "dim",
+              "（比手写还慢）"
+            ]
+          ]
+        },
+        "ch165-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "评审成本",
+          "lines": [
+            [
+              "ok",
+              "AI summary: changed 1 file, added 2 tests"
+            ],
+            [
+              "dim",
+              "（评审聚焦）"
+            ]
+          ]
+        },
+        "ch165-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "评审成本",
+          "lines": [
+            [
+              "ok",
+              "review time: 12m"
+            ],
+            [
+              "dim",
+              "（清单评审）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch165-001": {
+          "speaker": "narrator",
+          "text": "AI 写代码很快，但你评审它的代码花的时间比你自己写还多。\n问题就摆在眼前。",
+          "next": "ch165-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch165-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：优化 AI 协作流程，降低评审成本而不是放弃评审。",
+          "next": "ch165-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch165-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch165-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch165-005a": {
+          "speaker": "narrator",
+          "text": "你选了：要求 AI 提供改动说明、影响范围和测试结果，按清单评审重点而非逐行。\n这一步稳住了。",
+          "next": "ch165-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch165-005b": {
+          "speaker": "narrator",
+          "text": "你选了：不评审了，反正有测试。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch165-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch165-005c": {
+          "speaker": "narrator",
+          "text": "你选了：让 AI 自己评审自己的代码。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch165-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch165-004": {
+          "speaker": "narrator",
+          "text": "评审 AI 代码太累，你决定——",
+          "choices": [
+            {
+              "text": "要求 AI 提供改动说明、影响范围和测试结果，按清单评审重点而非逐行",
+              "next": "ch165-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：要求 AI 提供改动说明、影响范围和测试结果，按清单评审重点而非逐行",
+              "why": "有说明和测试后评审更聚焦，清单能保证关键点不被遗漏。"
+            },
+            {
+              "text": "不评审了，反正有测试",
+              "next": "ch165-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：不评审了，反正有测试",
+              "why": "测试只覆盖被想到的情况，架构和可维护性问题测不出来。"
+            },
+            {
+              "text": "让 AI 自己评审自己的代码",
+              "next": "ch165-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：让 AI 自己评审自己的代码",
+              "why": "同一模型容易漏掉自己没意识到的假设和错误。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch165-008a": {
+          "speaker": "narrator",
+          "text": "你选了：样板代码、测试生成和机械重构交给 AI，核心设计和安全敏感逻辑自己把关。\n这一步稳住了。",
+          "next": "ch165-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch165-008b": {
+          "speaker": "narrator",
+          "text": "你选了：所有任务都交给 AI，人只看结果。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch165-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch165-008c": {
+          "speaker": "narrator",
+          "text": "你选了：只让 AI 写注释，不写代码。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch165-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch165-007": {
+          "speaker": "narrator",
+          "text": "哪些任务适合交给 AI，你决定——",
+          "choices": [
+            {
+              "text": "样板代码、测试生成和机械重构交给 AI，核心设计和安全敏感逻辑自己把关",
+              "next": "ch165-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：样板代码、测试生成和机械重构交给 AI，核心设计和安全敏感逻辑自己把关",
+              "why": "按任务类型分工能把评审精力集中在高风险部分。"
+            },
+            {
+              "text": "所有任务都交给 AI，人只看结果",
+              "next": "ch165-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：所有任务都交给 AI，人只看结果",
+              "why": "复杂逻辑和架构决策需要人理解上下文，AI 容易做出短视选择。"
+            },
+            {
+              "text": "只让 AI 写注释，不写代码",
+              "next": "ch165-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：只让 AI 写注释，不写代码",
+              "why": "浪费了它在样板和测试上的效率优势。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch165-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch165-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch165-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch166",
+      "number": "166",
+      "title": "额度消耗",
+      "tagline": "月底账单来了：AI 编程额度超了 4 倍，财务问你是不是在挖矿。",
+      "goal": "控制 AI 使用成本，把额度花在高价值任务上。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch166-001",
+      "complete": {
+        "title": "过关：额度消耗",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch166-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "额度消耗",
+          "lines": [
+            [
+              "err",
+              "monthly quota: 420% of plan"
+            ],
+            [
+              "dim",
+              "（账单超了）"
+            ]
+          ]
+        },
+        "ch166-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "额度消耗",
+          "lines": [
+            [
+              "ok",
+              "usage: 60% on 3 huge prompts"
+            ],
+            [
+              "dim",
+              "（长上下文）"
+            ]
+          ]
+        },
+        "ch166-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "额度消耗",
+          "lines": [
+            [
+              "ok",
+              "usage: within budget"
+            ],
+            [
+              "dim",
+              "（短提示）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch166-001": {
+          "speaker": "narrator",
+          "text": "月底账单来了：AI 编程额度超了 4 倍，财务问你是不是在挖矿。\n问题就摆在眼前。",
+          "next": "ch166-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch166-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：控制 AI 使用成本，把额度花在高价值任务上。",
+          "next": "ch166-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch166-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch166-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch166-005a": {
+          "speaker": "narrator",
+          "text": "你选了：查看用量分布，减少超长上下文和重复粘贴，给日常任务设预算。\n这一步稳住了。",
+          "next": "ch166-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch166-005b": {
+          "speaker": "narrator",
+          "text": "你选了：继续用，反正是公司报销。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch166-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch166-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把额度全部省下来，不用 AI。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch166-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch166-004": {
+          "speaker": "narrator",
+          "text": "额度消耗太快，你决定——",
+          "choices": [
+            {
+              "text": "查看用量分布，减少超长上下文和重复粘贴，给日常任务设预算",
+              "next": "ch166-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：查看用量分布，减少超长上下文和重复粘贴，给日常任务设预算",
+              "why": "费用主要来自长上下文和反复重试，先看数据再优化。"
+            },
+            {
+              "text": "继续用，反正是公司报销",
+              "next": "ch166-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：继续用，反正是公司报销",
+              "why": "成本失控会让团队砍掉工具，或者要求你自证价值。"
+            },
+            {
+              "text": "把额度全部省下来，不用 AI",
+              "next": "ch166-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把额度全部省下来，不用 AI",
+              "why": "工具的价值在于效率，完全不用就失去意义。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch166-008a": {
+          "speaker": "narrator",
+          "text": "你选了：小任务用短提示，避免把整个仓库塞进上下文，优先让工具读取具体文件。\n这一步稳住了。",
+          "next": "ch166-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch166-008b": {
+          "speaker": "narrator",
+          "text": "你选了：每次都把全部代码贴进去。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch166-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch166-008c": {
+          "speaker": "narrator",
+          "text": "你选了：为了省钱用最小模型写所有代码。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch166-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch166-007": {
+          "speaker": "narrator",
+          "text": "怎么降低单次成本，你决定——",
+          "choices": [
+            {
+              "text": "小任务用短提示，避免把整个仓库塞进上下文，优先让工具读取具体文件",
+              "next": "ch166-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：小任务用短提示，避免把整个仓库塞进上下文，优先让工具读取具体文件",
+              "why": "上下文越短越便宜，精确指向文件也能减少来回试错。"
+            },
+            {
+              "text": "每次都把全部代码贴进去",
+              "next": "ch166-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：每次都把全部代码贴进去",
+              "why": "输入 token 暴涨，响应更慢，成本更高。"
+            },
+            {
+              "text": "为了省钱用最小模型写所有代码",
+              "next": "ch166-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：为了省钱用最小模型写所有代码",
+              "why": "小模型容易出错，返工消耗的额度反而更多。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch166-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch166-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch166-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch167",
+      "number": "167",
+      "title": "长会话",
+      "tagline": "你和 Claude Code 聊了 8 小时，它开始重复问你已经回答过的问题，还越来越慢。",
+      "goal": "识别长会话的问题并主动拆分，保持 AI 输出质量。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch167-001",
+      "complete": {
+        "title": "过关：长会话",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch167-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "长会话",
+          "lines": [
+            [
+              "warn",
+              "session 8h, context near limit"
+            ],
+            [
+              "dim",
+              "（开始健忘）"
+            ]
+          ]
+        },
+        "ch167-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "长会话",
+          "lines": [
+            [
+              "ok",
+              "handoff.md: done X, next Y, open Z"
+            ],
+            [
+              "dim",
+              "（交接总结）"
+            ]
+          ]
+        },
+        "ch167-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "长会话",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend$ claude --new < handoff.md"
+            ],
+            [
+              "ok",
+              "fresh session ready"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch167-001": {
+          "speaker": "narrator",
+          "text": "你和 Claude Code 聊了 8 小时，它开始重复问你已经回答过的问题，还越来越慢。\n问题就摆在眼前。",
+          "next": "ch167-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch167-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：识别长会话的问题并主动拆分，保持 AI 输出质量。",
+          "next": "ch167-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch167-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch167-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch167-005a": {
+          "speaker": "narrator",
+          "text": "你选了：总结当前进展和未完成事项，开新会话并把总结贴进去继续。\n这一步稳住了。",
+          "next": "ch167-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch167-005b": {
+          "speaker": "narrator",
+          "text": "你选了：继续聊下去，反正它有上下文。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch167-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch167-005c": {
+          "speaker": "narrator",
+          "text": "你选了：直接关掉重开，什么都不说。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch167-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch167-004": {
+          "speaker": "narrator",
+          "text": "会话变得又慢又健忘，你决定——",
+          "choices": [
+            {
+              "text": "总结当前进展和未完成事项，开新会话并把总结贴进去继续",
+              "next": "ch167-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：总结当前进展和未完成事项，开新会话并把总结贴进去继续",
+              "why": "总结保留关键状态，新会话恢复速度和准确度。"
+            },
+            {
+              "text": "继续聊下去，反正它有上下文",
+              "next": "ch167-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：继续聊下去，反正它有上下文",
+              "why": "上下文越长越容易被截断，错误率上升。"
+            },
+            {
+              "text": "直接关掉重开，什么都不说",
+              "next": "ch167-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：直接关掉重开，什么都不说",
+              "why": "之前的决策和进展全丢，只能从头再来。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch167-008a": {
+          "speaker": "narrator",
+          "text": "你选了：按功能分阶段，每阶段结束提交代码并写简短进展记录。\n这一步稳住了。",
+          "next": "ch167-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch167-008b": {
+          "speaker": "narrator",
+          "text": "你选了：一个会话完成整个大项目。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch167-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch167-008c": {
+          "speaker": "narrator",
+          "text": "你选了：每改一行就开新会话。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch167-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch167-007": {
+          "speaker": "narrator",
+          "text": "怎么组织多轮任务，你决定——",
+          "choices": [
+            {
+              "text": "按功能分阶段，每阶段结束提交代码并写简短进展记录",
+              "next": "ch167-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：按功能分阶段，每阶段结束提交代码并写简短进展记录",
+              "why": "阶段提交让每个会话都有干净的起点和可回退的点。"
+            },
+            {
+              "text": "一个会话完成整个大项目",
+              "next": "ch167-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：一个会话完成整个大项目",
+              "why": "长会话质量下降，出错后也很难定位是哪一步引入的。"
+            },
+            {
+              "text": "每改一行就开新会话",
+              "next": "ch167-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：每改一行就开新会话",
+              "why": "频繁重述背景浪费时间，效率反而更低。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch167-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch167-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch167-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch168",
+      "number": "168",
+      "title": "提示词",
+      "tagline": "你发现同样的模型，同事用起来又快又准，你用起来一直在返工。",
+      "goal": "写出高质量提示词：目标、约束、上下文和验收标准齐全。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch168-001",
+      "complete": {
+        "title": "过关：提示词",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch168-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "提示词",
+          "lines": [
+            [
+              "warn",
+              "AI: changed wrong file again"
+            ],
+            [
+              "dim",
+              "（提示太模糊）"
+            ]
+          ]
+        },
+        "ch168-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "提示词",
+          "lines": [
+            [
+              "ok",
+              "Goal: paginate /users. Files: users.rs. Do not touch db."
+            ],
+            [
+              "dim",
+              "（清晰提示）"
+            ]
+          ]
+        },
+        "ch168-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "提示词",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend$ git diff --stat"
+            ],
+            [
+              "ok",
+              "1 file changed, tests pass"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch168-001": {
+          "speaker": "narrator",
+          "text": "你发现同样的模型，同事用起来又快又准，你用起来一直在返工。\n问题就摆在眼前。",
+          "next": "ch168-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch168-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：写出高质量提示词：目标、约束、上下文和验收标准齐全。",
+          "next": "ch168-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch168-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch168-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch168-005a": {
+          "speaker": "narrator",
+          "text": "你选了：给出目标、相关文件、禁止事项和验收方式，要求先确认再修改。\n这一步稳住了。",
+          "next": "ch168-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch168-005b": {
+          "speaker": "narrator",
+          "text": "你选了：写一句“帮我修一下”就等着看结果。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch168-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch168-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把提示词写得很长很复杂，显得专业。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch168-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch168-004": {
+          "speaker": "narrator",
+          "text": "怎么让 AI 更准确，你决定——",
+          "choices": [
+            {
+              "text": "给出目标、相关文件、禁止事项和验收方式，要求先确认再修改",
+              "next": "ch168-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：给出目标、相关文件、禁止事项和验收方式，要求先确认再修改",
+              "why": "信息完整且可验证的提示词能大幅减少返工。"
+            },
+            {
+              "text": "写一句“帮我修一下”就等着看结果",
+              "next": "ch168-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：写一句“帮我修一下”就等着看结果",
+              "why": "目标不明确，AI 只能猜你的意图，结果自然不对。"
+            },
+            {
+              "text": "把提示词写得很长很复杂，显得专业",
+              "next": "ch168-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把提示词写得很长很复杂，显得专业",
+              "why": "信息过载会稀释重点，AI 容易抓错目标。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch168-008a": {
+          "speaker": "narrator",
+          "text": "你选了：指出具体不符合的地方和原因，让它修改而不是从头再来。\n这一步稳住了。",
+          "next": "ch168-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch168-008b": {
+          "speaker": "narrator",
+          "text": "你选了：骂它没用，关掉重开。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch168-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch168-008c": {
+          "speaker": "narrator",
+          "text": "你选了：自己动手改，不告诉它。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch168-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch168-007": {
+          "speaker": "narrator",
+          "text": "AI 的输出不符合预期，你决定——",
+          "choices": [
+            {
+              "text": "指出具体不符合的地方和原因，让它修改而不是从头再来",
+              "next": "ch168-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：指出具体不符合的地方和原因，让它修改而不是从头再来",
+              "why": "精确反馈让 AI 快速修正，避免重复犯同样的错误。"
+            },
+            {
+              "text": "骂它没用，关掉重开",
+              "next": "ch168-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：骂它没用，关掉重开",
+              "why": "没有反馈它不知道错在哪，新会话可能犯同样的错。"
+            },
+            {
+              "text": "自己动手改，不告诉它",
+              "next": "ch168-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：自己动手改，不告诉它",
+              "why": "AI 不知道你的偏好，下次还会生成同样风格的问题。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch168-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch168-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch168-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch169",
+      "number": "169",
+      "title": "分任务",
+      "tagline": "你让 AI “把整个后端优化一下”，它改了 30 个文件，测试挂了 12 个，你完全不知道从哪看起。",
+      "goal": "把大任务拆成可验证的小任务，逐步推进。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch169-001",
+      "complete": {
+        "title": "过关：分任务",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch169-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "分任务",
+          "lines": [
+            [
+              "err",
+              "12 tests failed after 'optimize backend'"
+            ],
+            [
+              "dim",
+              "（不知道从哪看）"
+            ]
+          ]
+        },
+        "ch169-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "分任务",
+          "lines": [
+            [
+              "ok",
+              "task 1: add index. task 2: cache hot query."
+            ],
+            [
+              "dim",
+              "（拆小）"
+            ]
+          ]
+        },
+        "ch169-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "分任务",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend$ git revert a1b2c3"
+            ],
+            [
+              "ok",
+              "subtask reverted, others intact"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch169-001": {
+          "speaker": "narrator",
+          "text": "你让 AI “把整个后端优化一下”，它改了 30 个文件，测试挂了 12 个，你完全不知道从哪看起。\n问题就摆在眼前。",
+          "next": "ch169-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch169-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：把大任务拆成可验证的小任务，逐步推进。",
+          "next": "ch169-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch169-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch169-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch169-005a": {
+          "speaker": "narrator",
+          "text": "你选了：拆成独立小任务，每个任务有明确输入输出和测试，完成一个提交一个。\n这一步稳住了。",
+          "next": "ch169-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch169-005b": {
+          "speaker": "narrator",
+          "text": "你选了：一次性把整个需求丢给它。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch169-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch169-005c": {
+          "speaker": "narrator",
+          "text": "你选了：拆成太小的步骤，一行一行来。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch169-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch169-004": {
+          "speaker": "narrator",
+          "text": "大任务怎么交给 AI，你决定——",
+          "choices": [
+            {
+              "text": "拆成独立小任务，每个任务有明确输入输出和测试，完成一个提交一个",
+              "next": "ch169-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：拆成独立小任务，每个任务有明确输入输出和测试，完成一个提交一个",
+              "why": "小任务容易验证和回滚，失败时影响范围小。"
+            },
+            {
+              "text": "一次性把整个需求丢给它",
+              "next": "ch169-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：一次性把整个需求丢给它",
+              "why": "范围太大，AI 容易遗漏约束或做出不可预期的改动。"
+            },
+            {
+              "text": "拆成太小的步骤，一行一行来",
+              "next": "ch169-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：拆成太小的步骤，一行一行来",
+              "why": "过度拆分导致频繁沟通，效率反而降低。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch169-008a": {
+          "speaker": "narrator",
+          "text": "你选了：单独回滚这个子任务的提交，分析原因后调整任务描述再重试。\n这一步稳住了。",
+          "next": "ch169-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch169-008b": {
+          "speaker": "narrator",
+          "text": "你选了：全部回滚，从头再来。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch169-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch169-008c": {
+          "speaker": "narrator",
+          "text": "你选了：忽略失败，继续做下一个。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch169-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch169-007": {
+          "speaker": "narrator",
+          "text": "一个子任务失败，你决定——",
+          "choices": [
+            {
+              "text": "单独回滚这个子任务的提交，分析原因后调整任务描述再重试",
+              "next": "ch169-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：单独回滚这个子任务的提交，分析原因后调整任务描述再重试",
+              "why": "局部回滚不影响其他进展，原因分析能避免重复失败。"
+            },
+            {
+              "text": "全部回滚，从头再来",
+              "next": "ch169-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：全部回滚，从头再来",
+              "why": "已经完成的子任务白做了，时间浪费严重。"
+            },
+            {
+              "text": "忽略失败，继续做下一个",
+              "next": "ch169-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：忽略失败，继续做下一个",
+              "why": "失败会累积成更大的问题，最后一起爆发。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch169-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch169-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch169-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch170",
+      "number": "170",
+      "title": "测试先行",
+      "tagline": "你让 AI 先写测试再改代码，结果它写了一个永远通过的 `assert!(true)`。",
+      "goal": "让 AI 写有效测试，覆盖真实行为和边界。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch170-001",
+      "complete": {
+        "title": "过关：测试先行",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch170-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "测试先行",
+          "lines": [
+            [
+              "err",
+              "assert!(true); // always passes"
+            ],
+            [
+              "dim",
+              "（AI 的测试）"
+            ]
+          ]
+        },
+        "ch170-004": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "测试先行",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo test pagination"
+            ],
+            [
+              "ok",
+              "test pagination::empty_page ... FAILED"
+            ]
+          ]
+        },
+        "ch170-007": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "测试先行",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo test"
+            ],
+            [
+              "ok",
+              "test result: ok. 42 passed"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch170-001": {
+          "speaker": "narrator",
+          "text": "你让 AI 先写测试再改代码，结果它写了一个永远通过的 `assert!(true)`。\n问题就摆在眼前。",
+          "next": "ch170-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch170-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：让 AI 写有效测试，覆盖真实行为和边界。",
+          "next": "ch170-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch170-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch170-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch170-005a": {
+          "speaker": "narrator",
+          "text": "你选了：要求测试覆盖正常、边界和错误路径，断言具体输出，并先确认测试能复现 bug。\n这一步稳住了。",
+          "next": "ch170-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch170-005b": {
+          "speaker": "narrator",
+          "text": "你选了：测试能跑就行，不检查内容。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch170-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch170-005c": {
+          "speaker": "narrator",
+          "text": "你选了：让 AI 自己判断测试是否充分。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch170-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch170-004": {
+          "speaker": "narrator",
+          "text": "AI 写的测试没有意义，你决定——",
+          "choices": [
+            {
+              "text": "要求测试覆盖正常、边界和错误路径，断言具体输出，并先确认测试能复现 bug",
+              "next": "ch170-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：要求测试覆盖正常、边界和错误路径，断言具体输出，并先确认测试能复现 bug",
+              "why": "具体断言和失败复现才能证明测试有效，否则只是形式。"
+            },
+            {
+              "text": "测试能跑就行，不检查内容",
+              "next": "ch170-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：测试能跑就行，不检查内容",
+              "why": "无意义的断言不会拦住任何 bug。"
+            },
+            {
+              "text": "让 AI 自己判断测试是否充分",
+              "next": "ch170-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：让 AI 自己判断测试是否充分",
+              "why": "它容易高估自己的覆盖范围，遗漏边界。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch170-008a": {
+          "speaker": "narrator",
+          "text": "你选了：确认是需求变更还是实现错误，前者更新测试并说明原因，后者修代码。\n这一步稳住了。",
+          "next": "ch170-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch170-008b": {
+          "speaker": "narrator",
+          "text": "你选了：测试失败就删掉测试。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch170-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch170-008c": {
+          "speaker": "narrator",
+          "text": "你选了：永远相信代码，改测试迁就实现。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch170-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch170-007": {
+          "speaker": "narrator",
+          "text": "AI 改了代码导致测试失败，你决定——",
+          "choices": [
+            {
+              "text": "确认是需求变更还是实现错误，前者更新测试并说明原因，后者修代码",
+              "next": "ch170-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：确认是需求变更还是实现错误，前者更新测试并说明原因，后者修代码",
+              "why": "测试失败是信号，区分需求变更和 bug 才能正确处理。"
+            },
+            {
+              "text": "测试失败就删掉测试",
+              "next": "ch170-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：测试失败就删掉测试",
+              "why": "删测试会掩盖实现错误，质量持续下滑。"
+            },
+            {
+              "text": "永远相信代码，改测试迁就实现",
+              "next": "ch170-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：永远相信代码，改测试迁就实现",
+              "why": "实现可能是错的，测试会被改成永远通过。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch170-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch170-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch170-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch171",
+      "number": "171",
+      "title": "回归失败",
+      "tagline": "AI 修好了一个 bug，顺手让另外三个功能坏了，而 CI 只跑了单元测试没发现。",
+      "goal": "用完整测试和回归检查兜住 AI 改动的影响。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch171-001",
+      "complete": {
+        "title": "过关：回归失败",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch171-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "回归失败",
+          "lines": [
+            [
+              "err",
+              "e2e: checkout flow broken"
+            ],
+            [
+              "dim",
+              "（单元测试没发现）"
+            ]
+          ]
+        },
+        "ch171-004": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "回归失败",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ ./scripts/regression.sh"
+            ],
+            [
+              "ok",
+              "all 3 e2e flows passed"
+            ]
+          ]
+        },
+        "ch171-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "回归失败",
+          "lines": [
+            [
+              "ok",
+              "CI: full suite green before merge"
+            ],
+            [
+              "dim",
+              "（合并前验证）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch171-001": {
+          "speaker": "narrator",
+          "text": "AI 修好了一个 bug，顺手让另外三个功能坏了，而 CI 只跑了单元测试没发现。\n问题就摆在眼前。",
+          "next": "ch171-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch171-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：用完整测试和回归检查兜住 AI 改动的影响。",
+          "next": "ch171-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch171-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch171-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch171-005a": {
+          "speaker": "narrator",
+          "text": "你选了：合并前跑完整测试套件和关键端到端流程，改动涉及的模块加针对性回归测试。\n这一步稳住了。",
+          "next": "ch171-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch171-005b": {
+          "speaker": "narrator",
+          "text": "你选了：只跑和改动文件相关的单元测试。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch171-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch171-005c": {
+          "speaker": "narrator",
+          "text": "你选了：相信 AI 说的“不影响其他功能”。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch171-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch171-004": {
+          "speaker": "narrator",
+          "text": "AI 改动引入回归，你决定——",
+          "choices": [
+            {
+              "text": "合并前跑完整测试套件和关键端到端流程，改动涉及的模块加针对性回归测试",
+              "next": "ch171-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：合并前跑完整测试套件和关键端到端流程，改动涉及的模块加针对性回归测试",
+              "why": "完整测试和端到端覆盖能发现跨模块影响，针对性测试防止同类问题复发。"
+            },
+            {
+              "text": "只跑和改动文件相关的单元测试",
+              "next": "ch171-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只跑和改动文件相关的单元测试",
+              "why": "跨模块影响不会出现在局部单元测试里。"
+            },
+            {
+              "text": "相信 AI 说的“不影响其他功能”",
+              "next": "ch171-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：相信 AI 说的“不影响其他功能”",
+              "why": "AI 无法验证所有调用方，它的保证没有依据。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch171-008a": {
+          "speaker": "narrator",
+          "text": "你选了：优化测试并行和缓存，保留完整回归在合并前执行。\n这一步稳住了。",
+          "next": "ch171-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch171-008b": {
+          "speaker": "narrator",
+          "text": "你选了：回归测试太慢，改成每周跑一次。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch171-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch171-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把失败的测试标记为跳过。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch171-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch171-007": {
+          "speaker": "narrator",
+          "text": "回归测试很慢，你决定——",
+          "choices": [
+            {
+              "text": "优化测试并行和缓存，保留完整回归在合并前执行",
+              "next": "ch171-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：优化测试并行和缓存，保留完整回归在合并前执行",
+              "why": "慢不是跳过测试的理由，优化执行速度才能兼顾质量与效率。"
+            },
+            {
+              "text": "回归测试太慢，改成每周跑一次",
+              "next": "ch171-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：回归测试太慢，改成每周跑一次",
+              "why": "问题会积压一周才被发现，定位成本更高。"
+            },
+            {
+              "text": "把失败的测试标记为跳过",
+              "next": "ch171-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把失败的测试标记为跳过",
+              "why": "跳过等于放弃保护，回归会悄悄进入主干。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch171-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch171-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch171-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch172",
+      "number": "172",
+      "title": "上下文压缩",
+      "tagline": "Claude Code 自动压缩了对话，总结里漏掉了“不要改数据库结构”这条关键约束。",
+      "goal": "处理 AI 上下文压缩带来的信息丢失，保护关键约束。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch172-001",
+      "complete": {
+        "title": "过关：上下文压缩",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch172-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "上下文压缩",
+          "lines": [
+            [
+              "warn",
+              "context compacted: 120k -> 8k tokens"
+            ],
+            [
+              "err",
+              "constraint 'no schema changes' lost"
+            ]
+          ]
+        },
+        "ch172-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "上下文压缩",
+          "lines": [
+            [
+              "ok",
+              "// CONSTRAINT: never change migrations without approval"
+            ],
+            [
+              "dim",
+              "（写进文件）"
+            ]
+          ]
+        },
+        "ch172-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "上下文压缩",
+          "lines": [
+            [
+              "ok",
+              "constraints preserved in docs"
+            ],
+            [
+              "dim",
+              "（压缩也不丢）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch172-001": {
+          "speaker": "narrator",
+          "text": "Claude Code 自动压缩了对话，总结里漏掉了“不要改数据库结构”这条关键约束。\n问题就摆在眼前。",
+          "next": "ch172-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch172-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：处理 AI 上下文压缩带来的信息丢失，保护关键约束。",
+          "next": "ch172-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch172-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch172-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch172-005a": {
+          "speaker": "narrator",
+          "text": "你选了：把关键约束写进项目说明和测试中，让它不依赖对话记忆。\n这一步稳住了。",
+          "next": "ch172-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch172-005b": {
+          "speaker": "narrator",
+          "text": "你选了：压缩后重新说一遍约束。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch172-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch172-005c": {
+          "speaker": "narrator",
+          "text": "你选了：关掉压缩功能，让上下文无限增长。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch172-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch172-004": {
+          "speaker": "narrator",
+          "text": "压缩后关键约束丢了，你决定——",
+          "choices": [
+            {
+              "text": "把关键约束写进项目说明和测试中，让它不依赖对话记忆",
+              "next": "ch172-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：把关键约束写进项目说明和测试中，让它不依赖对话记忆",
+              "why": "文件和测试是持久且可验证的，不会因会话压缩而消失。"
+            },
+            {
+              "text": "压缩后重新说一遍约束",
+              "next": "ch172-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：压缩后重新说一遍约束",
+              "why": "每次压缩都要重复，迟早有一次忘记说。"
+            },
+            {
+              "text": "关掉压缩功能，让上下文无限增长",
+              "next": "ch172-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：关掉压缩功能，让上下文无限增长",
+              "why": "超出上限后会话直接失败，成本也会暴涨。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch172-008a": {
+          "speaker": "narrator",
+          "text": "你选了：长任务定期手动总结成文件，压缩前确认总结包含约束和未完成项。\n这一步稳住了。",
+          "next": "ch172-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch172-008b": {
+          "speaker": "narrator",
+          "text": "你选了：完全相信自动总结。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch172-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch172-008c": {
+          "speaker": "narrator",
+          "text": "你选了：压缩后不管之前的事，重新开始。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch172-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch172-007": {
+          "speaker": "narrator",
+          "text": "怎么让压缩保留重点，你决定——",
+          "choices": [
+            {
+              "text": "长任务定期手动总结成文件，压缩前确认总结包含约束和未完成项",
+              "next": "ch172-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：长任务定期手动总结成文件，压缩前确认总结包含约束和未完成项",
+              "why": "人工确认的总结比自动压缩可靠，文件也能跨会话复用。"
+            },
+            {
+              "text": "完全相信自动总结",
+              "next": "ch172-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：完全相信自动总结",
+              "why": "总结会丢细节，尤其是分散在多轮对话里的约束。"
+            },
+            {
+              "text": "压缩后不管之前的事，重新开始",
+              "next": "ch172-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：压缩后不管之前的事，重新开始",
+              "why": "之前的决策和进展丢失，可能重复劳动。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch172-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch172-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch172-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch173",
+      "number": "173",
+      "title": "并发冲突",
+      "tagline": "你开了两个 Claude Code 会话同时改同一个仓库，两边互相覆盖，代码直接编译不过。",
+      "goal": "安全地并行使用多个 AI 会话，避免文件冲突。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch173-001",
+      "complete": {
+        "title": "过关：并发冲突",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch173-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "并发冲突",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend$ git status"
+            ],
+            [
+              "err",
+              "error: Your local changes would be overwritten"
+            ]
+          ]
+        },
+        "ch173-004": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "并发冲突",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend$ git worktree add ../wt-users feat/users"
+            ],
+            [
+              "ok",
+              "worktree ready at ../wt-users"
+            ]
+          ]
+        },
+        "ch173-007": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "并发冲突",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo test --workspace"
+            ],
+            [
+              "ok",
+              "all tests passed after merge"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch173-001": {
+          "speaker": "narrator",
+          "text": "你开了两个 Claude Code 会话同时改同一个仓库，两边互相覆盖，代码直接编译不过。\n问题就摆在眼前。",
+          "next": "ch173-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch173-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：安全地并行使用多个 AI 会话，避免文件冲突。",
+          "next": "ch173-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch173-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch173-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch173-005a": {
+          "speaker": "narrator",
+          "text": "你选了：每个会话使用独立 Git worktree 和分支，完成后合并并跑测试。\n这一步稳住了。",
+          "next": "ch173-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch173-005b": {
+          "speaker": "narrator",
+          "text": "你选了：让两个会话同时改同一个工作区。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch173-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch173-005c": {
+          "speaker": "narrator",
+          "text": "你选了：串行执行所有任务，不开并行。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch173-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch173-004": {
+          "speaker": "narrator",
+          "text": "两个会话互相覆盖，你决定——",
+          "choices": [
+            {
+              "text": "每个会话使用独立 Git worktree 和分支，完成后合并并跑测试",
+              "next": "ch173-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：每个会话使用独立 Git worktree 和分支，完成后合并并跑测试",
+              "why": "独立 worktree 隔离文件和分支，合并前测试能发现冲突。"
+            },
+            {
+              "text": "让两个会话同时改同一个工作区",
+              "next": "ch173-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：让两个会话同时改同一个工作区",
+              "why": "后写的会覆盖先写的，谁也不知道最终内容是谁的。"
+            },
+            {
+              "text": "串行执行所有任务，不开并行",
+              "next": "ch173-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：串行执行所有任务，不开并行",
+              "why": "安全但慢，失去了并行节省时间的意义。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch173-008a": {
+          "speaker": "narrator",
+          "text": "你选了：人工理解双方意图后合并，并用测试验证合并结果。\n这一步稳住了。",
+          "next": "ch173-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch173-008b": {
+          "speaker": "narrator",
+          "text": "你选了：让 AI 自动解决冲突。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch173-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch173-008c": {
+          "speaker": "narrator",
+          "text": "你选了：强制使用一边的版本。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch173-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch173-007": {
+          "speaker": "narrator",
+          "text": "合并 AI 分支时冲突了，你决定——",
+          "choices": [
+            {
+              "text": "人工理解双方意图后合并，并用测试验证合并结果",
+              "next": "ch173-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：人工理解双方意图后合并，并用测试验证合并结果",
+              "why": "AI 解决冲突可能随机选一边，人工合并加测试才可靠。"
+            },
+            {
+              "text": "让 AI 自动解决冲突",
+              "next": "ch173-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：让 AI 自动解决冲突",
+              "why": "它可能静默丢掉一方改动，留下隐藏 bug。"
+            },
+            {
+              "text": "强制使用一边的版本",
+              "next": "ch173-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：强制使用一边的版本",
+              "why": "另一边的功能会消失，回归问题难以发现。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch173-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch173-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch173-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch174",
+      "number": "174",
+      "title": "分支策略",
+      "tagline": "AI 直接把提交推到了 `main`，还 force-push 了一次，队友的提交全没了。",
+      "goal": "用分支保护和权限规则约束 AI 的推送行为。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch174-001",
+      "complete": {
+        "title": "过关：分支策略",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch174-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "分支策略",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend$ git push origin main --force"
+            ],
+            [
+              "err",
+              "remote: error: denying force push to main"
+            ]
+          ]
+        },
+        "ch174-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "分支策略",
+          "lines": [
+            [
+              "ok",
+              "branch protection: PR required, no force push"
+            ],
+            [
+              "dim",
+              "（服务端规则）"
+            ]
+          ]
+        },
+        "ch174-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "分支策略",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend$ git reflog | head -3"
+            ],
+            [
+              "ok",
+              "recovered commit 9f3a2c"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch174-001": {
+          "speaker": "narrator",
+          "text": "AI 直接把提交推到了 `main`，还 force-push 了一次，队友的提交全没了。\n问题就摆在眼前。",
+          "next": "ch174-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch174-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：用分支保护和权限规则约束 AI 的推送行为。",
+          "next": "ch174-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch174-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch174-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch174-005a": {
+          "speaker": "narrator",
+          "text": "你选了：开启主分支保护，禁止直接推送和强制推送，AI 只能推功能分支并走 PR。\n这一步稳住了。",
+          "next": "ch174-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch174-005b": {
+          "speaker": "narrator",
+          "text": "你选了：提醒 AI 下次别推主分支。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch174-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch174-005c": {
+          "speaker": "narrator",
+          "text": "你选了：给 AI 完全的管理员权限。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch174-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch174-004": {
+          "speaker": "narrator",
+          "text": "AI 推到了主分支，你决定——",
+          "choices": [
+            {
+              "text": "开启主分支保护，禁止直接推送和强制推送，AI 只能推功能分支并走 PR",
+              "next": "ch174-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：开启主分支保护，禁止直接推送和强制推送，AI 只能推功能分支并走 PR",
+              "why": "分支保护是服务端硬约束，比提示 AI 不要推更可靠。"
+            },
+            {
+              "text": "提醒 AI 下次别推主分支",
+              "next": "ch174-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：提醒 AI 下次别推主分支",
+              "why": "提示无法阻止行为，下次可能还会发生。"
+            },
+            {
+              "text": "给 AI 完全的管理员权限",
+              "next": "ch174-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：给 AI 完全的管理员权限",
+              "why": "权限过大时一次误操作就可能删除分支或覆盖历史。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch174-008a": {
+          "speaker": "narrator",
+          "text": "你选了：从 reflog 或远端恢复被覆盖的提交，并通知团队复盘权限配置。\n这一步稳住了。",
+          "next": "ch174-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch174-008b": {
+          "speaker": "narrator",
+          "text": "你选了：让队友重新写一遍。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch174-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch174-008c": {
+          "speaker": "narrator",
+          "text": "你选了：当没发生，继续干活。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch174-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch174-007": {
+          "speaker": "narrator",
+          "text": "队友的提交被覆盖了，你决定——",
+          "choices": [
+            {
+              "text": "从 reflog 或远端恢复被覆盖的提交，并通知团队复盘权限配置",
+              "next": "ch174-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：从 reflog 或远端恢复被覆盖的提交，并通知团队复盘权限配置",
+              "why": "强制推送覆盖历史后仍有恢复途径，复盘能防止再次发生。"
+            },
+            {
+              "text": "让队友重新写一遍",
+              "next": "ch174-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：让队友重新写一遍",
+              "why": "增加无谓工作量，还会伤害团队信任。"
+            },
+            {
+              "text": "当没发生，继续干活",
+              "next": "ch174-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：当没发生，继续干活",
+              "why": "同样的权限问题还在，下次可能更严重。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch174-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch174-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch174-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch175",
+      "number": "175",
+      "title": "回滚 AI 改动",
+      "tagline": "AI 改了半天越改越乱，你想回到今天早上的状态，却忘了自己中间提交过几次。",
+      "goal": "建立安全回滚 AI 改动的习惯和工具。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch175-001",
+      "complete": {
+        "title": "过关：回滚 AI 改动",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch175-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "回滚 AI 改动",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend$ git stash push -m wip-ai"
+            ],
+            [
+              "ok",
+              "Saved working directory"
+            ]
+          ]
+        },
+        "ch175-004": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "回滚 AI 改动",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend$ git checkout a1b2c3"
+            ],
+            [
+              "ok",
+              "HEAD is now at a1b2c3 last good"
+            ]
+          ]
+        },
+        "ch175-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "回滚 AI 改动",
+          "lines": [
+            [
+              "ok",
+              "back to known-good state"
+            ],
+            [
+              "dim",
+              "（可恢复）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch175-001": {
+          "speaker": "narrator",
+          "text": "AI 改了半天越改越乱，你想回到今天早上的状态，却忘了自己中间提交过几次。\n问题就摆在眼前。",
+          "next": "ch175-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch175-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：建立安全回滚 AI 改动的习惯和工具。",
+          "next": "ch175-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch175-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch175-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch175-005a": {
+          "speaker": "narrator",
+          "text": "你选了：用 `git stash` 或临时提交保存当前状态，再回到已知可用的提交。\n这一步稳住了。",
+          "next": "ch175-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch175-005b": {
+          "speaker": "narrator",
+          "text": "你选了：直接 `git reset --hard` 回到早上。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch175-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch175-005c": {
+          "speaker": "narrator",
+          "text": "你选了：在混乱基础上继续让 AI 修。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch175-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch175-004": {
+          "speaker": "narrator",
+          "text": "AI 改动失控，你决定——",
+          "choices": [
+            {
+              "text": "用 `git stash` 或临时提交保存当前状态，再回到已知可用的提交",
+              "next": "ch175-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用 `git stash` 或临时提交保存当前状态，再回到已知可用的提交",
+              "why": "保存现场避免误丢有用改动，已知可用提交是安全基线。"
+            },
+            {
+              "text": "直接 `git reset --hard` 回到早上",
+              "next": "ch175-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接 `git reset --hard` 回到早上",
+              "why": "会丢失所有中间的有效改动，且无法恢复未提交内容。"
+            },
+            {
+              "text": "在混乱基础上继续让 AI 修",
+              "next": "ch175-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：在混乱基础上继续让 AI 修",
+              "why": "错误叠加后更难排查，可能引入更多问题。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch175-008a": {
+          "speaker": "narrator",
+          "text": "你选了：每完成一个小任务就提交，让每个提交都处于可编译、测试通过的状态。\n这一步稳住了。",
+          "next": "ch175-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch175-008b": {
+          "speaker": "narrator",
+          "text": "你选了：一天只提交一次。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch175-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch175-008c": {
+          "speaker": "narrator",
+          "text": "你选了：不提交，等 AI 全部做完再说。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch175-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch175-007": {
+          "speaker": "narrator",
+          "text": "怎么避免以后再乱，你决定——",
+          "choices": [
+            {
+              "text": "每完成一个小任务就提交，让每个提交都处于可编译、测试通过的状态",
+              "next": "ch175-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：每完成一个小任务就提交，让每个提交都处于可编译、测试通过的状态",
+              "why": "可用的检查点让回滚随时可行，也让 AI 有清晰起点。"
+            },
+            {
+              "text": "一天只提交一次",
+              "next": "ch175-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：一天只提交一次",
+              "why": "一天的工作量出问题时全部要重来。"
+            },
+            {
+              "text": "不提交，等 AI 全部做完再说",
+              "next": "ch175-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：不提交，等 AI 全部做完再说",
+              "why": "中间状态无法回退，失控时只能全丢。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch175-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch175-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch175-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch176",
+      "number": "176",
+      "title": "工具调用",
+      "tagline": "Claude Code 调用测试命令时把测试数据库清空了，因为测试配置读到了生产环境变量。",
+      "goal": "隔离 AI 工具调用的环境，防止测试影响真实数据。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch176-001",
+      "complete": {
+        "title": "过关：工具调用",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch176-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "工具调用",
+          "lines": [
+            [
+              "err",
+              "TRUNCATE users (production DB!)"
+            ],
+            [
+              "dim",
+              "（测试配置错了）"
+            ]
+          ]
+        },
+        "ch176-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "工具调用",
+          "lines": [
+            [
+              "ok",
+              "DATABASE_URL=postgres://test:test@localhost/testdb"
+            ],
+            [
+              "dim",
+              "（独立测试库）"
+            ]
+          ]
+        },
+        "ch176-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "工具调用",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend$ docker run --rm -v %cd%:/src -w /src rust:1.80 cargo test"
+            ],
+            [
+              "ok",
+              "tests passed in sandbox"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch176-001": {
+          "speaker": "narrator",
+          "text": "Claude Code 调用测试命令时把测试数据库清空了，因为测试配置读到了生产环境变量。\n问题就摆在眼前。",
+          "next": "ch176-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch176-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：隔离 AI 工具调用的环境，防止测试影响真实数据。",
+          "next": "ch176-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch176-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch176-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch176-005a": {
+          "speaker": "narrator",
+          "text": "你选了：AI 运行命令时使用独立的测试环境变量和容器，禁止连接生产配置。\n这一步稳住了。",
+          "next": "ch176-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch176-005b": {
+          "speaker": "narrator",
+          "text": "你选了：让 AI 直接连生产数据库跑测试。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch176-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch176-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把数据库密码写进提示让它自己连。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch176-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch176-004": {
+          "speaker": "narrator",
+          "text": "测试清了数据，你决定——",
+          "choices": [
+            {
+              "text": "AI 运行命令时使用独立的测试环境变量和容器，禁止连接生产配置",
+              "next": "ch176-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：AI 运行命令时使用独立的测试环境变量和容器，禁止连接生产配置",
+              "why": "环境隔离从源头防止测试连到真实数据库，也避免密钥泄露。"
+            },
+            {
+              "text": "让 AI 直接连生产数据库跑测试",
+              "next": "ch176-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：让 AI 直接连生产数据库跑测试",
+              "why": "测试数据会污染生产，甚至删除真实数据。"
+            },
+            {
+              "text": "把数据库密码写进提示让它自己连",
+              "next": "ch176-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把数据库密码写进提示让它自己连",
+              "why": "密码进入会话记录，泄露风险很高。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch176-008a": {
+          "speaker": "narrator",
+          "text": "你选了：用容器或沙箱执行，挂载只读源码和临时目录，网络按需开放。\n这一步稳住了。",
+          "next": "ch176-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch176-008b": {
+          "speaker": "narrator",
+          "text": "你选了：直接在本机运行所有命令。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch176-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch176-008c": {
+          "speaker": "narrator",
+          "text": "你选了：不给它运行任何命令的权限。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch176-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch176-007": {
+          "speaker": "narrator",
+          "text": "怎么限制 AI 运行命令，你决定——",
+          "choices": [
+            {
+              "text": "用容器或沙箱执行，挂载只读源码和临时目录，网络按需开放",
+              "next": "ch176-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用容器或沙箱执行，挂载只读源码和临时目录，网络按需开放",
+              "why": "沙箱限制影响范围，即使命令出错也不会波及主机。"
+            },
+            {
+              "text": "直接在本机运行所有命令",
+              "next": "ch176-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接在本机运行所有命令",
+              "why": "一条错误命令就可能删除本机文件或修改系统配置。"
+            },
+            {
+              "text": "不给它运行任何命令的权限",
+              "next": "ch176-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：不给它运行任何命令的权限",
+              "why": "AI 无法验证改动，只能生成未经验证的代码。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch176-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch176-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch176-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch177",
+      "number": "177",
+      "title": "命令危险",
+      "tagline": "AI 为了“清理构建产物”，执行了 `rm -rf target ../`，斜杠多打了一个。",
+      "goal": "识别和拦截危险命令，防止 AI 误操作造成不可逆损失。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch177-001",
+      "complete": {
+        "title": "过关：命令危险",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch177-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "命令危险",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend$ rm -rf target ../"
+            ],
+            [
+              "err",
+              "refused: path outside project"
+            ]
+          ]
+        },
+        "ch177-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "命令危险",
+          "lines": [
+            [
+              "ok",
+              "\"deny\": [\"Bash(rm -rf:*)\"]"
+            ],
+            [
+              "dim",
+              "（拒绝模式）"
+            ]
+          ]
+        },
+        "ch177-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "命令危险",
+          "lines": [
+            [
+              "ok",
+              "command blocked by policy"
+            ],
+            [
+              "dim",
+              "（拦截成功）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch177-001": {
+          "speaker": "narrator",
+          "text": "AI 为了“清理构建产物”，执行了 `rm -rf target ../`，斜杠多打了一个。\n问题就摆在眼前。",
+          "next": "ch177-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch177-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：识别和拦截危险命令，防止 AI 误操作造成不可逆损失。",
+          "next": "ch177-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch177-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch177-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch177-005a": {
+          "speaker": "narrator",
+          "text": "你选了：拒绝执行并确认路径，危险操作前要求人工输入确认，必要时先备份。\n这一步稳住了。",
+          "next": "ch177-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch177-005b": {
+          "speaker": "narrator",
+          "text": "你选了：看起来差不多，让它执行。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch177-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch177-005c": {
+          "speaker": "narrator",
+          "text": "你选了：告诉它下次小心点。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch177-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch177-004": {
+          "speaker": "narrator",
+          "text": "AI 要执行危险命令，你决定——",
+          "choices": [
+            {
+              "text": "拒绝执行并确认路径，危险操作前要求人工输入确认，必要时先备份",
+              "next": "ch177-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：拒绝执行并确认路径，危险操作前要求人工输入确认，必要时先备份",
+              "why": "危险命令的后果不可逆，人工确认是最有效的防线。"
+            },
+            {
+              "text": "看起来差不多，让它执行",
+              "next": "ch177-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：看起来差不多，让它执行",
+              "why": "路径差一个字符结果天差地别，事后无法恢复。"
+            },
+            {
+              "text": "告诉它下次小心点",
+              "next": "ch177-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：告诉它下次小心点",
+              "why": "模型无法可靠遵守安全提醒，还会再犯。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch177-008a": {
+          "speaker": "narrator",
+          "text": "你选了：在工具配置里禁止 `rm -rf` 等模式，清理操作只允许脚本里白名单路径。\n这一步稳住了。",
+          "next": "ch177-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch177-008b": {
+          "speaker": "narrator",
+          "text": "你选了：完全禁止 AI 使用终端。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch177-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch177-008c": {
+          "speaker": "narrator",
+          "text": "你选了：允许所有命令，只在出错后检查。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch177-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch177-007": {
+          "speaker": "narrator",
+          "text": "怎么防止路径错误，你决定——",
+          "choices": [
+            {
+              "text": "在工具配置里禁止 `rm -rf` 等模式，清理操作只允许脚本里白名单路径",
+              "next": "ch177-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在工具配置里禁止 `rm -rf` 等模式，清理操作只允许脚本里白名单路径",
+              "why": "硬性禁止和脚本白名单让危险操作无法由 AI 自由构造。"
+            },
+            {
+              "text": "完全禁止 AI 使用终端",
+              "next": "ch177-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：完全禁止 AI 使用终端",
+              "why": "AI 无法运行测试和构建，作用大打折扣。"
+            },
+            {
+              "text": "允许所有命令，只在出错后检查",
+              "next": "ch177-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：允许所有命令，只在出错后检查",
+              "why": "有些错误发生后检查已经来不及。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch177-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch177-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch177-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch178",
+      "number": "178",
+      "title": "沙箱隔离",
+      "tagline": "AI 自动拉了一个陌生依赖，结果那个依赖的构建脚本在服务器上跑了挖矿程序。",
+      "goal": "在隔离环境中运行 AI 和构建脚本，防止供应链攻击。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch178-001",
+      "complete": {
+        "title": "过关：沙箱隔离",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch178-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "沙箱隔离",
+          "lines": [
+            [
+              "err",
+              "build.rs: connecting to unknown host"
+            ],
+            [
+              "dim",
+              "（恶意依赖）"
+            ]
+          ]
+        },
+        "ch178-004": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "沙箱隔离",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend$ docker run --network none -v %cd%:/src rust:1.80 cargo build"
+            ],
+            [
+              "err",
+              "network unreachable (blocked)"
+            ]
+          ]
+        },
+        "ch178-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "沙箱隔离",
+          "lines": [
+            [
+              "ok",
+              "sandbox build completed offline"
+            ],
+            [
+              "dim",
+              "（隔离构建）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch178-001": {
+          "speaker": "narrator",
+          "text": "AI 自动拉了一个陌生依赖，结果那个依赖的构建脚本在服务器上跑了挖矿程序。\n问题就摆在眼前。",
+          "next": "ch178-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch178-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：在隔离环境中运行 AI 和构建脚本，防止供应链攻击。",
+          "next": "ch178-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch178-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch178-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch178-005a": {
+          "speaker": "narrator",
+          "text": "你选了：AI 和构建在无网络或受限网络的容器中运行，禁止构建脚本随意联网。\n这一步稳住了。",
+          "next": "ch178-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch178-005b": {
+          "speaker": "narrator",
+          "text": "你选了：继续在宿主机上直接运行构建脚本。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch178-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch178-005c": {
+          "speaker": "narrator",
+          "text": "你选了：只看依赖下载量，觉得没问题。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch178-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch178-004": {
+          "speaker": "narrator",
+          "text": "构建脚本执行了恶意代码，你决定——",
+          "choices": [
+            {
+              "text": "AI 和构建在无网络或受限网络的容器中运行，禁止构建脚本随意联网",
+              "next": "ch178-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：AI 和构建在无网络或受限网络的容器中运行，禁止构建脚本随意联网",
+              "why": "隔离和网络限制让恶意构建脚本无法外传数据或下载载荷。"
+            },
+            {
+              "text": "继续在宿主机上直接运行构建脚本",
+              "next": "ch178-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：继续在宿主机上直接运行构建脚本",
+              "why": "构建脚本拥有你的用户权限，可以读取密钥和删除文件。"
+            },
+            {
+              "text": "只看依赖下载量，觉得没问题",
+              "next": "ch178-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：只看依赖下载量，觉得没问题",
+              "why": "恶意包可以刷下载量，统计数字不能证明安全。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch178-008a": {
+          "speaker": "narrator",
+          "text": "你选了：把常用依赖和工具缓存进镜像，只开放必要的端口和挂载，兼顾安全与效率。\n这一步稳住了。",
+          "next": "ch178-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch178-008b": {
+          "speaker": "narrator",
+          "text": "你选了：为了方便关闭沙箱网络限制。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch178-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch178-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把宿主机目录全部挂载进容器。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch178-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch178-007": {
+          "speaker": "narrator",
+          "text": "沙箱里开发不方便，你决定——",
+          "choices": [
+            {
+              "text": "把常用依赖和工具缓存进镜像，只开放必要的端口和挂载，兼顾安全与效率",
+              "next": "ch178-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：把常用依赖和工具缓存进镜像，只开放必要的端口和挂载，兼顾安全与效率",
+              "why": "预构建镜像减少沙箱内等待，有限开放兼顾可用性。"
+            },
+            {
+              "text": "为了方便关闭沙箱网络限制",
+              "next": "ch178-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：为了方便关闭沙箱网络限制",
+              "why": "恶意脚本又能联网，隔离失效。"
+            },
+            {
+              "text": "把宿主机目录全部挂载进容器",
+              "next": "ch178-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把宿主机目录全部挂载进容器",
+              "why": "容器内可以修改宿主文件，隔离形同虚设。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch178-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch178-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch178-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch179",
+      "number": "179",
+      "title": "网络访问",
+      "tagline": "AI 在排查问题时自己 `curl` 了一个下载站，往项目里放了个来路不明的二进制。",
+      "goal": "控制 AI 的网络访问和外部资源引入。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch179-001",
+      "complete": {
+        "title": "过关：网络访问",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch179-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "网络访问",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend$ curl -o tool.zip https://random.example/tool.zip"
+            ],
+            [
+              "err",
+              "downloaded unknown binary"
+            ]
+          ]
+        },
+        "ch179-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "网络访问",
+          "lines": [
+            [
+              "ok",
+              "allow: docs.rs, crates.io"
+            ],
+            [
+              "dim",
+              "（网络白名单）"
+            ]
+          ]
+        },
+        "ch179-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "网络访问",
+          "lines": [
+            [
+              "ok",
+              "unexpected file removed"
+            ],
+            [
+              "dim",
+              "（已清理）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch179-001": {
+          "speaker": "narrator",
+          "text": "AI 在排查问题时自己 `curl` 了一个下载站，往项目里放了个来路不明的二进制。\n问题就摆在眼前。",
+          "next": "ch179-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch179-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：控制 AI 的网络访问和外部资源引入。",
+          "next": "ch179-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch179-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch179-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch179-005a": {
+          "speaker": "narrator",
+          "text": "你选了：删除来路不明的文件，要求依赖只从锁定的官方源获取，网络访问走白名单。\n这一步稳住了。",
+          "next": "ch179-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch179-005b": {
+          "speaker": "narrator",
+          "text": "你选了：既然能跑就用着。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch179-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch179-005c": {
+          "speaker": "narrator",
+          "text": "你选了：给 AI 开完全网络权限方便排查。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch179-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch179-004": {
+          "speaker": "narrator",
+          "text": "AI 从网上下载了二进制，你决定——",
+          "choices": [
+            {
+              "text": "删除来路不明的文件，要求依赖只从锁定的官方源获取，网络访问走白名单",
+              "next": "ch179-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：删除来路不明的文件，要求依赖只从锁定的官方源获取，网络访问走白名单",
+              "why": "来源不明的二进制可能带恶意代码，白名单能限制访问范围。"
+            },
+            {
+              "text": "既然能跑就用着",
+              "next": "ch179-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：既然能跑就用着",
+              "why": "未知二进制可能包含后门，运行即中招。"
+            },
+            {
+              "text": "给 AI 开完全网络权限方便排查",
+              "next": "ch179-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：给 AI 开完全网络权限方便排查",
+              "why": "它可能访问外部服务或泄露仓库内容。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch179-008a": {
+          "speaker": "narrator",
+          "text": "你选了：允许访问文档站，其他域名默认拒绝，并在结束后检查下载文件。\n这一步稳住了。",
+          "next": "ch179-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch179-008b": {
+          "speaker": "narrator",
+          "text": "你选了：随便访问，不记录。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch179-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch179-008c": {
+          "speaker": "narrator",
+          "text": "你选了：完全断网，查文档也不行。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch179-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch179-007": {
+          "speaker": "narrator",
+          "text": "排查确实需要查文档，你决定——",
+          "choices": [
+            {
+              "text": "允许访问文档站，其他域名默认拒绝，并在结束后检查下载文件",
+              "next": "ch179-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：允许访问文档站，其他域名默认拒绝，并在结束后检查下载文件",
+              "why": "有限开放满足查资料需求，事后检查能发现异常。"
+            },
+            {
+              "text": "随便访问，不记录",
+              "next": "ch179-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：随便访问，不记录",
+              "why": "无法知道它访问了什么，泄露或恶意下载都查不到。"
+            },
+            {
+              "text": "完全断网，查文档也不行",
+              "next": "ch179-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：完全断网，查文档也不行",
+              "why": "排查效率降低，可能用过期记忆答错。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch179-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch179-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch179-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch180",
+      "number": "180",
+      "title": "模型选型",
+      "tagline": "你为了省钱一直用最小模型，结果它写的代码错误百出，你花更多时间修。",
+      "goal": "按任务复杂度选择模型，平衡成本和质量。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch180-001",
+      "complete": {
+        "title": "过关：模型选型",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch180-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "模型选型",
+          "lines": [
+            [
+              "warn",
+              "small model: 6 failed attempts"
+            ],
+            [
+              "dim",
+              "（便宜但返工多）"
+            ]
+          ]
+        },
+        "ch180-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "模型选型",
+          "lines": [
+            [
+              "ok",
+              "task: cross-file refactor -> strong model"
+            ],
+            [
+              "dim",
+              "（按复杂度选）"
+            ]
+          ]
+        },
+        "ch180-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "模型选型",
+          "lines": [
+            [
+              "ok",
+              "total cost: lower than all-small"
+            ],
+            [
+              "dim",
+              "（综合成本更低）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch180-001": {
+          "speaker": "narrator",
+          "text": "你为了省钱一直用最小模型，结果它写的代码错误百出，你花更多时间修。\n问题就摆在眼前。",
+          "next": "ch180-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch180-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：按任务复杂度选择模型，平衡成本和质量。",
+          "next": "ch180-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch180-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch180-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch180-005a": {
+          "speaker": "narrator",
+          "text": "你选了：简单任务用快模型，复杂设计、调试和跨文件改动用强模型，并按成本记录效果。\n这一步稳住了。",
+          "next": "ch180-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch180-005b": {
+          "speaker": "narrator",
+          "text": "你选了：所有任务都用最强模型，不差钱。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch180-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch180-005c": {
+          "speaker": "narrator",
+          "text": "你选了：所有任务都用最小模型。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch180-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch180-004": {
+          "speaker": "narrator",
+          "text": "模型怎么选，你决定——",
+          "choices": [
+            {
+              "text": "简单任务用快模型，复杂设计、调试和跨文件改动用强模型，并按成本记录效果",
+              "next": "ch180-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：简单任务用快模型，复杂设计、调试和跨文件改动用强模型，并按成本记录效果",
+              "why": "不同任务对推理能力要求不同，分层使用性价比最高。"
+            },
+            {
+              "text": "所有任务都用最强模型，不差钱",
+              "next": "ch180-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：所有任务都用最强模型，不差钱",
+              "why": "成本和延迟高，简单任务没必要。"
+            },
+            {
+              "text": "所有任务都用最小模型",
+              "next": "ch180-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：所有任务都用最小模型",
+              "why": "错误率高，返工和修复时间远超省下的费用。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch180-008a": {
+          "speaker": "narrator",
+          "text": "你选了：用固定任务集对比成功率、返工次数和总耗时，按结果选型。\n这一步稳住了。",
+          "next": "ch180-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch180-008b": {
+          "speaker": "narrator",
+          "text": "你选了：只看单次调用价格。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch180-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch180-008c": {
+          "speaker": "narrator",
+          "text": "你选了：凭感觉觉得哪个好就用哪个。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch180-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch180-007": {
+          "speaker": "narrator",
+          "text": "怎么评估模型是否够用，你决定——",
+          "choices": [
+            {
+              "text": "用固定任务集对比成功率、返工次数和总耗时，按结果选型",
+              "next": "ch180-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用固定任务集对比成功率、返工次数和总耗时，按结果选型",
+              "why": "实际效果比价格或宣传更重要，固定任务集能公平对比。"
+            },
+            {
+              "text": "只看单次调用价格",
+              "next": "ch180-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只看单次调用价格",
+              "why": "便宜但返工多，总成本反而更高。"
+            },
+            {
+              "text": "凭感觉觉得哪个好就用哪个",
+              "next": "ch180-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：凭感觉觉得哪个好就用哪个",
+              "why": "感觉容易受单次体验影响，无法稳定优化。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch180-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch180-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch180-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch181",
+      "number": "181",
+      "title": "提示词缓存",
+      "tagline": "每次新会话都要重新把项目背景讲一遍，额度像漏水一样往下掉。",
+      "goal": "利用稳定上下文减少重复开销，降低成本并保持一致性。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch181-001",
+      "complete": {
+        "title": "过关：提示词缓存",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch181-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "提示词缓存",
+          "lines": [
+            [
+              "warn",
+              "cache miss: prefix changed"
+            ],
+            [
+              "dim",
+              "（每次重讲背景）"
+            ]
+          ]
+        },
+        "ch181-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "提示词缓存",
+          "lines": [
+            [
+              "ok",
+              "PROJECT.md (stable) + task prompt (variable)"
+            ],
+            [
+              "dim",
+              "（稳定前缀）"
+            ]
+          ]
+        },
+        "ch181-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "提示词缓存",
+          "lines": [
+            [
+              "ok",
+              "cache hit 86%, cost down 60%"
+            ],
+            [
+              "dim",
+              "（成本下降）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch181-001": {
+          "speaker": "narrator",
+          "text": "每次新会话都要重新把项目背景讲一遍，额度像漏水一样往下掉。\n问题就摆在眼前。",
+          "next": "ch181-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch181-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：利用稳定上下文减少重复开销，降低成本并保持一致性。",
+          "next": "ch181-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch181-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch181-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch181-005a": {
+          "speaker": "narrator",
+          "text": "你选了：把稳定的项目说明放在会话开头保持一致，利用缓存机制复用前缀。\n这一步稳住了。",
+          "next": "ch181-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch181-005b": {
+          "speaker": "narrator",
+          "text": "你选了：每次随机改一点背景文字，让它更有新鲜感。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch181-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch181-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把背景写得很短，省略关键约束。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch181-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch181-004": {
+          "speaker": "narrator",
+          "text": "每次都要重复背景，你决定——",
+          "choices": [
+            {
+              "text": "把稳定的项目说明放在会话开头保持一致，利用缓存机制复用前缀",
+              "next": "ch181-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：把稳定的项目说明放在会话开头保持一致，利用缓存机制复用前缀",
+              "why": "相同前缀更容易命中缓存，减少重复处理和费用。"
+            },
+            {
+              "text": "每次随机改一点背景文字，让它更有新鲜感",
+              "next": "ch181-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：每次随机改一点背景文字，让它更有新鲜感",
+              "why": "前缀一变缓存就失效，成本反而更高。"
+            },
+            {
+              "text": "把背景写得很短，省略关键约束",
+              "next": "ch181-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把背景写得很短，省略关键约束",
+              "why": "省了 token 却让 AI 频繁犯错，返工更贵。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch181-008a": {
+          "speaker": "narrator",
+          "text": "你选了：稳定说明放前面，每个任务的具体需求放后面，方便复用和更新。\n这一步稳住了。",
+          "next": "ch181-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch181-008b": {
+          "speaker": "narrator",
+          "text": "你选了：把每次任务需求放最前面。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch181-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch181-008c": {
+          "speaker": "narrator",
+          "text": "你选了：不开缓存，反正公司付钱。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch181-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch181-007": {
+          "speaker": "narrator",
+          "text": "缓存怎么配合任务变化，你决定——",
+          "choices": [
+            {
+              "text": "稳定说明放前面，每个任务的具体需求放后面，方便复用和更新",
+              "next": "ch181-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：稳定说明放前面，每个任务的具体需求放后面，方便复用和更新",
+              "why": "前缀稳定、后缀变化的结构最利于缓存，也便于维护。"
+            },
+            {
+              "text": "把每次任务需求放最前面",
+              "next": "ch181-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把每次任务需求放最前面",
+              "why": "前缀每次都变，缓存几乎无法命中。"
+            },
+            {
+              "text": "不开缓存，反正公司付钱",
+              "next": "ch181-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：不开缓存，反正公司付钱",
+              "why": "浪费额度会影响团队预算，也可能导致工具被限。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch181-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch181-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch181-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch182",
+      "number": "182",
+      "title": "项目文档",
+      "tagline": "你让 AI 自己读代码理解项目，它花了 20 分钟读了一堆无关文件，还漏掉了关键约束。",
+      "goal": "为 AI 准备简洁准确的项目文档，减少探索成本。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch182-001",
+      "complete": {
+        "title": "过关：项目文档",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch182-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "项目文档",
+          "lines": [
+            [
+              "warn",
+              "AI read 240 files, 18 minutes"
+            ],
+            [
+              "dim",
+              "（盲目搜索）"
+            ]
+          ]
+        },
+        "ch182-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "项目文档",
+          "lines": [
+            [
+              "ok",
+              "ARCHITECTURE.md: crates, commands, conventions"
+            ],
+            [
+              "dim",
+              "（项目地图）"
+            ]
+          ]
+        },
+        "ch182-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "项目文档",
+          "lines": [
+            [
+              "ok",
+              "AI read 3 files, 30 seconds"
+            ],
+            [
+              "dim",
+              "（直达重点）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch182-001": {
+          "speaker": "narrator",
+          "text": "你让 AI 自己读代码理解项目，它花了 20 分钟读了一堆无关文件，还漏掉了关键约束。\n问题就摆在眼前。",
+          "next": "ch182-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch182-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：为 AI 准备简洁准确的项目文档，减少探索成本。",
+          "next": "ch182-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch182-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch182-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch182-005a": {
+          "speaker": "narrator",
+          "text": "你选了：维护一份简短的架构说明，包含目录结构、关键模块、构建和测试命令。\n这一步稳住了。",
+          "next": "ch182-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch182-005b": {
+          "speaker": "narrator",
+          "text": "你选了：让 AI 每次从零读整个仓库。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch182-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch182-005c": {
+          "speaker": "narrator",
+          "text": "你选了：不写文档，靠 AI 猜。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch182-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch182-004": {
+          "speaker": "narrator",
+          "text": "怎么让 AI 快速理解项目，你决定——",
+          "choices": [
+            {
+              "text": "维护一份简短的架构说明，包含目录结构、关键模块、构建和测试命令",
+              "next": "ch182-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：维护一份简短的架构说明，包含目录结构、关键模块、构建和测试命令",
+              "why": "准确的地图让 AI 直接找到相关代码，不用盲目搜索。"
+            },
+            {
+              "text": "让 AI 每次从零读整个仓库",
+              "next": "ch182-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：让 AI 每次从零读整个仓库",
+              "why": "耗时耗 token，还容易被无关内容干扰。"
+            },
+            {
+              "text": "不写文档，靠 AI 猜",
+              "next": "ch182-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：不写文档，靠 AI 猜",
+              "why": "猜错架构会做出和项目风格完全不符的改动。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch182-008a": {
+          "speaker": "narrator",
+          "text": "你选了：写清约定和入口，细节放在代码附近注释，避免文档与实现脱节。\n这一步稳住了。",
+          "next": "ch182-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch182-008b": {
+          "speaker": "narrator",
+          "text": "你选了：把所有函数说明都复制到文档。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch182-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch182-008c": {
+          "speaker": "narrator",
+          "text": "你选了：文档写一次就不更新。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch182-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch182-007": {
+          "speaker": "narrator",
+          "text": "文档写多详细，你决定——",
+          "choices": [
+            {
+              "text": "写清约定和入口，细节放在代码附近注释，避免文档与实现脱节",
+              "next": "ch182-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：写清约定和入口，细节放在代码附近注释，避免文档与实现脱节",
+              "why": "入口和约定最需要文档，过细的内容容易过时。"
+            },
+            {
+              "text": "把所有函数说明都复制到文档",
+              "next": "ch182-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把所有函数说明都复制到文档",
+              "why": "代码一改文档就过时，维护成本高。"
+            },
+            {
+              "text": "文档写一次就不更新",
+              "next": "ch182-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：文档写一次就不更新",
+              "why": "过时文档比没有文档更误导。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch182-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch182-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch182-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch183",
+      "number": "183",
+      "title": "隐性知识",
+      "tagline": "新人问：“为什么不能把 `Order` 改成 `Purchase`？”你说：“历史原因。”AI 也不知道。",
+      "goal": "把只存在于人脑中的项目知识写下来，供人和 AI 共用。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch183-001",
+      "complete": {
+        "title": "过关：隐性知识",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch183-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "隐性知识",
+          "lines": [
+            [
+              "out",
+              "// Why 'Order' not 'Purchase': legacy API contract"
+            ],
+            [
+              "ok",
+              "// Do not rename: breaks 12 clients"
+            ]
+          ]
+        },
+        "ch183-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "隐性知识",
+          "lines": [
+            [
+              "warn",
+              "AI renamed Order to Purchase"
+            ],
+            [
+              "dim",
+              "（隐性知识没写）"
+            ]
+          ]
+        },
+        "ch183-007": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "隐性知识",
+          "lines": [
+            [
+              "ok",
+              "docs/decisions.md updated"
+            ],
+            [
+              "dim",
+              "（人和 AI 都能看）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch183-001": {
+          "speaker": "narrator",
+          "text": "新人问：“为什么不能把 `Order` 改成 `Purchase`？”你说：“历史原因。”AI 也不知道。\n问题就摆在眼前。",
+          "next": "ch183-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch183-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：把只存在于人脑中的项目知识写下来，供人和 AI 共用。",
+          "next": "ch183-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch183-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch183-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch183-005a": {
+          "speaker": "narrator",
+          "text": "你选了：把关键决策、命名历史和禁区写进项目说明，让新人和 AI 都能读到。\n这一步稳住了。",
+          "next": "ch183-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch183-005b": {
+          "speaker": "narrator",
+          "text": "你选了：口口相传，老员工知道就行。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch183-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch183-005c": {
+          "speaker": "narrator",
+          "text": "你选了：让 AI 自己从代码推断历史原因。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch183-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch183-004": {
+          "speaker": "narrator",
+          "text": "隐性知识怎么传承，你决定——",
+          "choices": [
+            {
+              "text": "把关键决策、命名历史和禁区写进项目说明，让新人和 AI 都能读到",
+              "next": "ch183-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：把关键决策、命名历史和禁区写进项目说明，让新人和 AI 都能读到",
+              "why": "写下来的知识不会随人员离开而消失，AI 也能遵守约定。"
+            },
+            {
+              "text": "口口相传，老员工知道就行",
+              "next": "ch183-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：口口相传，老员工知道就行",
+              "why": "人一走知识就没了，新人只能踩坑重新发现。"
+            },
+            {
+              "text": "让 AI 自己从代码推断历史原因",
+              "next": "ch183-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：让 AI 自己从代码推断历史原因",
+              "why": "代码里没有写决策原因，AI 只能编一个理由。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch183-008a": {
+          "speaker": "narrator",
+          "text": "你选了：在评审和复盘时补充记录，定期检查过时条目。\n这一步稳住了。",
+          "next": "ch183-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch183-008b": {
+          "speaker": "narrator",
+          "text": "你选了：搞一次大文档项目，写完就不管。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch183-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch183-008c": {
+          "speaker": "narrator",
+          "text": "你选了：只在出事后再补记录。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch183-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch183-007": {
+          "speaker": "narrator",
+          "text": "怎么保证记录准确，你决定——",
+          "choices": [
+            {
+              "text": "在评审和复盘时补充记录，定期检查过时条目",
+              "next": "ch183-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在评审和复盘时补充记录，定期检查过时条目",
+              "why": "记录融入日常工作才不会积压，定期检查防止误导。"
+            },
+            {
+              "text": "搞一次大文档项目，写完就不管",
+              "next": "ch183-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：搞一次大文档项目，写完就不管",
+              "why": "一次性文档很快过时，后续没人维护。"
+            },
+            {
+              "text": "只在出事后再补记录",
+              "next": "ch183-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：只在出事后再补记录",
+              "why": "代价已经发生，而且很多知识永远不会引发事故。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch183-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch183-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch183-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch184",
+      "number": "184",
+      "title": "教程出现",
+      "tagline": "你刷到一篇文章：《Claude Code 效率翻倍：给项目加一个 AGENTS.md》。",
+      "goal": "判断教程是否可信，理解 AGENTS.md 的核心思路。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch184-001",
+      "complete": {
+        "title": "过关：教程出现",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch184-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "教程出现",
+          "lines": [
+            [
+              "out",
+              "How to double Claude Code efficiency with AGENTS.md"
+            ],
+            [
+              "dim",
+              "（文章标题）"
+            ]
+          ]
+        },
+        "ch184-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "教程出现",
+          "lines": [
+            [
+              "ok",
+              "AGENTS.md: build commands, conventions, do-nots"
+            ],
+            [
+              "dim",
+              "（核心思路）"
+            ]
+          ]
+        },
+        "ch184-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "教程出现",
+          "lines": [
+            [
+              "ok",
+              "pilot on small repo: fewer retries"
+            ],
+            [
+              "dim",
+              "（先验证）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch184-001": {
+          "speaker": "narrator",
+          "text": "你刷到一篇文章：《Claude Code 效率翻倍：给项目加一个 AGENTS.md》。\n问题就摆在眼前。",
+          "next": "ch184-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch184-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：判断教程是否可信，理解 AGENTS.md 的核心思路。",
+          "next": "ch184-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch184-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch184-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch184-005a": {
+          "speaker": "narrator",
+          "text": "你选了：先在小项目里试用，验证它说的效果，再决定是否推广到主项目。\n这一步稳住了。",
+          "next": "ch184-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch184-005b": {
+          "speaker": "narrator",
+          "text": "你选了：照着教程全部照搬，一步不改。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch184-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch184-005c": {
+          "speaker": "narrator",
+          "text": "你选了：觉得是营销，直接关掉。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch184-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch184-004": {
+          "speaker": "narrator",
+          "text": "看到教程后你决定——",
+          "choices": [
+            {
+              "text": "先在小项目里试用，验证它说的效果，再决定是否推广到主项目",
+              "next": "ch184-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：先在小项目里试用，验证它说的效果，再决定是否推广到主项目",
+              "why": "教程的方法不一定适合你的项目，小范围验证成本低。"
+            },
+            {
+              "text": "照着教程全部照搬，一步不改",
+              "next": "ch184-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：照着教程全部照搬，一步不改",
+              "why": "别人的项目结构和约定不同，照搬可能无效甚至有害。"
+            },
+            {
+              "text": "觉得是营销，直接关掉",
+              "next": "ch184-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：觉得是营销，直接关掉",
+              "why": "拒绝新方法可能错过真正能提升效率的实践。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch184-008a": {
+          "speaker": "narrator",
+          "text": "你选了：记录使用前后的返工次数和额度消耗，用数据验证效果。\n这一步稳住了。",
+          "next": "ch184-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch184-008b": {
+          "speaker": "narrator",
+          "text": "你选了：直接相信宣传，不做验证。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch184-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch184-008c": {
+          "speaker": "narrator",
+          "text": "你选了：只凭感觉判断有没有用。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch184-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch184-007": {
+          "speaker": "narrator",
+          "text": "教程说能省钱省额度，你决定——",
+          "choices": [
+            {
+              "text": "记录使用前后的返工次数和额度消耗，用数据验证效果",
+              "next": "ch184-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：记录使用前后的返工次数和额度消耗，用数据验证效果",
+              "why": "效率提升要用数据说话，避免被宣传误导。"
+            },
+            {
+              "text": "直接相信宣传，不做验证",
+              "next": "ch184-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接相信宣传，不做验证",
+              "why": "可能投入时间配置却没有任何效果。"
+            },
+            {
+              "text": "只凭感觉判断有没有用",
+              "next": "ch184-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：只凭感觉判断有没有用",
+              "why": "感觉容易受一两次体验影响，不可靠。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch184-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch184-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch184-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch185",
+      "number": "185",
+      "title": "AGENTS.md 是什么",
+      "tagline": "AGENTS.md 就是放在仓库根目录的一份说明，让 AI 每次开始工作前先读。",
+      "goal": "理解 AGENTS.md 的作用和边界。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch185-001",
+      "complete": {
+        "title": "过关：AGENTS.md 是什么",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch185-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "AGENTS.md 是什么",
+          "lines": [
+            [
+              "out",
+              "# AGENTS.md"
+            ],
+            [
+              "ok",
+              "Build: cargo build --workspace"
+            ]
+          ]
+        },
+        "ch185-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "AGENTS.md 是什么",
+          "lines": [
+            [
+              "ok",
+              "AI reads AGENTS.md on session start"
+            ],
+            [
+              "dim",
+              "（先读再动手）"
+            ]
+          ]
+        },
+        "ch185-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "AGENTS.md 是什么",
+          "lines": [
+            [
+              "warn",
+              "doc outdated -> AI used old command"
+            ],
+            [
+              "dim",
+              "（需要维护）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch185-001": {
+          "speaker": "narrator",
+          "text": "AGENTS.md 就是放在仓库根目录的一份说明，让 AI 每次开始工作前先读。\n问题就摆在眼前。",
+          "next": "ch185-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch185-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：理解 AGENTS.md 的作用和边界。",
+          "next": "ch185-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch185-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch185-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch185-005a": {
+          "speaker": "narrator",
+          "text": "你选了：告诉 AI 项目背景、命令、约定和禁区，减少猜测和返工。\n这一步稳住了。",
+          "next": "ch185-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch185-005b": {
+          "speaker": "narrator",
+          "text": "你选了：把项目全部源码复制进去。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch185-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch185-005c": {
+          "speaker": "narrator",
+          "text": "你选了：只写一句“请写高质量代码”。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch185-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch185-004": {
+          "speaker": "narrator",
+          "text": "AGENTS.md 的核心作用，你决定——",
+          "choices": [
+            {
+              "text": "告诉 AI 项目背景、命令、约定和禁区，减少猜测和返工",
+              "next": "ch185-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：告诉 AI 项目背景、命令、约定和禁区，减少猜测和返工",
+              "why": "AI 缺少项目上下文，这份文件补齐最常用的信息。"
+            },
+            {
+              "text": "把项目全部源码复制进去",
+              "next": "ch185-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把项目全部源码复制进去",
+              "why": "文件巨大且和代码重复，维护困难还浪费上下文。"
+            },
+            {
+              "text": "只写一句“请写高质量代码”",
+              "next": "ch185-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：只写一句“请写高质量代码”",
+              "why": "太笼统，没有可执行信息，AI 只能照旧猜测。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch185-008a": {
+          "speaker": "narrator",
+          "text": "你选了：它是说明文档不是强制规则，仍需配合测试、权限和评审。\n这一步稳住了。",
+          "next": "ch185-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch185-008b": {
+          "speaker": "narrator",
+          "text": "你选了：写了它 AI 就不会犯错。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch185-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch185-008c": {
+          "speaker": "narrator",
+          "text": "你选了：每个任务都重写一份，不复用。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch185-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch185-007": {
+          "speaker": "narrator",
+          "text": "AGENTS.md 的局限，你决定——",
+          "choices": [
+            {
+              "text": "它是说明文档不是强制规则，仍需配合测试、权限和评审",
+              "next": "ch185-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：它是说明文档不是强制规则，仍需配合测试、权限和评审",
+              "why": "说明可能被忽略或过期，硬性约束要靠工具和流程。"
+            },
+            {
+              "text": "写了它 AI 就不会犯错",
+              "next": "ch185-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：写了它 AI 就不会犯错",
+              "why": "任何文档都不能保证零错误，仍需验证。"
+            },
+            {
+              "text": "每个任务都重写一份，不复用",
+              "next": "ch185-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：每个任务都重写一份，不复用",
+              "why": "失去共享和复用的意义，成本更高。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch185-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch185-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch185-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch186",
+      "number": "186",
+      "title": "写什么",
+      "tagline": "你在 AGENTS.md 里写了一堆项目愿景和团队文化，AI 看完还是不知道该怎么跑测试。",
+      "goal": "写出对 AI 真正有用的 AGENTS.md 内容。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch186-001",
+      "complete": {
+        "title": "过关：写什么",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch186-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "写什么",
+          "lines": [
+            [
+              "err",
+              "# Vision: be the best team in the world"
+            ],
+            [
+              "dim",
+              "（没有命令）"
+            ]
+          ]
+        },
+        "ch186-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "写什么",
+          "lines": [
+            [
+              "ok",
+              "Test: cargo test --workspace"
+            ],
+            [
+              "ok",
+              "Do not edit migrations/ without approval"
+            ]
+          ]
+        },
+        "ch186-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "写什么",
+          "lines": [
+            [
+              "ok",
+              "AI ran correct test command first try"
+            ],
+            [
+              "dim",
+              "（一次成功）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch186-001": {
+          "speaker": "narrator",
+          "text": "你在 AGENTS.md 里写了一堆项目愿景和团队文化，AI 看完还是不知道该怎么跑测试。\n问题就摆在眼前。",
+          "next": "ch186-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch186-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：写出对 AI 真正有用的 AGENTS.md 内容。",
+          "next": "ch186-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch186-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch186-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch186-005a": {
+          "speaker": "narrator",
+          "text": "你选了：构建、测试、格式化命令，目录结构，关键约定和禁止事项。\n这一步稳住了。",
+          "next": "ch186-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch186-005b": {
+          "speaker": "narrator",
+          "text": "你选了：写公司愿景和价值观。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch186-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch186-005c": {
+          "speaker": "narrator",
+          "text": "你选了：写完整 API 文档。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch186-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch186-004": {
+          "speaker": "narrator",
+          "text": "AGENTS.md 写什么，你决定——",
+          "choices": [
+            {
+              "text": "构建、测试、格式化命令，目录结构，关键约定和禁止事项",
+              "next": "ch186-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：构建、测试、格式化命令，目录结构，关键约定和禁止事项",
+              "why": "这些是 AI 每次都会用到的信息，写清楚能减少大量试错。"
+            },
+            {
+              "text": "写公司愿景和价值观",
+              "next": "ch186-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：写公司愿景和价值观",
+              "why": "和具体编码任务无关，占篇幅还没用。"
+            },
+            {
+              "text": "写完整 API 文档",
+              "next": "ch186-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：写完整 API 文档",
+              "why": "太长且容易过时，AI 更该看代码和类型定义。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch186-008a": {
+          "speaker": "narrator",
+          "text": "你选了：命令和结构变化时同步更新，并在 CI 中验证文档里的命令可执行。\n这一步稳住了。",
+          "next": "ch186-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch186-008b": {
+          "speaker": "narrator",
+          "text": "你选了：写完放那，靠人记得改。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch186-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch186-008c": {
+          "speaker": "narrator",
+          "text": "你选了：越详细越好，把所有细节都写进去。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch186-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch186-007": {
+          "speaker": "narrator",
+          "text": "内容怎么保持更新，你决定——",
+          "choices": [
+            {
+              "text": "命令和结构变化时同步更新，并在 CI 中验证文档里的命令可执行",
+              "next": "ch186-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：命令和结构变化时同步更新，并在 CI 中验证文档里的命令可执行",
+              "why": "文档命令能执行，过时内容会立刻被发现。"
+            },
+            {
+              "text": "写完放那，靠人记得改",
+              "next": "ch186-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：写完放那，靠人记得改",
+              "why": "命令变了没人改，AI 会照着错误命令反复失败。"
+            },
+            {
+              "text": "越详细越好，把所有细节都写进去",
+              "next": "ch186-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：越详细越好，把所有细节都写进去",
+              "why": "文档越长越容易过时，AI 也抓不住重点。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch186-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch186-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch186-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch187",
+      "number": "187",
+      "title": "代码里看不到的信息",
+      "tagline": "AI 读了代码，却不知道生产环境禁止连测试库、发布必须走灰度、某些字段不能改。",
+      "goal": "识别代码里看不出来的信息，并写进 AGENTS.md。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch187-001",
+      "complete": {
+        "title": "过关：代码里看不到的信息",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch187-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "代码里看不到的信息",
+          "lines": [
+            [
+              "err",
+              "DATABASE_URL=postgres://admin:secret@prod/db"
+            ],
+            [
+              "dim",
+              "（泄露风险）"
+            ]
+          ]
+        },
+        "ch187-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "代码里看不到的信息",
+          "lines": [
+            [
+              "ok",
+              "DATABASE_URL: ask ops, never commit real value"
+            ],
+            [
+              "ok",
+              "Release requires canary + approval"
+            ]
+          ]
+        },
+        "ch187-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "代码里看不到的信息",
+          "lines": [
+            [
+              "ok",
+              "AI asked for env var instead of assuming"
+            ],
+            [
+              "dim",
+              "（不再瞎猜）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch187-001": {
+          "speaker": "narrator",
+          "text": "AI 读了代码，却不知道生产环境禁止连测试库、发布必须走灰度、某些字段不能改。\n问题就摆在眼前。",
+          "next": "ch187-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch187-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：识别代码里看不出来的信息，并写进 AGENTS.md。",
+          "next": "ch187-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch187-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch187-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch187-005a": {
+          "speaker": "narrator",
+          "text": "你选了：环境差异、历史决策、外部依赖、合规要求和操作禁区。\n这一步稳住了。",
+          "next": "ch187-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch187-005b": {
+          "speaker": "narrator",
+          "text": "你选了：只写代码里已经有的内容。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch187-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch187-005c": {
+          "speaker": "narrator",
+          "text": "你选了：让 AI 自己从测试里猜业务规则。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch187-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch187-004": {
+          "speaker": "narrator",
+          "text": "哪些信息必须写进说明，你决定——",
+          "choices": [
+            {
+              "text": "环境差异、历史决策、外部依赖、合规要求和操作禁区",
+              "next": "ch187-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：环境差异、历史决策、外部依赖、合规要求和操作禁区",
+              "why": "这些信息无法从代码推断，却是正确决策的关键。"
+            },
+            {
+              "text": "只写代码里已经有的内容",
+              "next": "ch187-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只写代码里已经有的内容",
+              "why": "重复代码没有增量价值，还浪费上下文。"
+            },
+            {
+              "text": "让 AI 自己从测试里猜业务规则",
+              "next": "ch187-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：让 AI 自己从测试里猜业务规则",
+              "why": "测试覆盖不完整，猜出来的规则可能错误。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch187-008a": {
+          "speaker": "narrator",
+          "text": "你选了：不写密钥和真实地址，只写环境变量名和获取方式。\n这一步稳住了。",
+          "next": "ch187-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch187-008b": {
+          "speaker": "narrator",
+          "text": "你选了：把测试环境的数据库密码写进去方便调试。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch187-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch187-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把生产地址也写进去，方便 AI 排查。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch187-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch187-007": {
+          "speaker": "narrator",
+          "text": "敏感信息怎么处理，你决定——",
+          "choices": [
+            {
+              "text": "不写密钥和真实地址，只写环境变量名和获取方式",
+              "next": "ch187-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：不写密钥和真实地址，只写环境变量名和获取方式",
+              "why": "AGENTS.md 会被提交到仓库，写密钥等于泄露。"
+            },
+            {
+              "text": "把测试环境的数据库密码写进去方便调试",
+              "next": "ch187-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把测试环境的数据库密码写进去方便调试",
+              "why": "测试密码也可能复用或泄露，同样有风险。"
+            },
+            {
+              "text": "把生产地址也写进去，方便 AI 排查",
+              "next": "ch187-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把生产地址也写进去，方便 AI 排查",
+              "why": "AI 可能直接访问生产系统，风险不可控。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch187-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch187-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch187-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch188",
+      "number": "188",
+      "title": "模板",
+      "tagline": "你照搬教程的 AGENTS.md 模板，里面写着 `npm test`，而你们项目是 Rust。",
+      "goal": "创建适合自己项目的 AGENTS.md 模板并正确落地。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch188-001",
+      "complete": {
+        "title": "过关：模板",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch188-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "模板",
+          "lines": [
+            [
+              "err",
+              "## Test: npm test"
+            ],
+            [
+              "dim",
+              "（模板里的命令）"
+            ]
+          ]
+        },
+        "ch188-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "模板",
+          "lines": [
+            [
+              "ok",
+              "## Test: cargo test --workspace"
+            ],
+            [
+              "ok",
+              "## No-go: do not edit migrations/"
+            ]
+          ]
+        },
+        "ch188-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "模板",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend$ git add AGENTS.md"
+            ],
+            [
+              "ok",
+              "AGENTS.md committed at repo root"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch188-001": {
+          "speaker": "narrator",
+          "text": "你照搬教程的 AGENTS.md 模板，里面写着 `npm test`，而你们项目是 Rust。\n问题就摆在眼前。",
+          "next": "ch188-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch188-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：创建适合自己项目的 AGENTS.md 模板并正确落地。",
+          "next": "ch188-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch188-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch188-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch188-005a": {
+          "speaker": "narrator",
+          "text": "你选了：保留结构（项目概览、命令、约定、禁区），内容按自己项目重写。\n这一步稳住了。",
+          "next": "ch188-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch188-005b": {
+          "speaker": "narrator",
+          "text": "你选了：原样复制教程模板，只改项目名。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch188-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch188-005c": {
+          "speaker": "narrator",
+          "text": "你选了：不用模板，从零写起。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch188-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch188-004": {
+          "speaker": "narrator",
+          "text": "模板怎么用，你决定——",
+          "choices": [
+            {
+              "text": "保留结构（项目概览、命令、约定、禁区），内容按自己项目重写",
+              "next": "ch188-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：保留结构（项目概览、命令、约定、禁区），内容按自己项目重写",
+              "why": "结构有参考价值，具体内容必须匹配项目实际。"
+            },
+            {
+              "text": "原样复制教程模板，只改项目名",
+              "next": "ch188-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：原样复制教程模板，只改项目名",
+              "why": "命令和约定都不适用，AI 会照着错误信息干活。"
+            },
+            {
+              "text": "不用模板，从零写起",
+              "next": "ch188-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：不用模板，从零写起",
+              "why": "容易漏掉重要章节，比如权限和禁区。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch188-008a": {
+          "speaker": "narrator",
+          "text": "你选了：放在仓库根目录，纳入版本控制，与代码一起评审和更新。\n这一步稳住了。",
+          "next": "ch188-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch188-008b": {
+          "speaker": "narrator",
+          "text": "你选了：放本地不上传，每个人自己写。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch188-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch188-008c": {
+          "speaker": "narrator",
+          "text": "你选了：放到子目录里，根目录不需要。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch188-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch188-007": {
+          "speaker": "narrator",
+          "text": "AGENTS.md 放哪，你决定——",
+          "choices": [
+            {
+              "text": "放在仓库根目录，纳入版本控制，与代码一起评审和更新",
+              "next": "ch188-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：放在仓库根目录，纳入版本控制，与代码一起评审和更新",
+              "why": "根目录是 AI 默认查找位置，版本控制让团队共享同一份说明。"
+            },
+            {
+              "text": "放本地不上传，每个人自己写",
+              "next": "ch188-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：放本地不上传，每个人自己写",
+              "why": "团队行为不一致，新人也没有可用的起点。"
+            },
+            {
+              "text": "放到子目录里，根目录不需要",
+              "next": "ch188-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：放到子目录里，根目录不需要",
+              "why": "AI 在根目录启动时可能找不到，效果打折扣。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch188-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch188-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch188-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch189",
+      "number": "189",
+      "title": "落地",
+      "tagline": "AGENTS.md 写好了，但 AI 还是会忽略它，因为你的提示词和文件里的约定冲突。",
+      "goal": "让 AGENTS.md 真正生效，并与提示词和工具配置一致。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch189-001",
+      "complete": {
+        "title": "过关：落地",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch189-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "落地",
+          "lines": [
+            [
+              "warn",
+              "prompt conflicts with AGENTS.md"
+            ],
+            [
+              "dim",
+              "（AI 听了提示词）"
+            ]
+          ]
+        },
+        "ch189-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "落地",
+          "lines": [
+            [
+              "ok",
+              "Read AGENTS.md first. Follow it."
+            ],
+            [
+              "dim",
+              "（提示引用）"
+            ]
+          ]
+        },
+        "ch189-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "落地",
+          "lines": [
+            [
+              "ok",
+              "AI followed project conventions"
+            ],
+            [
+              "dim",
+              "（真正生效）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch189-001": {
+          "speaker": "narrator",
+          "text": "AGENTS.md 写好了，但 AI 还是会忽略它，因为你的提示词和文件里的约定冲突。\n问题就摆在眼前。",
+          "next": "ch189-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch189-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：让 AGENTS.md 真正生效，并与提示词和工具配置一致。",
+          "next": "ch189-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch189-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch189-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch189-005a": {
+          "speaker": "narrator",
+          "text": "你选了：让提示词引用 AGENTS.md 并要求先读，把关键约束同时写进测试和权限配置。\n这一步稳住了。",
+          "next": "ch189-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch189-005b": {
+          "speaker": "narrator",
+          "text": "你选了：在每次提示里把文件内容再贴一遍。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch189-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch189-005c": {
+          "speaker": "narrator",
+          "text": "你选了：觉得没用就放弃。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch189-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch189-004": {
+          "speaker": "narrator",
+          "text": "AI 忽略 AGENTS.md，你决定——",
+          "choices": [
+            {
+              "text": "让提示词引用 AGENTS.md 并要求先读，把关键约束同时写进测试和权限配置",
+              "next": "ch189-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：让提示词引用 AGENTS.md 并要求先读，把关键约束同时写进测试和权限配置",
+              "why": "单一来源加硬性约束才能保证执行，光写文档不够。"
+            },
+            {
+              "text": "在每次提示里把文件内容再贴一遍",
+              "next": "ch189-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：在每次提示里把文件内容再贴一遍",
+              "why": "重复内容浪费额度，还容易和文件版本不一致。"
+            },
+            {
+              "text": "觉得没用就放弃",
+              "next": "ch189-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：觉得没用就放弃",
+              "why": "可能只是没正确配置，放弃太早错失收益。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch189-008a": {
+          "speaker": "narrator",
+          "text": "你选了：在代码评审清单里加入 AGENTS.md 检查，新人上手时先读它。\n这一步稳住了。",
+          "next": "ch189-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch189-008b": {
+          "speaker": "narrator",
+          "text": "你选了：只自己用，不告诉团队。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch189-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch189-008c": {
+          "speaker": "narrator",
+          "text": "你选了：强制所有人逐字照做，不许改。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch189-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch189-007": {
+          "speaker": "narrator",
+          "text": "团队怎么统一使用，你决定——",
+          "choices": [
+            {
+              "text": "在代码评审清单里加入 AGENTS.md 检查，新人上手时先读它",
+              "next": "ch189-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在代码评审清单里加入 AGENTS.md 检查，新人上手时先读它",
+              "why": "纳入流程才能长期保持有效，新人也能从中受益。"
+            },
+            {
+              "text": "只自己用，不告诉团队",
+              "next": "ch189-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只自己用，不告诉团队",
+              "why": "团队各自为政，项目约定无法统一。"
+            },
+            {
+              "text": "强制所有人逐字照做，不许改",
+              "next": "ch189-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：强制所有人逐字照做，不许改",
+              "why": "项目在变，文档也需要演进，僵化会适得其反。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch189-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch189-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch189-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch190",
+      "number": "190",
+      "title": "效果",
+      "tagline": "加了 AGENTS.md 之后，AI 一次就能跑对测试命令，返工次数明显下降。",
+      "goal": "验证 AGENTS.md 带来的效果，并持续优化。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch190-001",
+      "complete": {
+        "title": "过关：效果",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch190-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "效果",
+          "lines": [
+            [
+              "ok",
+              "rework: 3.1 -> 0.8 per task"
+            ],
+            [
+              "ok",
+              "quota usage: -45%"
+            ]
+          ]
+        },
+        "ch190-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "效果",
+          "lines": [
+            [
+              "ok",
+              "AGENTS.md: added rule from incident"
+            ],
+            [
+              "dim",
+              "（持续沉淀）"
+            ]
+          ]
+        },
+        "ch190-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "效果",
+          "lines": [
+            [
+              "ok",
+              "v3.0.1 released with fewer regressions"
+            ],
+            [
+              "dim",
+              "（效果可见）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch190-001": {
+          "speaker": "narrator",
+          "text": "加了 AGENTS.md 之后，AI 一次就能跑对测试命令，返工次数明显下降。\n问题就摆在眼前。",
+          "next": "ch190-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch190-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：验证 AGENTS.md 带来的效果，并持续优化。",
+          "next": "ch190-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch190-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch190-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch190-005a": {
+          "speaker": "narrator",
+          "text": "你选了：对比加入前后的返工次数、平均任务耗时和额度消耗。\n这一步稳住了。",
+          "next": "ch190-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch190-005b": {
+          "speaker": "narrator",
+          "text": "你选了：凭感觉觉得快了一点。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch190-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch190-005c": {
+          "speaker": "narrator",
+          "text": "你选了：只看 AI 回答得更长更详细。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch190-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch190-004": {
+          "speaker": "narrator",
+          "text": "怎么评估效果，你决定——",
+          "choices": [
+            {
+              "text": "对比加入前后的返工次数、平均任务耗时和额度消耗",
+              "next": "ch190-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：对比加入前后的返工次数、平均任务耗时和额度消耗",
+              "why": "多维数据能看出是真提升还是偶然波动。"
+            },
+            {
+              "text": "凭感觉觉得快了一点",
+              "next": "ch190-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：凭感觉觉得快了一点",
+              "why": "感觉不可靠，也无法说服团队推广。"
+            },
+            {
+              "text": "只看 AI 回答得更长更详细",
+              "next": "ch190-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：只看 AI 回答得更长更详细",
+              "why": "回答长不等于效率高，可能只是啰嗦。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch190-008a": {
+          "speaker": "narrator",
+          "text": "你选了：每次遇到 AI 犯同样错误，就补充对应说明或加测试防止再犯。\n这一步稳住了。",
+          "next": "ch190-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch190-008b": {
+          "speaker": "narrator",
+          "text": "你选了：写一次就完事，不再维护。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch190-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch190-008c": {
+          "speaker": "narrator",
+          "text": "你选了：所有问题都往文档里堆。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch190-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch190-007": {
+          "speaker": "narrator",
+          "text": "怎么持续改进，你决定——",
+          "choices": [
+            {
+              "text": "每次遇到 AI 犯同样错误，就补充对应说明或加测试防止再犯",
+              "next": "ch190-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：每次遇到 AI 犯同样错误，就补充对应说明或加测试防止再犯",
+              "why": "把教训沉淀成文档和测试，错误会越来越少。"
+            },
+            {
+              "text": "写一次就完事，不再维护",
+              "next": "ch190-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：写一次就完事，不再维护",
+              "why": "项目变化后文档失效，效果逐渐消失。"
+            },
+            {
+              "text": "所有问题都往文档里堆",
+              "next": "ch190-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：所有问题都往文档里堆",
+              "why": "文档过长失去重点，AI 反而抓不住关键约束。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch190-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch190-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch190-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch191",
+      "number": "191",
+      "title": "省额度",
+      "tagline": "AGENTS.md 生效后额度降了一半，但你还是会在深夜和 AI 聊几百轮需求。",
+      "goal": "进一步控制额度消耗，把预算花在关键任务上。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch191-001",
+      "complete": {
+        "title": "过关：省额度",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch191-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "省额度",
+          "lines": [
+            [
+              "warn",
+              "session: 47 turns, no progress"
+            ],
+            [
+              "dim",
+              "（深夜闲聊）"
+            ]
+          ]
+        },
+        "ch191-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "省额度",
+          "lines": [
+            [
+              "ok",
+              "Goal + acceptance criteria in prompt"
+            ],
+            [
+              "dim",
+              "（一次说清）"
+            ]
+          ]
+        },
+        "ch191-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "省额度",
+          "lines": [
+            [
+              "ok",
+              "quota down 30% again"
+            ],
+            [
+              "dim",
+              "（更省）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch191-001": {
+          "speaker": "narrator",
+          "text": "AGENTS.md 生效后额度降了一半，但你还是会在深夜和 AI 聊几百轮需求。\n问题就摆在眼前。",
+          "next": "ch191-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch191-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：进一步控制额度消耗，把预算花在关键任务上。",
+          "next": "ch191-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch191-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch191-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch191-005a": {
+          "speaker": "narrator",
+          "text": "你选了：明确每次会话的目标和结束条件，避免无目的探索和反复闲聊。\n这一步稳住了。",
+          "next": "ch191-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch191-005b": {
+          "speaker": "narrator",
+          "text": "你选了：少用 AI，能自己写就自己写。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch191-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch191-005c": {
+          "speaker": "narrator",
+          "text": "你选了：换更便宜但更差的模型硬撑。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch191-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch191-004": {
+          "speaker": "narrator",
+          "text": "额度还是不够用，你决定——",
+          "choices": [
+            {
+              "text": "明确每次会话的目标和结束条件，避免无目的探索和反复闲聊",
+              "next": "ch191-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：明确每次会话的目标和结束条件，避免无目的探索和反复闲聊",
+              "why": "大部分额度花在没有进展的对话上，明确目标能显著减少浪费。"
+            },
+            {
+              "text": "少用 AI，能自己写就自己写",
+              "next": "ch191-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：少用 AI，能自己写就自己写",
+              "why": "完全不用会失去效率优势，关键是控制而非停用。"
+            },
+            {
+              "text": "换更便宜但更差的模型硬撑",
+              "next": "ch191-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：换更便宜但更差的模型硬撑",
+              "why": "返工增加，总成本未必更低。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch191-008a": {
+          "speaker": "narrator",
+          "text": "你选了：把需求整理成清单和验收标准，一次给全，减少来回澄清。\n这一步稳住了。",
+          "next": "ch191-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch191-008b": {
+          "speaker": "narrator",
+          "text": "你选了：想到哪说到哪，边聊边改需求。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch191-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch191-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把验收标准藏起来，让 AI 自己猜。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch191-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch191-007": {
+          "speaker": "narrator",
+          "text": "怎么让单次会话更高效，你决定——",
+          "choices": [
+            {
+              "text": "把需求整理成清单和验收标准，一次给全，减少来回澄清",
+              "next": "ch191-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：把需求整理成清单和验收标准，一次给全，减少来回澄清",
+              "why": "前期多花几分钟整理，能省下大量往返和额度。"
+            },
+            {
+              "text": "想到哪说到哪，边聊边改需求",
+              "next": "ch191-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：想到哪说到哪，边聊边改需求",
+              "why": "需求反复变化导致 AI 重做，额度消耗更大。"
+            },
+            {
+              "text": "把验收标准藏起来，让 AI 自己猜",
+              "next": "ch191-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把验收标准藏起来，让 AI 自己猜",
+              "why": "猜错就要重来，反而更贵。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch191-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch191-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch191-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch192",
+      "number": "192",
+      "title": "团队共享",
+      "tagline": "只有你在用 AGENTS.md，同事的 AI 还是天天改错目录、跑错命令。",
+      "goal": "把 AGENTS.md 和最佳实践推广到团队。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch192-001",
+      "complete": {
+        "title": "过关：团队共享",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch192-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "团队共享",
+          "lines": [
+            [
+              "warn",
+              "colleague AI edited wrong dir again"
+            ],
+            [
+              "dim",
+              "（没读 AGENTS.md）"
+            ]
+          ]
+        },
+        "ch192-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "团队共享",
+          "lines": [
+            [
+              "ok",
+              "new-project template includes AGENTS.md"
+            ],
+            [
+              "dim",
+              "（脚手架自带）"
+            ]
+          ]
+        },
+        "ch192-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "团队共享",
+          "lines": [
+            [
+              "ok",
+              "team adoption: 9/9 repos"
+            ],
+            [
+              "dim",
+              "（全团队使用）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch192-001": {
+          "speaker": "narrator",
+          "text": "只有你在用 AGENTS.md，同事的 AI 还是天天改错目录、跑错命令。\n问题就摆在眼前。",
+          "next": "ch192-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch192-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：把 AGENTS.md 和最佳实践推广到团队。",
+          "next": "ch192-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch192-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch192-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch192-005a": {
+          "speaker": "narrator",
+          "text": "你选了：分享自己的数据和案例，做一次简短演示，把模板加入新项目脚手架。\n这一步稳住了。",
+          "next": "ch192-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch192-005b": {
+          "speaker": "narrator",
+          "text": "你选了：强制所有人必须用，不解释原因。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch192-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch192-005c": {
+          "speaker": "narrator",
+          "text": "你选了：自己用好就行，不管别人。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch192-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch192-004": {
+          "speaker": "narrator",
+          "text": "怎么让团队都用起来，你决定——",
+          "choices": [
+            {
+              "text": "分享自己的数据和案例，做一次简短演示，把模板加入新项目脚手架",
+              "next": "ch192-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：分享自己的数据和案例，做一次简短演示，把模板加入新项目脚手架",
+              "why": "数据和演示比说教有说服力，脚手架让新项目默认就有。"
+            },
+            {
+              "text": "强制所有人必须用，不解释原因",
+              "next": "ch192-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：强制所有人必须用，不解释原因",
+              "why": "不了解价值就抵触，执行流于形式。"
+            },
+            {
+              "text": "自己用好就行，不管别人",
+              "next": "ch192-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：自己用好就行，不管别人",
+              "why": "团队效率提升有限，协作中仍会互相踩坑。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch192-008a": {
+          "speaker": "narrator",
+          "text": "你选了：由项目维护者负责合并更新，变更走 PR 评审，避免各写各的。\n这一步稳住了。",
+          "next": "ch192-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch192-008b": {
+          "speaker": "narrator",
+          "text": "你选了：每个人随意改，谁想加就加。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch192-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch192-008c": {
+          "speaker": "narrator",
+          "text": "你选了：锁死内容，谁都不许改。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch192-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch192-007": {
+          "speaker": "narrator",
+          "text": "团队版本怎么维护，你决定——",
+          "choices": [
+            {
+              "text": "由项目维护者负责合并更新，变更走 PR 评审，避免各写各的",
+              "next": "ch192-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：由项目维护者负责合并更新，变更走 PR 评审，避免各写各的",
+              "why": "统一维护避免文件分叉和冲突，评审保证内容准确。"
+            },
+            {
+              "text": "每个人随意改，谁想加就加",
+              "next": "ch192-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：每个人随意改，谁想加就加",
+              "why": "文档越来越长越来越乱，最后没人维护。"
+            },
+            {
+              "text": "锁死内容，谁都不许改",
+              "next": "ch192-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：锁死内容，谁都不许改",
+              "why": "项目变化后文档过时，反而误导 AI。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch192-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch192-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch192-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch193",
+      "number": "193",
+      "title": "维护",
+      "tagline": "半年后 AGENTS.md 还写着已经废弃的命令，新人照着跑直接报错。",
+      "goal": "建立 AGENTS.md 的维护机制，防止过时。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch193-001",
+      "complete": {
+        "title": "过关：维护",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch193-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "维护",
+          "lines": [
+            [
+              "err",
+              "AGENTS.md command failed: cargo test-all"
+            ],
+            [
+              "dim",
+              "（命令已废弃）"
+            ]
+          ]
+        },
+        "ch193-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "维护",
+          "lines": [
+            [
+              "ok",
+              "CI: verify AGENTS.md commands"
+            ],
+            [
+              "dim",
+              "（自动校验）"
+            ]
+          ]
+        },
+        "ch193-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "维护",
+          "lines": [
+            [
+              "ok",
+              "AGENTS.md updated in PR #512"
+            ],
+            [
+              "dim",
+              "（同步更新）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch193-001": {
+          "speaker": "narrator",
+          "text": "半年后 AGENTS.md 还写着已经废弃的命令，新人照着跑直接报错。\n问题就摆在眼前。",
+          "next": "ch193-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch193-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：建立 AGENTS.md 的维护机制，防止过时。",
+          "next": "ch193-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch193-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch193-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch193-005a": {
+          "speaker": "narrator",
+          "text": "你选了：把文档检查加入 CI，命令不可执行或路径不存在时失败。\n这一步稳住了。",
+          "next": "ch193-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch193-005b": {
+          "speaker": "narrator",
+          "text": "你选了：等有人踩坑再说。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch193-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch193-005c": {
+          "speaker": "narrator",
+          "text": "你选了：定期全量重写，平时不管。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch193-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch193-004": {
+          "speaker": "narrator",
+          "text": "文档过时了，你决定——",
+          "choices": [
+            {
+              "text": "把文档检查加入 CI，命令不可执行或路径不存在时失败",
+              "next": "ch193-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：把文档检查加入 CI，命令不可执行或路径不存在时失败",
+              "why": "自动检查能及时暴露过时内容，不依赖人的记性。"
+            },
+            {
+              "text": "等有人踩坑再说",
+              "next": "ch193-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：等有人踩坑再说",
+              "why": "踩坑成本比自动检查高得多。"
+            },
+            {
+              "text": "定期全量重写，平时不管",
+              "next": "ch193-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：定期全量重写，平时不管",
+              "why": "期间一直误导 AI，重写也容易遗漏。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch193-008a": {
+          "speaker": "narrator",
+          "text": "你选了：由模块负责人共同维护对应部分，变更命令和结构时在同一个 PR 更新。\n这一步稳住了。",
+          "next": "ch193-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch193-008b": {
+          "speaker": "narrator",
+          "text": "你选了：全丢给一个人维护。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch193-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch193-008c": {
+          "speaker": "narrator",
+          "text": "你选了：没人负责，谁看到谁改。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch193-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch193-007": {
+          "speaker": "narrator",
+          "text": "维护责任怎么定，你决定——",
+          "choices": [
+            {
+              "text": "由模块负责人共同维护对应部分，变更命令和结构时在同一个 PR 更新",
+              "next": "ch193-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：由模块负责人共同维护对应部分，变更命令和结构时在同一个 PR 更新",
+              "why": "变更时同步更新成本最低，责任人明确不会互相推诿。"
+            },
+            {
+              "text": "全丢给一个人维护",
+              "next": "ch193-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：全丢给一个人维护",
+              "why": "单点负担重，那个人休假时文档就停更。"
+            },
+            {
+              "text": "没人负责，谁看到谁改",
+              "next": "ch193-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：没人负责，谁看到谁改",
+              "why": "大家都会觉得别人会改，最后没人改。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch193-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch193-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch193-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch194",
+      "number": "194",
+      "title": "边界",
+      "tagline": "你开始把所有事都交给 AI：写需求、做决策、甚至回复老板邮件。",
+      "goal": "明确 AI 使用的边界，保留人的判断和责任。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch194-001",
+      "complete": {
+        "title": "过关：边界",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch194-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "边界",
+          "lines": [
+            [
+              "warn",
+              "AI drafted reply to boss: 'we will ship Friday'"
+            ],
+            [
+              "dim",
+              "（对外承诺）"
+            ]
+          ]
+        },
+        "ch194-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "边界",
+          "lines": [
+            [
+              "ok",
+              "Human review required for external replies"
+            ],
+            [
+              "dim",
+              "（人工把关）"
+            ]
+          ]
+        },
+        "ch194-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "边界",
+          "lines": [
+            [
+              "ok",
+              "decision made with AI input, human sign-off"
+            ],
+            [
+              "dim",
+              "（人负责）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch194-001": {
+          "speaker": "narrator",
+          "text": "你开始把所有事都交给 AI：写需求、做决策、甚至回复老板邮件。\n问题就摆在眼前。",
+          "next": "ch194-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch194-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：明确 AI 使用的边界，保留人的判断和责任。",
+          "next": "ch194-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch194-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch194-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch194-005a": {
+          "speaker": "narrator",
+          "text": "你选了：架构决策、安全敏感操作、对外承诺和人事相关事项由人负责。\n这一步稳住了。",
+          "next": "ch194-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch194-005b": {
+          "speaker": "narrator",
+          "text": "你选了：AI 说什么就是什么，完全依赖。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch194-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch194-005c": {
+          "speaker": "narrator",
+          "text": "你选了：任何事都不让 AI 碰，回到全手写。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch194-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch194-004": {
+          "speaker": "narrator",
+          "text": "哪些事不该交给 AI，你决定——",
+          "choices": [
+            {
+              "text": "架构决策、安全敏感操作、对外承诺和人事相关事项由人负责",
+              "next": "ch194-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：架构决策、安全敏感操作、对外承诺和人事相关事项由人负责",
+              "why": "这些事项需要责任主体和上下文判断，AI 无法承担责任。"
+            },
+            {
+              "text": "AI 说什么就是什么，完全依赖",
+              "next": "ch194-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：AI 说什么就是什么，完全依赖",
+              "why": "出错时没人负责，后果由你和团队承担。"
+            },
+            {
+              "text": "任何事都不让 AI 碰，回到全手写",
+              "next": "ch194-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：任何事都不让 AI 碰，回到全手写",
+              "why": "放弃效率提升，也不是理性的边界管理。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch194-008a": {
+          "speaker": "narrator",
+          "text": "你选了：对 AI 的关键建议要求给出理由和依据，自己独立判断后再采纳。\n这一步稳住了。",
+          "next": "ch194-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch194-008b": {
+          "speaker": "narrator",
+          "text": "你选了：AI 说的都记下来，不再思考。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch194-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch194-008c": {
+          "speaker": "narrator",
+          "text": "你选了：从不采纳 AI 建议。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch194-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch194-007": {
+          "speaker": "narrator",
+          "text": "怎么保持自己的判断力，你决定——",
+          "choices": [
+            {
+              "text": "对 AI 的关键建议要求给出理由和依据，自己独立判断后再采纳",
+              "next": "ch194-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：对 AI 的关键建议要求给出理由和依据，自己独立判断后再采纳",
+              "why": "理解理由才能发现错误，也能积累经验。"
+            },
+            {
+              "text": "AI 说的都记下来，不再思考",
+              "next": "ch194-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：AI 说的都记下来，不再思考",
+              "why": "长期依赖会削弱判断力，遇到新问题更无力。"
+            },
+            {
+              "text": "从不采纳 AI 建议",
+              "next": "ch194-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：从不采纳 AI 建议",
+              "why": "可能错过有价值的方案，工具价值浪费。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch194-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch194-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch194-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch195",
+      "number": "195",
+      "title": "人工把关",
+      "tagline": "AI 生成的代码上线后出了事故，复盘时发现没人真正理解那段逻辑。",
+      "goal": "建立 AI 代码的人工把关机制，确保有人能维护。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch195-001",
+      "complete": {
+        "title": "过关：人工把关",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch195-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "人工把关",
+          "lines": [
+            [
+              "err",
+              "incident: nobody understood the retry logic"
+            ],
+            [
+              "dim",
+              "（无人能修）"
+            ]
+          ]
+        },
+        "ch195-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "人工把关",
+          "lines": [
+            [
+              "ok",
+              "Review: author must explain the change"
+            ],
+            [
+              "dim",
+              "（人工把关）"
+            ]
+          ]
+        },
+        "ch195-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "人工把关",
+          "lines": [
+            [
+              "ok",
+              "walkthrough done, test added"
+            ],
+            [
+              "dim",
+              "（真正理解）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch195-001": {
+          "speaker": "narrator",
+          "text": "AI 生成的代码上线后出了事故，复盘时发现没人真正理解那段逻辑。\n问题就摆在眼前。",
+          "next": "ch195-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch195-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：建立 AI 代码的人工把关机制，确保有人能维护。",
+          "next": "ch195-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch195-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch195-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch195-005a": {
+          "speaker": "narrator",
+          "text": "你选了：合并前由人工评审并确认作者能解释逻辑，关键路径要求手写或配对评审。\n这一步稳住了。",
+          "next": "ch195-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch195-005b": {
+          "speaker": "narrator",
+          "text": "你选了：测试过就合并，不需要人看。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch195-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch195-005c": {
+          "speaker": "narrator",
+          "text": "你选了：全部要求手写，不用 AI。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch195-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch195-004": {
+          "speaker": "narrator",
+          "text": "怎么把关 AI 代码，你决定——",
+          "choices": [
+            {
+              "text": "合并前由人工评审并确认作者能解释逻辑，关键路径要求手写或配对评审",
+              "next": "ch195-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：合并前由人工评审并确认作者能解释逻辑，关键路径要求手写或配对评审",
+              "why": "能解释才代表理解了代码，事故时有人能修。"
+            },
+            {
+              "text": "测试过就合并，不需要人看",
+              "next": "ch195-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：测试过就合并，不需要人看",
+              "why": "测试覆盖不全，没人理解的代码是定时炸弹。"
+            },
+            {
+              "text": "全部要求手写，不用 AI",
+              "next": "ch195-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：全部要求手写，不用 AI",
+              "why": "回到效率低下的老路，失去了引入工具的意义。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch195-008a": {
+          "speaker": "narrator",
+          "text": "你选了：把事故原因写成测试和评审检查项，并组织一次代码走读。\n这一步稳住了。",
+          "next": "ch195-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch195-008b": {
+          "speaker": "narrator",
+          "text": "你选了：把那段 AI 代码删了重写。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch195-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch195-008c": {
+          "speaker": "narrator",
+          "text": "你选了：以后禁止用 AI。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch195-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch195-007": {
+          "speaker": "narrator",
+          "text": "事故后怎么补，你决定——",
+          "choices": [
+            {
+              "text": "把事故原因写成测试和评审检查项，并组织一次代码走读",
+              "next": "ch195-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：把事故原因写成测试和评审检查项，并组织一次代码走读",
+              "why": "测试和检查项防止复发，走读让团队真正理解代码。"
+            },
+            {
+              "text": "把那段 AI 代码删了重写",
+              "next": "ch195-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把那段 AI 代码删了重写",
+              "why": "不总结原因可能再次写出同样问题。"
+            },
+            {
+              "text": "以后禁止用 AI",
+              "next": "ch195-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：以后禁止用 AI",
+              "why": "因噎废食，无法解决根因。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch195-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch195-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch195-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch196",
+      "number": "196",
+      "title": "工具不是银弹",
+      "tagline": "老板听说 AI 能提效，问：“既然有 Claude Code，为什么还要三个人？”",
+      "goal": "正确看待 AI 工具的价值和局限。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch196-001",
+      "complete": {
+        "title": "过关：工具不是银弹",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch196-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "工具不是银弹",
+          "lines": [
+            [
+              "warn",
+              "boss: can AI replace the team?"
+            ],
+            [
+              "dim",
+              "（不切实际预期）"
+            ]
+          ]
+        },
+        "ch196-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "工具不是银弹",
+          "lines": [
+            [
+              "ok",
+              "AI saves 30% on boilerplate, 0% on design"
+            ],
+            [
+              "dim",
+              "（用数据说话）"
+            ]
+          ]
+        },
+        "ch196-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "工具不是银弹",
+          "lines": [
+            [
+              "ok",
+              "saved time -> more tests"
+            ],
+            [
+              "dim",
+              "（投入质量）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch196-001": {
+          "speaker": "narrator",
+          "text": "老板听说 AI 能提效，问：“既然有 Claude Code，为什么还要三个人？”\n问题就摆在眼前。",
+          "next": "ch196-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch196-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：正确看待 AI 工具的价值和局限。",
+          "next": "ch196-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch196-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch196-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch196-005a": {
+          "speaker": "narrator",
+          "text": "你选了：用数据说明 AI 节省的是重复劳动时间，设计、评审和责任仍需要人。\n这一步稳住了。",
+          "next": "ch196-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch196-005b": {
+          "speaker": "narrator",
+          "text": "你选了：吹嘘 AI 能替代所有人。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch196-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch196-005c": {
+          "speaker": "narrator",
+          "text": "你选了：说 AI 没什么用。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch196-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch196-004": {
+          "speaker": "narrator",
+          "text": "怎么回答老板，你决定——",
+          "choices": [
+            {
+              "text": "用数据说明 AI 节省的是重复劳动时间，设计、评审和责任仍需要人",
+              "next": "ch196-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用数据说明 AI 节省的是重复劳动时间，设计、评审和责任仍需要人",
+              "why": "准确描述收益和边界，避免不切实际的预期。"
+            },
+            {
+              "text": "吹嘘 AI 能替代所有人",
+              "next": "ch196-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：吹嘘 AI 能替代所有人",
+              "why": "预期落空后团队会失去信任，也可能被裁员反噬。"
+            },
+            {
+              "text": "说 AI 没什么用",
+              "next": "ch196-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：说 AI 没什么用",
+              "why": "否认实际效果，失去改进流程的机会。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch196-008a": {
+          "speaker": "narrator",
+          "text": "你选了：把节省的时间投入到测试、文档和架构，提升整体质量。\n这一步稳住了。",
+          "next": "ch196-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch196-008b": {
+          "speaker": "narrator",
+          "text": "你选了：节省的时间用来接更多需求。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch196-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch196-008c": {
+          "speaker": "narrator",
+          "text": "你选了：节省的时间摸鱼。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch196-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch196-007": {
+          "speaker": "narrator",
+          "text": "怎么持续提升，你决定——",
+          "choices": [
+            {
+              "text": "把节省的时间投入到测试、文档和架构，提升整体质量",
+              "next": "ch196-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：把节省的时间投入到测试、文档和架构，提升整体质量",
+              "why": "效率提升应该转化为质量，而不是更多加班任务。"
+            },
+            {
+              "text": "节省的时间用来接更多需求",
+              "next": "ch196-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：节省的时间用来接更多需求",
+              "why": "质量债越积越多，最终拖垮交付。"
+            },
+            {
+              "text": "节省的时间摸鱼",
+              "next": "ch196-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：节省的时间摸鱼",
+              "why": "短期舒服，长期失去信任和成长。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch196-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch196-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch196-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch197",
+      "number": "197",
+      "title": "阶段总结",
+      "tagline": "从装 Git 到 200 章，你回头一看，项目终于像个正经东西了。",
+      "goal": "总结前 200 章的经验，为下一阶段做准备。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch197-001",
+      "complete": {
+        "title": "过关：阶段总结",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch197-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "阶段总结",
+          "lines": [
+            [
+              "out",
+              "## 200 chapters of lessons"
+            ],
+            [
+              "ok",
+              "- checklist: migrations, licenses, AI review"
+            ]
+          ]
+        },
+        "ch197-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "阶段总结",
+          "lines": [
+            [
+              "ok",
+              "v3.0.1 stable in production"
+            ],
+            [
+              "dim",
+              "（项目稳定）"
+            ]
+          ]
+        },
+        "ch197-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "阶段总结",
+          "lines": [
+            [
+              "out",
+              "Next: a small project?"
+            ],
+            [
+              "dim",
+              "（先控制范围）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch197-001": {
+          "speaker": "narrator",
+          "text": "从装 Git 到 200 章，你回头一看，项目终于像个正经东西了。\n问题就摆在眼前。",
+          "next": "ch197-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch197-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：总结前 200 章的经验，为下一阶段做准备。",
+          "next": "ch197-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch197-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch197-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch197-005a": {
+          "speaker": "narrator",
+          "text": "你选了：记录每个阶段的坑和解法，形成团队可复用的检查清单。\n这一步稳住了。",
+          "next": "ch197-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch197-005b": {
+          "speaker": "narrator",
+          "text": "你选了：觉得自己已经无敌，开始挑战更离谱的项目。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch197-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch197-005c": {
+          "speaker": "narrator",
+          "text": "你选了：觉得一切都是运气。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch197-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch197-004": {
+          "speaker": "narrator",
+          "text": "怎么总结这段经历，你决定——",
+          "choices": [
+            {
+              "text": "记录每个阶段的坑和解法，形成团队可复用的检查清单",
+              "next": "ch197-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：记录每个阶段的坑和解法，形成团队可复用的检查清单",
+              "why": "经验变成清单才能复用，下次遇到类似问题能快速解决。"
+            },
+            {
+              "text": "觉得自己已经无敌，开始挑战更离谱的项目",
+              "next": "ch197-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：觉得自己已经无敌，开始挑战更离谱的项目",
+              "why": "过度自信是下一个大坑的开始。"
+            },
+            {
+              "text": "觉得一切都是运气",
+              "next": "ch197-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：觉得一切都是运气",
+              "why": "忽视积累的方法论，下次还会从头踩坑。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch197-008a": {
+          "speaker": "narrator",
+          "text": "你选了：选一个真正感兴趣的小项目练手，先把范围控制住。\n这一步稳住了。",
+          "next": "ch197-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch197-008b": {
+          "speaker": "narrator",
+          "text": "你选了：直接立项一个需要十个人的大项目。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch197-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch197-008c": {
+          "speaker": "narrator",
+          "text": "你选了：什么都不做，回去刷剧。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch197-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch197-007": {
+          "speaker": "narrator",
+          "text": "接下来做什么，你决定——",
+          "choices": [
+            {
+              "text": "选一个真正感兴趣的小项目练手，先把范围控制住",
+              "next": "ch197-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：选一个真正感兴趣的小项目练手，先把范围控制住",
+              "why": "兴趣驱动能坚持，小范围能快速验证能力。"
+            },
+            {
+              "text": "直接立项一个需要十个人的大项目",
+              "next": "ch197-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接立项一个需要十个人的大项目",
+              "why": "范围太大，容易再次陷入失控和放弃。"
+            },
+            {
+              "text": "什么都不做，回去刷剧",
+              "next": "ch197-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：什么都不做，回去刷剧",
+              "why": "刚建立的信心和手感会很快退化。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch197-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch197-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch197-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch198",
+      "number": "198",
+      "title": "新的诱惑",
+      "tagline": "周末你玩 Minecraft 1.8.9 PVP，被延迟和帧率折磨得想砸键盘：“我要写个提升手感的 Mod！”",
+      "goal": "评估写 Minecraft Mod 的想法和潜在风险。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch198-001",
+      "complete": {
+        "title": "过关：新的诱惑",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch198-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "新的诱惑",
+          "lines": [
+            [
+              "out",
+              "Minecraft 1.8.9 PVP: 42 FPS, 180ms"
+            ],
+            [
+              "dim",
+              "（想砸键盘）"
+            ]
+          ]
+        },
+        "ch198-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "新的诱惑",
+          "lines": [
+            [
+              "ok",
+              "MVP: auto-adjust render distance on FPS drop"
+            ],
+            [
+              "dim",
+              "（最小功能）"
+            ]
+          ]
+        },
+        "ch198-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "新的诱惑",
+          "lines": [
+            [
+              "ok",
+              "scope: 1 feature first"
+            ],
+            [
+              "dim",
+              "（控制范围）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch198-001": {
+          "speaker": "narrator",
+          "text": "周末你玩 Minecraft 1.8.9 PVP，被延迟和帧率折磨得想砸键盘：“我要写个提升手感的 Mod！”\n问题就摆在眼前。",
+          "next": "ch198-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch198-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：评估写 Minecraft Mod 的想法和潜在风险。",
+          "next": "ch198-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch198-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch198-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch198-005a": {
+          "speaker": "narrator",
+          "text": "你选了：先明确要解决的问题和版本，评估开发、分发和维护成本。\n这一步稳住了。",
+          "next": "ch198-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch198-005b": {
+          "speaker": "narrator",
+          "text": "你选了：直接开始写，边写边想。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch198-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch198-005c": {
+          "speaker": "narrator",
+          "text": "你选了：先买一台新电脑，觉得是硬件问题。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch198-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch198-004": {
+          "speaker": "narrator",
+          "text": "想写 Mod 提升 PVP 手感，你决定——",
+          "choices": [
+            {
+              "text": "先明确要解决的问题和版本，评估开发、分发和维护成本",
+              "next": "ch198-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：先明确要解决的问题和版本，评估开发、分发和维护成本",
+              "why": "Mod 生态复杂，版本兼容和维护成本常常被低估。"
+            },
+            {
+              "text": "直接开始写，边写边想",
+              "next": "ch198-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接开始写，边写边想",
+              "why": "没有目标容易半途而废，或者做出来没人用。"
+            },
+            {
+              "text": "先买一台新电脑，觉得是硬件问题",
+              "next": "ch198-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：先买一台新电脑，觉得是硬件问题",
+              "why": "花钱不一定解决问题，可能是软件和网络问题。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch198-008a": {
+          "speaker": "narrator",
+          "text": "你选了：先做一个最小功能：自动调整画质，验证是否真的有效。\n这一步稳住了。",
+          "next": "ch198-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch198-008b": {
+          "speaker": "narrator",
+          "text": "你选了：一次做齐画质、材质市场和性能优化。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch198-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch198-008c": {
+          "speaker": "narrator",
+          "text": "你选了：先做材质市场，因为听起来最酷。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch198-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch198-007": {
+          "speaker": "narrator",
+          "text": "功能范围怎么定，你决定——",
+          "choices": [
+            {
+              "text": "先做一个最小功能：自动调整画质，验证是否真的有效",
+              "next": "ch198-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：先做一个最小功能：自动调整画质，验证是否真的有效",
+              "why": "小功能能快速验证方向，避免一次做太多全部失败。"
+            },
+            {
+              "text": "一次做齐画质、材质市场和性能优化",
+              "next": "ch198-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：一次做齐画质、材质市场和性能优化",
+              "why": "范围过大，每个都做不好，最后一起烂尾。"
+            },
+            {
+              "text": "先做材质市场，因为听起来最酷",
+              "next": "ch198-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：先做材质市场，因为听起来最酷",
+              "why": "和提升手感的核心目标偏离，复杂度还最高。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch198-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch198-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch198-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch199",
+      "number": "199",
+      "title": "选择版本",
+      "tagline": "PVP 圈子都在玩 1.8.9，你决定用 Forge 1.8.9 写 Mod，打开项目页面发现最后更新是 2017 年。",
+      "goal": "了解 Forge 1.8.9 的开发环境限制和工具链。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch199-001",
+      "complete": {
+        "title": "过关：选择版本",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch199-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "选择版本",
+          "lines": [
+            [
+              "out",
+              "Forge 1.8.9 - 11.15.1.2318 (2017)"
+            ],
+            [
+              "dim",
+              "（老版本）"
+            ]
+          ]
+        },
+        "ch199-004": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "选择版本",
+          "lines": [
+            [
+              "cmd",
+              "D:/MC/mod$ java -version"
+            ],
+            [
+              "ok",
+              "java version \"1.8.0_402\""
+            ]
+          ]
+        },
+        "ch199-007": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "选择版本",
+          "lines": [
+            [
+              "cmd",
+              "D:/MC/mod>gradlew build"
+            ],
+            [
+              "ok",
+              "BUILD SUCCESSFUL"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch199-001": {
+          "speaker": "narrator",
+          "text": "PVP 圈子都在玩 1.8.9，你决定用 Forge 1.8.9 写 Mod，打开项目页面发现最后更新是 2017 年。\n问题就摆在眼前。",
+          "next": "ch199-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch199-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：了解 Forge 1.8.9 的开发环境限制和工具链。",
+          "next": "ch199-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch199-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch199-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch199-005a": {
+          "speaker": "narrator",
+          "text": "你选了：确认目标玩家都在 1.8.9 且用 Forge，准备好 JDK 8 和老版 Gradle 环境。\n这一步稳住了。",
+          "next": "ch199-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch199-005b": {
+          "speaker": "narrator",
+          "text": "你选了：直接用最新的 JDK 和 Gradle 写 1.8.9 Mod。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch199-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch199-005c": {
+          "speaker": "narrator",
+          "text": "你选了：换成最新版本 Minecraft，反正玩法差不多。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch199-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch199-004": {
+          "speaker": "narrator",
+          "text": "选哪个版本和加载器，你决定——",
+          "choices": [
+            {
+              "text": "确认目标玩家都在 1.8.9 且用 Forge，准备好 JDK 8 和老版 Gradle 环境",
+              "next": "ch199-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：确认目标玩家都在 1.8.9 且用 Forge，准备好 JDK 8 和老版 Gradle 环境",
+              "why": "1.8.9 生态依赖 Java 8 和旧工具链，新 JDK 直接跑不起来。"
+            },
+            {
+              "text": "直接用最新的 JDK 和 Gradle 写 1.8.9 Mod",
+              "next": "ch199-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接用最新的 JDK 和 Gradle 写 1.8.9 Mod",
+              "why": "ForgeGradle 2.x 和新 JDK 不兼容，构建阶段就会失败。"
+            },
+            {
+              "text": "换成最新版本 Minecraft，反正玩法差不多",
+              "next": "ch199-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：换成最新版本 Minecraft，反正玩法差不多",
+              "why": "PVP 社区在 1.8.9，换版本没人用你的 Mod。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch199-008a": {
+          "speaker": "narrator",
+          "text": "你选了：装 JDK 8，用 Forge 1.8.9 对应的 MDK 和 Gradle 2.x，固定版本避免环境漂移。\n这一步稳住了。",
+          "next": "ch199-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch199-008b": {
+          "speaker": "narrator",
+          "text": "你选了：环境随便装，能跑就行。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch199-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch199-008c": {
+          "speaker": "narrator",
+          "text": "你选了：用 Docker 跑新 JDK 再装旧插件。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch199-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch199-007": {
+          "speaker": "narrator",
+          "text": "旧工具链怎么搭，你决定——",
+          "choices": [
+            {
+              "text": "装 JDK 8，用 Forge 1.8.9 对应的 MDK 和 Gradle 2.x，固定版本避免环境漂移",
+              "next": "ch199-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：装 JDK 8，用 Forge 1.8.9 对应的 MDK 和 Gradle 2.x，固定版本避免环境漂移",
+              "why": "老项目对新版本极其敏感，固定版本才能稳定构建。"
+            },
+            {
+              "text": "环境随便装，能跑就行",
+              "next": "ch199-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：环境随便装，能跑就行",
+              "why": "版本不匹配会导致奇怪的编译和运行时错误。"
+            },
+            {
+              "text": "用 Docker 跑新 JDK 再装旧插件",
+              "next": "ch199-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：用 Docker 跑新 JDK 再装旧插件",
+              "why": "根本兼容性问题没解决，只是换了个地方报错。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch199-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch199-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch199-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch200",
+      "number": "200",
+      "title": "决定：Rust 重写 Mod 逻辑",
+      "tagline": "你觉得 Java 太慢，决定：“用 Rust 重写 Mod 的部分逻辑，性能肯定起飞。”",
+      "goal": "规划 Rust 与 Forge 1.8.9 的集成方式，并评估可行性。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch200-001",
+      "complete": {
+        "title": "过关：决定：Rust 重写 Mod 逻辑",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch200-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "决定：Rust 重写 Mod 逻辑",
+          "lines": [
+            [
+              "out",
+              "// Plan: Rust core via JNI for Forge 1.8.9"
+            ],
+            [
+              "ok",
+              "System.loadLibrary(\"modcore\")"
+            ]
+          ]
+        },
+        "ch200-004": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "决定：Rust 重写 Mod 逻辑",
+          "lines": [
+            [
+              "cmd",
+              "D:/MC/mod>cargo build --release"
+            ],
+            [
+              "ok",
+              "libmodcore.dll built"
+            ]
+          ]
+        },
+        "ch200-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "决定：Rust 重写 Mod 逻辑",
+          "lines": [
+            [
+              "ok",
+              "Rust core loaded in JVM"
+            ],
+            [
+              "dim",
+              "（雄心勃勃）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch200-001": {
+          "speaker": "narrator",
+          "text": "你觉得 Java 太慢，决定：“用 Rust 重写 Mod 的部分逻辑，性能肯定起飞。”\n问题就摆在眼前。",
+          "next": "ch200-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch200-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：规划 Rust 与 Forge 1.8.9 的集成方式，并评估可行性。",
+          "next": "ch200-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch200-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch200-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch200-005a": {
+          "speaker": "narrator",
+          "text": "你选了：先确认 Java 8 只能用 JNI 调用本地库，并评估每帧调用的开销是否值得。\n这一步稳住了。",
+          "next": "ch200-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch200-005b": {
+          "speaker": "narrator",
+          "text": "你选了：把整个 Mod 都用 Rust 写，通过 JNI 调 Minecraft。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch200-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch200-005c": {
+          "speaker": "narrator",
+          "text": "你选了：假设 Rust 一定比 Java 快，先写再说。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch200-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch200-004": {
+          "speaker": "narrator",
+          "text": "怎么把 Rust 接进 Forge 1.8.9 Mod，你决定——",
+          "choices": [
+            {
+              "text": "先确认 Java 8 只能用 JNI 调用本地库，并评估每帧调用的开销是否值得",
+              "next": "ch200-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：先确认 Java 8 只能用 JNI 调用本地库，并评估每帧调用的开销是否值得",
+              "why": "Java 8 没有 Panama，跨语言调用只能走 JNI，开销和跨平台打包都要考虑。"
+            },
+            {
+              "text": "把整个 Mod 都用 Rust 写，通过 JNI 调 Minecraft",
+              "next": "ch200-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把整个 Mod 都用 Rust 写，通过 JNI 调 Minecraft",
+              "why": "Minecraft 的对象和渲染都在 JVM，跨边界调用会让性能更差。"
+            },
+            {
+              "text": "假设 Rust 一定比 Java 快，先写再说",
+              "next": "ch200-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：假设 Rust 一定比 Java 快，先写再说",
+              "why": "性能取决于边界和数据结构，不验证假设很可能白忙。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch200-008a": {
+          "speaker": "narrator",
+          "text": "你选了：只把纯计算、无 JVM 对象依赖的逻辑放 Rust，并先做基准验证收益。\n这一步稳住了。",
+          "next": "ch200-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch200-008b": {
+          "speaker": "narrator",
+          "text": "你选了：把渲染、实体和网络全部用 Rust 重写。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch200-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch200-008c": {
+          "speaker": "narrator",
+          "text": "你选了：凭感觉选最热的部分，不做基准。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch200-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch200-007": {
+          "speaker": "narrator",
+          "text": "Rust 部分负责什么，你决定——",
+          "choices": [
+            {
+              "text": "只把纯计算、无 JVM 对象依赖的逻辑放 Rust，并先做基准验证收益",
+              "next": "ch200-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：只把纯计算、无 JVM 对象依赖的逻辑放 Rust，并先做基准验证收益",
+              "why": "纯计算最容易跨语言传递，收益也能独立测量。"
+            },
+            {
+              "text": "把渲染、实体和网络全部用 Rust 重写",
+              "next": "ch200-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把渲染、实体和网络全部用 Rust 重写",
+              "why": "这些都深度依赖 JVM 对象和 OpenGL 上下文，几乎不可能。"
+            },
+            {
+              "text": "凭感觉选最热的部分，不做基准",
+              "next": "ch200-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：凭感觉选最热的部分，不做基准",
+              "why": "热点可能在渲染或 GC，不在你以为的逻辑里。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch200-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch200-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch200-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch201",
+      "number": "201",
+      "title": "搭建 ForgeGradle",
+      "tagline": "你克隆了 Forge 1.8.9 的 MDK，运行 `gradlew setupDecompWorkspace`，Gradle 2.14 在 JDK 17 上直接崩了。",
+      "goal": "配好 Forge 1.8.9 构建环境，避免工具链版本冲突。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch201-001",
+      "complete": {
+        "title": "过关：搭建 ForgeGradle",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch201-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "搭建 ForgeGradle",
+          "lines": [
+            [
+              "cmd",
+              "D:/MC/mod$ ./gradlew setupDecompWorkspace"
+            ],
+            [
+              "err",
+              "Could not determine java version from '17.0.9'"
+            ]
+          ]
+        },
+        "ch201-004": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "搭建 ForgeGradle",
+          "lines": [
+            [
+              "cmd",
+              "D:/MC/mod$ echo %JAVA_HOME%"
+            ],
+            [
+              "ok",
+              "D:\\zulu java8"
+            ]
+          ]
+        },
+        "ch201-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "搭建 ForgeGradle",
+          "lines": [
+            [
+              "cmd",
+              "D:/MC/mod$ ./gradlew build"
+            ],
+            [
+              "ok",
+              "BUILD SUCCESSFUL"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch201-001": {
+          "speaker": "narrator",
+          "text": "你克隆了 Forge 1.8.9 的 MDK，运行 `gradlew setupDecompWorkspace`，Gradle 2.14 在 JDK 17 上直接崩了。\n问题就摆在眼前。",
+          "next": "ch201-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch201-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：配好 Forge 1.8.9 构建环境，避免工具链版本冲突。",
+          "next": "ch201-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch201-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch201-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch201-005a": {
+          "speaker": "narrator",
+          "text": "你选了：给项目单独配置 JDK 8 和 Gradle 2.x，固定 `gradle.properties` 里的版本。\n这一步稳住了。",
+          "next": "ch201-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch201-005b": {
+          "speaker": "narrator",
+          "text": "你选了：继续用 JDK 17，加几个 `--add-opens` 参数试试。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch201-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch201-005c": {
+          "speaker": "narrator",
+          "text": "你选了：换最新版 Forge 和 Gradle，再改 Mod 版本。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch201-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch201-004": {
+          "speaker": "narrator",
+          "text": "Gradle 启动就崩溃，你决定——",
+          "choices": [
+            {
+              "text": "给项目单独配置 JDK 8 和 Gradle 2.x，固定 `gradle.properties` 里的版本",
+              "next": "ch201-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：给项目单独配置 JDK 8 和 Gradle 2.x，固定 `gradle.properties` 里的版本",
+              "why": "Forge 1.8.9 的工具链只支持 Java 8，新 JDK 的类文件格式和 API 都不兼容。"
+            },
+            {
+              "text": "继续用 JDK 17，加几个 `--add-opens` 参数试试",
+              "next": "ch201-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：继续用 JDK 17，加几个 `--add-opens` 参数试试",
+              "why": "Gradle 2.x 的 Groovy 和新 JDK 根本不兼容，参数解决不了。"
+            },
+            {
+              "text": "换最新版 Forge 和 Gradle，再改 Mod 版本",
+              "next": "ch201-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：换最新版 Forge 和 Gradle，再改 Mod 版本",
+              "why": "玩家在 1.8.9，换版本等于换目标平台，前面工作作废。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch201-008a": {
+          "speaker": "narrator",
+          "text": "你选了：检查 `JAVA_HOME` 是否指向 JDK 8，确认 `gradlew` 没有用系统默认 Java。\n这一步稳住了。",
+          "next": "ch201-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch201-008b": {
+          "speaker": "narrator",
+          "text": "你选了：把系统 PATH 里所有 Java 都删掉。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch201-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch201-008c": {
+          "speaker": "narrator",
+          "text": "你选了：在群里问“为什么构建失败”，不给日志。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch201-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch201-007": {
+          "speaker": "narrator",
+          "text": "环境配好后构建仍失败，你决定——",
+          "choices": [
+            {
+              "text": "检查 `JAVA_HOME` 是否指向 JDK 8，确认 `gradlew` 没有用系统默认 Java",
+              "next": "ch201-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：检查 `JAVA_HOME` 是否指向 JDK 8，确认 `gradlew` 没有用系统默认 Java",
+              "why": "IDE、命令行和 Gradle 可能读不同环境变量，逐个确认才能定位。"
+            },
+            {
+              "text": "把系统 PATH 里所有 Java 都删掉",
+              "next": "ch201-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把系统 PATH 里所有 Java 都删掉",
+              "why": "会影响其他项目，而且不是解决问题的正确方式。"
+            },
+            {
+              "text": "在群里问“为什么构建失败”，不给日志",
+              "next": "ch201-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：在群里问“为什么构建失败”，不给日志",
+              "why": "没有日志别人无法判断，浪费时间。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch201-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch201-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch201-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch202",
+      "number": "202",
+      "title": "第一个 Mod",
+      "tagline": "你写好了 `@Mod` 主类，启动游戏却在日志里看到 `Missing or unsupported mandatory dependencies`。",
+      "goal": "正确注册 Forge 1.8.9 Mod，理解 modid 和 mcmod.info 的作用。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch202-001",
+      "complete": {
+        "title": "过关：第一个 Mod",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch202-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "第一个 Mod",
+          "lines": [
+            [
+              "err",
+              "Missing or unsupported mandatory dependencies"
+            ],
+            [
+              "dim",
+              "（modid 不一致）"
+            ]
+          ]
+        },
+        "ch202-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "第一个 Mod",
+          "lines": [
+            [
+              "ok",
+              "@Mod(modid = \"pvptweaks\", version = \"1.0\")"
+            ],
+            [
+              "ok",
+              "mcmod.info: modid pvptweaks"
+            ]
+          ]
+        },
+        "ch202-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "第一个 Mod",
+          "lines": [
+            [
+              "ok",
+              "[pvptweaks] loaded, 1 feature registered"
+            ],
+            [
+              "dim",
+              "（加载成功）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch202-001": {
+          "speaker": "narrator",
+          "text": "你写好了 `@Mod` 主类，启动游戏却在日志里看到 `Missing or unsupported mandatory dependencies`。\n问题就摆在眼前。",
+          "next": "ch202-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch202-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：正确注册 Forge 1.8.9 Mod，理解 modid 和 mcmod.info 的作用。",
+          "next": "ch202-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch202-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch202-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch202-005a": {
+          "speaker": "narrator",
+          "text": "你选了：检查 `@Mod` 的 `modid` 与 `mcmod.info` 一致，确认依赖版本和加载阶段正确。\n这一步稳住了。",
+          "next": "ch202-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch202-005b": {
+          "speaker": "narrator",
+          "text": "你选了：忽略日志，多启动几次看看。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch202-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch202-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把所有 Forge 版本都声明为依赖。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch202-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch202-004": {
+          "speaker": "narrator",
+          "text": "Mod 加载失败，你决定——",
+          "choices": [
+            {
+              "text": "检查 `@Mod` 的 `modid` 与 `mcmod.info` 一致，确认依赖版本和加载阶段正确",
+              "next": "ch202-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：检查 `@Mod` 的 `modid` 与 `mcmod.info` 一致，确认依赖版本和加载阶段正确",
+              "why": "Forge 按 modid 和元数据识别 Mod，不一致会直接拒绝加载。"
+            },
+            {
+              "text": "忽略日志，多启动几次看看",
+              "next": "ch202-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：忽略日志，多启动几次看看",
+              "why": "配置错误不会自己消失，重启只是浪费时间。"
+            },
+            {
+              "text": "把所有 Forge 版本都声明为依赖",
+              "next": "ch202-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把所有 Forge 版本都声明为依赖",
+              "why": "版本声明混乱可能导致解析失败或加载顺序错误。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch202-008a": {
+          "speaker": "narrator",
+          "text": "你选了：在初始化事件里打日志，并在游戏里注册一个可观察的简单功能。\n这一步稳住了。",
+          "next": "ch202-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch202-008b": {
+          "speaker": "narrator",
+          "text": "你选了：看到游戏没崩溃就认为成功。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch202-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch202-008c": {
+          "speaker": "narrator",
+          "text": "你选了：直接做复杂功能，不验证基础加载。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch202-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch202-007": {
+          "speaker": "narrator",
+          "text": "怎么验证 Mod 真的在运行，你决定——",
+          "choices": [
+            {
+              "text": "在初始化事件里打日志，并在游戏里注册一个可观察的简单功能",
+              "next": "ch202-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在初始化事件里打日志，并在游戏里注册一个可观察的简单功能",
+              "why": "可观察的功能和日志能确认加载成功，便于后续调试。"
+            },
+            {
+              "text": "看到游戏没崩溃就认为成功",
+              "next": "ch202-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：看到游戏没崩溃就认为成功",
+              "why": "Mod 可能根本没被加载，游戏当然不会崩。"
+            },
+            {
+              "text": "直接做复杂功能，不验证基础加载",
+              "next": "ch202-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：直接做复杂功能，不验证基础加载",
+              "why": "基础没通时，复杂功能的问题更难定位。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch202-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch202-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch202-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch203",
+      "number": "203",
+      "title": "PVP 手感调研",
+      "tagline": "你想提升“手感”，但队友问：“到底是帧率、延迟、击退还是粒子效果？”你答不上来。",
+      "goal": "把“手感”拆成可测量的具体指标。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch203-001",
+      "complete": {
+        "title": "过关：PVP 手感调研",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch203-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "PVP 手感调研",
+          "lines": [
+            [
+              "out",
+              "avg FPS 120, 1% low 22"
+            ],
+            [
+              "dim",
+              "（卡顿峰值）"
+            ]
+          ]
+        },
+        "ch203-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "PVP 手感调研",
+          "lines": [
+            [
+              "warn",
+              "frame time spikes 45ms during particle bursts"
+            ],
+            [
+              "dim",
+              "（找到峰值）"
+            ]
+          ]
+        },
+        "ch203-007": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "PVP 手感调研",
+          "lines": [
+            [
+              "ok",
+              "metrics: fps, frame_ms, click_ms, ping"
+            ],
+            [
+              "dim",
+              "（可测量）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch203-001": {
+          "speaker": "narrator",
+          "text": "你想提升“手感”，但队友问：“到底是帧率、延迟、击退还是粒子效果？”你答不上来。\n问题就摆在眼前。",
+          "next": "ch203-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch203-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：把“手感”拆成可测量的具体指标。",
+          "next": "ch203-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch203-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch203-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch203-005a": {
+          "speaker": "narrator",
+          "text": "你选了：分别记录帧率、帧时间、网络延迟和点击延迟，找出真正影响操作的因素。\n这一步稳住了。",
+          "next": "ch203-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch203-005b": {
+          "speaker": "narrator",
+          "text": "你选了：凭感觉觉得是 Java 太慢。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch203-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch203-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把所有可能的原因都优化一遍。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch203-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch203-004": {
+          "speaker": "narrator",
+          "text": "怎么定义手感问题，你决定——",
+          "choices": [
+            {
+              "text": "分别记录帧率、帧时间、网络延迟和点击延迟，找出真正影响操作的因素",
+              "next": "ch203-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：分别记录帧率、帧时间、网络延迟和点击延迟，找出真正影响操作的因素",
+              "why": "手感是综合感受，分开测量才能知道该优化哪里。"
+            },
+            {
+              "text": "凭感觉觉得是 Java 太慢",
+              "next": "ch203-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：凭感觉觉得是 Java 太慢",
+              "why": "直觉经常指向错误原因，优化错方向白费力气。"
+            },
+            {
+              "text": "把所有可能的原因都优化一遍",
+              "next": "ch203-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把所有可能的原因都优化一遍",
+              "why": "范围太大，时间和收益不成比例。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch203-008a": {
+          "speaker": "narrator",
+          "text": "你选了：在游戏里记录帧时间和关键事件耗时，测试不同场景和设置。\n这一步稳住了。",
+          "next": "ch203-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch203-008b": {
+          "speaker": "narrator",
+          "text": "你选了：只看 F3 界面的平均 FPS。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch203-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch203-008c": {
+          "speaker": "narrator",
+          "text": "你选了：只在自己电脑上测一次。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch203-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch203-007": {
+          "speaker": "narrator",
+          "text": "怎么收集真实数据，你决定——",
+          "choices": [
+            {
+              "text": "在游戏里记录帧时间和关键事件耗时，测试不同场景和设置",
+              "next": "ch203-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在游戏里记录帧时间和关键事件耗时，测试不同场景和设置",
+              "why": "真实场景数据能揭示卡顿峰值，而不是只看平均帧率。"
+            },
+            {
+              "text": "只看 F3 界面的平均 FPS",
+              "next": "ch203-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只看 F3 界面的平均 FPS",
+              "why": "平均帧率掩盖卡顿峰值，而卡顿才影响操作。"
+            },
+            {
+              "text": "只在自己电脑上测一次",
+              "next": "ch203-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：只在自己电脑上测一次",
+              "why": "不同硬件表现差异很大，一次测试没有代表性。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch203-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch203-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch203-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch204",
+      "number": "204",
+      "title": "功能设计：自动画质",
+      "tagline": "你设计的自动画质每帧都在调视距，结果画面一直闪，FPS 反而更低。",
+      "goal": "设计稳定的自动画质策略，避免频繁调整造成卡顿。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch204-001",
+      "complete": {
+        "title": "过关：功能设计：自动画质",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch204-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "功能设计：自动画质",
+          "lines": [
+            [
+              "warn",
+              "render distance changed 14 times in 3s"
+            ],
+            [
+              "dim",
+              "（画面狂闪）"
+            ]
+          ]
+        },
+        "ch204-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "功能设计：自动画质",
+          "lines": [
+            [
+              "ok",
+              "if avg_frame_ms > 20 for 5s { reduce_distance(); cooldown 10s }"
+            ],
+            [
+              "dim",
+              "（迟滞 + 冷却）"
+            ]
+          ]
+        },
+        "ch204-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "功能设计：自动画质",
+          "lines": [
+            [
+              "ok",
+              "auto quality: 1 change in 60s"
+            ],
+            [
+              "dim",
+              "（稳定）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch204-001": {
+          "speaker": "narrator",
+          "text": "你设计的自动画质每帧都在调视距，结果画面一直闪，FPS 反而更低。\n问题就摆在眼前。",
+          "next": "ch204-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch204-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：设计稳定的自动画质策略，避免频繁调整造成卡顿。",
+          "next": "ch204-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch204-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch204-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch204-005a": {
+          "speaker": "narrator",
+          "text": "你选了：用一段时间窗口的帧时间做判断，设迟滞和冷却，调整后等待稳定再评估。\n这一步稳住了。",
+          "next": "ch204-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch204-005b": {
+          "speaker": "narrator",
+          "text": "你选了：每帧低于 60 就立刻降低视距。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch204-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch204-005c": {
+          "speaker": "narrator",
+          "text": "你选了：固定最高画质，不管帧率。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch204-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch204-004": {
+          "speaker": "narrator",
+          "text": "自动画质怎么调，你决定——",
+          "choices": [
+            {
+              "text": "用一段时间窗口的帧时间做判断，设迟滞和冷却，调整后等待稳定再评估",
+              "next": "ch204-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用一段时间窗口的帧时间做判断，设迟滞和冷却，调整后等待稳定再评估",
+              "why": "频繁调整会触发区块重建和资源重载，反而更卡。"
+            },
+            {
+              "text": "每帧低于 60 就立刻降低视距",
+              "next": "ch204-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：每帧低于 60 就立刻降低视距",
+              "why": "帧率波动会触发连续调整，画面和性能都崩。"
+            },
+            {
+              "text": "固定最高画质，不管帧率",
+              "next": "ch204-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：固定最高画质，不管帧率",
+              "why": "低配机器直接卡死，自动画质失去意义。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch204-008a": {
+          "speaker": "narrator",
+          "text": "你选了：优先调影响小、可逆的选项：粒子数量、视距、云和阴影，并保存用户手动设置。\n这一步稳住了。",
+          "next": "ch204-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch204-008b": {
+          "speaker": "narrator",
+          "text": "你选了：直接改用户的设置文件，不提示。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch204-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch204-008c": {
+          "speaker": "narrator",
+          "text": "你选了：关闭所有实体渲染来提帧。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch204-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch204-007": {
+          "speaker": "narrator",
+          "text": "调低画质能调什么，你决定——",
+          "choices": [
+            {
+              "text": "优先调影响小、可逆的选项：粒子数量、视距、云和阴影，并保存用户手动设置",
+              "next": "ch204-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：优先调影响小、可逆的选项：粒子数量、视距、云和阴影，并保存用户手动设置",
+              "why": "这些选项对观感影响小且容易恢复，用户手动设置不能被覆盖。"
+            },
+            {
+              "text": "直接改用户的设置文件，不提示",
+              "next": "ch204-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接改用户的设置文件，不提示",
+              "why": "用户发现设置被改会非常反感，还可能覆盖重要配置。"
+            },
+            {
+              "text": "关闭所有实体渲染来提帧",
+              "next": "ch204-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：关闭所有实体渲染来提帧",
+              "why": "玩家看不到对手，PVP 根本没法玩。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch204-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch204-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch204-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch205",
+      "number": "205",
+      "title": "功能设计：材质市场",
+      "tagline": "你想在游戏里内置材质包市场，随时下载。第一个问题：下载的 zip 怎么加载？第二个问题：版权怎么办？",
+      "goal": "设计材质市场的基本流程，识别安全和版权风险。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch205-001",
+      "complete": {
+        "title": "过关：功能设计：材质市场",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch205-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "功能设计：材质市场",
+          "lines": [
+            [
+              "out",
+              "Texture Market: 128 packs"
+            ],
+            [
+              "dim",
+              "（内置市场）"
+            ]
+          ]
+        },
+        "ch205-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "功能设计：材质市场",
+          "lines": [
+            [
+              "warn",
+              "downloading pack on main thread: 4.2s freeze"
+            ],
+            [
+              "dim",
+              "（游戏冻结）"
+            ]
+          ]
+        },
+        "ch205-007": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "功能设计：材质市场",
+          "lines": [
+            [
+              "ok",
+              "thread::spawn(download); main_thread.run(register)"
+            ],
+            [
+              "dim",
+              "（后台下载）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch205-001": {
+          "speaker": "narrator",
+          "text": "你想在游戏里内置材质包市场，随时下载。第一个问题：下载的 zip 怎么加载？第二个问题：版权怎么办？\n问题就摆在眼前。",
+          "next": "ch205-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch205-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：设计材质市场的基本流程，识别安全和版权风险。",
+          "next": "ch205-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch205-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch205-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch205-005a": {
+          "speaker": "narrator",
+          "text": "你选了：只展示经过审核、有明确许可证的材质包，下载前校验哈希和签名。\n这一步稳住了。",
+          "next": "ch205-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch205-005b": {
+          "speaker": "narrator",
+          "text": "你选了：允许用户上传任何 zip，自动加载。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch205-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch205-005c": {
+          "speaker": "narrator",
+          "text": "你选了：直接抓取网上的材质包提供下载。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch205-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch205-004": {
+          "speaker": "narrator",
+          "text": "材质市场怎么设计，你决定——",
+          "choices": [
+            {
+              "text": "只展示经过审核、有明确许可证的材质包，下载前校验哈希和签名",
+              "next": "ch205-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：只展示经过审核、有明确许可证的材质包，下载前校验哈希和签名",
+              "why": "第三方 zip 可能带恶意内容，版权和来源必须可控。"
+            },
+            {
+              "text": "允许用户上传任何 zip，自动加载",
+              "next": "ch205-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：允许用户上传任何 zip，自动加载",
+              "why": "恶意材质包可携带脚本或损坏资源，版权也无法保证。"
+            },
+            {
+              "text": "直接抓取网上的材质包提供下载",
+              "next": "ch205-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：直接抓取网上的材质包提供下载",
+              "why": "侵犯作者版权，可能收到下架和索赔。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch205-008a": {
+          "speaker": "narrator",
+          "text": "你选了：网络下载在后台线程，完成后在主线程安全地注册并提示用户切换。\n这一步稳住了。",
+          "next": "ch205-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch205-008b": {
+          "speaker": "narrator",
+          "text": "你选了：在主线程同步下载，下载完再继续。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch205-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch205-008c": {
+          "speaker": "narrator",
+          "text": "你选了：后台线程直接修改游戏资源。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch205-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch205-007": {
+          "speaker": "narrator",
+          "text": "下载流程怎么保证不卡游戏，你决定——",
+          "choices": [
+            {
+              "text": "网络下载在后台线程，完成后在主线程安全地注册并提示用户切换",
+              "next": "ch205-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：网络下载在后台线程，完成后在主线程安全地注册并提示用户切换",
+              "why": "Minecraft 主线程卡住会直接掉帧，下载必须异步且结果处理要线程安全。"
+            },
+            {
+              "text": "在主线程同步下载，下载完再继续",
+              "next": "ch205-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：在主线程同步下载，下载完再继续",
+              "why": "下载期间游戏完全冻结，玩家以为死机。"
+            },
+            {
+              "text": "后台线程直接修改游戏资源",
+              "next": "ch205-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：后台线程直接修改游戏资源",
+              "why": "Minecraft 资源状态不是线程安全的，容易崩溃。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch205-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch205-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch205-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch206",
+      "number": "206",
+      "title": "Rust 集成方案",
+      "tagline": "你查了一圈：Java 8 没有 Panama，没有 JNI 以外的选择。也就是说，Rust 只能通过 JNI 和 Minecraft 通信。",
+      "goal": "评估 JNI 方案的性能、复杂度和风险。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch206-001",
+      "complete": {
+        "title": "过关：Rust 集成方案",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch206-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Rust 集成方案",
+          "lines": [
+            [
+              "warn",
+              "JNI call: 180ns x 4000/frame = 0.7ms"
+            ],
+            [
+              "dim",
+              "（边界开销）"
+            ]
+          ]
+        },
+        "ch206-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Rust 集成方案",
+          "lines": [
+            [
+              "ok",
+              "batch: pass float[1024] once instead of 1024 calls"
+            ],
+            [
+              "dim",
+              "（批量调用）"
+            ]
+          ]
+        },
+        "ch206-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Rust 集成方案",
+          "lines": [
+            [
+              "ok",
+              "frame time: 18ms -> 19ms (no gain)"
+            ],
+            [
+              "dim",
+              "（没有变快）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch206-001": {
+          "speaker": "narrator",
+          "text": "你查了一圈：Java 8 没有 Panama，没有 JNI 以外的选择。也就是说，Rust 只能通过 JNI 和 Minecraft 通信。\n问题就摆在眼前。",
+          "next": "ch206-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch206-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：评估 JNI 方案的性能、复杂度和风险。",
+          "next": "ch206-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch206-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch206-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch206-005a": {
+          "speaker": "narrator",
+          "text": "你选了：先写最小原型测 JNI 调用开销和跨线程限制，再决定是否值得继续。\n这一步稳住了。",
+          "next": "ch206-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch206-005b": {
+          "speaker": "narrator",
+          "text": "你选了：直接把核心逻辑全搬去 Rust，相信会更快。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch206-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch206-005c": {
+          "speaker": "narrator",
+          "text": "你选了：用 JNA 动态调用，不用 JNI。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch206-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch206-004": {
+          "speaker": "narrator",
+          "text": "Rust 怎么接入 Mod，你决定——",
+          "choices": [
+            {
+              "text": "先写最小原型测 JNI 调用开销和跨线程限制，再决定是否值得继续",
+              "next": "ch206-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：先写最小原型测 JNI 调用开销和跨线程限制，再决定是否值得继续",
+              "why": "JNI 每次调用有固定开销，跨线程还受 JVM 限制，必须先用数据验证。"
+            },
+            {
+              "text": "直接把核心逻辑全搬去 Rust，相信会更快",
+              "next": "ch206-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接把核心逻辑全搬去 Rust，相信会更快",
+              "why": "数据在 JVM 堆里，每次跨边界拷贝可能比原实现更慢。"
+            },
+            {
+              "text": "用 JNA 动态调用，不用 JNI",
+              "next": "ch206-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：用 JNA 动态调用，不用 JNI",
+              "why": "JNA 也是 JNI 封装，额外反射开销更大，性能更差。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch206-008a": {
+          "speaker": "narrator",
+          "text": "你选了：尝试把多次调用合并成一次批量调用，减少跨边界次数，并实测帧时间。\n这一步稳住了。",
+          "next": "ch206-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch206-008b": {
+          "speaker": "narrator",
+          "text": "你选了：继续优化 Rust 内部算法。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch206-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch206-008c": {
+          "speaker": "narrator",
+          "text": "你选了：加更多线程并行调用。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch206-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch206-007": {
+          "speaker": "narrator",
+          "text": "原型测试后发现 JNI 开销很大，你决定——",
+          "choices": [
+            {
+              "text": "尝试把多次调用合并成一次批量调用，减少跨边界次数，并实测帧时间",
+              "next": "ch206-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：尝试把多次调用合并成一次批量调用，减少跨边界次数，并实测帧时间",
+              "why": "跨边界次数是主要成本，批量和减少调用是唯一可行的优化方向。"
+            },
+            {
+              "text": "继续优化 Rust 内部算法",
+              "next": "ch206-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：继续优化 Rust 内部算法",
+              "why": "瓶颈在跨边界开销，算法再快也补不回来。"
+            },
+            {
+              "text": "加更多线程并行调用",
+              "next": "ch206-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：加更多线程并行调用",
+              "why": "Minecraft 主线程不能并发访问世界状态，反而更慢更危险。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch206-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch206-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch206-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch207",
+      "number": "207",
+      "title": "第一个 Native 库",
+      "tagline": "你编译出了 `modcore.dll`，Java 加载时报 `UnsatisfiedLinkError: no modcore in java.library.path`。",
+      "goal": "正确加载和调用 JNI 本地库，理解库路径和架构要求。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch207-001",
+      "complete": {
+        "title": "过关：第一个 Native 库",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch207-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "第一个 Native 库",
+          "lines": [
+            [
+              "err",
+              "UnsatisfiedLinkError: no modcore in java.library.path"
+            ],
+            [
+              "dim",
+              "（找不到库）"
+            ]
+          ]
+        },
+        "ch207-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "第一个 Native 库",
+          "lines": [
+            [
+              "ok",
+              "System.load(new File(dir, \"modcore.dll\").getAbsolutePath());"
+            ],
+            [
+              "dim",
+              "（绝对路径）"
+            ]
+          ]
+        },
+        "ch207-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "第一个 Native 库",
+          "lines": [
+            [
+              "ok",
+              "modcore loaded (windows-x86_64)"
+            ],
+            [
+              "dim",
+              "（加载成功）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch207-001": {
+          "speaker": "narrator",
+          "text": "你编译出了 `modcore.dll`，Java 加载时报 `UnsatisfiedLinkError: no modcore in java.library.path`。\n问题就摆在眼前。",
+          "next": "ch207-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch207-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：正确加载和调用 JNI 本地库，理解库路径和架构要求。",
+          "next": "ch207-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch207-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch207-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch207-005a": {
+          "speaker": "narrator",
+          "text": "你选了：把库放到正确路径并用 `System.load` 绝对路径加载，确认 JVM 和库架构都是 64 位。\n这一步稳住了。",
+          "next": "ch207-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch207-005b": {
+          "speaker": "narrator",
+          "text": "你选了：把库丢到游戏根目录，碰运气。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch207-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch207-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把异常吞掉，Mod 继续跑。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch207-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch207-004": {
+          "speaker": "narrator",
+          "text": "本地库加载失败，你决定——",
+          "choices": [
+            {
+              "text": "把库放到正确路径并用 `System.load` 绝对路径加载，确认 JVM 和库架构都是 64 位",
+              "next": "ch207-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：把库放到正确路径并用 `System.load` 绝对路径加载，确认 JVM 和库架构都是 64 位",
+              "why": "路径、位数和系统名称不匹配都会导致加载失败。"
+            },
+            {
+              "text": "把库丢到游戏根目录，碰运气",
+              "next": "ch207-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把库丢到游戏根目录，碰运气",
+              "why": "`java.library.path` 不包含那个目录，加载一定失败。"
+            },
+            {
+              "text": "把异常吞掉，Mod 继续跑",
+              "next": "ch207-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把异常吞掉，Mod 继续跑",
+              "why": "后续调用本地方法会直接崩溃，更难排查。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch207-008a": {
+          "speaker": "narrator",
+          "text": "你选了：按平台和架构打包不同库，加载时按 `os.name`/`os.arch` 选择并给出清晰错误。\n这一步稳住了。",
+          "next": "ch207-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch207-008b": {
+          "speaker": "narrator",
+          "text": "你选了：只打包 Windows 版本。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch207-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch207-008c": {
+          "speaker": "narrator",
+          "text": "你选了：让用户自己编译。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch207-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch207-007": {
+          "speaker": "narrator",
+          "text": "库怎么分发，你决定——",
+          "choices": [
+            {
+              "text": "按平台和架构打包不同库，加载时按 `os.name`/`os.arch` 选择并给出清晰错误",
+              "next": "ch207-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：按平台和架构打包不同库，加载时按 `os.name`/`os.arch` 选择并给出清晰错误",
+              "why": "玩家系统各异，分平台打包和明确错误能减少支持成本。"
+            },
+            {
+              "text": "只打包 Windows 版本",
+              "next": "ch207-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只打包 Windows 版本",
+              "why": "Linux 和 Mac 玩家加载失败，直接差评。"
+            },
+            {
+              "text": "让用户自己编译",
+              "next": "ch207-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：让用户自己编译",
+              "why": "普通玩家不会编译，等于没有这个功能。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch207-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch207-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch207-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch208",
+      "number": "208",
+      "title": "跨平台编译",
+      "tagline": "你在 Windows 上写了 Rust，想给 Linux 服务器也编译一份，结果 `x86_64-unknown-linux-gnu` 链接失败。",
+      "goal": "为 JNI 库准备多平台构建，理解交叉编译的限制。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch208-001",
+      "complete": {
+        "title": "过关：跨平台编译",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch208-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "跨平台编译",
+          "lines": [
+            [
+              "cmd",
+              "D:/MC/mod$ cargo build --target x86_64-unknown-linux-gnu"
+            ],
+            [
+              "err",
+              "error: linker `cc` not found"
+            ]
+          ]
+        },
+        "ch208-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "跨平台编译",
+          "lines": [
+            [
+              "ok",
+              "CI matrix: windows, linux, macos"
+            ],
+            [
+              "dim",
+              "（各平台原生构建）"
+            ]
+          ]
+        },
+        "ch208-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "跨平台编译",
+          "lines": [
+            [
+              "cmd",
+              "D:/MC/mod$ ls dist/"
+            ],
+            [
+              "ok",
+              "pvptweaks-win.jar  pvptweaks-linux.jar"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch208-001": {
+          "speaker": "narrator",
+          "text": "你在 Windows 上写了 Rust，想给 Linux 服务器也编译一份，结果 `x86_64-unknown-linux-gnu` 链接失败。\n问题就摆在眼前。",
+          "next": "ch208-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch208-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：为 JNI 库准备多平台构建，理解交叉编译的限制。",
+          "next": "ch208-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch208-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch208-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch208-005a": {
+          "speaker": "narrator",
+          "text": "你选了：用 CI 的对应系统原生编译，或配置交叉工具链和链接器，分别验证每个平台。\n这一步稳住了。",
+          "next": "ch208-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch208-005b": {
+          "speaker": "narrator",
+          "text": "你选了：在 Windows 上编一个 Linux 库直接发布。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch208-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch208-005c": {
+          "speaker": "narrator",
+          "text": "你选了：让 Linux 玩家用 Wine 运行 Windows 版。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch208-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch208-004": {
+          "speaker": "narrator",
+          "text": "跨平台编译失败，你决定——",
+          "choices": [
+            {
+              "text": "用 CI 的对应系统原生编译，或配置交叉工具链和链接器，分别验证每个平台",
+              "next": "ch208-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用 CI 的对应系统原生编译，或配置交叉工具链和链接器，分别验证每个平台",
+              "why": "JNI 库依赖系统 libc 和链接器，原生编译最可靠。"
+            },
+            {
+              "text": "在 Windows 上编一个 Linux 库直接发布",
+              "next": "ch208-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：在 Windows 上编一个 Linux 库直接发布",
+              "why": "链接器和依赖经常不一致，运行时才发现加载失败。"
+            },
+            {
+              "text": "让 Linux 玩家用 Wine 运行 Windows 版",
+              "next": "ch208-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：让 Linux 玩家用 Wine 运行 Windows 版",
+              "why": "体验差且很多玩家不接受，等于不支持。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch208-008a": {
+          "speaker": "narrator",
+          "text": "你选了：为每个平台生成独立 jar 内的本地库，用 CI 矩阵构建并附带校验和。\n这一步稳住了。",
+          "next": "ch208-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch208-008b": {
+          "speaker": "narrator",
+          "text": "你选了：手动在几台机器上分别编译上传。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch208-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch208-008c": {
+          "speaker": "narrator",
+          "text": "你选了：只提供源码，不提供编译好的库。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch208-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch208-007": {
+          "speaker": "narrator",
+          "text": "怎么管理多平台产物，你决定——",
+          "choices": [
+            {
+              "text": "为每个平台生成独立 jar 内的本地库，用 CI 矩阵构建并附带校验和",
+              "next": "ch208-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：为每个平台生成独立 jar 内的本地库，用 CI 矩阵构建并附带校验和",
+              "why": "自动构建保证每个平台都能编译，校验和防止文件损坏。"
+            },
+            {
+              "text": "手动在几台机器上分别编译上传",
+              "next": "ch208-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：手动在几台机器上分别编译上传",
+              "why": "容易遗漏平台或上传错误版本。"
+            },
+            {
+              "text": "只提供源码，不提供编译好的库",
+              "next": "ch208-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：只提供源码，不提供编译好的库",
+              "why": "大多数玩家无法自行编译，功能不可用。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch208-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch208-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch208-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch209",
+      "number": "209",
+      "title": "字符串编码",
+      "tagline": "Java 传给 Rust 的字符串在日志里变成了乱码，你才发现 JNI 用的是 Modified UTF-8。",
+      "goal": "正确处理 JNI 字符串编码，避免乱码和崩溃。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch209-001",
+      "complete": {
+        "title": "过关：字符串编码",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch209-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "字符串编码",
+          "lines": [
+            [
+              "err",
+              "player name garbled: çŽ©å®¶"
+            ],
+            [
+              "dim",
+              "（编码错误）"
+            ]
+          ]
+        },
+        "ch209-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "字符串编码",
+          "lines": [
+            [
+              "ok",
+              "let name: String = env.get_string(&jname)?.into();"
+            ],
+            [
+              "dim",
+              "（JNI 转换）"
+            ]
+          ]
+        },
+        "ch209-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "字符串编码",
+          "lines": [
+            [
+              "ok",
+              "player name: 玩家一"
+            ],
+            [
+              "dim",
+              "（显示正常）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch209-001": {
+          "speaker": "narrator",
+          "text": "Java 传给 Rust 的字符串在日志里变成了乱码，你才发现 JNI 用的是 Modified UTF-8。\n问题就摆在眼前。",
+          "next": "ch209-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch209-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：正确处理 JNI 字符串编码，避免乱码和崩溃。",
+          "next": "ch209-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch209-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch209-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch209-005a": {
+          "speaker": "narrator",
+          "text": "你选了：用 `JNIEnv::get_string` 转成 Rust `String`，传回 Java 时用 `new_string`，不要假设标准 UTF-8 字节。\n这一步稳住了。",
+          "next": "ch209-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch209-005b": {
+          "speaker": "narrator",
+          "text": "你选了：直接把 `jstring` 指针转成 `&str`。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch209-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch209-005c": {
+          "speaker": "narrator",
+          "text": "你选了：在 Java 端把字符串转成 base64 再传。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch209-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch209-004": {
+          "speaker": "narrator",
+          "text": "字符串乱码，你决定——",
+          "choices": [
+            {
+              "text": "用 `JNIEnv::get_string` 转成 Rust `String`，传回 Java 时用 `new_string`，不要假设标准 UTF-8 字节",
+              "next": "ch209-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用 `JNIEnv::get_string` 转成 Rust `String`，传回 Java 时用 `new_string`，不要假设标准 UTF-8 字节",
+              "why": "JNI 的 Modified UTF-8 对空字符和增补字符编码不同，直接按字节处理会出错。"
+            },
+            {
+              "text": "直接把 `jstring` 指针转成 `&str`",
+              "next": "ch209-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接把 `jstring` 指针转成 `&str`",
+              "why": "`jstring` 是不透明句柄，不是字符指针，直接解引用会崩溃。"
+            },
+            {
+              "text": "在 Java 端把字符串转成 base64 再传",
+              "next": "ch209-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：在 Java 端把字符串转成 base64 再传",
+              "why": "能绕开编码问题但增加开销和复杂度，还容易漏掉路径。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch209-008a": {
+          "speaker": "narrator",
+          "text": "你选了：统一在边界转换编码，内部用 Rust `String`，并测试中文、emoji 和空字符。\n这一步稳住了。",
+          "next": "ch209-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch209-008b": {
+          "speaker": "narrator",
+          "text": "你选了：限制玩家名只能是英文。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch209-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch209-008c": {
+          "speaker": "narrator",
+          "text": "你选了：遇到异常就跳过这个玩家。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch209-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch209-007": {
+          "speaker": "narrator",
+          "text": "中文玩家名导致异常，你决定——",
+          "choices": [
+            {
+              "text": "统一在边界转换编码，内部用 Rust `String`，并测试中文、emoji 和空字符",
+              "next": "ch209-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：统一在边界转换编码，内部用 Rust `String`，并测试中文、emoji 和空字符",
+              "why": "边界统一转换避免各处重复处理，测试覆盖特殊字符防止崩溃。"
+            },
+            {
+              "text": "限制玩家名只能是英文",
+              "next": "ch209-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：限制玩家名只能是英文",
+              "why": "限制用户体验，中文玩家直接流失。"
+            },
+            {
+              "text": "遇到异常就跳过这个玩家",
+              "next": "ch209-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：遇到异常就跳过这个玩家",
+              "why": "问题被掩盖，用户遇到无响应也不知道原因。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch209-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch209-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch209-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch210",
+      "number": "210",
+      "title": "局部引用溢出",
+      "tagline": "Rust 每帧创建几千个 JNI 对象，游戏跑一会儿就报 `JNI ERROR: local reference table overflow`。",
+      "goal": "管理 JNI 局部引用，避免表溢出和内存泄漏。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch210-001",
+      "complete": {
+        "title": "过关：局部引用溢出",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch210-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "局部引用溢出",
+          "lines": [
+            [
+              "err",
+              "JNI ERROR: local reference table overflow (capacity 512)"
+            ],
+            [
+              "dim",
+              "（引用泄漏）"
+            ]
+          ]
+        },
+        "ch210-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "局部引用溢出",
+          "lines": [
+            [
+              "ok",
+              "env.with_local_frame(32, || { ... })"
+            ],
+            [
+              "dim",
+              "（限制帧内引用）"
+            ]
+          ]
+        },
+        "ch210-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "局部引用溢出",
+          "lines": [
+            [
+              "ok",
+              "30 min session: no overflow"
+            ],
+            [
+              "dim",
+              "（稳定）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch210-001": {
+          "speaker": "narrator",
+          "text": "Rust 每帧创建几千个 JNI 对象，游戏跑一会儿就报 `JNI ERROR: local reference table overflow`。\n问题就摆在眼前。",
+          "next": "ch210-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch210-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：管理 JNI 局部引用，避免表溢出和内存泄漏。",
+          "next": "ch210-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch210-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch210-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch210-005a": {
+          "speaker": "narrator",
+          "text": "你选了：用 `with_local_frame` 或及时 `delete_local_ref` 释放引用，循环内不要累积。\n这一步稳住了。",
+          "next": "ch210-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch210-005b": {
+          "speaker": "narrator",
+          "text": "你选了：把引用表上限调大。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch210-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch210-005c": {
+          "speaker": "narrator",
+          "text": "你选了：减少每帧对象数量，但不管引用。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch210-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch210-004": {
+          "speaker": "narrator",
+          "text": "局部引用表溢出，你决定——",
+          "choices": [
+            {
+              "text": "用 `with_local_frame` 或及时 `delete_local_ref` 释放引用，循环内不要累积",
+              "next": "ch210-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用 `with_local_frame` 或及时 `delete_local_ref` 释放引用，循环内不要累积",
+              "why": "JNI 局部引用只在原生方法返回时释放，循环里创建大量对象会撑爆表。"
+            },
+            {
+              "text": "把引用表上限调大",
+              "next": "ch210-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把引用表上限调大",
+              "why": "调大只是推迟崩溃，内存泄漏还在。"
+            },
+            {
+              "text": "减少每帧对象数量，但不管引用",
+              "next": "ch210-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：减少每帧对象数量，但不管引用",
+              "why": "长时间运行照样累积溢出。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch210-008a": {
+          "speaker": "narrator",
+          "text": "你选了：使用全局引用并在线程分离前释放，明确所有权避免悬垂指针。\n这一步稳住了。",
+          "next": "ch210-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch210-008b": {
+          "speaker": "narrator",
+          "text": "你选了：把局部引用存进全局变量继续用。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch210-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch210-008c": {
+          "speaker": "narrator",
+          "text": "你选了：每帧都创建全局引用，不释放。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch210-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch210-007": {
+          "speaker": "narrator",
+          "text": "需要跨调用保存 Java 对象，你决定——",
+          "choices": [
+            {
+              "text": "使用全局引用并在线程分离前释放，明确所有权避免悬垂指针",
+              "next": "ch210-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：使用全局引用并在线程分离前释放，明确所有权避免悬垂指针",
+              "why": "局部引用在调用结束后失效，跨调用必须用全局引用且负责释放。"
+            },
+            {
+              "text": "把局部引用存进全局变量继续用",
+              "next": "ch210-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把局部引用存进全局变量继续用",
+              "why": "局部引用已失效，后续使用会崩溃或读到垃圾数据。"
+            },
+            {
+              "text": "每帧都创建全局引用，不释放",
+              "next": "ch210-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：每帧都创建全局引用，不释放",
+              "why": "全局引用不会自动释放，内存持续泄漏直到崩溃。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch210-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch210-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch210-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch211",
+      "number": "211",
+      "title": "全局引用",
+      "tagline": "你把 Minecraft 的 `Minecraft` 实例存成全局引用，游戏退出后 Rust 还拿着它，直接崩溃。",
+      "goal": "安全使用 JNI 全局引用，管理生命周期。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch211-001",
+      "complete": {
+        "title": "过关：全局引用",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch211-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "全局引用",
+          "lines": [
+            [
+              "err",
+              "JNI ERROR: accessed stale global reference"
+            ],
+            [
+              "dim",
+              "（退出后访问）"
+            ]
+          ]
+        },
+        "ch211-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "全局引用",
+          "lines": [
+            [
+              "ok",
+              "attach_current_thread(); read_only(); detach();"
+            ],
+            [
+              "dim",
+              "（后台只读）"
+            ]
+          ]
+        },
+        "ch211-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "全局引用",
+          "lines": [
+            [
+              "ok",
+              "shutdown: global refs released"
+            ],
+            [
+              "dim",
+              "（正确释放）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch211-001": {
+          "speaker": "narrator",
+          "text": "你把 Minecraft 的 `Minecraft` 实例存成全局引用，游戏退出后 Rust 还拿着它，直接崩溃。\n问题就摆在眼前。",
+          "next": "ch211-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch211-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：安全使用 JNI 全局引用，管理生命周期。",
+          "next": "ch211-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch211-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch211-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch211-005a": {
+          "speaker": "narrator",
+          "text": "你选了：只在需要时创建全局引用，模块卸载或游戏退出时显式释放，并记录所有权。\n这一步稳住了。",
+          "next": "ch211-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch211-005b": {
+          "speaker": "narrator",
+          "text": "你选了：全局引用随便存，不用管释放。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch211-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch211-005c": {
+          "speaker": "narrator",
+          "text": "你选了：每次调用都创建新全局引用。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch211-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch211-004": {
+          "speaker": "narrator",
+          "text": "全局引用怎么管理，你决定——",
+          "choices": [
+            {
+              "text": "只在需要时创建全局引用，模块卸载或游戏退出时显式释放，并记录所有权",
+              "next": "ch211-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：只在需要时创建全局引用，模块卸载或游戏退出时显式释放，并记录所有权",
+              "why": "全局引用不会被 JVM 自动回收，不释放会泄漏并可能访问已销毁对象。"
+            },
+            {
+              "text": "全局引用随便存，不用管释放",
+              "next": "ch211-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：全局引用随便存，不用管释放",
+              "why": "退出时引用失效，后续访问会崩溃。"
+            },
+            {
+              "text": "每次调用都创建新全局引用",
+              "next": "ch211-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：每次调用都创建新全局引用",
+              "why": "引用越积越多，内存和引用表都撑不住。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch211-008a": {
+          "speaker": "narrator",
+          "text": "你选了：后台线程通过 `JavaVM::attach_current_thread` 附加到 JVM，只读不可变数据，调用主线程执行修改。\n这一步稳住了。",
+          "next": "ch211-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch211-008b": {
+          "speaker": "narrator",
+          "text": "你选了：后台线程直接修改世界和实体。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch211-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch211-008c": {
+          "speaker": "narrator",
+          "text": "你选了：在后台线程直接调用 JNI 不附加。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch211-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch211-007": {
+          "speaker": "narrator",
+          "text": "Rust 后台线程需要访问 Java 对象，你决定——",
+          "choices": [
+            {
+              "text": "后台线程通过 `JavaVM::attach_current_thread` 附加到 JVM，只读不可变数据，调用主线程执行修改",
+              "next": "ch211-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：后台线程通过 `JavaVM::attach_current_thread` 附加到 JVM，只读不可变数据，调用主线程执行修改",
+              "why": "JNI 线程必须附加到 JVM，且 Minecraft 对象只能在主线程安全修改。"
+            },
+            {
+              "text": "后台线程直接修改世界和实体",
+              "next": "ch211-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：后台线程直接修改世界和实体",
+              "why": "Minecraft 世界状态非线程安全，并发修改直接崩溃或数据损坏。"
+            },
+            {
+              "text": "在后台线程直接调用 JNI 不附加",
+              "next": "ch211-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：在后台线程直接调用 JNI 不附加",
+              "why": "未附加的线程调用 JNI 是未定义行为，直接崩溃。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch211-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch211-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch211-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch212",
+      "number": "212",
+      "title": "异常处理",
+      "tagline": "Java 端抛了异常，Rust 没检查，继续调用 JNI 方法，JVM 直接 abort。",
+      "goal": "正确处理 JNI 异常，防止未处理异常导致崩溃。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch212-001",
+      "complete": {
+        "title": "过关：异常处理",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch212-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "异常处理",
+          "lines": [
+            [
+              "err",
+              "JVM abort: pending exception in JNI call"
+            ],
+            [
+              "dim",
+              "（未检查异常）"
+            ]
+          ]
+        },
+        "ch212-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "异常处理",
+          "lines": [
+            [
+              "ok",
+              "if env.exception_check().unwrap_or(false) { env.exception_clear(); }"
+            ],
+            [
+              "dim",
+              "（检查并清除）"
+            ]
+          ]
+        },
+        "ch212-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "异常处理",
+          "lines": [
+            [
+              "ok",
+              "error returned to Java as exception"
+            ],
+            [
+              "dim",
+              "（可控错误）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch212-001": {
+          "speaker": "narrator",
+          "text": "Java 端抛了异常，Rust 没检查，继续调用 JNI 方法，JVM 直接 abort。\n问题就摆在眼前。",
+          "next": "ch212-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch212-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：正确处理 JNI 异常，防止未处理异常导致崩溃。",
+          "next": "ch212-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch212-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch212-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch212-005a": {
+          "speaker": "narrator",
+          "text": "你选了：每次 JNI 调用后检查 `ExceptionCheck`，有异常就清除并转换成 Rust 错误返回。\n这一步稳住了。",
+          "next": "ch212-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch212-005b": {
+          "speaker": "narrator",
+          "text": "你选了：异常直接忽略，继续执行。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch212-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch212-005c": {
+          "speaker": "narrator",
+          "text": "你选了：让 Rust panic，靠 JVM 处理。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch212-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch212-004": {
+          "speaker": "narrator",
+          "text": "Java 异常导致崩溃，你决定——",
+          "choices": [
+            {
+              "text": "每次 JNI 调用后检查 `ExceptionCheck`，有异常就清除并转换成 Rust 错误返回",
+              "next": "ch212-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：每次 JNI 调用后检查 `ExceptionCheck`，有异常就清除并转换成 Rust 错误返回",
+              "why": "JVM 有未处理异常时继续调用 JNI 是未定义行为，必须检查并清除。"
+            },
+            {
+              "text": "异常直接忽略，继续执行",
+              "next": "ch212-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：异常直接忽略，继续执行",
+              "why": "后续 JNI 调用会立即 abort 整个 JVM。"
+            },
+            {
+              "text": "让 Rust panic，靠 JVM 处理",
+              "next": "ch212-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：让 Rust panic，靠 JVM 处理",
+              "why": "跨 FFI 边界 panic 是未定义行为，直接崩溃。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch212-008a": {
+          "speaker": "narrator",
+          "text": "你选了：返回错误码或抛出明确的 Java 异常，并记录日志，避免静默失败。\n这一步稳住了。",
+          "next": "ch212-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch212-008b": {
+          "speaker": "narrator",
+          "text": "你选了：出错就返回 0，让 Java 自己猜。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch212-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch212-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把所有错误都变成 panic。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch212-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch212-007": {
+          "speaker": "narrator",
+          "text": "错误怎么返回给 Java，你决定——",
+          "choices": [
+            {
+              "text": "返回错误码或抛出明确的 Java 异常，并记录日志，避免静默失败",
+              "next": "ch212-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：返回错误码或抛出明确的 Java 异常，并记录日志，避免静默失败",
+              "why": "清晰的错误让调用方能处理，日志能帮助定位。"
+            },
+            {
+              "text": "出错就返回 0，让 Java 自己猜",
+              "next": "ch212-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：出错就返回 0，让 Java 自己猜",
+              "why": "0 可能也是合法值，调用方无法区分成功和失败。"
+            },
+            {
+              "text": "把所有错误都变成 panic",
+              "next": "ch212-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把所有错误都变成 panic",
+              "why": "panic 会直接终止游戏，体验极差。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch212-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch212-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch212-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch213",
+      "number": "213",
+      "title": "数组拷贝",
+      "tagline": "每帧把 10 万个方块数据从 Java 数组拷到 Rust `Vec`，帧率直接掉了一半。",
+      "goal": "优化 JNI 数组访问，避免不必要的拷贝和阻塞。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch213-001",
+      "complete": {
+        "title": "过关：数组拷贝",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch213-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "数组拷贝",
+          "lines": [
+            [
+              "warn",
+              "copy blocks: 100k elements x 4 bytes"
+            ],
+            [
+              "err",
+              "FPS 120 -> 58"
+            ]
+          ]
+        },
+        "ch213-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "数组拷贝",
+          "lines": [
+            [
+              "ok",
+              "env.get_primitive_array_region(&arr, 0, &mut buf)"
+            ],
+            [
+              "dim",
+              "（一次批量拷贝）"
+            ]
+          ]
+        },
+        "ch213-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "数组拷贝",
+          "lines": [
+            [
+              "ok",
+              "FPS 120 -> 112 (still slower than Java)"
+            ],
+            [
+              "dim",
+              "（没赢）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch213-001": {
+          "speaker": "narrator",
+          "text": "每帧把 10 万个方块数据从 Java 数组拷到 Rust `Vec`，帧率直接掉了一半。\n问题就摆在眼前。",
+          "next": "ch213-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch213-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：优化 JNI 数组访问，避免不必要的拷贝和阻塞。",
+          "next": "ch213-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch213-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch213-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch213-005a": {
+          "speaker": "narrator",
+          "text": "你选了：用 `get_primitive_array_region` 一次批量拷贝，避免逐元素 JNI 调用，并测量拷贝耗时。\n这一步稳住了。",
+          "next": "ch213-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch213-005b": {
+          "speaker": "narrator",
+          "text": "你选了：循环里每个元素单独调用 JNI。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch213-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch213-005c": {
+          "speaker": "narrator",
+          "text": "你选了：用 `GetPrimitiveArrayCritical` 并在里面调用其他 JNI 方法。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch213-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch213-004": {
+          "speaker": "narrator",
+          "text": "数组拷贝太慢，你决定——",
+          "choices": [
+            {
+              "text": "用 `get_primitive_array_region` 一次批量拷贝，避免逐元素 JNI 调用，并测量拷贝耗时",
+              "next": "ch213-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用 `get_primitive_array_region` 一次批量拷贝，避免逐元素 JNI 调用，并测量拷贝耗时",
+              "why": "逐元素调用有固定开销，批量拷贝能大幅减少跨边界次数。"
+            },
+            {
+              "text": "循环里每个元素单独调用 JNI",
+              "next": "ch213-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：循环里每个元素单独调用 JNI",
+              "why": "10 万次 JNI 调用的开销远超计算本身。"
+            },
+            {
+              "text": "用 `GetPrimitiveArrayCritical` 并在里面调用其他 JNI 方法",
+              "next": "ch213-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：用 `GetPrimitiveArrayCritical` 并在里面调用其他 JNI 方法",
+              "why": "临界区内不能调用可能阻塞或分配内存的 JNI 方法，容易死锁或崩溃。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch213-008a": {
+          "speaker": "narrator",
+          "text": "你选了：减少拷贝频率或只传变化的数据，评估是否值得跨语言处理。\n这一步稳住了。",
+          "next": "ch213-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch213-008b": {
+          "speaker": "narrator",
+          "text": "你选了：继续加大数组，把所有数据都传过去。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch213-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch213-008c": {
+          "speaker": "narrator",
+          "text": "你选了：加个缓存，缓存所有数组。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch213-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch213-007": {
+          "speaker": "narrator",
+          "text": "拷贝后仍卡，你决定——",
+          "choices": [
+            {
+              "text": "减少拷贝频率或只传变化的数据，评估是否值得跨语言处理",
+              "next": "ch213-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：减少拷贝频率或只传变化的数据，评估是否值得跨语言处理",
+              "why": "如果数据量大且每帧都要传，跨语言方案本身可能不划算。"
+            },
+            {
+              "text": "继续加大数组，把所有数据都传过去",
+              "next": "ch213-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：继续加大数组，把所有数据都传过去",
+              "why": "拷贝和内存占用继续增长，性能更差。"
+            },
+            {
+              "text": "加个缓存，缓存所有数组",
+              "next": "ch213-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：加个缓存，缓存所有数组",
+              "why": "数据每帧都在变，缓存几乎不命中还占内存。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch213-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch213-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch213-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch214",
+      "number": "214",
+      "title": "第一版：Rust 算数学",
+      "tagline": "你把击退向量的计算搬进 Rust，功能正常，但帧率几乎没有变化。",
+      "goal": "用基准数据判断 Rust 重写是否真的带来性能提升。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch214-001",
+      "complete": {
+        "title": "过关：第一版：Rust 算数学",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch214-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "第一版：Rust 算数学",
+          "lines": [
+            [
+              "ok",
+              "knockback math: Java 0.4ms vs Rust+JNI 0.5ms"
+            ],
+            [
+              "dim",
+              "（反而更慢）"
+            ]
+          ]
+        },
+        "ch214-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "第一版：Rust 算数学",
+          "lines": [
+            [
+              "ok",
+              "// only pure computation, no callbacks"
+            ],
+            [
+              "dim",
+              "（减少跨界）"
+            ]
+          ]
+        },
+        "ch214-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "第一版：Rust 算数学",
+          "lines": [
+            [
+              "warn",
+              "overall FPS unchanged"
+            ],
+            [
+              "dim",
+              "（没有提升）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch214-001": {
+          "speaker": "narrator",
+          "text": "你把击退向量的计算搬进 Rust，功能正常，但帧率几乎没有变化。\n问题就摆在眼前。",
+          "next": "ch214-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch214-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：用基准数据判断 Rust 重写是否真的带来性能提升。",
+          "next": "ch214-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch214-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch214-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch214-005a": {
+          "speaker": "narrator",
+          "text": "你选了：对比纯 Java 和 JNI 版本的实际帧时间，确认瓶颈是否在跨语言调用。\n这一步稳住了。",
+          "next": "ch214-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch214-005b": {
+          "speaker": "narrator",
+          "text": "你选了：觉得 Rust 肯定更快，继续重写更多逻辑。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch214-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch214-005c": {
+          "speaker": "narrator",
+          "text": "你选了：宣布成功，不做对比测试。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch214-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch214-004": {
+          "speaker": "narrator",
+          "text": "功能正常但没变快，你决定——",
+          "choices": [
+            {
+              "text": "对比纯 Java 和 JNI 版本的实际帧时间，确认瓶颈是否在跨语言调用",
+              "next": "ch214-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：对比纯 Java 和 JNI 版本的实际帧时间，确认瓶颈是否在跨语言调用",
+              "why": "没有数据就无法判断优化方向，跨边界开销常常抵消收益。"
+            },
+            {
+              "text": "觉得 Rust 肯定更快，继续重写更多逻辑",
+              "next": "ch214-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：觉得 Rust 肯定更快，继续重写更多逻辑",
+              "why": "如果瓶颈是 JNI 开销，重写越多反而越慢。"
+            },
+            {
+              "text": "宣布成功，不做对比测试",
+              "next": "ch214-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：宣布成功，不做对比测试",
+              "why": "没有证据的优化可能只是心理安慰。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch214-008a": {
+          "speaker": "narrator",
+          "text": "你选了：缩小跨语言范围，只把计算密集且无需回传数据的部分放 Rust。\n这一步稳住了。",
+          "next": "ch214-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch214-008b": {
+          "speaker": "narrator",
+          "text": "你选了：把所有数学函数都换成 Rust，哪怕只算一次。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch214-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch214-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把 JNI 换成自己写的协议通信。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch214-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch214-007": {
+          "speaker": "narrator",
+          "text": "确认 JNI 抵消了收益，你决定——",
+          "choices": [
+            {
+              "text": "缩小跨语言范围，只把计算密集且无需回传数据的部分放 Rust",
+              "next": "ch214-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：缩小跨语言范围，只把计算密集且无需回传数据的部分放 Rust",
+              "why": "跨边界次数越少，Rust 的优势越容易体现。"
+            },
+            {
+              "text": "把所有数学函数都换成 Rust，哪怕只算一次",
+              "next": "ch214-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把所有数学函数都换成 Rust，哪怕只算一次",
+              "why": "调用一次也跨边界，收益微乎其微。"
+            },
+            {
+              "text": "把 JNI 换成自己写的协议通信",
+              "next": "ch214-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把 JNI 换成自己写的协议通信",
+              "why": "协议通信更慢更复杂，问题没有解决。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch214-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch214-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch214-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch215",
+      "number": "215",
+      "title": "性能测试",
+      "tagline": "你测了一下午，发现 Rust 版在低配机器上更慢，因为 JNI 调用延迟被放大了。",
+      "goal": "在不同硬件和场景下正确测量性能，避免错误结论。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch215-001",
+      "complete": {
+        "title": "过关：性能测试",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch215-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "性能测试",
+          "lines": [
+            [
+              "warn",
+              "low-end: Java 58 FPS vs Rust 49 FPS"
+            ],
+            [
+              "dim",
+              "（Rust 更慢）"
+            ]
+          ]
+        },
+        "ch215-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "性能测试",
+          "lines": [
+            [
+              "ok",
+              "bench: 1% low, p99 frame time, 3 hardware tiers"
+            ],
+            [
+              "dim",
+              "（严谨测量）"
+            ]
+          ]
+        },
+        "ch215-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "性能测试",
+          "lines": [
+            [
+              "err",
+              "decision point: continue or revert"
+            ],
+            [
+              "dim",
+              "（数据不利）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch215-001": {
+          "speaker": "narrator",
+          "text": "你测了一下午，发现 Rust 版在低配机器上更慢，因为 JNI 调用延迟被放大了。\n问题就摆在眼前。",
+          "next": "ch215-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch215-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：在不同硬件和场景下正确测量性能，避免错误结论。",
+          "next": "ch215-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch215-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch215-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch215-005a": {
+          "speaker": "narrator",
+          "text": "你选了：在低配和高配机器上分别测帧时间分布和 1% low，对比 Java 原版。\n这一步稳住了。",
+          "next": "ch215-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch215-005b": {
+          "speaker": "narrator",
+          "text": "你选了：只在自己的高配电脑上看平均 FPS。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch215-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch215-005c": {
+          "speaker": "narrator",
+          "text": "你选了：只看第一次启动的结果。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch215-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch215-004": {
+          "speaker": "narrator",
+          "text": "怎么测 Rust 重写效果，你决定——",
+          "choices": [
+            {
+              "text": "在低配和高配机器上分别测帧时间分布和 1% low，对比 Java 原版",
+              "next": "ch215-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在低配和高配机器上分别测帧时间分布和 1% low，对比 Java 原版",
+              "why": "平均值会掩盖卡顿，不同硬件对跨语言开销的敏感度不同。"
+            },
+            {
+              "text": "只在自己的高配电脑上看平均 FPS",
+              "next": "ch215-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只在自己的高配电脑上看平均 FPS",
+              "why": "高配机器掩盖问题，低配玩家才是多数。"
+            },
+            {
+              "text": "只看第一次启动的结果",
+              "next": "ch215-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：只看第一次启动的结果",
+              "why": "JIT 预热和缓存影响很大，单次结果不可靠。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch215-008a": {
+          "speaker": "narrator",
+          "text": "你选了：如实记录数据，评估是否继续投入或回退到纯 Java 实现。\n这一步稳住了。",
+          "next": "ch215-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch215-008b": {
+          "speaker": "narrator",
+          "text": "你选了：修改测试方法让 Rust 看起来更快。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch215-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch215-008c": {
+          "speaker": "narrator",
+          "text": "你选了：忽略低配数据，只报高配结果。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch215-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch215-007": {
+          "speaker": "narrator",
+          "text": "测试结果对 Rust 不利，你决定——",
+          "choices": [
+            {
+              "text": "如实记录数据，评估是否继续投入或回退到纯 Java 实现",
+              "next": "ch215-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：如实记录数据，评估是否继续投入或回退到纯 Java 实现",
+              "why": "沉没成本不是继续的理由，数据说明方向不对就该调整。"
+            },
+            {
+              "text": "修改测试方法让 Rust 看起来更快",
+              "next": "ch215-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：修改测试方法让 Rust 看起来更快",
+              "why": "自欺欺人的数据会误导后续所有决策。"
+            },
+            {
+              "text": "忽略低配数据，只报高配结果",
+              "next": "ch215-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：忽略低配数据，只报高配结果",
+              "why": "选择性报告会伤害用户信任。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch215-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch215-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch215-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch216",
+      "number": "216",
+      "title": "重写粒子",
+      "tagline": "你想把粒子系统搬到 Rust，但粒子对象全是 Java 的 `EntityFX`，每帧要传几千个对象。",
+      "goal": "判断粒子系统是否适合跨语言重写，并处理对象边界。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch216-001",
+      "complete": {
+        "title": "过关：重写粒子",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch216-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "重写粒子",
+          "lines": [
+            [
+              "warn",
+              "particle update: 6% of frame time"
+            ],
+            [
+              "dim",
+              "（占比很小）"
+            ]
+          ]
+        },
+        "ch216-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "重写粒子",
+          "lines": [
+            [
+              "ok",
+              "struct Particle { x: f32, y: f32, vx: f32, vy: f32 }"
+            ],
+            [
+              "dim",
+              "（连续数组）"
+            ]
+          ]
+        },
+        "ch216-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "重写粒子",
+          "lines": [
+            [
+              "ok",
+              "particle time: 6% -> 5.6%"
+            ],
+            [
+              "dim",
+              "（几乎没变）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch216-001": {
+          "speaker": "narrator",
+          "text": "你想把粒子系统搬到 Rust，但粒子对象全是 Java 的 `EntityFX`，每帧要传几千个对象。\n问题就摆在眼前。",
+          "next": "ch216-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch216-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：判断粒子系统是否适合跨语言重写，并处理对象边界。",
+          "next": "ch216-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch216-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch216-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch216-005a": {
+          "speaker": "narrator",
+          "text": "你选了：把粒子状态打包成连续数值数组传给 Rust 计算，结果再写回 Java 对象。\n这一步稳住了。",
+          "next": "ch216-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch216-005b": {
+          "speaker": "narrator",
+          "text": "你选了：在 Rust 里直接操作 Java 粒子对象。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch216-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch216-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把粒子渲染也搬到 Rust。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch216-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch216-004": {
+          "speaker": "narrator",
+          "text": "粒子系统怎么重写，你决定——",
+          "choices": [
+            {
+              "text": "把粒子状态打包成连续数值数组传给 Rust 计算，结果再写回 Java 对象",
+              "next": "ch216-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：把粒子状态打包成连续数值数组传给 Rust 计算，结果再写回 Java 对象",
+              "why": "避免传对象引用和回调，跨边界数据更少更快。"
+            },
+            {
+              "text": "在 Rust 里直接操作 Java 粒子对象",
+              "next": "ch216-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：在 Rust 里直接操作 Java 粒子对象",
+              "why": "每次字段访问都是 JNI 调用，开销比原 Java 代码还大。"
+            },
+            {
+              "text": "把粒子渲染也搬到 Rust",
+              "next": "ch216-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把粒子渲染也搬到 Rust",
+              "why": "渲染依赖 OpenGL 上下文和 Minecraft 渲染管线，无法直接操作。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch216-008a": {
+          "speaker": "narrator",
+          "text": "你选了：分析粒子更新的实际耗时占比，若很小则停止重写。\n这一步稳住了。",
+          "next": "ch216-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch216-008b": {
+          "speaker": "narrator",
+          "text": "你选了：继续重写，觉得做得不够多。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch216-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch216-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把粒子数量强制减半来提帧。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch216-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch216-007": {
+          "speaker": "narrator",
+          "text": "打包数据后效果仍不好，你决定——",
+          "choices": [
+            {
+              "text": "分析粒子更新的实际耗时占比，若很小则停止重写",
+              "next": "ch216-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：分析粒子更新的实际耗时占比，若很小则停止重写",
+              "why": "优化占比小的部分对整体帧率影响有限，应该先测再改。"
+            },
+            {
+              "text": "继续重写，觉得做得不够多",
+              "next": "ch216-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：继续重写，觉得做得不够多",
+              "why": "投入增加但整体性能没变化，时间全浪费。"
+            },
+            {
+              "text": "把粒子数量强制减半来提帧",
+              "next": "ch216-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把粒子数量强制减半来提帧",
+              "why": "这改变了游戏体验，不是优化。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch216-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch216-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch216-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch217",
+      "number": "217",
+      "title": "重写区块",
+      "tagline": "你试图用 Rust 重写区块加载逻辑，发现区块数据是 Minecraft 的 `Chunk` 对象，里面有上万个 Java 引用。",
+      "goal": "理解区块数据的 JVM 依赖，判断重写可行性。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch217-001",
+      "complete": {
+        "title": "过关：重写区块",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch217-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "重写区块",
+          "lines": [
+            [
+              "warn",
+              "chunk load: 80% waiting on disk IO"
+            ],
+            [
+              "dim",
+              "（不是计算问题）"
+            ]
+          ]
+        },
+        "ch217-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "重写区块",
+          "lines": [
+            [
+              "ok",
+              "async prefetch next chunk while rendering"
+            ],
+            [
+              "dim",
+              "（优化 IO）"
+            ]
+          ]
+        },
+        "ch217-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "重写区块",
+          "lines": [
+            [
+              "ok",
+              "chunk load time: 120ms -> 45ms"
+            ],
+            [
+              "dim",
+              "（Rust 无关）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch217-001": {
+          "speaker": "narrator",
+          "text": "你试图用 Rust 重写区块加载逻辑，发现区块数据是 Minecraft 的 `Chunk` 对象，里面有上万个 Java 引用。\n问题就摆在眼前。",
+          "next": "ch217-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch217-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：理解区块数据的 JVM 依赖，判断重写可行性。",
+          "next": "ch217-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch217-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch217-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch217-005a": {
+          "speaker": "narrator",
+          "text": "你选了：先确认区块加载瓶颈在磁盘 IO、网络还是计算，若是 IO 或网络则 Rust 无法解决。\n这一步稳住了。",
+          "next": "ch217-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch217-005b": {
+          "speaker": "narrator",
+          "text": "你选了：把区块数据全部拷到 Rust 重写。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch217-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch217-005c": {
+          "speaker": "narrator",
+          "text": "你选了：直接在 Rust 里读写区块文件，绕过 Minecraft。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch217-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch217-004": {
+          "speaker": "narrator",
+          "text": "区块逻辑怎么处理，你决定——",
+          "choices": [
+            {
+              "text": "先确认区块加载瓶颈在磁盘 IO、网络还是计算，若是 IO 或网络则 Rust 无法解决",
+              "next": "ch217-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：先确认区块加载瓶颈在磁盘 IO、网络还是计算，若是 IO 或网络则 Rust 无法解决",
+              "why": "区块加载慢常常不是计算问题，换语言解决不了。"
+            },
+            {
+              "text": "把区块数据全部拷到 Rust 重写",
+              "next": "ch217-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把区块数据全部拷到 Rust 重写",
+              "why": "数据量大且需双向同步，拷贝成本远超计算收益。"
+            },
+            {
+              "text": "直接在 Rust 里读写区块文件，绕过 Minecraft",
+              "next": "ch217-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：直接在 Rust 里读写区块文件，绕过 Minecraft",
+              "why": "和 Minecraft 内存状态不同步，容易损坏存档。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch217-008a": {
+          "speaker": "narrator",
+          "text": "你选了：优化 IO：异步预读、减少重复读写，而不是换语言重写。\n这一步稳住了。",
+          "next": "ch217-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch217-008b": {
+          "speaker": "narrator",
+          "text": "你选了：继续用 Rust 重写，把 IO 也包进 Rust。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch217-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch217-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把区块全部预加载到内存。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch217-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch217-007": {
+          "speaker": "narrator",
+          "text": "分析后发现是磁盘 IO 慢，你决定——",
+          "choices": [
+            {
+              "text": "优化 IO：异步预读、减少重复读写，而不是换语言重写",
+              "next": "ch217-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：优化 IO：异步预读、减少重复读写，而不是换语言重写",
+              "why": "针对真正瓶颈优化才有收益，语言不是主要因素。"
+            },
+            {
+              "text": "继续用 Rust 重写，把 IO 也包进 Rust",
+              "next": "ch217-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：继续用 Rust 重写，把 IO 也包进 Rust",
+              "why": "IO 延迟由磁盘决定，换语言不会变快。"
+            },
+            {
+              "text": "把区块全部预加载到内存",
+              "next": "ch217-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把区块全部预加载到内存",
+              "why": "内存占用暴涨，玩家电脑承受不了。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch217-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch217-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch217-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch218",
+      "number": "218",
+      "title": "重写实体",
+      "tagline": "你把实体移动计算搬进 Rust，结果每次读取实体位置都要跨 JNI 调用，FPS 从 120 掉到 95。",
+      "goal": "处理 JVM 对象与 Rust 之间的数据同步，避免性能倒退。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch218-001",
+      "complete": {
+        "title": "过关：重写实体",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch218-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "重写实体",
+          "lines": [
+            [
+              "err",
+              "FPS 120 -> 95 after entity Rust"
+            ],
+            [
+              "dim",
+              "（越改越慢）"
+            ]
+          ]
+        },
+        "ch218-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "重写实体",
+          "lines": [
+            [
+              "ok",
+              "batch read positions into Vec<f32>"
+            ],
+            [
+              "dim",
+              "（批量同步）"
+            ]
+          ]
+        },
+        "ch218-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "重写实体",
+          "lines": [
+            [
+              "warn",
+              "FPS 95 -> 101 (still below 120)"
+            ],
+            [
+              "dim",
+              "（仍未追平）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch218-001": {
+          "speaker": "narrator",
+          "text": "你把实体移动计算搬进 Rust，结果每次读取实体位置都要跨 JNI 调用，FPS 从 120 掉到 95。\n问题就摆在眼前。",
+          "next": "ch218-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch218-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：处理 JVM 对象与 Rust 之间的数据同步，避免性能倒退。",
+          "next": "ch218-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch218-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch218-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch218-005a": {
+          "speaker": "narrator",
+          "text": "你选了：批量读取实体数据到 Rust 数组，计算后批量写回，减少跨边界次数。\n这一步稳住了。",
+          "next": "ch218-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch218-005b": {
+          "speaker": "narrator",
+          "text": "你选了：继续逐字段调用，觉得 Rust 会追上来。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch218-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch218-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把所有实体都复制到 Rust 维护一份。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch218-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch218-004": {
+          "speaker": "narrator",
+          "text": "实体重写反而变慢，你决定——",
+          "choices": [
+            {
+              "text": "批量读取实体数据到 Rust 数组，计算后批量写回，减少跨边界次数",
+              "next": "ch218-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：批量读取实体数据到 Rust 数组，计算后批量写回，减少跨边界次数",
+              "why": "逐字段 JNI 访问代价高，批量传输能显著降低开销。"
+            },
+            {
+              "text": "继续逐字段调用，觉得 Rust 会追上来",
+              "next": "ch218-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：继续逐字段调用，觉得 Rust 会追上来",
+              "why": "开销是结构性的，不会随运行时间减少。"
+            },
+            {
+              "text": "把所有实体都复制到 Rust 维护一份",
+              "next": "ch218-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把所有实体都复制到 Rust 维护一份",
+              "why": "两份状态需要同步，任何不同步都会导致位置错乱。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch218-008a": {
+          "speaker": "narrator",
+          "text": "你选了：回退实体移动逻辑到 Java，把精力放在真正热点上。\n这一步稳住了。",
+          "next": "ch218-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch218-008b": {
+          "speaker": "narrator",
+          "text": "你选了：加大力度继续优化 Rust 实现。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch218-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch218-008c": {
+          "speaker": "narrator",
+          "text": "你选了：强行降低实体更新频率来提帧。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch218-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch218-007": {
+          "speaker": "narrator",
+          "text": "批量同步后仍然没有提升，你决定——",
+          "choices": [
+            {
+              "text": "回退实体移动逻辑到 Java，把精力放在真正热点上",
+              "next": "ch218-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：回退实体移动逻辑到 Java，把精力放在真正热点上",
+              "why": "及时止损避免继续浪费时间，性能优化要跟着数据走。"
+            },
+            {
+              "text": "加大力度继续优化 Rust 实现",
+              "next": "ch218-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：加大力度继续优化 Rust 实现",
+              "why": "方向错了，越优化越投入。"
+            },
+            {
+              "text": "强行降低实体更新频率来提帧",
+              "next": "ch218-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：强行降低实体更新频率来提帧",
+              "why": "会影响 PVP 命中判定，手感更差。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch218-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch218-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch218-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch219",
+      "number": "219",
+      "title": "命中检测",
+      "tagline": "你想用 Rust 加速射线命中检测，结果玩家反馈“打不中”，因为跨语言浮点精度和更新时序不一致。",
+      "goal": "保证命中检测的正确性优先于性能，理解时序和精度问题。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch219-001",
+      "complete": {
+        "title": "过关：命中检测",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch219-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "命中检测",
+          "lines": [
+            [
+              "err",
+              "hit mismatch: Java=true Rust=false"
+            ],
+            [
+              "dim",
+              "（玩家打不中）"
+            ]
+          ]
+        },
+        "ch219-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "命中检测",
+          "lines": [
+            [
+              "ok",
+              "assert_eq!(java_result, rust_result)"
+            ],
+            [
+              "dim",
+              "（逐帧校验）"
+            ]
+          ]
+        },
+        "ch219-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "命中检测",
+          "lines": [
+            [
+              "ok",
+              "hit detection kept in Java"
+            ],
+            [
+              "dim",
+              "（回退）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch219-001": {
+          "speaker": "narrator",
+          "text": "你想用 Rust 加速射线命中检测，结果玩家反馈“打不中”，因为跨语言浮点精度和更新时序不一致。\n问题就摆在眼前。",
+          "next": "ch219-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch219-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：保证命中检测的正确性优先于性能，理解时序和精度问题。",
+          "next": "ch219-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch219-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch219-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch219-005a": {
+          "speaker": "narrator",
+          "text": "你选了：对比 Java 和 Rust 的输入、浮点类型和计算顺序，逐帧校验结果一致。\n这一步稳住了。",
+          "next": "ch219-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch219-005b": {
+          "speaker": "narrator",
+          "text": "你选了：忽略差异，觉得玩家感觉不到。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch219-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch219-005c": {
+          "speaker": "narrator",
+          "text": "你选了：用更大的碰撞箱补偿误差。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch219-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch219-004": {
+          "speaker": "narrator",
+          "text": "命中检测出现偏差，你决定——",
+          "choices": [
+            {
+              "text": "对比 Java 和 Rust 的输入、浮点类型和计算顺序，逐帧校验结果一致",
+              "next": "ch219-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：对比 Java 和 Rust 的输入、浮点类型和计算顺序，逐帧校验结果一致",
+              "why": "浮点运算顺序和 f32/f64 差异会改变结果，PVP 对判定精度极其敏感。"
+            },
+            {
+              "text": "忽略差异，觉得玩家感觉不到",
+              "next": "ch219-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：忽略差异，觉得玩家感觉不到",
+              "why": "PVP 玩家对判定非常敏感，会立刻发现。"
+            },
+            {
+              "text": "用更大的碰撞箱补偿误差",
+              "next": "ch219-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：用更大的碰撞箱补偿误差",
+              "why": "这改变了游戏规则，还可能导致误判。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch219-008a": {
+          "speaker": "narrator",
+          "text": "你选了：把命中检测保留在 Java 侧，避免跨语言引入不一致。\n这一步稳住了。",
+          "next": "ch219-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch219-008b": {
+          "speaker": "narrator",
+          "text": "你选了：在 Rust 里用完全相同的算法重写一遍。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch219-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch219-008c": {
+          "speaker": "narrator",
+          "text": "你选了：让 Rust 只做粗略预判，最终由 Java 决定。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch219-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch219-007": {
+          "speaker": "narrator",
+          "text": "确认精度问题难解决，你决定——",
+          "choices": [
+            {
+              "text": "把命中检测保留在 Java 侧，避免跨语言引入不一致",
+              "next": "ch219-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：把命中检测保留在 Java 侧，避免跨语言引入不一致",
+              "why": "正确性比性能重要，跨语言收益不足以抵消风险。"
+            },
+            {
+              "text": "在 Rust 里用完全相同的算法重写一遍",
+              "next": "ch219-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：在 Rust 里用完全相同的算法重写一遍",
+              "why": "即使算法相同，浮点和时序差异仍可能引入偏差。"
+            },
+            {
+              "text": "让 Rust 只做粗略预判，最终由 Java 决定",
+              "next": "ch219-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：让 Rust 只做粗略预判，最终由 Java 决定",
+              "why": "预判同样跨边界，复杂度和收益不成正比。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch219-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch219-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch219-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch220",
+      "number": "220",
+      "title": "多线程",
+      "tagline": "你想用 Rust 多线程并行计算实体逻辑，结果刚启动就崩溃，日志说主线程不能从其他线程访问世界。",
+      "goal": "理解 Minecraft 1.8.9 的线程模型，避免并发访问世界状态。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch220-001",
+      "complete": {
+        "title": "过关：多线程",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch220-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "多线程",
+          "lines": [
+            [
+              "err",
+              "java.lang.IllegalStateException: main thread only"
+            ],
+            [
+              "dim",
+              "（后台访问世界）"
+            ]
+          ]
+        },
+        "ch220-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "多线程",
+          "lines": [
+            [
+              "ok",
+              "// only pure data in worker threads"
+            ],
+            [
+              "dim",
+              "（不碰世界）"
+            ]
+          ]
+        },
+        "ch220-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "多线程",
+          "lines": [
+            [
+              "ok",
+              "worker pool: 2 threads, 0 crashes"
+            ],
+            [
+              "dim",
+              "（稳定但无提升）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch220-001": {
+          "speaker": "narrator",
+          "text": "你想用 Rust 多线程并行计算实体逻辑，结果刚启动就崩溃，日志说主线程不能从其他线程访问世界。\n问题就摆在眼前。",
+          "next": "ch220-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch220-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：理解 Minecraft 1.8.9 的线程模型，避免并发访问世界状态。",
+          "next": "ch220-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch220-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch220-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch220-005a": {
+          "speaker": "narrator",
+          "text": "你选了：确认 Minecraft 世界和实体只能在主线程访问，Rust 线程只处理无 JVM 依赖的数据。\n这一步稳住了。",
+          "next": "ch220-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch220-005b": {
+          "speaker": "narrator",
+          "text": "你选了：加锁保护世界访问。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch220-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch220-005c": {
+          "speaker": "narrator",
+          "text": "你选了：强行从后台线程调用并捕获异常。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch220-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch220-004": {
+          "speaker": "narrator",
+          "text": "多线程崩溃，你决定——",
+          "choices": [
+            {
+              "text": "确认 Minecraft 世界和实体只能在主线程访问，Rust 线程只处理无 JVM 依赖的数据",
+              "next": "ch220-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：确认 Minecraft 世界和实体只能在主线程访问，Rust 线程只处理无 JVM 依赖的数据",
+              "why": "1.8.9 的世界状态不是线程安全的，后台线程访问会导致崩溃或数据损坏。"
+            },
+            {
+              "text": "加锁保护世界访问",
+              "next": "ch220-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：加锁保护世界访问",
+              "why": "锁住主线程渲染会严重掉帧，还解决不了所有并发问题。"
+            },
+            {
+              "text": "强行从后台线程调用并捕获异常",
+              "next": "ch220-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：强行从后台线程调用并捕获异常",
+              "why": "并发修改可能不抛异常，而是悄悄破坏世界数据。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch220-008a": {
+          "speaker": "narrator",
+          "text": "你选了：把线程池限制在少量无副作用任务，测帧时间确认是否值得，不值得就撤掉。\n这一步稳住了。",
+          "next": "ch220-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch220-008b": {
+          "speaker": "narrator",
+          "text": "你选了：开更多线程，觉得并行越多越快。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch220-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch220-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把主线程也放进线程池。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch220-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch220-007": {
+          "speaker": "narrator",
+          "text": "并行计算没带来提升，你决定——",
+          "choices": [
+            {
+              "text": "把线程池限制在少量无副作用任务，测帧时间确认是否值得，不值得就撤掉",
+              "next": "ch220-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：把线程池限制在少量无副作用任务，测帧时间确认是否值得，不值得就撤掉",
+              "why": "线程调度和同步也有成本，1.8.9 的主线程瓶颈不在这些任务上。"
+            },
+            {
+              "text": "开更多线程，觉得并行越多越快",
+              "next": "ch220-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：开更多线程，觉得并行越多越快",
+              "why": "线程切换和锁竞争会让主线程更卡。"
+            },
+            {
+              "text": "把主线程也放进线程池",
+              "next": "ch220-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把主线程也放进线程池",
+              "why": "破坏 Minecraft 单线程模型，必崩。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch220-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch220-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch220-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch221",
+      "number": "221",
+      "title": "主线程安全",
+      "tagline": "你的 Rust 代码在主线程外读取了实体列表，游戏偶尔闪退，崩溃日志指向 `ConcurrentModificationException`。",
+      "goal": "确保所有世界相关操作都在主线程执行。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch221-001",
+      "complete": {
+        "title": "过关：主线程安全",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch221-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "主线程安全",
+          "lines": [
+            [
+              "err",
+              "ConcurrentModificationException in entity list"
+            ],
+            [
+              "dim",
+              "（非主线程访问）"
+            ]
+          ]
+        },
+        "ch221-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "主线程安全",
+          "lines": [
+            [
+              "ok",
+              "mc.addScheduledTask(() -> applyResult(data));"
+            ],
+            [
+              "dim",
+              "（主线程执行）"
+            ]
+          ]
+        },
+        "ch221-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "主线程安全",
+          "lines": [
+            [
+              "ok",
+              "0 concurrency crashes in 2h"
+            ],
+            [
+              "dim",
+              "（稳定）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch221-001": {
+          "speaker": "narrator",
+          "text": "你的 Rust 代码在主线程外读取了实体列表，游戏偶尔闪退，崩溃日志指向 `ConcurrentModificationException`。\n问题就摆在眼前。",
+          "next": "ch221-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch221-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：确保所有世界相关操作都在主线程执行。",
+          "next": "ch221-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch221-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch221-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch221-005a": {
+          "speaker": "narrator",
+          "text": "你选了：所有实体和世界访问都通过主线程调度，Rust 只处理复制出来的纯数据。\n这一步稳住了。",
+          "next": "ch221-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch221-005b": {
+          "speaker": "narrator",
+          "text": "你选了：加 `try/catch` 吞掉异常继续跑。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch221-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch221-005c": {
+          "speaker": "narrator",
+          "text": "你选了：只在测试时复现，上线不管。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch221-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch221-004": {
+          "speaker": "narrator",
+          "text": "偶发并发崩溃，你决定——",
+          "choices": [
+            {
+              "text": "所有实体和世界访问都通过主线程调度，Rust 只处理复制出来的纯数据",
+              "next": "ch221-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：所有实体和世界访问都通过主线程调度，Rust 只处理复制出来的纯数据",
+              "why": "主线程之外访问世界随时可能和渲染线程冲突，必须严格隔离。"
+            },
+            {
+              "text": "加 `try/catch` 吞掉异常继续跑",
+              "next": "ch221-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：加 `try/catch` 吞掉异常继续跑",
+              "why": "异常被吞但状态已损坏，后续会出现更奇怪的问题。"
+            },
+            {
+              "text": "只在测试时复现，上线不管",
+              "next": "ch221-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：只在测试时复现，上线不管",
+              "why": "并发问题随机器和时序变化，上线更容易出现。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch221-008a": {
+          "speaker": "narrator",
+          "text": "你选了：用 `Minecraft.addScheduledTask` 在下一帧主线程执行，Rust 任务提交后不阻塞等待。\n这一步稳住了。",
+          "next": "ch221-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch221-008b": {
+          "speaker": "narrator",
+          "text": "你选了：从后台线程直接调用世界方法。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch221-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch221-008c": {
+          "speaker": "narrator",
+          "text": "你选了：后台线程阻塞等待主线程结果。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch221-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch221-007": {
+          "speaker": "narrator",
+          "text": "怎么把任务切回主线程，你决定——",
+          "choices": [
+            {
+              "text": "用 `Minecraft.addScheduledTask` 在下一帧主线程执行，Rust 任务提交后不阻塞等待",
+              "next": "ch221-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用 `Minecraft.addScheduledTask` 在下一帧主线程执行，Rust 任务提交后不阻塞等待",
+              "why": "主线程调度安全且符合游戏循环，不阻塞避免卡帧。"
+            },
+            {
+              "text": "从后台线程直接调用世界方法",
+              "next": "ch221-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：从后台线程直接调用世界方法",
+              "why": "违反 Minecraft 线程模型，随时崩溃。"
+            },
+            {
+              "text": "后台线程阻塞等待主线程结果",
+              "next": "ch221-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：后台线程阻塞等待主线程结果",
+              "why": "主线程在等渲染，双方互等容易卡死或掉帧。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch221-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch221-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch221-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch222",
+      "number": "222",
+      "title": "线程池卡帧",
+      "tagline": "你在每帧提交上百个 Rust 任务给线程池，结果任务排队越来越长，帧时间忽高忽低。",
+      "goal": "正确使用线程池，避免任务堆积导致主线程卡顿。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch222-001",
+      "complete": {
+        "title": "过关：线程池卡帧",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch222-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "线程池卡帧",
+          "lines": [
+            [
+              "warn",
+              "task queue: 12000 pending"
+            ],
+            [
+              "dim",
+              "（任务堆积）"
+            ]
+          ]
+        },
+        "ch222-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "线程池卡帧",
+          "lines": [
+            [
+              "ok",
+              "queue.try_push(task).ok(); // bounded 256"
+            ],
+            [
+              "dim",
+              "（有界队列）"
+            ]
+          ]
+        },
+        "ch222-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "线程池卡帧",
+          "lines": [
+            [
+              "err",
+              "deadlock: main waits pool, pool waits main"
+            ],
+            [
+              "dim",
+              "（互相等待）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch222-001": {
+          "speaker": "narrator",
+          "text": "你在每帧提交上百个 Rust 任务给线程池，结果任务排队越来越长，帧时间忽高忽低。\n问题就摆在眼前。",
+          "next": "ch222-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch222-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：正确使用线程池，避免任务堆积导致主线程卡顿。",
+          "next": "ch222-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch222-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch222-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch222-005a": {
+          "speaker": "narrator",
+          "text": "你选了：限制每帧提交任务数量并丢弃过期任务，用有界队列防止堆积。\n这一步稳住了。",
+          "next": "ch222-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch222-005b": {
+          "speaker": "narrator",
+          "text": "你选了：用无界队列，任务再多也不怕。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch222-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch222-005c": {
+          "speaker": "narrator",
+          "text": "你选了：每帧同步等待所有任务完成。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch222-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch222-004": {
+          "speaker": "narrator",
+          "text": "线程池导致卡帧，你决定——",
+          "choices": [
+            {
+              "text": "限制每帧提交任务数量并丢弃过期任务，用有界队列防止堆积",
+              "next": "ch222-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：限制每帧提交任务数量并丢弃过期任务，用有界队列防止堆积",
+              "why": "任务积压会占用内存和同步时间，过期结果对当前帧也没意义。"
+            },
+            {
+              "text": "用无界队列，任务再多也不怕",
+              "next": "ch222-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：用无界队列，任务再多也不怕",
+              "why": "队列无限增长，内存和延迟越来越糟。"
+            },
+            {
+              "text": "每帧同步等待所有任务完成",
+              "next": "ch222-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：每帧同步等待所有任务完成",
+              "why": "主线程被阻塞，帧率直接掉到个位数。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch222-008a": {
+          "speaker": "narrator",
+          "text": "你选了：避免在持锁时跨语言调用，规定锁顺序，并给等待设超时。\n这一步稳住了。",
+          "next": "ch222-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch222-008b": {
+          "speaker": "narrator",
+          "text": "你选了：在持锁时回调 Java 再回调 Rust。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch222-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch222-008c": {
+          "speaker": "narrator",
+          "text": "你选了：死锁就重启游戏，用户会自己重开。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch222-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch222-007": {
+          "speaker": "narrator",
+          "text": "发现 Rust 线程池和 JVM 线程互相等待，你决定——",
+          "choices": [
+            {
+              "text": "避免在持锁时跨语言调用，规定锁顺序，并给等待设超时",
+              "next": "ch222-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：避免在持锁时跨语言调用，规定锁顺序，并给等待设超时",
+              "why": "跨语言持锁最容易死锁，固定顺序和超时能打破环路。"
+            },
+            {
+              "text": "在持锁时回调 Java 再回调 Rust",
+              "next": "ch222-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：在持锁时回调 Java 再回调 Rust",
+              "why": "回调重新进入同一把锁，直接死锁。"
+            },
+            {
+              "text": "死锁就重启游戏，用户会自己重开",
+              "next": "ch222-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：死锁就重启游戏，用户会自己重开",
+              "why": "玩家频繁重开体验极差，问题还在。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch222-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch222-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch222-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch223",
+      "number": "223",
+      "title": "JVM 崩溃",
+      "tagline": "游戏启动后直接闪退，没有 Java 异常，只有 `hs_err_pid.log` 和一个 `EXCEPTION_ACCESS_VIOLATION`。",
+      "goal": "分析 JVM 崩溃日志，定位 native 层错误。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch223-001",
+      "complete": {
+        "title": "过关：JVM 崩溃",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch223-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "JVM 崩溃",
+          "lines": [
+            [
+              "err",
+              "EXCEPTION_ACCESS_VIOLATION at modcore.dll+0x1a2b"
+            ],
+            [
+              "dim",
+              "（native 崩溃）"
+            ]
+          ]
+        },
+        "ch223-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "JVM 崩溃",
+          "lines": [
+            [
+              "ok",
+              "if ptr.is_null() { return Err(JniError::NullPointer); }"
+            ],
+            [
+              "dim",
+              "（空指针检查）"
+            ]
+          ]
+        },
+        "ch223-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "JVM 崩溃",
+          "lines": [
+            [
+              "ok",
+              "no crash after null checks"
+            ],
+            [
+              "dim",
+              "（修复）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch223-001": {
+          "speaker": "narrator",
+          "text": "游戏启动后直接闪退，没有 Java 异常，只有 `hs_err_pid.log` 和一个 `EXCEPTION_ACCESS_VIOLATION`。\n问题就摆在眼前。",
+          "next": "ch223-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch223-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：分析 JVM 崩溃日志，定位 native 层错误。",
+          "next": "ch223-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch223-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch223-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch223-005a": {
+          "speaker": "narrator",
+          "text": "你选了：查看 `hs_err_pid` 里的崩溃线程和 native 栈，确认是 Rust 库还是 JVM 自身问题。\n这一步稳住了。",
+          "next": "ch223-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch223-005b": {
+          "speaker": "narrator",
+          "text": "你选了：反复重启游戏，看能不能碰巧好。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch223-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch223-005c": {
+          "speaker": "narrator",
+          "text": "你选了：直接重写整个 Rust 部分。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch223-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch223-004": {
+          "speaker": "narrator",
+          "text": "JVM 直接崩溃，你决定——",
+          "choices": [
+            {
+              "text": "查看 `hs_err_pid` 里的崩溃线程和 native 栈，确认是 Rust 库还是 JVM 自身问题",
+              "next": "ch223-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：查看 `hs_err_pid` 里的崩溃线程和 native 栈，确认是 Rust 库还是 JVM 自身问题",
+              "why": "崩溃日志包含 native 调用栈和寄存器信息，是定位 FFI 问题的关键。"
+            },
+            {
+              "text": "反复重启游戏，看能不能碰巧好",
+              "next": "ch223-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：反复重启游戏，看能不能碰巧好",
+              "why": "确定性的 native 崩溃不会自己消失。"
+            },
+            {
+              "text": "直接重写整个 Rust 部分",
+              "next": "ch223-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：直接重写整个 Rust 部分",
+              "why": "没定位原因就重写，可能引入同样的问题。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch223-008a": {
+          "speaker": "narrator",
+          "text": "你选了：检查 JNI 返回值是否为空并处理，边界处加空指针校验，用调试符号重新编译定位。\n这一步稳住了。",
+          "next": "ch223-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch223-008b": {
+          "speaker": "narrator",
+          "text": "你选了：假设返回值永远不为空。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch223-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch223-008c": {
+          "speaker": "narrator",
+          "text": "你选了：用 `unsafe` 强制跳过检查。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch223-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch223-007": {
+          "speaker": "narrator",
+          "text": "崩溃栈指向 Rust 解引用空指针，你决定——",
+          "choices": [
+            {
+              "text": "检查 JNI 返回值是否为空并处理，边界处加空指针校验，用调试符号重新编译定位",
+              "next": "ch223-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：检查 JNI 返回值是否为空并处理，边界处加空指针校验，用调试符号重新编译定位",
+              "why": "Java 方法可能返回 null，Rust 侧直接解引用必然崩溃。"
+            },
+            {
+              "text": "假设返回值永远不为空",
+              "next": "ch223-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：假设返回值永远不为空",
+              "why": "JNI 调用失败或业务返回空时就会崩溃。"
+            },
+            {
+              "text": "用 `unsafe` 强制跳过检查",
+              "next": "ch223-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：用 `unsafe` 强制跳过检查",
+              "why": "空指针解引用是未定义行为，崩溃只会更隐蔽。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch223-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch223-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch223-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch224",
+      "number": "224",
+      "title": "崩溃排查",
+      "tagline": "你加了日志，但崩溃时日志没刷盘，最后一行还停留在三分钟前。",
+      "goal": "建立有效的崩溃排查手段，保留现场信息。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch224-001",
+      "complete": {
+        "title": "过关：崩溃排查",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch224-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "崩溃排查",
+          "lines": [
+            [
+              "warn",
+              "last log line: 3 minutes ago"
+            ],
+            [
+              "dim",
+              "（日志没刷新）"
+            ]
+          ]
+        },
+        "ch224-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "崩溃排查",
+          "lines": [
+            [
+              "ok",
+              "error!(entity = ?id, \"update failed\");"
+            ],
+            [
+              "dim",
+              "（错误级别立即输出）"
+            ]
+          ]
+        },
+        "ch224-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "崩溃排查",
+          "lines": [
+            [
+              "ok",
+              "repro: 3 entities, 1 chunk, crash on tick 42"
+            ],
+            [
+              "dim",
+              "（最小复现）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch224-001": {
+          "speaker": "narrator",
+          "text": "你加了日志，但崩溃时日志没刷盘，最后一行还停留在三分钟前。\n问题就摆在眼前。",
+          "next": "ch224-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch224-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：建立有效的崩溃排查手段，保留现场信息。",
+          "next": "ch224-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch224-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch224-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch224-005a": {
+          "speaker": "narrator",
+          "text": "你选了：在关键路径使用带缓冲刷新或错误级别立即输出的日志，保留调用参数摘要。\n这一步稳住了。",
+          "next": "ch224-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch224-005b": {
+          "speaker": "narrator",
+          "text": "你选了：只在调试时打日志，发布版去掉。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch224-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch224-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把每个函数入口都打日志。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch224-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch224-004": {
+          "speaker": "narrator",
+          "text": "崩溃日志缺失，你决定——",
+          "choices": [
+            {
+              "text": "在关键路径使用带缓冲刷新或错误级别立即输出的日志，保留调用参数摘要",
+              "next": "ch224-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在关键路径使用带缓冲刷新或错误级别立即输出的日志，保留调用参数摘要",
+              "why": "崩溃前未刷新的日志会丢失，错误级别和刷新保证现场可查。"
+            },
+            {
+              "text": "只在调试时打日志，发布版去掉",
+              "next": "ch224-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只在调试时打日志，发布版去掉",
+              "why": "用户崩溃时没有信息，只能盲猜。"
+            },
+            {
+              "text": "把每个函数入口都打日志",
+              "next": "ch224-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把每个函数入口都打日志",
+              "why": "日志量爆炸影响性能，真正有用的信息被淹没。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch224-008a": {
+          "speaker": "narrator",
+          "text": "你选了：用崩溃堆栈和输入条件构造最小复现用例，并加入回归测试。\n这一步稳住了。",
+          "next": "ch224-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch224-008b": {
+          "speaker": "narrator",
+          "text": "你选了：根据猜测试着改，不验证。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch224-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch224-008c": {
+          "speaker": "narrator",
+          "text": "你选了：修了就不再测试，相信没问题了。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch224-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch224-007": {
+          "speaker": "narrator",
+          "text": "怎么复现崩溃，你决定——",
+          "choices": [
+            {
+              "text": "用崩溃堆栈和输入条件构造最小复现用例，并加入回归测试",
+              "next": "ch224-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用崩溃堆栈和输入条件构造最小复现用例，并加入回归测试",
+              "why": "最小复现能验证修复，回归测试防止再次出现。"
+            },
+            {
+              "text": "根据猜测试着改，不验证",
+              "next": "ch224-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：根据猜测试着改，不验证",
+              "why": "可能改错地方，问题依旧存在。"
+            },
+            {
+              "text": "修了就不再测试，相信没问题了",
+              "next": "ch224-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：修了就不再测试，相信没问题了",
+              "why": "没有验证的修复可能在别的条件下照样崩。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch224-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch224-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch224-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch225",
+      "number": "225",
+      "title": "内存泄漏",
+      "tagline": "游戏开久了内存一路涨到 8GB，Java 堆只用了 1GB，剩下的全在 native 内存里。",
+      "goal": "定位和修复 native 内存泄漏。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch225-001",
+      "complete": {
+        "title": "过关：内存泄漏",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch225-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "内存泄漏",
+          "lines": [
+            [
+              "warn",
+              "native memory: 2.1GB -> 7.8GB"
+            ],
+            [
+              "dim",
+              "（不在 Java 堆）"
+            ]
+          ]
+        },
+        "ch225-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "内存泄漏",
+          "lines": [
+            [
+              "ok",
+              "debug_assert_eq!(global_refs, 0);"
+            ],
+            [
+              "dim",
+              "（引用计数校验）"
+            ]
+          ]
+        },
+        "ch225-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "内存泄漏",
+          "lines": [
+            [
+              "ok",
+              "native memory stable at 300MB"
+            ],
+            [
+              "dim",
+              "（稳定）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch225-001": {
+          "speaker": "narrator",
+          "text": "游戏开久了内存一路涨到 8GB，Java 堆只用了 1GB，剩下的全在 native 内存里。\n问题就摆在眼前。",
+          "next": "ch225-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch225-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：定位和修复 native 内存泄漏。",
+          "next": "ch225-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch225-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch225-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch225-005a": {
+          "speaker": "narrator",
+          "text": "你选了：检查 Rust 分配和 JNI 引用释放，用内存分析工具或分配计数器确认泄漏点。\n这一步稳住了。",
+          "next": "ch225-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch225-005b": {
+          "speaker": "narrator",
+          "text": "你选了：让玩家定时重启游戏。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch225-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch225-005c": {
+          "speaker": "narrator",
+          "text": "你选了：调大 JVM 堆，让 GC 多回收。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch225-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch225-004": {
+          "speaker": "narrator",
+          "text": "native 内存持续上涨，你决定——",
+          "choices": [
+            {
+              "text": "检查 Rust 分配和 JNI 引用释放，用内存分析工具或分配计数器确认泄漏点",
+              "next": "ch225-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：检查 Rust 分配和 JNI 引用释放，用内存分析工具或分配计数器确认泄漏点",
+              "why": "native 内存不在 Java 堆里，GC 看不到，必须单独监控。"
+            },
+            {
+              "text": "让玩家定时重启游戏",
+              "next": "ch225-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：让玩家定时重启游戏",
+              "why": "掩盖问题且体验差，泄漏会越来越快。"
+            },
+            {
+              "text": "调大 JVM 堆，让 GC 多回收",
+              "next": "ch225-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：调大 JVM 堆，让 GC 多回收",
+              "why": "native 内存不受 JVM 堆影响，调大没用。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch225-008a": {
+          "speaker": "narrator",
+          "text": "你选了：在对象生命周期结束时释放全局引用，加调试统计引用数量并在测试中校验。\n这一步稳住了。",
+          "next": "ch225-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch225-008b": {
+          "speaker": "narrator",
+          "text": "你选了：设置引用数量上限，超了就崩。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch225-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch225-008c": {
+          "speaker": "narrator",
+          "text": "你选了：让 JVM 自己回收全局引用。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch225-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch225-007": {
+          "speaker": "narrator",
+          "text": "找到是 JNI 全局引用没释放，你决定——",
+          "choices": [
+            {
+              "text": "在对象生命周期结束时释放全局引用，加调试统计引用数量并在测试中校验",
+              "next": "ch225-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在对象生命周期结束时释放全局引用，加调试统计引用数量并在测试中校验",
+              "why": "引用计数和测试能把泄漏在开发阶段暴露出来。"
+            },
+            {
+              "text": "设置引用数量上限，超了就崩",
+              "next": "ch225-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：设置引用数量上限，超了就崩",
+              "why": "崩溃不能解决泄漏，玩家照样受影响。"
+            },
+            {
+              "text": "让 JVM 自己回收全局引用",
+              "next": "ch225-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：让 JVM 自己回收全局引用",
+              "why": "全局引用不会被自动回收，这是设计如此。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch225-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch225-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch225-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch226",
+      "number": "226",
+      "title": "GC 压力",
+      "tagline": "Rust 里为了省事，每帧创建上千个临时 `String` 和 `Vec`，Java 侧的 GC 暂停反而更频繁了。",
+      "goal": "减少跨语言调用中的内存分配，降低 GC 压力。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch226-001",
+      "complete": {
+        "title": "过关：GC 压力",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch226-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "GC 压力",
+          "lines": [
+            [
+              "warn",
+              "GC pause: 180ms, 12 times/min"
+            ],
+            [
+              "dim",
+              "（暂停明显）"
+            ]
+          ]
+        },
+        "ch226-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "GC 压力",
+          "lines": [
+            [
+              "ok",
+              "let mut buf = Vec::with_capacity(1024); // reused"
+            ],
+            [
+              "dim",
+              "（复用缓冲）"
+            ]
+          ]
+        },
+        "ch226-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "GC 压力",
+          "lines": [
+            [
+              "ok",
+              "GC pause: 12ms, 2 times/min"
+            ],
+            [
+              "dim",
+              "（分配减少）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch226-001": {
+          "speaker": "narrator",
+          "text": "Rust 里为了省事，每帧创建上千个临时 `String` 和 `Vec`，Java 侧的 GC 暂停反而更频繁了。\n问题就摆在眼前。",
+          "next": "ch226-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch226-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：减少跨语言调用中的内存分配，降低 GC 压力。",
+          "next": "ch226-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch226-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch226-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch226-005a": {
+          "speaker": "narrator",
+          "text": "你选了：复用缓冲区，避免每帧创建临时字符串和集合，把热点路径改为栈上或预分配内存。\n这一步稳住了。",
+          "next": "ch226-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch226-005b": {
+          "speaker": "narrator",
+          "text": "你选了：调大 GC 堆或换收集器。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch226-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch226-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把 GC 日志关掉，看不到就不烦。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch226-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch226-004": {
+          "speaker": "narrator",
+          "text": "GC 暂停变多，你决定——",
+          "choices": [
+            {
+              "text": "复用缓冲区，避免每帧创建临时字符串和集合，把热点路径改为栈上或预分配内存",
+              "next": "ch226-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：复用缓冲区，避免每帧创建临时字符串和集合，把热点路径改为栈上或预分配内存",
+              "why": "临时对象会进入 GC，频率高时暂停明显，复用能显著减少分配。"
+            },
+            {
+              "text": "调大 GC 堆或换收集器",
+              "next": "ch226-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：调大 GC 堆或换收集器",
+              "why": "分配率不降，GC 压力依然存在。"
+            },
+            {
+              "text": "把 GC 日志关掉，看不到就不烦",
+              "next": "ch226-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把 GC 日志关掉，看不到就不烦",
+              "why": "暂停还在，玩家会感受到卡顿。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch226-008a": {
+          "speaker": "narrator",
+          "text": "你选了：开启 GC 日志看暂停次数和时长，对比优化前后的帧时间。\n这一步稳住了。",
+          "next": "ch226-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch226-008b": {
+          "speaker": "narrator",
+          "text": "你选了：凭感觉觉得是 GC。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch226-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch226-008c": {
+          "speaker": "narrator",
+          "text": "你选了：不管 GC，只优化 Rust 代码。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch226-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch226-007": {
+          "speaker": "narrator",
+          "text": "怎么确认 GC 是问题，你决定——",
+          "choices": [
+            {
+              "text": "开启 GC 日志看暂停次数和时长，对比优化前后的帧时间",
+              "next": "ch226-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：开启 GC 日志看暂停次数和时长，对比优化前后的帧时间",
+              "why": "GC 日志直接显示暂停原因和时长，数据能验证优化效果。"
+            },
+            {
+              "text": "凭感觉觉得是 GC",
+              "next": "ch226-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：凭感觉觉得是 GC",
+              "why": "感觉可能错误，优化错方向。"
+            },
+            {
+              "text": "不管 GC，只优化 Rust 代码",
+              "next": "ch226-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：不管 GC，只优化 Rust 代码",
+              "why": "如果瓶颈在 GC，Rust 优化不会带来改善。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch226-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch226-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch226-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch227",
+      "number": "227",
+      "title": "自动画质模块",
+      "tagline": "你终于做出自动画质模块，但它每调一次画质就重建所有区块，卡顿比不调还严重。",
+      "goal": "让自动画质调整平滑，避免触发大规模重建。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch227-001",
+      "complete": {
+        "title": "过关：自动画质模块",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch227-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "自动画质模块",
+          "lines": [
+            [
+              "warn",
+              "render distance 12 -> 8: rebuilding 289 chunks"
+            ],
+            [
+              "dim",
+              "（大面积重建）"
+            ]
+          ]
+        },
+        "ch227-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "自动画质模块",
+          "lines": [
+            [
+              "ok",
+              "if low_fps_for(5s) && cooldown_ok() { lower_preset(); }"
+            ],
+            [
+              "dim",
+              "（迟滞 + 冷却）"
+            ]
+          ]
+        },
+        "ch227-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "自动画质模块",
+          "lines": [
+            [
+              "ok",
+              "auto quality: smooth, 1 change per minute"
+            ],
+            [
+              "dim",
+              "（平滑）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch227-001": {
+          "speaker": "narrator",
+          "text": "你终于做出自动画质模块，但它每调一次画质就重建所有区块，卡顿比不调还严重。\n问题就摆在眼前。",
+          "next": "ch227-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch227-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：让自动画质调整平滑，避免触发大规模重建。",
+          "next": "ch227-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch227-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch227-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch227-005a": {
+          "speaker": "narrator",
+          "text": "你选了：只调整不触发区块重建的选项（粒子、云、实体距离），调视距时逐步变化并限频。\n这一步稳住了。",
+          "next": "ch227-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch227-005b": {
+          "speaker": "narrator",
+          "text": "你选了：每次调整都直接改视距，一步到位。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch227-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch227-005c": {
+          "speaker": "narrator",
+          "text": "你选了：调整后立刻再评估，不等稳定。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch227-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch227-004": {
+          "speaker": "narrator",
+          "text": "调整画质引发卡顿，你决定——",
+          "choices": [
+            {
+              "text": "只调整不触发区块重建的选项（粒子、云、实体距离），调视距时逐步变化并限频",
+              "next": "ch227-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：只调整不触发区块重建的选项（粒子、云、实体距离），调视距时逐步变化并限频",
+              "why": "视距变化会重建大量区块，是卡顿的主要来源，需要谨慎和限频。"
+            },
+            {
+              "text": "每次调整都直接改视距，一步到位",
+              "next": "ch227-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：每次调整都直接改视距，一步到位",
+              "why": "瞬间重建所有可见区块，造成明显卡顿。"
+            },
+            {
+              "text": "调整后立刻再评估，不等稳定",
+              "next": "ch227-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：调整后立刻再评估，不等稳定",
+              "why": "重建期间帧率必然低，会触发更多错误调整。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch227-008a": {
+          "speaker": "narrator",
+          "text": "你选了：加入迟滞区间和冷却时间，只有持续不达标才降档，达标一段时间才升档。\n这一步稳住了。",
+          "next": "ch227-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch227-008b": {
+          "speaker": "narrator",
+          "text": "你选了：按瞬时 FPS 实时调整。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch227-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch227-008c": {
+          "speaker": "narrator",
+          "text": "你选了：让玩家手动调，自动模式关掉。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch227-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch227-007": {
+          "speaker": "narrator",
+          "text": "玩家反馈画质忽高忽低，你决定——",
+          "choices": [
+            {
+              "text": "加入迟滞区间和冷却时间，只有持续不达标才降档，达标一段时间才升档",
+              "next": "ch227-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：加入迟滞区间和冷却时间，只有持续不达标才降档，达标一段时间才升档",
+              "why": "迟滞防止临界值附近反复切换，冷却给画面稳定时间。"
+            },
+            {
+              "text": "按瞬时 FPS 实时调整",
+              "next": "ch227-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：按瞬时 FPS 实时调整",
+              "why": "FPS 瞬时波动大，会不停切换档位。"
+            },
+            {
+              "text": "让玩家手动调，自动模式关掉",
+              "next": "ch227-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：让玩家手动调，自动模式关掉",
+              "why": "自动画质是核心功能，关掉等于放弃。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch227-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch227-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch227-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch228",
+      "number": "228",
+      "title": "FPS 统计",
+      "tagline": "你的自动画质读的是 Minecraft 的平均 FPS，结果卡顿峰值被平均掉了，调整总慢半拍。",
+      "goal": "正确采集帧时间数据，避免被平均值误导。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch228-001",
+      "complete": {
+        "title": "过关：FPS 统计",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch228-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "FPS 统计",
+          "lines": [
+            [
+              "warn",
+              "avg FPS 60 but 1% low 18"
+            ],
+            [
+              "dim",
+              "（卡顿被平均）"
+            ]
+          ]
+        },
+        "ch228-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "FPS 统计",
+          "lines": [
+            [
+              "ok",
+              "ring_buffer[frame_idx % 300] = dt;"
+            ],
+            [
+              "dim",
+              "（滑动窗口）"
+            ]
+          ]
+        },
+        "ch228-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "FPS 统计",
+          "lines": [
+            [
+              "ok",
+              "auto quality reacts in 2s"
+            ],
+            [
+              "dim",
+              "（反应及时）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch228-001": {
+          "speaker": "narrator",
+          "text": "你的自动画质读的是 Minecraft 的平均 FPS，结果卡顿峰值被平均掉了，调整总慢半拍。\n问题就摆在眼前。",
+          "next": "ch228-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch228-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：正确采集帧时间数据，避免被平均值误导。",
+          "next": "ch228-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch228-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch228-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch228-005a": {
+          "speaker": "narrator",
+          "text": "你选了：统计最近几秒的帧时间均值和 1% low，而不是瞬时或长期平均 FPS。\n这一步稳住了。",
+          "next": "ch228-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch228-005b": {
+          "speaker": "narrator",
+          "text": "你选了：继续用 Minecraft 的 FPS 计数器。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch228-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch228-005c": {
+          "speaker": "narrator",
+          "text": "你选了：用单帧耗时直接判断。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch228-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch228-004": {
+          "speaker": "narrator",
+          "text": "自动画质反应迟钝，你决定——",
+          "choices": [
+            {
+              "text": "统计最近几秒的帧时间均值和 1% low，而不是瞬时或长期平均 FPS",
+              "next": "ch228-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：统计最近几秒的帧时间均值和 1% low，而不是瞬时或长期平均 FPS",
+              "why": "帧时间均值和 1% low 能反映卡顿，瞬时值噪声大，长期值反应慢。"
+            },
+            {
+              "text": "继续用 Minecraft 的 FPS 计数器",
+              "next": "ch228-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：继续用 Minecraft 的 FPS 计数器",
+              "why": "更新频率低且被平均，卡顿峰值看不出来。"
+            },
+            {
+              "text": "用单帧耗时直接判断",
+              "next": "ch228-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：用单帧耗时直接判断",
+              "why": "单帧噪声极大，会导致频繁误判。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch228-008a": {
+          "speaker": "narrator",
+          "text": "你选了：用滑动窗口记录帧时间，在渲染循环里轻量采集，避免每帧分配。\n这一步稳住了。",
+          "next": "ch228-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch228-008b": {
+          "speaker": "narrator",
+          "text": "你选了：每帧记录到新的 `Vec` 里。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch228-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch228-008c": {
+          "speaker": "narrator",
+          "text": "你选了：每秒只采样一次。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch228-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch228-007": {
+          "speaker": "narrator",
+          "text": "统计方式怎么实现，你决定——",
+          "choices": [
+            {
+              "text": "用滑动窗口记录帧时间，在渲染循环里轻量采集，避免每帧分配",
+              "next": "ch228-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用滑动窗口记录帧时间，在渲染循环里轻量采集，避免每帧分配",
+              "why": "滑动窗口兼顾实时性和稳定性，轻量采集不影响性能。"
+            },
+            {
+              "text": "每帧记录到新的 `Vec` 里",
+              "next": "ch228-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：每帧记录到新的 `Vec` 里",
+              "why": "采集本身制造 GC 压力和内存分配。"
+            },
+            {
+              "text": "每秒只采样一次",
+              "next": "ch228-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：每秒只采样一次",
+              "why": "太稀疏，短时卡顿完全捕捉不到。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch228-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch228-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch228-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch229",
+      "number": "229",
+      "title": "动态调整",
+      "tagline": "自动画质终于稳定了，但玩家发现它总是在战斗最激烈的时候降画质，视野突然变糊。",
+      "goal": "在合适的时机调整画质，避免影响 PVP 关键时刻。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch229-001",
+      "complete": {
+        "title": "过关：动态调整",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch229-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "动态调整",
+          "lines": [
+            [
+              "warn",
+              "auto quality lowered during fight"
+            ],
+            [
+              "dim",
+              "（战斗中变糊）"
+            ]
+          ]
+        },
+        "ch229-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "动态调整",
+          "lines": [
+            [
+              "ok",
+              "if !in_combat(5s) && cooldown_ok() { downgrade(); }"
+            ],
+            [
+              "dim",
+              "（非战斗才调）"
+            ]
+          ]
+        },
+        "ch229-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "动态调整",
+          "lines": [
+            [
+              "ok",
+              "auto quality: no changes during combat"
+            ],
+            [
+              "dim",
+              "（不干扰）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch229-001": {
+          "speaker": "narrator",
+          "text": "自动画质终于稳定了，但玩家发现它总是在战斗最激烈的时候降画质，视野突然变糊。\n问题就摆在眼前。",
+          "next": "ch229-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch229-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：在合适的时机调整画质，避免影响 PVP 关键时刻。",
+          "next": "ch229-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch229-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch229-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch229-005a": {
+          "speaker": "narrator",
+          "text": "你选了：在非战斗或加载时调整，战斗中只做无感的小幅调整，避免切视距和资源重载。\n这一步稳住了。",
+          "next": "ch229-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch229-005b": {
+          "speaker": "narrator",
+          "text": "你选了：只看帧率，不管是否在战斗。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch229-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch229-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把画质固定到最低，永远不会卡。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch229-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch229-004": {
+          "speaker": "narrator",
+          "text": "战斗时降画质影响体验，你决定——",
+          "choices": [
+            {
+              "text": "在非战斗或加载时调整，战斗中只做无感的小幅调整，避免切视距和资源重载",
+              "next": "ch229-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在非战斗或加载时调整，战斗中只做无感的小幅调整，避免切视距和资源重载",
+              "why": "PVP 关键时刻视野变化直接影响操作，调整时机和幅度必须克制。"
+            },
+            {
+              "text": "只看帧率，不管是否在战斗",
+              "next": "ch229-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只看帧率，不管是否在战斗",
+              "why": "战斗中降画质会让玩家瞬间失去视野优势。"
+            },
+            {
+              "text": "把画质固定到最低，永远不会卡",
+              "next": "ch229-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把画质固定到最低，永远不会卡",
+              "why": "牺牲体验换稳定，自动画质没有意义。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch229-008a": {
+          "speaker": "narrator",
+          "text": "你选了：检测最近几秒是否有攻击、受伤或附近玩家交战事件，没有才允许降档。\n这一步稳住了。",
+          "next": "ch229-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch229-008b": {
+          "speaker": "narrator",
+          "text": "你选了：按玩家血量判断。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch229-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch229-008c": {
+          "speaker": "narrator",
+          "text": "你选了：随时都可以调整，不用管时机。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch229-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch229-007": {
+          "speaker": "narrator",
+          "text": "怎么判断是否在战斗，你决定——",
+          "choices": [
+            {
+              "text": "检测最近几秒是否有攻击、受伤或附近玩家交战事件，没有才允许降档",
+              "next": "ch229-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：检测最近几秒是否有攻击、受伤或附近玩家交战事件，没有才允许降档",
+              "why": "用游戏事件判断比猜测准确，避免在关键时刻干扰玩家。"
+            },
+            {
+              "text": "按玩家血量判断",
+              "next": "ch229-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：按玩家血量判断",
+              "why": "满血也可能在战斗，血量低也可能在逃跑。"
+            },
+            {
+              "text": "随时都可以调整，不用管时机",
+              "next": "ch229-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：随时都可以调整，不用管时机",
+              "why": "战斗时视野突变会让玩家非常恼火。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch229-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch229-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch229-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch230",
+      "number": "230",
+      "title": "降低视距",
+      "tagline": "你把视距从 12 调到 8，帧率只提升了 5%，但玩家抱怨“看不到远处的人”。",
+      "goal": "权衡视距与性能，找到真正影响帧率的因素。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch230-001",
+      "complete": {
+        "title": "过关：降低视距",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch230-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "降低视距",
+          "lines": [
+            [
+              "warn",
+              "distance 12->8: FPS +5%, view -33%"
+            ],
+            [
+              "dim",
+              "（不划算）"
+            ]
+          ]
+        },
+        "ch230-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "降低视距",
+          "lines": [
+            [
+              "ok",
+              "profile: GPU bound 70%, GC 20%"
+            ],
+            [
+              "dim",
+              "（找到瓶颈）"
+            ]
+          ]
+        },
+        "ch230-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "降低视距",
+          "lines": [
+            [
+              "ok",
+              "particles/clouds off: FPS +22%"
+            ],
+            [
+              "dim",
+              "（更有效）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch230-001": {
+          "speaker": "narrator",
+          "text": "你把视距从 12 调到 8，帧率只提升了 5%，但玩家抱怨“看不到远处的人”。\n问题就摆在眼前。",
+          "next": "ch230-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch230-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：权衡视距与性能，找到真正影响帧率的因素。",
+          "next": "ch230-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch230-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch230-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch230-005a": {
+          "speaker": "narrator",
+          "text": "你选了：分析帧时间构成，确认瓶颈是 CPU、GPU 还是 GC，再决定优化方向。\n这一步稳住了。",
+          "next": "ch230-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch230-005b": {
+          "speaker": "narrator",
+          "text": "你选了：继续降低视距到 4。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch230-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch230-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把画质全调到最低，先保证帧率。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch230-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch230-004": {
+          "speaker": "narrator",
+          "text": "降视距收益很小，你决定——",
+          "choices": [
+            {
+              "text": "分析帧时间构成，确认瓶颈是 CPU、GPU 还是 GC，再决定优化方向",
+              "next": "ch230-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：分析帧时间构成，确认瓶颈是 CPU、GPU 还是 GC，再决定优化方向",
+              "why": "不同瓶颈对应不同优化，盲目降视距只牺牲体验。"
+            },
+            {
+              "text": "继续降低视距到 4",
+              "next": "ch230-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：继续降低视距到 4",
+              "why": "体验严重受损，性能提升仍然有限。"
+            },
+            {
+              "text": "把画质全调到最低，先保证帧率",
+              "next": "ch230-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把画质全调到最低，先保证帧率",
+              "why": "过度牺牲体验，PVP 玩家不会接受。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch230-008a": {
+          "speaker": "narrator",
+          "text": "你选了：优化渲染相关设置，如粒子、平滑光照和云，并保留视距给玩家。\n这一步稳住了。",
+          "next": "ch230-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch230-008b": {
+          "speaker": "narrator",
+          "text": "你选了：让玩家自己加钱换显卡。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch230-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch230-008c": {
+          "speaker": "narrator",
+          "text": "你选了：关闭所有渲染优化，直接黑屏。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch230-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch230-007": {
+          "speaker": "narrator",
+          "text": "分析发现 GPU 瓶颈，你决定——",
+          "choices": [
+            {
+              "text": "优化渲染相关设置，如粒子、平滑光照和云，并保留视距给玩家",
+              "next": "ch230-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：优化渲染相关设置，如粒子、平滑光照和云，并保留视距给玩家",
+              "why": "针对 GPU 瓶颈调整渲染选项更有效，视距留给玩家视野优势。"
+            },
+            {
+              "text": "让玩家自己加钱换显卡",
+              "next": "ch230-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：让玩家自己加钱换显卡",
+              "why": "Mod 的价值就是帮玩家优化，推给硬件没有意义。"
+            },
+            {
+              "text": "关闭所有渲染优化，直接黑屏",
+              "next": "ch230-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：关闭所有渲染优化，直接黑屏",
+              "why": "游戏没法玩，问题没有解决。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch230-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch230-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch230-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch231",
+      "number": "231",
+      "title": "关闭粒子",
+      "tagline": "为了帧率你把粒子全部关掉，PVP 玩家立刻骂街：“看不到暴击粒子，我怎么判断对面有没有开挂？”",
+      "goal": "在性能和 PVP 信息之间找平衡，理解粒子对战局的作用。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch231-001",
+      "complete": {
+        "title": "过关：关闭粒子",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch231-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "关闭粒子",
+          "lines": [
+            [
+              "warn",
+              "particles: all off -> no crit feedback"
+            ],
+            [
+              "dim",
+              "（玩家不满）"
+            ]
+          ]
+        },
+        "ch231-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "关闭粒子",
+          "lines": [
+            [
+              "ok",
+              "ambient: 25%, combat: 100%"
+            ],
+            [
+              "dim",
+              "（分类控制）"
+            ]
+          ]
+        },
+        "ch231-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "关闭粒子",
+          "lines": [
+            [
+              "ok",
+              "FPS +15%, combat feedback kept"
+            ],
+            [
+              "dim",
+              "（平衡）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch231-001": {
+          "speaker": "narrator",
+          "text": "为了帧率你把粒子全部关掉，PVP 玩家立刻骂街：“看不到暴击粒子，我怎么判断对面有没有开挂？”\n问题就摆在眼前。",
+          "next": "ch231-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch231-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：在性能和 PVP 信息之间找平衡，理解粒子对战局的作用。",
+          "next": "ch231-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch231-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch231-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch231-005a": {
+          "speaker": "narrator",
+          "text": "你选了：只降低环境粒子，保留战斗相关粒子（暴击、攻击、药水），让玩家可选。\n这一步稳住了。",
+          "next": "ch231-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch231-005b": {
+          "speaker": "narrator",
+          "text": "你选了：继续全部关闭，帧率优先。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch231-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch231-005c": {
+          "speaker": "narrator",
+          "text": "你选了：全部打开，不管性能。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch231-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch231-004": {
+          "speaker": "narrator",
+          "text": "粒子关闭引发不满，你决定——",
+          "choices": [
+            {
+              "text": "只降低环境粒子，保留战斗相关粒子（暴击、攻击、药水），让玩家可选",
+              "next": "ch231-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：只降低环境粒子，保留战斗相关粒子（暴击、攻击、药水），让玩家可选",
+              "why": "战斗粒子承载关键信息，环境粒子对玩法影响小。"
+            },
+            {
+              "text": "继续全部关闭，帧率优先",
+              "next": "ch231-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：继续全部关闭，帧率优先",
+              "why": "影响 PVP 信息判断，玩家会直接卸载 Mod。"
+            },
+            {
+              "text": "全部打开，不管性能",
+              "next": "ch231-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：全部打开，不管性能",
+              "why": "低配机器卡顿，违背了 Mod 的初衷。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch231-008a": {
+          "speaker": "narrator",
+          "text": "你选了：限制同屏粒子数量并降低远处粒子的更新频率，而不是直接删除。\n这一步稳住了。",
+          "next": "ch231-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch231-008b": {
+          "speaker": "narrator",
+          "text": "你选了：把粒子渲染改成方块渲染。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch231-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch231-008c": {
+          "speaker": "narrator",
+          "text": "你选了：删除粒子系统代码。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch231-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch231-007": {
+          "speaker": "narrator",
+          "text": "粒子系统怎么优化，你决定——",
+          "choices": [
+            {
+              "text": "限制同屏粒子数量并降低远处粒子的更新频率，而不是直接删除",
+              "next": "ch231-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：限制同屏粒子数量并降低远处粒子的更新频率，而不是直接删除",
+              "why": "限量和降频能保留关键视觉信息，同时明显减少开销。"
+            },
+            {
+              "text": "把粒子渲染改成方块渲染",
+              "next": "ch231-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把粒子渲染改成方块渲染",
+              "why": "观感奇怪，性能也不一定更好。"
+            },
+            {
+              "text": "删除粒子系统代码",
+              "next": "ch231-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：删除粒子系统代码",
+              "why": "游戏画面和战斗反馈都受影响，无法接受。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch231-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch231-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch231-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch232",
+      "number": "232",
+      "title": "自动亮度",
+      "tagline": "你想加“自动亮度”提升暗处可见度，但调 gamma 到最高时，玩家在服务器被当成用了亮度作弊。",
+      "goal": "理解客户端修改的合规边界和服务器规则。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch232-001",
+      "complete": {
+        "title": "过关：自动亮度",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch232-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "自动亮度",
+          "lines": [
+            [
+              "warn",
+              "server: brightness modification = cheat"
+            ],
+            [
+              "dim",
+              "（可能封号）"
+            ]
+          ]
+        },
+        "ch232-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "自动亮度",
+          "lines": [
+            [
+              "ok",
+              "// no gamma override; suggest in-game setting"
+            ],
+            [
+              "dim",
+              "（合规）"
+            ]
+          ]
+        },
+        "ch232-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "自动亮度",
+          "lines": [
+            [
+              "ok",
+              "feature removed, safer alternative added"
+            ],
+            [
+              "dim",
+              "（边界清晰）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch232-001": {
+          "speaker": "narrator",
+          "text": "你想加“自动亮度”提升暗处可见度，但调 gamma 到最高时，玩家在服务器被当成用了亮度作弊。\n问题就摆在眼前。",
+          "next": "ch232-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch232-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：理解客户端修改的合规边界和服务器规则。",
+          "next": "ch232-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch232-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch232-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch232-005a": {
+          "speaker": "narrator",
+          "text": "你选了：不修改影响公平性的视觉参数，改为提示玩家使用游戏自带亮度设置。\n这一步稳住了。",
+          "next": "ch232-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch232-005b": {
+          "speaker": "narrator",
+          "text": "你选了：自动调到最大亮度，反正是客户端。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch232-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch232-005c": {
+          "speaker": "narrator",
+          "text": "你选了：加一个隐藏开关，默认开启。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch232-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch232-004": {
+          "speaker": "narrator",
+          "text": "自动亮度有风险，你决定——",
+          "choices": [
+            {
+              "text": "不修改影响公平性的视觉参数，改为提示玩家使用游戏自带亮度设置",
+              "next": "ch232-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：不修改影响公平性的视觉参数，改为提示玩家使用游戏自带亮度设置",
+              "why": "亮度增强在 PVP 服务器常被视为作弊，Mod 不能把用户置于封号风险中。"
+            },
+            {
+              "text": "自动调到最大亮度，反正是客户端",
+              "next": "ch232-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：自动调到最大亮度，反正是客户端",
+              "why": "服务器反作弊可能检测客户端参数，导致玩家被封。"
+            },
+            {
+              "text": "加一个隐藏开关，默认开启",
+              "next": "ch232-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：加一个隐藏开关，默认开启",
+              "why": "默认开启会让不知情的玩家承担风险。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch232-008a": {
+          "speaker": "narrator",
+          "text": "你选了：在说明中写清不提供亮度修改，并提供更安全的可见度辅助（如提高远处名牌可见性）。\n这一步稳住了。",
+          "next": "ch232-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch232-008b": {
+          "speaker": "narrator",
+          "text": "你选了：偷偷保留，用户不会发现。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch232-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch232-008c": {
+          "speaker": "narrator",
+          "text": "你选了：什么可见度功能都不做了。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch232-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch232-007": {
+          "speaker": "narrator",
+          "text": "功能被砍，你怎么处理，你决定——",
+          "choices": [
+            {
+              "text": "在说明中写清不提供亮度修改，并提供更安全的可见度辅助（如提高远处名牌可见性）",
+              "next": "ch232-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在说明中写清不提供亮度修改，并提供更安全的可见度辅助（如提高远处名牌可见性）",
+              "why": "明确边界并给出合规替代，既保护玩家也保留价值。"
+            },
+            {
+              "text": "偷偷保留，用户不会发现",
+              "next": "ch232-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：偷偷保留，用户不会发现",
+              "why": "一旦被反作弊检测到，Mod 会被整体抵制。"
+            },
+            {
+              "text": "什么可见度功能都不做了",
+              "next": "ch232-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：什么可见度功能都不做了",
+              "why": "因噎废食，失去改进机会。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch232-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch232-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch232-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch233",
+      "number": "233",
+      "title": "材质市场设计",
+      "tagline": "材质市场终于画出了界面，但你发现 Minecraft 1.8.9 的 GUI 系统用起来像上世纪的工具包。",
+      "goal": "在旧版 GUI 系统上实现材质市场界面，避免卡顿和崩溃。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch233-001",
+      "complete": {
+        "title": "过关：材质市场设计",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch233-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "材质市场设计",
+          "lines": [
+            [
+              "out",
+              "Texture Market GUI: 3 columns"
+            ],
+            [
+              "dim",
+              "（原生界面）"
+            ]
+          ]
+        },
+        "ch233-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "材质市场设计",
+          "lines": [
+            [
+              "warn",
+              "opening market: 2.8s freeze"
+            ],
+            [
+              "dim",
+              "（同步加载）"
+            ]
+          ]
+        },
+        "ch233-007": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "材质市场设计",
+          "lines": [
+            [
+              "ok",
+              "async load thumbnails; render placeholders"
+            ],
+            [
+              "dim",
+              "（异步加载）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch233-001": {
+          "speaker": "narrator",
+          "text": "材质市场终于画出了界面，但你发现 Minecraft 1.8.9 的 GUI 系统用起来像上世纪的工具包。\n问题就摆在眼前。",
+          "next": "ch233-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch233-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：在旧版 GUI 系统上实现材质市场界面，避免卡顿和崩溃。",
+          "next": "ch233-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch233-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch233-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch233-005a": {
+          "speaker": "narrator",
+          "text": "你选了：用游戏原生 GuiScreen 和 GuiButton，列表分页渲染，避免一次创建所有按钮。\n这一步稳住了。",
+          "next": "ch233-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch233-005b": {
+          "speaker": "narrator",
+          "text": "你选了：一次渲染所有材质包按钮。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch233-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch233-005c": {
+          "speaker": "narrator",
+          "text": "你选了：自己写 OpenGL 渲染整个界面。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch233-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch233-004": {
+          "speaker": "narrator",
+          "text": "GUI 怎么做，你决定——",
+          "choices": [
+            {
+              "text": "用游戏原生 GuiScreen 和 GuiButton，列表分页渲染，避免一次创建所有按钮",
+              "next": "ch233-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用游戏原生 GuiScreen 和 GuiButton，列表分页渲染，避免一次创建所有按钮",
+              "why": "1.8.9 的 GUI 每次渲染都遍历控件，控件太多会严重掉帧。"
+            },
+            {
+              "text": "一次渲染所有材质包按钮",
+              "next": "ch233-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：一次渲染所有材质包按钮",
+              "why": "几百个按钮每帧布局和渲染，打开界面就卡死。"
+            },
+            {
+              "text": "自己写 OpenGL 渲染整个界面",
+              "next": "ch233-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：自己写 OpenGL 渲染整个界面",
+              "why": "兼容性和输入处理极其复杂，容易崩溃。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch233-008a": {
+          "speaker": "narrator",
+          "text": "你选了：异步加载材质包缩略图和列表数据，界面先显示占位内容。\n这一步稳住了。",
+          "next": "ch233-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch233-008b": {
+          "speaker": "narrator",
+          "text": "你选了：打开界面时同步读取所有本地材质包。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch233-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch233-008c": {
+          "speaker": "narrator",
+          "text": "你选了：不显示缩略图，只显示文字列表。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch233-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch233-007": {
+          "speaker": "narrator",
+          "text": "打开市场界面会卡顿，你决定——",
+          "choices": [
+            {
+              "text": "异步加载材质包缩略图和列表数据，界面先显示占位内容",
+              "next": "ch233-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：异步加载材质包缩略图和列表数据，界面先显示占位内容",
+              "why": "界面打开时的 IO 和图片解码不能阻塞渲染线程。"
+            },
+            {
+              "text": "打开界面时同步读取所有本地材质包",
+              "next": "ch233-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：打开界面时同步读取所有本地材质包",
+              "why": "磁盘读取和解析阻塞主线程，界面明显卡顿。"
+            },
+            {
+              "text": "不显示缩略图，只显示文字列表",
+              "next": "ch233-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：不显示缩略图，只显示文字列表",
+              "why": "材质市场看不到效果图，体验和转化都很差。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch233-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch233-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch233-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch234",
+      "number": "234",
+      "title": "下载器",
+      "tagline": "你用 Rust 写了个下载器，下载材质包时界面卡死，因为回调直接更新了 GUI。",
+      "goal": "实现不阻塞主线程的下载器，并正确同步进度到界面。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch234-001",
+      "complete": {
+        "title": "过关：下载器",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch234-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "下载器",
+          "lines": [
+            [
+              "err",
+              "UI thread blocked by download"
+            ],
+            [
+              "dim",
+              "（界面卡死）"
+            ]
+          ]
+        },
+        "ch234-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "下载器",
+          "lines": [
+            [
+              "ok",
+              "spawn_download(url, tx); main_thread.update_progress(rx)"
+            ],
+            [
+              "dim",
+              "（后台 + 队列）"
+            ]
+          ]
+        },
+        "ch234-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "下载器",
+          "lines": [
+            [
+              "ok",
+              "download 4.2MB in 3s, UI 60fps"
+            ],
+            [
+              "dim",
+              "（不卡）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch234-001": {
+          "speaker": "narrator",
+          "text": "你用 Rust 写了个下载器，下载材质包时界面卡死，因为回调直接更新了 GUI。\n问题就摆在眼前。",
+          "next": "ch234-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch234-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：实现不阻塞主线程的下载器，并正确同步进度到界面。",
+          "next": "ch234-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch234-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch234-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch234-005a": {
+          "speaker": "narrator",
+          "text": "你选了：Rust 后台线程下载并写入临时文件，进度通过主线程调度更新界面，完成后原子替换。\n这一步稳住了。",
+          "next": "ch234-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch234-005b": {
+          "speaker": "narrator",
+          "text": "你选了：在 GUI 线程里同步下载。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch234-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch234-005c": {
+          "speaker": "narrator",
+          "text": "你选了：直接写目标文件，不写临时文件。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch234-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch234-004": {
+          "speaker": "narrator",
+          "text": "下载器怎么设计，你决定——",
+          "choices": [
+            {
+              "text": "Rust 后台线程下载并写入临时文件，进度通过主线程调度更新界面，完成后原子替换",
+              "next": "ch234-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：Rust 后台线程下载并写入临时文件，进度通过主线程调度更新界面，完成后原子替换",
+              "why": "后台下载不阻塞渲染，原子替换避免用户看到半截文件。"
+            },
+            {
+              "text": "在 GUI 线程里同步下载",
+              "next": "ch234-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：在 GUI 线程里同步下载",
+              "why": "下载期间整个游戏冻结，玩家以为崩溃。"
+            },
+            {
+              "text": "直接写目标文件，不写临时文件",
+              "next": "ch234-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：直接写目标文件，不写临时文件",
+              "why": "下载中断会留下损坏的材质包，游戏读取时出错。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch234-008a": {
+          "speaker": "narrator",
+          "text": "你选了：进度只通过主线程队列更新，按百分比合并刷新，避免每收到一个包就重绘。\n这一步稳住了。",
+          "next": "ch234-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch234-008b": {
+          "speaker": "narrator",
+          "text": "你选了：每收到 1KB 就更新一次界面。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch234-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch234-008c": {
+          "speaker": "narrator",
+          "text": "你选了：不显示进度，等下载完。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch234-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch234-007": {
+          "speaker": "narrator",
+          "text": "下载进度显示不对，你决定——",
+          "choices": [
+            {
+              "text": "进度只通过主线程队列更新，按百分比合并刷新，避免每收到一个包就重绘",
+              "next": "ch234-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：进度只通过主线程队列更新，按百分比合并刷新，避免每收到一个包就重绘",
+              "why": "跨线程直接改界面状态不安全，频繁重绘也会卡顿。"
+            },
+            {
+              "text": "每收到 1KB 就更新一次界面",
+              "next": "ch234-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：每收到 1KB 就更新一次界面",
+              "why": "重绘过于频繁，界面掉帧甚至卡死。"
+            },
+            {
+              "text": "不显示进度，等下载完",
+              "next": "ch234-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：不显示进度，等下载完",
+              "why": "大文件下载时用户不知道是否在动，容易以为卡死。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch234-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch234-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch234-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch235",
+      "number": "235",
+      "title": "证书验证",
+      "tagline": "为了连自己的市场服务器，你在 Rust 下载器里关掉了证书验证，结果中间人替换了材质包。",
+      "goal": "正确配置 TLS，保证下载内容真实性和完整性。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch235-001",
+      "complete": {
+        "title": "过关：证书验证",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch235-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "证书验证",
+          "lines": [
+            [
+              "err",
+              "certificate verification disabled"
+            ],
+            [
+              "dim",
+              "（危险）"
+            ]
+          ]
+        },
+        "ch235-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "证书验证",
+          "lines": [
+            [
+              "ok",
+              "verify_sha256(file, expected_hash)?;"
+            ],
+            [
+              "dim",
+              "（内容校验）"
+            ]
+          ]
+        },
+        "ch235-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "证书验证",
+          "lines": [
+            [
+              "ok",
+              "pack verified, signature ok"
+            ],
+            [
+              "dim",
+              "（安全）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch235-001": {
+          "speaker": "narrator",
+          "text": "为了连自己的市场服务器，你在 Rust 下载器里关掉了证书验证，结果中间人替换了材质包。\n问题就摆在眼前。",
+          "next": "ch235-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch235-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：正确配置 TLS，保证下载内容真实性和完整性。",
+          "next": "ch235-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch235-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch235-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch235-005a": {
+          "speaker": "narrator",
+          "text": "你选了：正确配置根证书或打包服务器证书，保留验证并校验下载文件哈希。\n这一步稳住了。",
+          "next": "ch235-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch235-005b": {
+          "speaker": "narrator",
+          "text": "你选了：关闭证书验证，先跑通再说。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch235-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch235-005c": {
+          "speaker": "narrator",
+          "text": "你选了：允许所有自签名证书。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch235-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch235-004": {
+          "speaker": "narrator",
+          "text": "HTTPS 连接失败，你决定——",
+          "choices": [
+            {
+              "text": "正确配置根证书或打包服务器证书，保留验证并校验下载文件哈希",
+              "next": "ch235-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：正确配置根证书或打包服务器证书，保留验证并校验下载文件哈希",
+              "why": "关闭证书验证等于让中间人随意篡改下载内容，尤其是可执行资源。"
+            },
+            {
+              "text": "关闭证书验证，先跑通再说",
+              "next": "ch235-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：关闭证书验证，先跑通再说",
+              "why": "任何网络中间人都能替换材质包内容。"
+            },
+            {
+              "text": "允许所有自签名证书",
+              "next": "ch235-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：允许所有自签名证书",
+              "why": "和关闭验证差不多，无法识别伪造服务器。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch235-008a": {
+          "speaker": "narrator",
+          "text": "你选了：下载后校验 SHA-256 与签名，哈希写死在客户端或从可信 API 获取。\n这一步稳住了。",
+          "next": "ch235-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch235-008b": {
+          "speaker": "narrator",
+          "text": "你选了：信任 CDN 不做校验。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch235-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch235-008c": {
+          "speaker": "narrator",
+          "text": "你选了：只校验文件大小。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch235-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch235-007": {
+          "speaker": "narrator",
+          "text": "怎么防止材质包被篡改，你决定——",
+          "choices": [
+            {
+              "text": "下载后校验 SHA-256 与签名，哈希写死在客户端或从可信 API 获取",
+              "next": "ch235-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：下载后校验 SHA-256 与签名，哈希写死在客户端或从可信 API 获取",
+              "why": "传输安全加上内容校验，两层防护保证材质包完整。"
+            },
+            {
+              "text": "信任 CDN 不做校验",
+              "next": "ch235-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：信任 CDN 不做校验",
+              "why": "CDN 配置错误或被攻破时无法发现内容被替换。"
+            },
+            {
+              "text": "只校验文件大小",
+              "next": "ch235-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：只校验文件大小",
+              "why": "大小相同内容可以被完全替换。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch235-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch235-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch235-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch236",
+      "number": "236",
+      "title": "Zip 路径穿越",
+      "tagline": "用户下载的材质包解压时把文件写到了 `.minecraft` 外面，因为 zip 条目里带了 `../../`。",
+      "goal": "安全解压 zip，防止路径穿越覆盖系统文件。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch236-001",
+      "complete": {
+        "title": "过关：Zip 路径穿越",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch236-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Zip 路径穿越",
+          "lines": [
+            [
+              "err",
+              "zip entry: ../../.minecraft/options.txt"
+            ],
+            [
+              "dim",
+              "（路径穿越）"
+            ]
+          ]
+        },
+        "ch236-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Zip 路径穿越",
+          "lines": [
+            [
+              "ok",
+              "if entry_path.components().any(|c| c == ParentDir) { reject }"
+            ],
+            [
+              "dim",
+              "（拒绝 ..）"
+            ]
+          ]
+        },
+        "ch236-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Zip 路径穿越",
+          "lines": [
+            [
+              "ok",
+              "pack extracted safely"
+            ],
+            [
+              "dim",
+              "（安全解压）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch236-001": {
+          "speaker": "narrator",
+          "text": "用户下载的材质包解压时把文件写到了 `.minecraft` 外面，因为 zip 条目里带了 `../../`。\n问题就摆在眼前。",
+          "next": "ch236-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch236-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：安全解压 zip，防止路径穿越覆盖系统文件。",
+          "next": "ch236-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch236-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch236-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch236-005a": {
+          "speaker": "narrator",
+          "text": "你选了：解析每个条目的路径并规范化，确认仍在目标目录内，拒绝绝对路径和 `..`。\n这一步稳住了。",
+          "next": "ch236-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch236-005b": {
+          "speaker": "narrator",
+          "text": "你选了：直接按 zip 里的路径解压。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch236-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch236-005c": {
+          "speaker": "narrator",
+          "text": "你选了：只过滤 `../` 字符串。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch236-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch236-004": {
+          "speaker": "narrator",
+          "text": "解压 zip 怎么防穿越，你决定——",
+          "choices": [
+            {
+              "text": "解析每个条目的路径并规范化，确认仍在目标目录内，拒绝绝对路径和 `..`",
+              "next": "ch236-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：解析每个条目的路径并规范化，确认仍在目标目录内，拒绝绝对路径和 `..`",
+              "why": "恶意 zip 可以用 `../` 写出目标目录，覆盖游戏甚至系统文件。"
+            },
+            {
+              "text": "直接按 zip 里的路径解压",
+              "next": "ch236-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接按 zip 里的路径解压",
+              "why": "路径穿越可以让攻击者覆盖任意可写文件。"
+            },
+            {
+              "text": "只过滤 `../` 字符串",
+              "next": "ch236-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：只过滤 `../` 字符串",
+              "why": "`....//` 等变形可以绕过简单过滤。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch236-008a": {
+          "speaker": "narrator",
+          "text": "你选了：限制单个文件大小、总解压大小和文件数量，超限直接拒绝并删除临时文件。\n这一步稳住了。",
+          "next": "ch236-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch236-008b": {
+          "speaker": "narrator",
+          "text": "你选了：只限制 zip 下载大小。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch236-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch236-008c": {
+          "speaker": "narrator",
+          "text": "你选了：解压到内存再处理。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch236-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch236-007": {
+          "speaker": "narrator",
+          "text": "材质包里可能有超大文件或压缩炸弹，你决定——",
+          "choices": [
+            {
+              "text": "限制单个文件大小、总解压大小和文件数量，超限直接拒绝并删除临时文件",
+              "next": "ch236-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：限制单个文件大小、总解压大小和文件数量，超限直接拒绝并删除临时文件",
+              "why": "压缩炸弹解压后可达几十 GB，会瞬间写满磁盘。"
+            },
+            {
+              "text": "只限制 zip 下载大小",
+              "next": "ch236-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只限制 zip 下载大小",
+              "why": "压缩率极高的炸弹文件很小，解压后却巨大。"
+            },
+            {
+              "text": "解压到内存再处理",
+              "next": "ch236-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：解压到内存再处理",
+              "why": "大文件直接 OOM，游戏崩溃。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch236-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch236-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch236-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch237",
+      "number": "237",
+      "title": "材质包格式",
+      "tagline": "你下载的材质包在 1.8.9 里不显示，因为它是为 1.13+ 做的，`pack.mcmeta` 的 `pack_format` 不一样。",
+      "goal": "正确解析和校验材质包格式，给用户清晰提示。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch237-001",
+      "complete": {
+        "title": "过关：材质包格式",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch237-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "材质包格式",
+          "lines": [
+            [
+              "err",
+              "pack_format 4 requires 1.13+, game is 1.8.9"
+            ],
+            [
+              "dim",
+              "（版本不兼容）"
+            ]
+          ]
+        },
+        "ch237-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "材质包格式",
+          "lines": [
+            [
+              "ok",
+              "if pack_format != 1 { show_error(\"need 1.8.9 pack\") }"
+            ],
+            [
+              "dim",
+              "（提前校验）"
+            ]
+          ]
+        },
+        "ch237-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "材质包格式",
+          "lines": [
+            [
+              "ok",
+              "market: only 1.8.9 packs shown"
+            ],
+            [
+              "dim",
+              "（标注版本）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch237-001": {
+          "speaker": "narrator",
+          "text": "你下载的材质包在 1.8.9 里不显示，因为它是为 1.13+ 做的，`pack.mcmeta` 的 `pack_format` 不一样。\n问题就摆在眼前。",
+          "next": "ch237-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch237-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：正确解析和校验材质包格式，给用户清晰提示。",
+          "next": "ch237-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch237-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch237-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch237-005a": {
+          "speaker": "narrator",
+          "text": "你选了：解析 `pack.mcmeta` 校验 `pack_format`，不兼容时明确提示并拒绝安装。\n这一步稳住了。",
+          "next": "ch237-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch237-005b": {
+          "speaker": "narrator",
+          "text": "你选了：强制加载，缺材质就让游戏自己找。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch237-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch237-005c": {
+          "speaker": "narrator",
+          "text": "你选了：让玩家自己判断，不校验。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch237-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch237-004": {
+          "speaker": "narrator",
+          "text": "材质包不兼容，你决定——",
+          "choices": [
+            {
+              "text": "解析 `pack.mcmeta` 校验 `pack_format`，不兼容时明确提示并拒绝安装",
+              "next": "ch237-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：解析 `pack.mcmeta` 校验 `pack_format`，不兼容时明确提示并拒绝安装",
+              "why": "版本不兼容的材质包加载后会缺材质或崩溃，提前校验更安全。"
+            },
+            {
+              "text": "强制加载，缺材质就让游戏自己找",
+              "next": "ch237-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：强制加载，缺材质就让游戏自己找",
+              "why": "可能导致紫黑块甚至渲染错误，体验很差。"
+            },
+            {
+              "text": "让玩家自己判断，不校验",
+              "next": "ch237-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：让玩家自己判断，不校验",
+              "why": "普通玩家不知道 pack_format，只会以为 Mod 坏了。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch237-008a": {
+          "speaker": "narrator",
+          "text": "你选了：提供版本适配层或只收录 1.8.9 兼容材质包，并在市场标注适用版本。\n这一步稳住了。",
+          "next": "ch237-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch237-008b": {
+          "speaker": "narrator",
+          "text": "你选了：把所有版本的材质包都放上去，不做区分。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch237-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch237-008c": {
+          "speaker": "narrator",
+          "text": "你选了：自己转换所有材质包，不管授权。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch237-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch237-007": {
+          "speaker": "narrator",
+          "text": "兼容性问题怎么处理，你决定——",
+          "choices": [
+            {
+              "text": "提供版本适配层或只收录 1.8.9 兼容材质包，并在市场标注适用版本",
+              "next": "ch237-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：提供版本适配层或只收录 1.8.9 兼容材质包，并在市场标注适用版本",
+              "why": "清晰标注和筛选能减少用户困惑，避免加载失败。"
+            },
+            {
+              "text": "把所有版本的材质包都放上去，不做区分",
+              "next": "ch237-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把所有版本的材质包都放上去，不做区分",
+              "why": "用户大量下载后无法使用，差评增加。"
+            },
+            {
+              "text": "自己转换所有材质包，不管授权",
+              "next": "ch237-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：自己转换所有材质包，不管授权",
+              "why": "转换和分发他人材质可能侵犯版权。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch237-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch237-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch237-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch238",
+      "number": "238",
+      "title": "资源包加载",
+      "tagline": "切换材质包后游戏要重新加载全部资源，卡了 10 秒，PVP 中途直接被踢。",
+      "goal": "优化材质包切换体验，避免长时间卡顿。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch238-001",
+      "complete": {
+        "title": "过关：资源包加载",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch238-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "资源包加载",
+          "lines": [
+            [
+              "warn",
+              "resource reload: 10.2s freeze"
+            ],
+            [
+              "dim",
+              "（被服务器踢出）"
+            ]
+          ]
+        },
+        "ch238-004": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "资源包加载",
+          "lines": [
+            [
+              "ok",
+              "Apply pack after match? [Later] [Now]"
+            ],
+            [
+              "dim",
+              "（非战斗时切换）"
+            ]
+          ]
+        },
+        "ch238-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "资源包加载",
+          "lines": [
+            [
+              "ok",
+              "reload 1.4s with progress"
+            ],
+            [
+              "dim",
+              "（明显缩短）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch238-001": {
+          "speaker": "narrator",
+          "text": "切换材质包后游戏要重新加载全部资源，卡了 10 秒，PVP 中途直接被踢。\n问题就摆在眼前。",
+          "next": "ch238-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch238-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：优化材质包切换体验，避免长时间卡顿。",
+          "next": "ch238-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch238-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch238-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch238-005a": {
+          "speaker": "narrator",
+          "text": "你选了：在非战斗时提示用户切换，加载过程显示进度，避免在主线程做大量 IO。\n这一步稳住了。",
+          "next": "ch238-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch238-005b": {
+          "speaker": "narrator",
+          "text": "你选了：战斗中直接切换，玩家会等。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch238-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch238-005c": {
+          "speaker": "narrator",
+          "text": "你选了：不提示直接重载。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch238-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch238-004": {
+          "speaker": "narrator",
+          "text": "切换材质包卡 10 秒，你决定——",
+          "choices": [
+            {
+              "text": "在非战斗时提示用户切换，加载过程显示进度，避免在主线程做大量 IO",
+              "next": "ch238-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在非战斗时提示用户切换，加载过程显示进度，避免在主线程做大量 IO",
+              "why": "1.8.9 资源重载在主线程执行，无法完全避免卡顿，只能选时机并提示。"
+            },
+            {
+              "text": "战斗中直接切换，玩家会等",
+              "next": "ch238-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：战斗中直接切换，玩家会等",
+              "why": "卡顿期间玩家无法操作，可能直接死亡或被踢。"
+            },
+            {
+              "text": "不提示直接重载",
+              "next": "ch238-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：不提示直接重载",
+              "why": "突然卡死会让玩家以为游戏崩了。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch238-008a": {
+          "speaker": "narrator",
+          "text": "你选了：只重载变化的部分，或引导玩家使用更轻量的资源覆盖，减少全量重载。\n这一步稳住了。",
+          "next": "ch238-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch238-008b": {
+          "speaker": "narrator",
+          "text": "你选了：把游戏重启当成切换材质包。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch238-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch238-008c": {
+          "speaker": "narrator",
+          "text": "你选了：跳过资源重载，材质不会变。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch238-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch238-007": {
+          "speaker": "narrator",
+          "text": "怎么减少重载开销，你决定——",
+          "choices": [
+            {
+              "text": "只重载变化的部分，或引导玩家使用更轻量的资源覆盖，减少全量重载",
+              "next": "ch238-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：只重载变化的部分，或引导玩家使用更轻量的资源覆盖，减少全量重载",
+              "why": "全量重载所有音效和语言文件开销大，局部替换更快。"
+            },
+            {
+              "text": "把游戏重启当成切换材质包",
+              "next": "ch238-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把游戏重启当成切换材质包",
+              "why": "重启更慢，还会断开服务器连接。"
+            },
+            {
+              "text": "跳过资源重载，材质不会变",
+              "next": "ch238-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：跳过资源重载，材质不会变",
+              "why": "切换功能失效，用户以为坏了。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch238-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch238-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch238-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch239",
+      "number": "239",
+      "title": "恶意材质包",
+      "tagline": "你发现市场里有人上传了带脚本的材质包，虽然 1.8.9 不执行脚本，但超大分辨率和损坏模型直接让游戏崩溃。",
+      "goal": "审核材质包内容，防止崩溃和恶意资源。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch239-001",
+      "complete": {
+        "title": "过关：恶意材质包",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch239-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "恶意材质包",
+          "lines": [
+            [
+              "err",
+              "texture 16384x16384: out of memory"
+            ],
+            [
+              "dim",
+              "（材质过大）"
+            ]
+          ]
+        },
+        "ch239-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "恶意材质包",
+          "lines": [
+            [
+              "ok",
+              "max_texture: 2048x2048"
+            ],
+            [
+              "dim",
+              "（审核限制）"
+            ]
+          ]
+        },
+        "ch239-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "恶意材质包",
+          "lines": [
+            [
+              "ok",
+              "pack rejected: invalid model"
+            ],
+            [
+              "dim",
+              "（拦截）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch239-001": {
+          "speaker": "narrator",
+          "text": "你发现市场里有人上传了带脚本的材质包，虽然 1.8.9 不执行脚本，但超大分辨率和损坏模型直接让游戏崩溃。\n问题就摆在眼前。",
+          "next": "ch239-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch239-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：审核材质包内容，防止崩溃和恶意资源。",
+          "next": "ch239-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch239-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch239-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch239-005a": {
+          "speaker": "narrator",
+          "text": "你选了：上传前检查文件类型、纹理尺寸和模型合法性，限制最大分辨率，拒绝异常资源。\n这一步稳住了。",
+          "next": "ch239-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch239-005b": {
+          "speaker": "narrator",
+          "text": "你选了：信任作者，直接上架。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch239-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch239-005c": {
+          "speaker": "narrator",
+          "text": "你选了：出问题再下架。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch239-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch239-004": {
+          "speaker": "narrator",
+          "text": "怎么审核材质包，你决定——",
+          "choices": [
+            {
+              "text": "上传前检查文件类型、纹理尺寸和模型合法性，限制最大分辨率，拒绝异常资源",
+              "next": "ch239-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：上传前检查文件类型、纹理尺寸和模型合法性，限制最大分辨率，拒绝异常资源",
+              "why": "过大纹理和畸形模型会直接导致显存溢出或渲染崩溃。"
+            },
+            {
+              "text": "信任作者，直接上架",
+              "next": "ch239-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：信任作者，直接上架",
+              "why": "恶意或粗心的包会伤害所有用户，平台也要负责。"
+            },
+            {
+              "text": "出问题再下架",
+              "next": "ch239-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：出问题再下架",
+              "why": "已经造成玩家崩溃和损失，事后补救太晚。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch239-008a": {
+          "speaker": "narrator",
+          "text": "你选了：自动检测崩溃日志关联材质包并下架，通知作者修复，保留审核记录。\n这一步稳住了。",
+          "next": "ch239-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch239-008b": {
+          "speaker": "narrator",
+          "text": "你选了：忽略报告，个案不影响。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch239-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch239-008c": {
+          "speaker": "narrator",
+          "text": "你选了：直接删掉整个市场。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch239-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch239-007": {
+          "speaker": "narrator",
+          "text": "玩家报告某个材质包崩溃，你决定——",
+          "choices": [
+            {
+              "text": "自动检测崩溃日志关联材质包并下架，通知作者修复，保留审核记录",
+              "next": "ch239-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：自动检测崩溃日志关联材质包并下架，通知作者修复，保留审核记录",
+              "why": "自动关联能快速止损，记录和通知帮助作者修复。"
+            },
+            {
+              "text": "忽略报告，个案不影响",
+              "next": "ch239-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：忽略报告，个案不影响",
+              "why": "如果是普遍问题，会迅速扩散到大量玩家。"
+            },
+            {
+              "text": "直接删掉整个市场",
+              "next": "ch239-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：直接删掉整个市场",
+              "why": "因个别问题关掉功能，损失太大。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch239-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch239-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch239-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch240",
+      "number": "240",
+      "title": "版权",
+      "tagline": "市场里下载量最高的材质包是别人付费作品的破解版，原作者找上门了。",
+      "goal": "处理材质包版权问题，建立合规的发布和投诉流程。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch240-001",
+      "complete": {
+        "title": "过关：版权",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch240-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "版权",
+          "lines": [
+            [
+              "err",
+              "DMCA takedown: pack 882 is pirated"
+            ],
+            [
+              "dim",
+              "（作者维权）"
+            ]
+          ]
+        },
+        "ch240-004": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "版权",
+          "lines": [
+            [
+              "ok",
+              "Report infringement"
+            ],
+            [
+              "dim",
+              "（申诉入口）"
+            ]
+          ]
+        },
+        "ch240-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "版权",
+          "lines": [
+            [
+              "ok",
+              "pack removed, uploader warned"
+            ],
+            [
+              "dim",
+              "（已处理）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch240-001": {
+          "speaker": "narrator",
+          "text": "市场里下载量最高的材质包是别人付费作品的破解版，原作者找上门了。\n问题就摆在眼前。",
+          "next": "ch240-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch240-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：处理材质包版权问题，建立合规的发布和投诉流程。",
+          "next": "ch240-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch240-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch240-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch240-005a": {
+          "speaker": "narrator",
+          "text": "你选了：立即下架并建立投诉和删除机制，要求上传者声明版权和许可证。\n这一步稳住了。",
+          "next": "ch240-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch240-005b": {
+          "speaker": "narrator",
+          "text": "你选了：说是用户上传的，平台不负责。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch240-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch240-005c": {
+          "speaker": "narrator",
+          "text": "你选了：删掉几个热门的，其他不管。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch240-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch240-004": {
+          "speaker": "narrator",
+          "text": "有人上传盗版材质包，你决定——",
+          "choices": [
+            {
+              "text": "立即下架并建立投诉和删除机制，要求上传者声明版权和许可证",
+              "next": "ch240-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：立即下架并建立投诉和删除机制，要求上传者声明版权和许可证",
+              "why": "平台传播盗版要承担责任，快速处理和声明机制能降低风险。"
+            },
+            {
+              "text": "说是用户上传的，平台不负责",
+              "next": "ch240-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：说是用户上传的，平台不负责",
+              "why": "平台明知或应知仍不处理会承担责任，下架是基本义务。"
+            },
+            {
+              "text": "删掉几个热门的，其他不管",
+              "next": "ch240-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：删掉几个热门的，其他不管",
+              "why": "盗版仍大量存在，迟早会被集体维权。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch240-008a": {
+          "speaker": "narrator",
+          "text": "你选了：只允许作者本人或明确授权者上传，记录许可证和来源，提供权利人申诉入口。\n这一步稳住了。",
+          "next": "ch240-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch240-008b": {
+          "speaker": "narrator",
+          "text": "你选了：从网上随便抓取材质包填充市场。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch240-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch240-008c": {
+          "speaker": "narrator",
+          "text": "你选了：让用户自行承担版权责任。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch240-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch240-007": {
+          "speaker": "narrator",
+          "text": "材质包来源怎么保证，你决定——",
+          "choices": [
+            {
+              "text": "只允许作者本人或明确授权者上传，记录许可证和来源，提供权利人申诉入口",
+              "next": "ch240-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：只允许作者本人或明确授权者上传，记录许可证和来源，提供权利人申诉入口",
+              "why": "可追溯的授权链和申诉入口既保护作者也保护平台。"
+            },
+            {
+              "text": "从网上随便抓取材质包填充市场",
+              "next": "ch240-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：从网上随便抓取材质包填充市场",
+              "why": "大规模侵权风险极高，可能直接导致项目被关停。"
+            },
+            {
+              "text": "让用户自行承担版权责任",
+              "next": "ch240-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：让用户自行承担版权责任",
+              "why": "平台仍可能被追责，用户也不会接受。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch240-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch240-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch240-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch241",
+      "number": "241",
+      "title": "市场服务端",
+      "tagline": "你为材质市场写了个服务端，上线第一天就被人刷接口，把带宽跑满了。",
+      "goal": "给材质市场服务端加上限流、鉴权和防盗刷。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch241-001",
+      "complete": {
+        "title": "过关：市场服务端",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch241-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "市场服务端",
+          "lines": [
+            [
+              "err",
+              "bandwidth 100%: 50k req/min from one IP"
+            ],
+            [
+              "dim",
+              "（被刷）"
+            ]
+          ]
+        },
+        "ch241-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "市场服务端",
+          "lines": [
+            [
+              "ok",
+              "rate_limit: 60 req/min per ip, signed url ttl 5m"
+            ],
+            [
+              "dim",
+              "（限流 + 签名）"
+            ]
+          ]
+        },
+        "ch241-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "市场服务端",
+          "lines": [
+            [
+              "ok",
+              "market server stable"
+            ],
+            [
+              "dim",
+              "（稳定）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch241-001": {
+          "speaker": "narrator",
+          "text": "你为材质市场写了个服务端，上线第一天就被人刷接口，把带宽跑满了。\n问题就摆在眼前。",
+          "next": "ch241-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch241-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：给材质市场服务端加上限流、鉴权和防盗刷。",
+          "next": "ch241-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch241-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch241-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch241-005a": {
+          "speaker": "narrator",
+          "text": "你选了：接口按 IP 和账号限流，下载链接使用带签名的临时地址，限制并发和频率。\n这一步稳住了。",
+          "next": "ch241-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch241-005b": {
+          "speaker": "narrator",
+          "text": "你选了：不做限制，带宽不够就加钱。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch241-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch241-005c": {
+          "speaker": "narrator",
+          "text": "你选了：只隐藏接口地址。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch241-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch241-004": {
+          "speaker": "narrator",
+          "text": "服务端怎么防刷，你决定——",
+          "choices": [
+            {
+              "text": "接口按 IP 和账号限流，下载链接使用带签名的临时地址，限制并发和频率",
+              "next": "ch241-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：接口按 IP 和账号限流，下载链接使用带签名的临时地址，限制并发和频率",
+              "why": "限流和临时签名地址能防止盗链和刷流量。"
+            },
+            {
+              "text": "不做限制，带宽不够就加钱",
+              "next": "ch241-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：不做限制，带宽不够就加钱",
+              "why": "带宽成本随刷量无限上涨，服务端容易被拖垮。"
+            },
+            {
+              "text": "只隐藏接口地址",
+              "next": "ch241-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：只隐藏接口地址",
+              "why": "客户端里能找到地址，隐藏没有意义。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch241-008a": {
+          "speaker": "narrator",
+          "text": "你选了：列表和下载内容都使用 HTTPS 并对关键字段签名校验。\n这一步稳住了。",
+          "next": "ch241-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch241-008b": {
+          "speaker": "narrator",
+          "text": "你选了：只依赖 HTTPS，不校验内容。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch241-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch241-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把签名密钥放在客户端里。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch241-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch241-007": {
+          "speaker": "narrator",
+          "text": "材质列表怎么防篡改，你决定——",
+          "choices": [
+            {
+              "text": "列表和下载内容都使用 HTTPS 并对关键字段签名校验",
+              "next": "ch241-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：列表和下载内容都使用 HTTPS 并对关键字段签名校验",
+              "why": "签名能验证来源和完整性，防止中间人替换下载地址。"
+            },
+            {
+              "text": "只依赖 HTTPS，不校验内容",
+              "next": "ch241-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只依赖 HTTPS，不校验内容",
+              "why": "服务端或 CDN 被攻破时无法发现内容被替换。"
+            },
+            {
+              "text": "把签名密钥放在客户端里",
+              "next": "ch241-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把签名密钥放在客户端里",
+              "why": "客户端可被反编译，密钥泄露后签名形同虚设。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch241-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch241-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch241-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch242",
+      "number": "242",
+      "title": "下载进度",
+      "tagline": "进度条每次从 0 跳到 100 再回 0，因为多线程下载各自汇报进度。",
+      "goal": "正确汇总多线程下载进度，避免界面混乱。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch242-001",
+      "complete": {
+        "title": "过关：下载进度",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch242-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "下载进度",
+          "lines": [
+            [
+              "warn",
+              "progress: 12% 87% 4% 61%"
+            ],
+            [
+              "dim",
+              "（进度乱跳）"
+            ]
+          ]
+        },
+        "ch242-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "下载进度",
+          "lines": [
+            [
+              "ok",
+              "done_bytes += n; total = done_bytes * 100 / total_bytes"
+            ],
+            [
+              "dim",
+              "（汇总进度）"
+            ]
+          ]
+        },
+        "ch242-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "下载进度",
+          "lines": [
+            [
+              "ok",
+              "Downloading 64% (2.1/3.3 MB)"
+            ],
+            [
+              "dim",
+              "（平滑）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch242-001": {
+          "speaker": "narrator",
+          "text": "进度条每次从 0 跳到 100 再回 0，因为多线程下载各自汇报进度。\n问题就摆在眼前。",
+          "next": "ch242-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch242-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：正确汇总多线程下载进度，避免界面混乱。",
+          "next": "ch242-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch242-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch242-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch242-005a": {
+          "speaker": "narrator",
+          "text": "你选了：按分块汇总已下载字节数，计算总进度，只在主线程统一更新。\n这一步稳住了。",
+          "next": "ch242-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch242-005b": {
+          "speaker": "narrator",
+          "text": "你选了：取最后一个线程的进度。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch242-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch242-005c": {
+          "speaker": "narrator",
+          "text": "你选了：每个线程各自画进度条。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch242-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch242-004": {
+          "speaker": "narrator",
+          "text": "进度条乱跳，你决定——",
+          "choices": [
+            {
+              "text": "按分块汇总已下载字节数，计算总进度，只在主线程统一更新",
+              "next": "ch242-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：按分块汇总已下载字节数，计算总进度，只在主线程统一更新",
+              "why": "分块进度独立汇报会互相覆盖，汇总后的总进度才准确。"
+            },
+            {
+              "text": "取最后一个线程的进度",
+              "next": "ch242-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：取最后一个线程的进度",
+              "why": "各线程速度不同，进度会来回跳。"
+            },
+            {
+              "text": "每个线程各自画进度条",
+              "next": "ch242-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：每个线程各自画进度条",
+              "why": "界面混乱，用户看不懂。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch242-008a": {
+          "speaker": "narrator",
+          "text": "你选了：保留已完成分块并支持续传，失败时显示明确错误和重试按钮。\n这一步稳住了。",
+          "next": "ch242-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch242-008b": {
+          "speaker": "narrator",
+          "text": "你选了：失败就清空所有进度从头来。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch242-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch242-008c": {
+          "speaker": "narrator",
+          "text": "你选了：静默重试，不告诉用户。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch242-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch242-007": {
+          "speaker": "narrator",
+          "text": "下载失败后进度怎么处理，你决定——",
+          "choices": [
+            {
+              "text": "保留已完成分块并支持续传，失败时显示明确错误和重试按钮",
+              "next": "ch242-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：保留已完成分块并支持续传，失败时显示明确错误和重试按钮",
+              "why": "保留进度避免重下，明确错误让用户知道下一步。"
+            },
+            {
+              "text": "失败就清空所有进度从头来",
+              "next": "ch242-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：失败就清空所有进度从头来",
+              "why": "大文件重下耗时且浪费带宽。"
+            },
+            {
+              "text": "静默重试，不告诉用户",
+              "next": "ch242-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：静默重试，不告诉用户",
+              "why": "用户不知道发生了什么，可能以为卡死。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch242-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch242-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch242-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch243",
+      "number": "243",
+      "title": "断点续传",
+      "tagline": "玩家网络不稳定，每次断线都要重新下载 50MB 材质包，骂声一片。",
+      "goal": "实现断点续传和文件完整性校验。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch243-001",
+      "complete": {
+        "title": "过关：断点续传",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch243-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "断点续传",
+          "lines": [
+            [
+              "warn",
+              "download interrupted at 40%"
+            ],
+            [
+              "dim",
+              "（重新下载）"
+            ]
+          ]
+        },
+        "ch243-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "断点续传",
+          "lines": [
+            [
+              "ok",
+              "GET /pack.zip Range: bytes=20971520-"
+            ],
+            [
+              "dim",
+              "（断点续传）"
+            ]
+          ]
+        },
+        "ch243-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "断点续传",
+          "lines": [
+            [
+              "ok",
+              "resumed and hash verified"
+            ],
+            [
+              "dim",
+              "（校验通过）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch243-001": {
+          "speaker": "narrator",
+          "text": "玩家网络不稳定，每次断线都要重新下载 50MB 材质包，骂声一片。\n问题就摆在眼前。",
+          "next": "ch243-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch243-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：实现断点续传和文件完整性校验。",
+          "next": "ch243-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch243-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch243-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch243-005a": {
+          "speaker": "narrator",
+          "text": "你选了：使用 Range 请求续传，服务端返回 ETag 和文件哈希，完成后校验。\n这一步稳住了。",
+          "next": "ch243-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch243-005b": {
+          "speaker": "narrator",
+          "text": "你选了：继续整包重下。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch243-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch243-005c": {
+          "speaker": "narrator",
+          "text": "你选了：续传但不校验，直接使用。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch243-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch243-004": {
+          "speaker": "narrator",
+          "text": "断线重下体验差，你决定——",
+          "choices": [
+            {
+              "text": "使用 Range 请求续传，服务端返回 ETag 和文件哈希，完成后校验",
+              "next": "ch243-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：使用 Range 请求续传，服务端返回 ETag 和文件哈希，完成后校验",
+              "why": "续传节省流量和时间，哈希校验保证续传后文件仍然完整。"
+            },
+            {
+              "text": "继续整包重下",
+              "next": "ch243-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：继续整包重下",
+              "why": "网络差时永远下不完，用户体验极差。"
+            },
+            {
+              "text": "续传但不校验，直接使用",
+              "next": "ch243-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：续传但不校验，直接使用",
+              "why": "分块错位或损坏会导致材质包无法加载。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch243-008a": {
+          "speaker": "narrator",
+          "text": "你选了：下载完成校验哈希，不一致则删除并重新下载，记录失败原因。\n这一步稳住了。",
+          "next": "ch243-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch243-008b": {
+          "speaker": "narrator",
+          "text": "你选了：相信续传结果，不校验。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch243-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch243-008c": {
+          "speaker": "narrator",
+          "text": "你选了：校验失败就提示用户重下。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch243-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch243-007": {
+          "speaker": "narrator",
+          "text": "续传后文件损坏怎么发现，你决定——",
+          "choices": [
+            {
+              "text": "下载完成校验哈希，不一致则删除并重新下载，记录失败原因",
+              "next": "ch243-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：下载完成校验哈希，不一致则删除并重新下载，记录失败原因",
+              "why": "哈希是完整性的最终证明，自动重试能修复偶发问题。"
+            },
+            {
+              "text": "相信续传结果，不校验",
+              "next": "ch243-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：相信续传结果，不校验",
+              "why": "文件损坏后游戏加载失败，玩家会怪 Mod。"
+            },
+            {
+              "text": "校验失败就提示用户重下",
+              "next": "ch243-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：校验失败就提示用户重下",
+              "why": "应自动处理可恢复问题，减少用户操作。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch243-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch243-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch243-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch244",
+      "number": "244",
+      "title": "离线缓存",
+      "tagline": "玩家下载了十几个材质包，`.minecraft` 目录涨到 5GB，游戏启动都变慢了。",
+      "goal": "管理本地缓存大小和清理策略，避免磁盘膨胀。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch244-001",
+      "complete": {
+        "title": "过关：离线缓存",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch244-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "离线缓存",
+          "lines": [
+            [
+              "cmd",
+              "D:/MC/mod$ du -sh .minecraft/pvpmarket"
+            ],
+            [
+              "err",
+              "5.2G .minecraft/pvpmarket"
+            ]
+          ]
+        },
+        "ch244-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "离线缓存",
+          "lines": [
+            [
+              "ok",
+              "cache_limit = 1GB; evict least-recently-used"
+            ],
+            [
+              "dim",
+              "（LRU 清理）"
+            ]
+          ]
+        },
+        "ch244-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "离线缓存",
+          "lines": [
+            [
+              "ok",
+              "cache: 1.0GB / 1.0GB, active pack kept"
+            ],
+            [
+              "dim",
+              "（可控）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch244-001": {
+          "speaker": "narrator",
+          "text": "玩家下载了十几个材质包，`.minecraft` 目录涨到 5GB，游戏启动都变慢了。\n问题就摆在眼前。",
+          "next": "ch244-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch244-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：管理本地缓存大小和清理策略，避免磁盘膨胀。",
+          "next": "ch244-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch244-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch244-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch244-005a": {
+          "speaker": "narrator",
+          "text": "你选了：设置缓存上限和 LRU 清理策略，显示占用空间，允许用户手动清理。\n这一步稳住了。",
+          "next": "ch244-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch244-005b": {
+          "speaker": "narrator",
+          "text": "你选了：不限制，玩家硬盘够大。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch244-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch244-005c": {
+          "speaker": "narrator",
+          "text": "你选了：每次启动清空缓存。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch244-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch244-004": {
+          "speaker": "narrator",
+          "text": "缓存太大，你决定——",
+          "choices": [
+            {
+              "text": "设置缓存上限和 LRU 清理策略，显示占用空间，允许用户手动清理",
+              "next": "ch244-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：设置缓存上限和 LRU 清理策略，显示占用空间，允许用户手动清理",
+              "why": "有上限的缓存防止磁盘无限增长，用户也能掌控自己的空间。"
+            },
+            {
+              "text": "不限制，玩家硬盘够大",
+              "next": "ch244-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：不限制，玩家硬盘够大",
+              "why": "长期使用会占满磁盘，尤其小容量 SSD 用户。"
+            },
+            {
+              "text": "每次启动清空缓存",
+              "next": "ch244-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：每次启动清空缓存",
+              "why": "每次都要重新下载，离线不可用，体验极差。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch244-008a": {
+          "speaker": "narrator",
+          "text": "你选了：清理时跳过当前启用和最近使用的材质包，并记录清理日志。\n这一步稳住了。",
+          "next": "ch244-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch244-008b": {
+          "speaker": "narrator",
+          "text": "你选了：清理时全部删除，重新下载就行。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch244-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch244-008c": {
+          "speaker": "narrator",
+          "text": "你选了：不清理，等玩家自己发现。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch244-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch244-007": {
+          "speaker": "narrator",
+          "text": "清理缓存误删正在用的材质包，你决定——",
+          "choices": [
+            {
+              "text": "清理时跳过当前启用和最近使用的材质包，并记录清理日志",
+              "next": "ch244-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：清理时跳过当前启用和最近使用的材质包，并记录清理日志",
+              "why": "正在使用的包被删会导致材质丢失，日志帮助排查。"
+            },
+            {
+              "text": "清理时全部删除，重新下载就行",
+              "next": "ch244-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：清理时全部删除，重新下载就行",
+              "why": "玩家正在游戏时材质突然消失，体验很差。"
+            },
+            {
+              "text": "不清理，等玩家自己发现",
+              "next": "ch244-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：不清理，等玩家自己发现",
+              "why": "磁盘满了才发现，可能已经影响系统和存档。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch244-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch244-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch244-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch245",
+      "number": "245",
+      "title": "多版本兼容",
+      "tagline": "有人问能不能出 1.7.10 版本，因为那个版本的 PVP 也有不少人玩。",
+      "goal": "评估多版本维护成本，避免范围失控。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch245-001",
+      "complete": {
+        "title": "过关：多版本兼容",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch245-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "多版本兼容",
+          "lines": [
+            [
+              "out",
+              "Feature request: port to 1.7.10?"
+            ],
+            [
+              "dim",
+              "（用户需求）"
+            ]
+          ]
+        },
+        "ch245-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "多版本兼容",
+          "lines": [
+            [
+              "ok",
+              "Supported: Minecraft 1.8.9 + Forge only"
+            ],
+            [
+              "dim",
+              "（范围明确）"
+            ]
+          ]
+        },
+        "ch245-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "多版本兼容",
+          "lines": [
+            [
+              "ok",
+              "scope locked to 1.8.9"
+            ],
+            [
+              "dim",
+              "（不扩范围）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch245-001": {
+          "speaker": "narrator",
+          "text": "有人问能不能出 1.7.10 版本，因为那个版本的 PVP 也有不少人玩。\n问题就摆在眼前。",
+          "next": "ch245-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch245-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：评估多版本维护成本，避免范围失控。",
+          "next": "ch245-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch245-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch245-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch245-005a": {
+          "speaker": "narrator",
+          "text": "你选了：明确只支持 1.8.9，把精力放在核心功能和稳定性上，多版本需求等以后评估。\n这一步稳住了。",
+          "next": "ch245-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch245-005b": {
+          "speaker": "narrator",
+          "text": "你选了：立刻开分支支持所有 PVP 热门版本。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch245-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch245-005c": {
+          "speaker": "narrator",
+          "text": "你选了：写一套代码兼容所有版本。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch245-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch245-004": {
+          "speaker": "narrator",
+          "text": "要不要支持 1.7.10，你决定——",
+          "choices": [
+            {
+              "text": "明确只支持 1.8.9，把精力放在核心功能和稳定性上，多版本需求等以后评估",
+              "next": "ch245-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：明确只支持 1.8.9，把精力放在核心功能和稳定性上，多版本需求等以后评估",
+              "why": "不同版本的 Forge 和渲染差异很大，多版本维护会成倍增加成本。"
+            },
+            {
+              "text": "立刻开分支支持所有 PVP 热门版本",
+              "next": "ch245-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：立刻开分支支持所有 PVP 热门版本",
+              "why": "维护量爆炸，每个版本都要单独调试和发布。"
+            },
+            {
+              "text": "写一套代码兼容所有版本",
+              "next": "ch245-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：写一套代码兼容所有版本",
+              "why": "旧版本 API 差异极大，一套代码很难同时兼容。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch245-008a": {
+          "speaker": "narrator",
+          "text": "你选了：在说明里写清支持范围和不支持原因，引导用户反馈优先级。\n这一步稳住了。",
+          "next": "ch245-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch245-008b": {
+          "speaker": "narrator",
+          "text": "你选了：每个需求都答应，之后再说。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch245-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch245-008c": {
+          "speaker": "narrator",
+          "text": "你选了：对所有版本请求都不理。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch245-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch245-007": {
+          "speaker": "narrator",
+          "text": "用户不断提版本需求，你决定——",
+          "choices": [
+            {
+              "text": "在说明里写清支持范围和不支持原因，引导用户反馈优先级",
+              "next": "ch245-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在说明里写清支持范围和不支持原因，引导用户反馈优先级",
+              "why": "明确范围减少无效需求，用户投票帮助判断投入价值。"
+            },
+            {
+              "text": "每个需求都答应，之后再说",
+              "next": "ch245-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：每个需求都答应，之后再说",
+              "why": "无法兑现的承诺会伤害用户信任。"
+            },
+            {
+              "text": "对所有版本请求都不理",
+              "next": "ch245-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：对所有版本请求都不理",
+              "why": "可能错过真正有价值的需求。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch245-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch245-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch245-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch246",
+      "number": "246",
+      "title": "更新器",
+      "tagline": "你写了个自动更新器，结果它更新失败把旧版 jar 删了，玩家游戏直接打不开。",
+      "goal": "安全地实现自动更新，失败可回退。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch246-001",
+      "complete": {
+        "title": "过关：更新器",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch246-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "更新器",
+          "lines": [
+            [
+              "err",
+              "update failed: old jar deleted"
+            ],
+            [
+              "dim",
+              "（游戏打不开）"
+            ]
+          ]
+        },
+        "ch246-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "更新器",
+          "lines": [
+            [
+              "ok",
+              "download -> verify -> rename(old, bak) -> move(new)"
+            ],
+            [
+              "dim",
+              "（原子替换）"
+            ]
+          ]
+        },
+        "ch246-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "更新器",
+          "lines": [
+            [
+              "ok",
+              "Update to 1.2.0? [Later] [Skip] [Update]"
+            ],
+            [
+              "dim",
+              "（用户选择）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch246-001": {
+          "speaker": "narrator",
+          "text": "你写了个自动更新器，结果它更新失败把旧版 jar 删了，玩家游戏直接打不开。\n问题就摆在眼前。",
+          "next": "ch246-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch246-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：安全地实现自动更新，失败可回退。",
+          "next": "ch246-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch246-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch246-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch246-005a": {
+          "speaker": "narrator",
+          "text": "你选了：先下载新版本到临时目录并校验，成功后原子替换，保留旧版本可回退。\n这一步稳住了。",
+          "next": "ch246-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch246-005b": {
+          "speaker": "narrator",
+          "text": "你选了：直接覆盖旧 jar，失败了再说。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch246-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch246-005c": {
+          "speaker": "narrator",
+          "text": "你选了：启动时自动删除所有旧版本。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch246-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch246-004": {
+          "speaker": "narrator",
+          "text": "自动更新怎么保证安全，你决定——",
+          "choices": [
+            {
+              "text": "先下载新版本到临时目录并校验，成功后原子替换，保留旧版本可回退",
+              "next": "ch246-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：先下载新版本到临时目录并校验，成功后原子替换，保留旧版本可回退",
+              "why": "先验证后替换避免破坏可用版本，保留旧版给失败留退路。"
+            },
+            {
+              "text": "直接覆盖旧 jar，失败了再说",
+              "next": "ch246-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接覆盖旧 jar，失败了再说",
+              "why": "下载不完整或校验失败时，游戏彻底无法启动。"
+            },
+            {
+              "text": "启动时自动删除所有旧版本",
+              "next": "ch246-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：启动时自动删除所有旧版本",
+              "why": "新版本有问题时没有回退选择。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch246-008a": {
+          "speaker": "narrator",
+          "text": "你选了：更新前询问用户，显示版本说明，并允许跳过或固定版本。\n这一步稳住了。",
+          "next": "ch246-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch246-008b": {
+          "speaker": "narrator",
+          "text": "你选了：强制静默更新，玩家无法选择。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch246-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch246-008c": {
+          "speaker": "narrator",
+          "text": "你选了：永不更新，发新版让用户手动下。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch246-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch246-007": {
+          "speaker": "narrator",
+          "text": "更新器要不要自动更新，你决定——",
+          "choices": [
+            {
+              "text": "更新前询问用户，显示版本说明，并允许跳过或固定版本",
+              "next": "ch246-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：更新前询问用户，显示版本说明，并允许跳过或固定版本",
+              "why": "用户需要掌控更新时机，尤其在比赛或直播时不能突然更新。"
+            },
+            {
+              "text": "强制静默更新，玩家无法选择",
+              "next": "ch246-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：强制静默更新，玩家无法选择",
+              "why": "玩家可能正需要某个旧版功能，强制更新引发不满。"
+            },
+            {
+              "text": "永不更新，发新版让用户手动下",
+              "next": "ch246-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：永不更新，发新版让用户手动下",
+              "why": "用户不知道有新版本，漏洞和问题长期不修。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch246-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch246-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch246-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch247",
+      "number": "247",
+      "title": "发布签名",
+      "tagline": "你发布了 Mod 的 jar，杀毒软件报毒，Windows 直接删掉了下载的文件。",
+      "goal": "处理误报和分发问题，提高用户信任。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch247-001",
+      "complete": {
+        "title": "过关：发布签名",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch247-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "发布签名",
+          "lines": [
+            [
+              "err",
+              "Windows Defender: threat found"
+            ],
+            [
+              "dim",
+              "（误报）"
+            ]
+          ]
+        },
+        "ch247-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "发布签名",
+          "lines": [
+            [
+              "ok",
+              "SHA256SUMS + source link on release page"
+            ],
+            [
+              "dim",
+              "（可验证）"
+            ]
+          ]
+        },
+        "ch247-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "发布签名",
+          "lines": [
+            [
+              "ok",
+              "antivirus appeal accepted"
+            ],
+            [
+              "dim",
+              "（误报解除）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch247-001": {
+          "speaker": "narrator",
+          "text": "你发布了 Mod 的 jar，杀毒软件报毒，Windows 直接删掉了下载的文件。\n问题就摆在眼前。",
+          "next": "ch247-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch247-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：处理误报和分发问题，提高用户信任。",
+          "next": "ch247-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch247-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch247-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch247-005a": {
+          "speaker": "narrator",
+          "text": "你选了：对 jar 签名并提供校验和，向杀毒厂商提交误报申诉，在官网说明。\n这一步稳住了。",
+          "next": "ch247-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch247-005b": {
+          "speaker": "narrator",
+          "text": "你选了：让用户关闭杀毒软件。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch247-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch247-005c": {
+          "speaker": "narrator",
+          "text": "你选了：换个文件名重新上传，不管了。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch247-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch247-004": {
+          "speaker": "narrator",
+          "text": "杀毒软件误报，你决定——",
+          "choices": [
+            {
+              "text": "对 jar 签名并提供校验和，向杀毒厂商提交误报申诉，在官网说明",
+              "next": "ch247-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：对 jar 签名并提供校验和，向杀毒厂商提交误报申诉，在官网说明",
+              "why": "签名和校验和证明文件来源，申诉能解决误报，说明减少用户恐慌。"
+            },
+            {
+              "text": "让用户关闭杀毒软件",
+              "next": "ch247-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：让用户关闭杀毒软件",
+              "why": "让用户关闭安全软件是不负责任且危险的。"
+            },
+            {
+              "text": "换个文件名重新上传，不管了",
+              "next": "ch247-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：换个文件名重新上传，不管了",
+              "why": "误报还在，用户仍会被拦截，信任受损。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch247-008a": {
+          "speaker": "narrator",
+          "text": "你选了：发布页提供 SHA-256、源代码链接和构建说明，保证可复现。\n这一步稳住了。",
+          "next": "ch247-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch247-008b": {
+          "speaker": "narrator",
+          "text": "你选了：只提供编译好的 jar，不给源码。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch247-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch247-008c": {
+          "speaker": "narrator",
+          "text": "你选了：不提供校验和，用户直接下载。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch247-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch247-007": {
+          "speaker": "narrator",
+          "text": "怎么让用户信任下载，你决定——",
+          "choices": [
+            {
+              "text": "发布页提供 SHA-256、源代码链接和构建说明，保证可复现",
+              "next": "ch247-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：发布页提供 SHA-256、源代码链接和构建说明，保证可复现",
+              "why": "可验证的来源和构建过程能消除用户对安全的疑虑。"
+            },
+            {
+              "text": "只提供编译好的 jar，不给源码",
+              "next": "ch247-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只提供编译好的 jar，不给源码",
+              "why": "闭源客户端容易被怀疑有后门，尤其 PVP 圈子。"
+            },
+            {
+              "text": "不提供校验和，用户直接下载",
+              "next": "ch247-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：不提供校验和，用户直接下载",
+              "why": "用户无法确认下载文件未被篡改。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch247-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch247-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch247-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch248",
+      "number": "248",
+      "title": "用户反馈太卡",
+      "tagline": "Mod 发布一周，评论区全是“装了更卡”“帧率反而降了”。",
+      "goal": "正确收集和分析用户反馈，定位性能问题。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch248-001",
+      "complete": {
+        "title": "过关：用户反馈太卡",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch248-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "用户反馈太卡",
+          "lines": [
+            [
+              "warn",
+              "reviews: 'laggier than vanilla'"
+            ],
+            [
+              "dim",
+              "（差评）"
+            ]
+          ]
+        },
+        "ch248-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "用户反馈太卡",
+          "lines": [
+            [
+              "warn",
+              "market open: FPS -12, market closed: FPS -2"
+            ],
+            [
+              "dim",
+              "（市场影响大）"
+            ]
+          ]
+        },
+        "ch248-007": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "用户反馈太卡",
+          "lines": [
+            [
+              "ok",
+              "profile market UI rendering"
+            ],
+            [
+              "dim",
+              "（定位问题）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch248-001": {
+          "speaker": "narrator",
+          "text": "Mod 发布一周，评论区全是“装了更卡”“帧率反而降了”。\n问题就摆在眼前。",
+          "next": "ch248-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch248-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：正确收集和分析用户反馈，定位性能问题。",
+          "next": "ch248-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch248-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch248-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch248-005a": {
+          "speaker": "narrator",
+          "text": "你选了：收集硬件配置、游戏设置和帧时间数据，按场景分类复现。\n这一步稳住了。",
+          "next": "ch248-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch248-005b": {
+          "speaker": "narrator",
+          "text": "你选了：回复“我这边不卡”，关闭 issue。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch248-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch248-005c": {
+          "speaker": "narrator",
+          "text": "你选了：让用户重装系统和游戏。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch248-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch248-004": {
+          "speaker": "narrator",
+          "text": "收到大量卡顿反馈，你决定——",
+          "choices": [
+            {
+              "text": "收集硬件配置、游戏设置和帧时间数据，按场景分类复现",
+              "next": "ch248-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：收集硬件配置、游戏设置和帧时间数据，按场景分类复现",
+              "why": "没有环境和数据无法判断原因，分类后能发现共性。"
+            },
+            {
+              "text": "回复“我这边不卡”，关闭 issue",
+              "next": "ch248-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：回复“我这边不卡”，关闭 issue",
+              "why": "忽视用户反馈会让问题持续，口碑迅速变差。"
+            },
+            {
+              "text": "让用户重装系统和游戏",
+              "next": "ch248-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：让用户重装系统和游戏",
+              "why": "这是推卸责任，大多数用户不会照做。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch248-008a": {
+          "speaker": "narrator",
+          "text": "你选了：分别测试开启和关闭材质市场、下载功能时的帧时间，确认影响来源。\n这一步稳住了。",
+          "next": "ch248-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch248-008b": {
+          "speaker": "narrator",
+          "text": "你选了：直接怪用户电脑配置低。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch248-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch248-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把材质市场删掉，避免问题。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch248-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch248-007": {
+          "speaker": "narrator",
+          "text": "反馈里有人说是材质市场导致卡，你决定——",
+          "choices": [
+            {
+              "text": "分别测试开启和关闭材质市场、下载功能时的帧时间，确认影响来源",
+              "next": "ch248-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：分别测试开启和关闭材质市场、下载功能时的帧时间，确认影响来源",
+              "why": "分项测试能定位是哪个功能导致卡顿，而不是整体猜测。"
+            },
+            {
+              "text": "直接怪用户电脑配置低",
+              "next": "ch248-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接怪用户电脑配置低",
+              "why": "低配用户也是目标用户，Mod 应该适配而不是嫌弃。"
+            },
+            {
+              "text": "把材质市场删掉，避免问题",
+              "next": "ch248-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把材质市场删掉，避免问题",
+              "why": "核心功能被砍，Mod 失去意义。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch248-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch248-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch248-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch249",
+      "number": "249",
+      "title": "定位卡顿",
+      "tagline": "你打开游戏自带的调试界面，发现帧时间在打开市场界面时暴涨，但不知道是哪段代码。",
+      "goal": "用性能分析工具定位卡顿来源。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch249-001",
+      "complete": {
+        "title": "过关：定位卡顿",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch249-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "定位卡顿",
+          "lines": [
+            [
+              "warn",
+              "market open: frame time 16ms -> 240ms"
+            ],
+            [
+              "dim",
+              "（界面卡顿）"
+            ]
+          ]
+        },
+        "ch249-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "定位卡顿",
+          "lines": [
+            [
+              "ok",
+              "profile: 78% in thumbnail decode"
+            ],
+            [
+              "dim",
+              "（热点函数）"
+            ]
+          ]
+        },
+        "ch249-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "定位卡顿",
+          "lines": [
+            [
+              "ok",
+              "market open: 16ms -> 22ms"
+            ],
+            [
+              "dim",
+              "（优化后）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch249-001": {
+          "speaker": "narrator",
+          "text": "你打开游戏自带的调试界面，发现帧时间在打开市场界面时暴涨，但不知道是哪段代码。\n问题就摆在眼前。",
+          "next": "ch249-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch249-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：用性能分析工具定位卡顿来源。",
+          "next": "ch249-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch249-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch249-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch249-005a": {
+          "speaker": "narrator",
+          "text": "你选了：用 VisualVM 或 JFR 采样 CPU 热点，结合 Rust 侧计时日志找出耗时函数。\n这一步稳住了。",
+          "next": "ch249-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch249-005b": {
+          "speaker": "narrator",
+          "text": "你选了：凭经验猜是 GC 或 JNI。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch249-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch249-005c": {
+          "speaker": "narrator",
+          "text": "你选了：在每行代码里加日志计时。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch249-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch249-004": {
+          "speaker": "narrator",
+          "text": "怎么定位卡顿，你决定——",
+          "choices": [
+            {
+              "text": "用 VisualVM 或 JFR 采样 CPU 热点，结合 Rust 侧计时日志找出耗时函数",
+              "next": "ch249-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用 VisualVM 或 JFR 采样 CPU 热点，结合 Rust 侧计时日志找出耗时函数",
+              "why": "采样能直接显示热点函数，跨语言场景需要两边同时计时。"
+            },
+            {
+              "text": "凭经验猜是 GC 或 JNI",
+              "next": "ch249-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：凭经验猜是 GC 或 JNI",
+              "why": "猜测可能错，浪费优化时间。"
+            },
+            {
+              "text": "在每行代码里加日志计时",
+              "next": "ch249-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：在每行代码里加日志计时",
+              "why": "日志本身影响性能，数据失真。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch249-008a": {
+          "speaker": "narrator",
+          "text": "你选了：改为按需加载可见缩略图，缓存解码后的纹理，限制每帧上传数量。\n这一步稳住了。",
+          "next": "ch249-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch249-008b": {
+          "speaker": "narrator",
+          "text": "你选了：预加载所有缩略图，启动时一次做完。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch249-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch249-008c": {
+          "speaker": "narrator",
+          "text": "你选了：取消缩略图，只显示文字。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch249-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch249-007": {
+          "speaker": "narrator",
+          "text": "采样发现打开市场时渲染了所有缩略图，你决定——",
+          "choices": [
+            {
+              "text": "改为按需加载可见缩略图，缓存解码后的纹理，限制每帧上传数量",
+              "next": "ch249-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：改为按需加载可见缩略图，缓存解码后的纹理，限制每帧上传数量",
+              "why": "缩略图解码和上传占用主线程，按需和限流能消除卡顿。"
+            },
+            {
+              "text": "预加载所有缩略图，启动时一次做完",
+              "next": "ch249-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：预加载所有缩略图，启动时一次做完",
+              "why": "启动卡顿更严重，内存占用也高。"
+            },
+            {
+              "text": "取消缩略图，只显示文字",
+              "next": "ch249-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：取消缩略图，只显示文字",
+              "why": "功能体验受损，问题没真正解决。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch249-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch249-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch249-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch250",
+      "number": "250",
+      "title": "性能分析",
+      "tagline": "你花了三天优化 Rust 代码，结果发现 Rust 部分只占总耗时的 2%。",
+      "goal": "建立整体性能视图，避免优化错地方。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch250-001",
+      "complete": {
+        "title": "过关：性能分析",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch250-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "性能分析",
+          "lines": [
+            [
+              "warn",
+              "profile: Java 71%, GC 19%, Rust 2%, other 8%"
+            ],
+            [
+              "dim",
+              "（Rust 占比很小）"
+            ]
+          ]
+        },
+        "ch250-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "性能分析",
+          "lines": [
+            [
+              "ok",
+              "optimize by time share, not by language"
+            ],
+            [
+              "dim",
+              "（按占比优化）"
+            ]
+          ]
+        },
+        "ch250-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "性能分析",
+          "lines": [
+            [
+              "ok",
+              "Java render path: -18% frame time"
+            ],
+            [
+              "dim",
+              "（Java 优化有效）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch250-001": {
+          "speaker": "narrator",
+          "text": "你花了三天优化 Rust 代码，结果发现 Rust 部分只占总耗时的 2%。\n问题就摆在眼前。",
+          "next": "ch250-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch250-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：建立整体性能视图，避免优化错地方。",
+          "next": "ch250-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch250-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch250-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch250-005a": {
+          "speaker": "narrator",
+          "text": "你选了：先画出各模块耗时占比图，按占比排序优化，优先解决最大的瓶颈。\n这一步稳住了。",
+          "next": "ch250-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch250-005b": {
+          "speaker": "narrator",
+          "text": "你选了：继续优化 Rust，觉得是没优化到位。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch250-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch250-005c": {
+          "speaker": "narrator",
+          "text": "你选了：放弃性能优化，反正就这样。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch250-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch250-004": {
+          "speaker": "narrator",
+          "text": "怎么看待优化结果，你决定——",
+          "choices": [
+            {
+              "text": "先画出各模块耗时占比图，按占比排序优化，优先解决最大的瓶颈",
+              "next": "ch250-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：先画出各模块耗时占比图，按占比排序优化，优先解决最大的瓶颈",
+              "why": "优化占比 2% 的代码最多只能提升 2%，整体视图决定优先级。"
+            },
+            {
+              "text": "继续优化 Rust，觉得是没优化到位",
+              "next": "ch250-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：继续优化 Rust，觉得是没优化到位",
+              "why": "投入产出比极低，真正瓶颈还在。"
+            },
+            {
+              "text": "放弃性能优化，反正就这样",
+              "next": "ch250-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：放弃性能优化，反正就这样",
+              "why": "明明找到问题却放弃，用户仍在受苦。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch250-008a": {
+          "speaker": "narrator",
+          "text": "你选了：在 Java 侧做优化，Rust 只保留确实有收益的小部分，必要时全部回退 Java。\n这一步稳住了。",
+          "next": "ch250-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch250-008b": {
+          "speaker": "narrator",
+          "text": "你选了：继续把 Java 渲染改成 Rust 重写。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch250-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch250-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把整个项目改成 C++ 重写。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch250-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch250-007": {
+          "speaker": "narrator",
+          "text": "最大瓶颈是 Java 渲染和资源加载，你决定——",
+          "choices": [
+            {
+              "text": "在 Java 侧做优化，Rust 只保留确实有收益的小部分，必要时全部回退 Java",
+              "next": "ch250-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在 Java 侧做优化，Rust 只保留确实有收益的小部分，必要时全部回退 Java",
+              "why": "优化要跟着瓶颈走，语言选择不是目标。"
+            },
+            {
+              "text": "继续把 Java 渲染改成 Rust 重写",
+              "next": "ch250-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：继续把 Java 渲染改成 Rust 重写",
+              "why": "渲染与 JVM/OpenGL 深度耦合，重写几乎不可行。"
+            },
+            {
+              "text": "把整个项目改成 C++ 重写",
+              "next": "ch250-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把整个项目改成 C++ 重写",
+              "why": "重蹈覆辙，成本更高且不能保证更快。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch250-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch250-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch250-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch251",
+      "number": "251",
+      "title": "JNI 调用瓶颈",
+      "tagline": "性能分析显示 Rust 代码本身很快，但每帧 6000 次 JNI 调用花了 1.8ms。",
+      "goal": "理解 JNI 调用开销并减少跨边界次数。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch251-001",
+      "complete": {
+        "title": "过关：JNI 调用瓶颈",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch251-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "JNI 调用瓶颈",
+          "lines": [
+            [
+              "warn",
+              "JNI: 6000 calls/frame = 1.8ms"
+            ],
+            [
+              "dim",
+              "（跨边界开销）"
+            ]
+          ]
+        },
+        "ch251-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "JNI 调用瓶颈",
+          "lines": [
+            [
+              "ok",
+              "// one batch call per frame"
+            ],
+            [
+              "dim",
+              "（合并调用）"
+            ]
+          ]
+        },
+        "ch251-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "JNI 调用瓶颈",
+          "lines": [
+            [
+              "ok",
+              "JNI: 4 calls/frame = 0.02ms"
+            ],
+            [
+              "dim",
+              "（次数减少）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch251-001": {
+          "speaker": "narrator",
+          "text": "性能分析显示 Rust 代码本身很快，但每帧 6000 次 JNI 调用花了 1.8ms。\n问题就摆在眼前。",
+          "next": "ch251-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch251-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：理解 JNI 调用开销并减少跨边界次数。",
+          "next": "ch251-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch251-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch251-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch251-005a": {
+          "speaker": "narrator",
+          "text": "你选了：合并每帧调用：一次传入批量数据，一次取回结果，把高频小调用变成低频大调用。\n这一步稳住了。",
+          "next": "ch251-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch251-005b": {
+          "speaker": "narrator",
+          "text": "你选了：把 Rust 函数内联到 JNI 导出函数里，减少一层。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch251-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch251-005c": {
+          "speaker": "narrator",
+          "text": "你选了：换更快的 Rust 编译器选项。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch251-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch251-004": {
+          "speaker": "narrator",
+          "text": "JNI 调用太多，你决定——",
+          "choices": [
+            {
+              "text": "合并每帧调用：一次传入批量数据，一次取回结果，把高频小调用变成低频大调用",
+              "next": "ch251-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：合并每帧调用：一次传入批量数据，一次取回结果，把高频小调用变成低频大调用",
+              "why": "JNI 每次调用有固定开销，减少次数是最直接的优化。"
+            },
+            {
+              "text": "把 Rust 函数内联到 JNI 导出函数里，减少一层",
+              "next": "ch251-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把 Rust 函数内联到 JNI 导出函数里，减少一层",
+              "why": "这只减少内部调用，跨边界次数不变。"
+            },
+            {
+              "text": "换更快的 Rust 编译器选项",
+              "next": "ch251-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：换更快的 Rust 编译器选项",
+              "why": "开销在 JNI 边界，编译器优化帮助很小。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch251-008a": {
+          "speaker": "narrator",
+          "text": "你选了：评估是否值得继续：若收益小于 JNI 开销，把逻辑移回 Java 或改用事件驱动。\n这一步稳住了。",
+          "next": "ch251-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch251-008b": {
+          "speaker": "narrator",
+          "text": "你选了：继续把更多逻辑搬去 Rust。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch251-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch251-008c": {
+          "speaker": "narrator",
+          "text": "你选了：用 `unsafe` 跳过 JNI 检查提速。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch251-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch251-007": {
+          "speaker": "narrator",
+          "text": "批量调用后仍有开销，你决定——",
+          "choices": [
+            {
+              "text": "评估是否值得继续：若收益小于 JNI 开销，把逻辑移回 Java 或改用事件驱动",
+              "next": "ch251-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：评估是否值得继续：若收益小于 JNI 开销，把逻辑移回 Java 或改用事件驱动",
+              "why": "跨语言有固有成本，收益不足时应承认方案不适合。"
+            },
+            {
+              "text": "继续把更多逻辑搬去 Rust",
+              "next": "ch251-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：继续把更多逻辑搬去 Rust",
+              "why": "边界次数增加，性能可能继续下降。"
+            },
+            {
+              "text": "用 `unsafe` 跳过 JNI 检查提速",
+              "next": "ch251-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：用 `unsafe` 跳过 JNI 检查提速",
+              "why": "跳过检查可能导致崩溃，提升微乎其微。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch251-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch251-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch251-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch252",
+      "number": "252",
+      "title": "批量仍慢",
+      "tagline": "JNI 次数降到 4 次了，但每帧打包和解包数组又花了 1.5ms，总帧时间反而更长。",
+      "goal": "优化跨语言数据序列化，避免拷贝和分配开销。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch252-001",
+      "complete": {
+        "title": "过关：批量仍慢",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch252-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "批量仍慢",
+          "lines": [
+            [
+              "warn",
+              "pack/unpack: 1.5ms per frame"
+            ],
+            [
+              "dim",
+              "（数据转换）"
+            ]
+          ]
+        },
+        "ch252-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "批量仍慢",
+          "lines": [
+            [
+              "ok",
+              "reuse buffer; send only changed fields"
+            ],
+            [
+              "dim",
+              "（复用 + 增量）"
+            ]
+          ]
+        },
+        "ch252-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "批量仍慢",
+          "lines": [
+            [
+              "ok",
+              "pack/unpack: 0.3ms"
+            ],
+            [
+              "dim",
+              "（降低）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch252-001": {
+          "speaker": "narrator",
+          "text": "JNI 次数降到 4 次了，但每帧打包和解包数组又花了 1.5ms，总帧时间反而更长。\n问题就摆在眼前。",
+          "next": "ch252-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch252-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：优化跨语言数据序列化，避免拷贝和分配开销。",
+          "next": "ch252-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch252-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch252-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch252-005a": {
+          "speaker": "narrator",
+          "text": "你选了：使用预分配的直接缓冲区并复用，只传变化字段，避免每帧分配和转换。\n这一步稳住了。",
+          "next": "ch252-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch252-005b": {
+          "speaker": "narrator",
+          "text": "你选了：把数组转成 JSON 字符串再传。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch252-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch252-005c": {
+          "speaker": "narrator",
+          "text": "你选了：增加数组大小，一次性传更多。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch252-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch252-004": {
+          "speaker": "narrator",
+          "text": "批量数据传输慢，你决定——",
+          "choices": [
+            {
+              "text": "使用预分配的直接缓冲区并复用，只传变化字段，避免每帧分配和转换",
+              "next": "ch252-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：使用预分配的直接缓冲区并复用，只传变化字段，避免每帧分配和转换",
+              "why": "每帧分配和转换的开销可能超过计算收益，复用和增量传输能降低。"
+            },
+            {
+              "text": "把数组转成 JSON 字符串再传",
+              "next": "ch252-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把数组转成 JSON 字符串再传",
+              "why": "序列化开销更大，数据量也变大。"
+            },
+            {
+              "text": "增加数组大小，一次性传更多",
+              "next": "ch252-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：增加数组大小，一次性传更多",
+              "why": "拷贝和内存带宽成为新瓶颈。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch252-008a": {
+          "speaker": "narrator",
+          "text": "你选了：测量端到端帧时间而不是局部函数耗时，确认整体是否真的变快。\n这一步稳住了。",
+          "next": "ch252-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch252-008b": {
+          "speaker": "narrator",
+          "text": "你选了：只看 Rust 函数耗时变短就认为成功。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch252-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch252-008c": {
+          "speaker": "narrator",
+          "text": "你选了：不测量，相信优化有效。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch252-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch252-007": {
+          "speaker": "narrator",
+          "text": "怎么验证是否值得，你决定——",
+          "choices": [
+            {
+              "text": "测量端到端帧时间而不是局部函数耗时，确认整体是否真的变快",
+              "next": "ch252-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：测量端到端帧时间而不是局部函数耗时，确认整体是否真的变快",
+              "why": "局部优化可能把成本转移到别处，只有整体指标才说明问题。"
+            },
+            {
+              "text": "只看 Rust 函数耗时变短就认为成功",
+              "next": "ch252-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只看 Rust 函数耗时变短就认为成功",
+              "why": "打包和解包成本在别处，整体可能更慢。"
+            },
+            {
+              "text": "不测量，相信优化有效",
+              "next": "ch252-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：不测量，相信优化有效",
+              "why": "没有数据无法知道是否白忙。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch252-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch252-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch252-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch253",
+      "number": "253",
+      "title": "缓存 Java 对象",
+      "tagline": "为了减少 JNI 查找，你缓存了 Java 类和对象引用，结果热重载后引用全部失效。",
+      "goal": "安全地缓存 JNI 类和方法 ID，处理生命周期。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch253-001",
+      "complete": {
+        "title": "过关：缓存 Java 对象",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch253-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "缓存 Java 对象",
+          "lines": [
+            [
+              "err",
+              "stale JNI class ref after reload"
+            ],
+            [
+              "dim",
+              "（引用失效）"
+            ]
+          ]
+        },
+        "ch253-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "缓存 Java 对象",
+          "lines": [
+            [
+              "ok",
+              "init_cache(); // on mod reload"
+            ],
+            [
+              "dim",
+              "（重新初始化）"
+            ]
+          ]
+        },
+        "ch253-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "缓存 Java 对象",
+          "lines": [
+            [
+              "ok",
+              "cache valid after reload"
+            ],
+            [
+              "dim",
+              "（生命周期正确）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch253-001": {
+          "speaker": "narrator",
+          "text": "为了减少 JNI 查找，你缓存了 Java 类和对象引用，结果热重载后引用全部失效。\n问题就摆在眼前。",
+          "next": "ch253-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch253-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：安全地缓存 JNI 类和方法 ID，处理生命周期。",
+          "next": "ch253-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch253-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch253-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch253-005a": {
+          "speaker": "narrator",
+          "text": "你选了：缓存全局类引用和方法 ID，在类加载器变化或 Mod 重载时重新初始化。\n这一步稳住了。",
+          "next": "ch253-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch253-005b": {
+          "speaker": "narrator",
+          "text": "你选了：假设类永远不变，不处理重载。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch253-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch253-005c": {
+          "speaker": "narrator",
+          "text": "你选了：每次调用都重新查找类和方法。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch253-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch253-004": {
+          "speaker": "narrator",
+          "text": "缓存引用失效，你决定——",
+          "choices": [
+            {
+              "text": "缓存全局类引用和方法 ID，在类加载器变化或 Mod 重载时重新初始化",
+              "next": "ch253-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：缓存全局类引用和方法 ID，在类加载器变化或 Mod 重载时重新初始化",
+              "why": "JNI 类引用绑定加载器，重载后旧引用失效，必须感知生命周期。"
+            },
+            {
+              "text": "假设类永远不变，不处理重载",
+              "next": "ch253-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：假设类永远不变，不处理重载",
+              "why": "开发热重载或多世界加载时直接崩溃。"
+            },
+            {
+              "text": "每次调用都重新查找类和方法",
+              "next": "ch253-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：每次调用都重新查找类和方法",
+              "why": "查找开销大，优化目的落空。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch253-008a": {
+          "speaker": "narrator",
+          "text": "你选了：按类和签名缓存方法 ID，初始化时校验签名不存在则报错，避免运行时找不到。\n这一步稳住了。",
+          "next": "ch253-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch253-008b": {
+          "speaker": "narrator",
+          "text": "你选了：按方法名缓存，不管签名。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch253-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch253-008c": {
+          "speaker": "narrator",
+          "text": "你选了：不缓存方法 ID，每次现查。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch253-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch253-007": {
+          "speaker": "narrator",
+          "text": "方法 ID 缓存怎么管理，你决定——",
+          "choices": [
+            {
+              "text": "按类和签名缓存方法 ID，初始化时校验签名不存在则报错，避免运行时找不到",
+              "next": "ch253-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：按类和签名缓存方法 ID，初始化时校验签名不存在则报错，避免运行时找不到",
+              "why": "提前校验避免运行到一半才发现签名不对，缓存也能提高调用效率。"
+            },
+            {
+              "text": "按方法名缓存，不管签名",
+              "next": "ch253-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：按方法名缓存，不管签名",
+              "why": "重载方法可能匹配错误签名，调用失败或崩溃。"
+            },
+            {
+              "text": "不缓存方法 ID，每次现查",
+              "next": "ch253-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：不缓存方法 ID，每次现查",
+              "why": "每次 JNI 查找成本高，性能受影响。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch253-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch253-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch253-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch254",
+      "number": "254",
+      "title": "OpenGL 上下文",
+      "tagline": "你想用 Rust 重写粒子渲染，结果发现 OpenGL 上下文绑定在 JVM 主线程上，Rust 根本拿不到。",
+      "goal": "理解 Minecraft 1.8.9 的渲染架构和 OpenGL 线程限制。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch254-001",
+      "complete": {
+        "title": "过关：OpenGL 上下文",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch254-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "OpenGL 上下文",
+          "lines": [
+            [
+              "err",
+              "GL error: no current context on Rust thread"
+            ],
+            [
+              "dim",
+              "（无上下文）"
+            ]
+          ]
+        },
+        "ch254-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "OpenGL 上下文",
+          "lines": [
+            [
+              "ok",
+              "// Rust returns vertex data; Java draws"
+            ],
+            [
+              "dim",
+              "（职责分离）"
+            ]
+          ]
+        },
+        "ch254-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "OpenGL 上下文",
+          "lines": [
+            [
+              "ok",
+              "render stays in Java/LWJGL"
+            ],
+            [
+              "dim",
+              "（保留 Java 渲染）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch254-001": {
+          "speaker": "narrator",
+          "text": "你想用 Rust 重写粒子渲染，结果发现 OpenGL 上下文绑定在 JVM 主线程上，Rust 根本拿不到。\n问题就摆在眼前。",
+          "next": "ch254-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch254-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：理解 Minecraft 1.8.9 的渲染架构和 OpenGL 线程限制。",
+          "next": "ch254-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch254-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch254-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch254-005a": {
+          "speaker": "narrator",
+          "text": "你选了：渲染保留在 Java/LWJGL 中，Rust 只提供计算结果，不直接调用 OpenGL。\n这一步稳住了。",
+          "next": "ch254-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch254-005b": {
+          "speaker": "narrator",
+          "text": "你选了：在 Rust 里加载 OpenGL 库直接调用。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch254-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch254-005c": {
+          "speaker": "narrator",
+          "text": "你选了：新建一个 Rust 渲染线程。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch254-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch254-004": {
+          "speaker": "narrator",
+          "text": "渲染怎么处理，你决定——",
+          "choices": [
+            {
+              "text": "渲染保留在 Java/LWJGL 中，Rust 只提供计算结果，不直接调用 OpenGL",
+              "next": "ch254-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：渲染保留在 Java/LWJGL 中，Rust 只提供计算结果，不直接调用 OpenGL",
+              "why": "OpenGL 上下文绑定线程，跨语言调用 GL 状态极易出错且无法共享。"
+            },
+            {
+              "text": "在 Rust 里加载 OpenGL 库直接调用",
+              "next": "ch254-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：在 Rust 里加载 OpenGL 库直接调用",
+              "why": "拿不到当前上下文，所有调用无效或崩溃。"
+            },
+            {
+              "text": "新建一个 Rust 渲染线程",
+              "next": "ch254-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：新建一个 Rust 渲染线程",
+              "why": "Minecraft 的 GL 状态和资源都在主线程，多上下文无法直接共享。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch254-008a": {
+          "speaker": "narrator",
+          "text": "你选了：把 Rust 的定位限定为数据计算，渲染交回 Java，并用基准确认收益。\n这一步稳住了。",
+          "next": "ch254-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch254-008b": {
+          "speaker": "narrator",
+          "text": "你选了：绕过 Minecraft 自己建窗口渲染。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch254-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch254-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把整个渲染管线替换掉。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch254-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch254-007": {
+          "speaker": "narrator",
+          "text": "不能直接渲染，你决定——",
+          "choices": [
+            {
+              "text": "把 Rust 的定位限定为数据计算，渲染交回 Java，并用基准确认收益",
+              "next": "ch254-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：把 Rust 的定位限定为数据计算，渲染交回 Java，并用基准确认收益",
+              "why": "架构边界决定了优化范围，强行越界只会增加风险。"
+            },
+            {
+              "text": "绕过 Minecraft 自己建窗口渲染",
+              "next": "ch254-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：绕过 Minecraft 自己建窗口渲染",
+              "why": "无法与游戏画面叠加，还会抢焦点和输入。"
+            },
+            {
+              "text": "把整个渲染管线替换掉",
+              "next": "ch254-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把整个渲染管线替换掉",
+              "why": "工作量等同重写 Minecraft，完全不现实。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch254-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch254-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch254-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch255",
+      "number": "255",
+      "title": "LWJGL 2 限制",
+      "tagline": "你想用现代 OpenGL 特性加速渲染，发现 1.8.9 用的是 LWJGL 2 和 OpenGL 2.1 时代的老管线。",
+      "goal": "理解 LWJGL 2 和 1.8.9 渲染限制，不做不可行优化。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch255-001",
+      "complete": {
+        "title": "过关：LWJGL 2 限制",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch255-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "LWJGL 2 限制",
+          "lines": [
+            [
+              "warn",
+              "Minecraft 1.8.9 uses LWJGL 2 / OpenGL 2.1"
+            ],
+            [
+              "dim",
+              "（旧管线）"
+            ]
+          ]
+        },
+        "ch255-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "LWJGL 2 限制",
+          "lines": [
+            [
+              "ok",
+              "batch same-texture draws; reduce glBindTexture"
+            ],
+            [
+              "dim",
+              "（减少状态切换）"
+            ]
+          ]
+        },
+        "ch255-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "LWJGL 2 限制",
+          "lines": [
+            [
+              "ok",
+              "draw calls -35%"
+            ],
+            [
+              "dim",
+              "（小优化）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch255-001": {
+          "speaker": "narrator",
+          "text": "你想用现代 OpenGL 特性加速渲染，发现 1.8.9 用的是 LWJGL 2 和 OpenGL 2.1 时代的老管线。\n问题就摆在眼前。",
+          "next": "ch255-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch255-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：理解 LWJGL 2 和 1.8.9 渲染限制，不做不可行优化。",
+          "next": "ch255-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch255-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch255-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch255-005a": {
+          "speaker": "narrator",
+          "text": "你选了：接受 1.8.9 的渲染限制，在现有固定管线内做小优化，不尝试替换 LWJGL。\n这一步稳住了。",
+          "next": "ch255-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch255-005b": {
+          "speaker": "narrator",
+          "text": "你选了：把 LWJGL 2 替换成 LWJGL 3。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch255-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch255-005c": {
+          "speaker": "narrator",
+          "text": "你选了：强制开启高版本 OpenGL 上下文。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch255-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch255-004": {
+          "speaker": "narrator",
+          "text": "想用现代渲染特性，你决定——",
+          "choices": [
+            {
+              "text": "接受 1.8.9 的渲染限制，在现有固定管线内做小优化，不尝试替换 LWJGL",
+              "next": "ch255-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：接受 1.8.9 的渲染限制，在现有固定管线内做小优化，不尝试替换 LWJGL",
+              "why": "替换 LWJGL 等于重写整个渲染层，和其他 Mod 也不兼容。"
+            },
+            {
+              "text": "把 LWJGL 2 替换成 LWJGL 3",
+              "next": "ch255-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把 LWJGL 2 替换成 LWJGL 3",
+              "why": "Minecraft 1.8.9 的代码依赖 LWJGL 2 API，无法直接替换。"
+            },
+            {
+              "text": "强制开启高版本 OpenGL 上下文",
+              "next": "ch255-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：强制开启高版本 OpenGL 上下文",
+              "why": "旧管线代码不兼容，画面错误或崩溃。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch255-008a": {
+          "speaker": "narrator",
+          "text": "你选了：减少状态切换和重复绘制，合并相同材质的批次，测量帧时间变化。\n这一步稳住了。",
+          "next": "ch255-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch255-008b": {
+          "speaker": "narrator",
+          "text": "你选了：重写着色器管线。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch255-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch255-008c": {
+          "speaker": "narrator",
+          "text": "你选了：降低渲染精度来提速。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch255-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch255-007": {
+          "speaker": "narrator",
+          "text": "小优化怎么选，你决定——",
+          "choices": [
+            {
+              "text": "减少状态切换和重复绘制，合并相同材质的批次，测量帧时间变化",
+              "next": "ch255-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：减少状态切换和重复绘制，合并相同材质的批次，测量帧时间变化",
+              "why": "状态切换和重复绘制是旧管线的常见瓶颈，改动小收益直接。"
+            },
+            {
+              "text": "重写着色器管线",
+              "next": "ch255-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：重写着色器管线",
+              "why": "1.8.9 的管线深度耦合，风险极高且可能和 OptiFine 冲突。"
+            },
+            {
+              "text": "降低渲染精度来提速",
+              "next": "ch255-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：降低渲染精度来提速",
+              "why": "画面变差，PVP 玩家不接受。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch255-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch255-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch255-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch256",
+      "number": "256",
+      "title": "着色器",
+      "tagline": "玩家装了 OptiFine 光影，你的 Mod 一开就黑屏，因为你的渲染假设和光影管线冲突。",
+      "goal": "处理与其他渲染 Mod 的兼容性，保证基本画面可用。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch256-001",
+      "complete": {
+        "title": "过关：着色器",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch256-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "着色器",
+          "lines": [
+            [
+              "err",
+              "black screen with OptiFine shaders"
+            ],
+            [
+              "dim",
+              "（渲染冲突）"
+            ]
+          ]
+        },
+        "ch256-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "着色器",
+          "lines": [
+            [
+              "ok",
+              "if (hasOptiFine()) disableCustomRender();"
+            ],
+            [
+              "dim",
+              "（检测并降级）"
+            ]
+          ]
+        },
+        "ch256-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "着色器",
+          "lines": [
+            [
+              "ok",
+              "OptiFine detected, safe mode"
+            ],
+            [
+              "dim",
+              "（可用）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch256-001": {
+          "speaker": "narrator",
+          "text": "玩家装了 OptiFine 光影，你的 Mod 一开就黑屏，因为你的渲染假设和光影管线冲突。\n问题就摆在眼前。",
+          "next": "ch256-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch256-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：处理与其他渲染 Mod 的兼容性，保证基本画面可用。",
+          "next": "ch256-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch256-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch256-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch256-005a": {
+          "speaker": "narrator",
+          "text": "你选了：检测 OptiFine 等渲染 Mod 存在时禁用或降级自定义渲染，并提示用户。\n这一步稳住了。",
+          "next": "ch256-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch256-005b": {
+          "speaker": "narrator",
+          "text": "你选了：忽略冲突，让用户自己卸载光影。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch256-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch256-005c": {
+          "speaker": "narrator",
+          "text": "你选了：强制覆盖光影的渲染设置。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch256-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch256-004": {
+          "speaker": "narrator",
+          "text": "和光影冲突黑屏，你决定——",
+          "choices": [
+            {
+              "text": "检测 OptiFine 等渲染 Mod 存在时禁用或降级自定义渲染，并提示用户",
+              "next": "ch256-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：检测 OptiFine 等渲染 Mod 存在时禁用或降级自定义渲染，并提示用户",
+              "why": "渲染管线被第三方接管时强行介入容易黑屏，降级能保证可用。"
+            },
+            {
+              "text": "忽略冲突，让用户自己卸载光影",
+              "next": "ch256-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：忽略冲突，让用户自己卸载光影",
+              "why": "很多玩家离不开光影，强行要求会流失用户。"
+            },
+            {
+              "text": "强制覆盖光影的渲染设置",
+              "next": "ch256-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：强制覆盖光影的渲染设置",
+              "why": "可能破坏光影效果，引发更多崩溃。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch256-008a": {
+          "speaker": "narrator",
+          "text": "你选了：在干净的 1.8.9 + Forge 环境和常见光影、优化 Mod 组合下分别测试。\n这一步稳住了。",
+          "next": "ch256-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch256-008b": {
+          "speaker": "narrator",
+          "text": "你选了：只在没有其他 Mod 的环境测试。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch256-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch256-008c": {
+          "speaker": "narrator",
+          "text": "你选了：让用户反馈再修。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch256-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch256-007": {
+          "speaker": "narrator",
+          "text": "怎么测试兼容性，你决定——",
+          "choices": [
+            {
+              "text": "在干净的 1.8.9 + Forge 环境和常见光影、优化 Mod 组合下分别测试",
+              "next": "ch256-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在干净的 1.8.9 + Forge 环境和常见光影、优化 Mod 组合下分别测试",
+              "why": "兼容问题只有在真实组合下才能暴露，单环境测试不够。"
+            },
+            {
+              "text": "只在没有其他 Mod 的环境测试",
+              "next": "ch256-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只在没有其他 Mod 的环境测试",
+              "why": "玩家环境复杂，问题会在他们那里出现。"
+            },
+            {
+              "text": "让用户反馈再修",
+              "next": "ch256-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：让用户反馈再修",
+              "why": "大量崩溃会迅速拉低评价。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch256-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch256-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch256-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch257",
+      "number": "257",
+      "title": "帧时间目标",
+      "tagline": "你一直追求平均 144 FPS，但 PVP 玩家要的是稳定 16.6ms 的帧时间，不能有尖峰。",
+      "goal": "以帧时间稳定性为目标优化，而不是平均帧率。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch257-001",
+      "complete": {
+        "title": "过关：帧时间目标",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch257-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "帧时间目标",
+          "lines": [
+            [
+              "warn",
+              "avg 144 FPS, p99 frame 48ms"
+            ],
+            [
+              "dim",
+              "（尖峰明显）"
+            ]
+          ]
+        },
+        "ch257-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "帧时间目标",
+          "lines": [
+            [
+              "ok",
+              "budget: max 2 chunk rebuilds per frame"
+            ],
+            [
+              "dim",
+              "（每帧限额）"
+            ]
+          ]
+        },
+        "ch257-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "帧时间目标",
+          "lines": [
+            [
+              "ok",
+              "p99 frame 19ms, 1% low 70"
+            ],
+            [
+              "dim",
+              "（更稳）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch257-001": {
+          "speaker": "narrator",
+          "text": "你一直追求平均 144 FPS，但 PVP 玩家要的是稳定 16.6ms 的帧时间，不能有尖峰。\n问题就摆在眼前。",
+          "next": "ch257-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch257-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：以帧时间稳定性为目标优化，而不是平均帧率。",
+          "next": "ch257-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch257-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch257-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch257-005a": {
+          "speaker": "narrator",
+          "text": "你选了：以 99 分位帧时间和 1% low 为目标，先消除长帧尖峰，再提升平均帧率。\n这一步稳住了。",
+          "next": "ch257-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch257-005b": {
+          "speaker": "narrator",
+          "text": "你选了：只看平均 FPS 越高越好。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch257-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch257-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把帧率上限调到无限。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch257-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch257-004": {
+          "speaker": "narrator",
+          "text": "优化目标怎么定，你决定——",
+          "choices": [
+            {
+              "text": "以 99 分位帧时间和 1% low 为目标，先消除长帧尖峰，再提升平均帧率",
+              "next": "ch257-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：以 99 分位帧时间和 1% low 为目标，先消除长帧尖峰，再提升平均帧率",
+              "why": "操作手感由最慢的帧决定，尖峰会让点击和移动明显延迟。"
+            },
+            {
+              "text": "只看平均 FPS 越高越好",
+              "next": "ch257-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只看平均 FPS 越高越好",
+              "why": "平均帧率掩盖尖峰，实际手感仍然卡顿。"
+            },
+            {
+              "text": "把帧率上限调到无限",
+              "next": "ch257-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把帧率上限调到无限",
+              "why": "帧率波动更大，硬件发热和功耗也增加。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch257-008a": {
+          "speaker": "narrator",
+          "text": "你选了：把重建和加载分散到多帧完成，限制每帧工作量，避免集中在一帧。\n这一步稳住了。",
+          "next": "ch257-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch257-008b": {
+          "speaker": "narrator",
+          "text": "你选了：把所有重建放在玩家进入世界时一次完成。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch257-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch257-008c": {
+          "speaker": "narrator",
+          "text": "你选了：降低重建质量来减少耗时。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch257-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch257-007": {
+          "speaker": "narrator",
+          "text": "尖峰来自区块重建和资源加载，你决定——",
+          "choices": [
+            {
+              "text": "把重建和加载分散到多帧完成，限制每帧工作量，避免集中在一帧",
+              "next": "ch257-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：把重建和加载分散到多帧完成，限制每帧工作量，避免集中在一帧",
+              "why": "集中处理会造成长帧，分散到多帧能保持帧时间平稳。"
+            },
+            {
+              "text": "把所有重建放在玩家进入世界时一次完成",
+              "next": "ch257-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把所有重建放在玩家进入世界时一次完成",
+              "why": "进服卡几十秒，体验极差。"
+            },
+            {
+              "text": "降低重建质量来减少耗时",
+              "next": "ch257-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：降低重建质量来减少耗时",
+              "why": "画面出现空洞或错块，影响游戏。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch257-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch257-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch257-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch258",
+      "number": "258",
+      "title": "卡顿根因",
+      "tagline": "你优化了 Rust 计算、粒子、渲染，玩家还是说卡。最后发现是 Mod 每帧在主线程做了一次文件 IO。",
+      "goal": "找到真正根因，避免在非瓶颈处反复优化。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch258-001",
+      "complete": {
+        "title": "过关：卡顿根因",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch258-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "卡顿根因",
+          "lines": [
+            [
+              "warn",
+              "main thread: file read 38ms"
+            ],
+            [
+              "dim",
+              "（根因）"
+            ]
+          ]
+        },
+        "ch258-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "卡顿根因",
+          "lines": [
+            [
+              "ok",
+              "spawn(|| load_config()); main_thread.cache = result"
+            ],
+            [
+              "dim",
+              "（异步加载）"
+            ]
+          ]
+        },
+        "ch258-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "卡顿根因",
+          "lines": [
+            [
+              "ok",
+              "main-thread IO removed"
+            ],
+            [
+              "dim",
+              "（真正修复）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch258-001": {
+          "speaker": "narrator",
+          "text": "你优化了 Rust 计算、粒子、渲染，玩家还是说卡。最后发现是 Mod 每帧在主线程做了一次文件 IO。\n问题就摆在眼前。",
+          "next": "ch258-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch258-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：找到真正根因，避免在非瓶颈处反复优化。",
+          "next": "ch258-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch258-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch258-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch258-005a": {
+          "speaker": "narrator",
+          "text": "你选了：重新做全链路采样，包括磁盘、网络和锁等待，找出非 CPU 瓶颈。\n这一步稳住了。",
+          "next": "ch258-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch258-005b": {
+          "speaker": "narrator",
+          "text": "你选了：继续优化 CPU 代码。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch258-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch258-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把问题归咎于玩家网络。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch258-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch258-004": {
+          "speaker": "narrator",
+          "text": "反复优化无效，你决定——",
+          "choices": [
+            {
+              "text": "重新做全链路采样，包括磁盘、网络和锁等待，找出非 CPU 瓶颈",
+              "next": "ch258-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：重新做全链路采样，包括磁盘、网络和锁等待，找出非 CPU 瓶颈",
+              "why": "CPU 采样看不到 IO 和锁等待，卡顿根因常隐藏在那里。"
+            },
+            {
+              "text": "继续优化 CPU 代码",
+              "next": "ch258-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：继续优化 CPU 代码",
+              "why": "瓶颈不在 CPU，投入没有回报。"
+            },
+            {
+              "text": "把问题归咎于玩家网络",
+              "next": "ch258-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把问题归咎于玩家网络",
+              "why": "本地帧卡顿和网络无关，用户不会接受。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch258-008a": {
+          "speaker": "narrator",
+          "text": "你选了：把配置文件读写移到后台线程，内存中缓存结果，只在需要时异步刷新。\n这一步稳住了。",
+          "next": "ch258-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch258-008b": {
+          "speaker": "narrator",
+          "text": "你选了：把文件缓存到内存但每帧仍同步检查文件修改时间。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch258-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch258-008c": {
+          "speaker": "narrator",
+          "text": "你选了：减少配置保存频率但不改线程。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch258-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch258-007": {
+          "speaker": "narrator",
+          "text": "找到是主线程文件 IO，你决定——",
+          "choices": [
+            {
+              "text": "把配置文件读写移到后台线程，内存中缓存结果，只在需要时异步刷新",
+              "next": "ch258-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：把配置文件读写移到后台线程，内存中缓存结果，只在需要时异步刷新",
+              "why": "磁盘 IO 在主线程会造成几十毫秒尖峰，异步化是根本修复。"
+            },
+            {
+              "text": "把文件缓存到内存但每帧仍同步检查文件修改时间",
+              "next": "ch258-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把文件缓存到内存但每帧仍同步检查文件修改时间",
+              "why": "同步 stat 仍是系统调用，尖峰还在。"
+            },
+            {
+              "text": "减少配置保存频率但不改线程",
+              "next": "ch258-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：减少配置保存频率但不改线程",
+              "why": "保存时的卡顿还在，只是变少。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch258-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch258-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch258-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch259",
+      "number": "259",
+      "title": "异步加载材质",
+      "tagline": "你把材质加载改成异步后，游戏偶尔崩溃，因为后台线程直接改了 Minecraft 的纹理缓存。",
+      "goal": "安全地异步加载资源，理解主线程提交模型。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch259-001",
+      "complete": {
+        "title": "过关：异步加载材质",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch259-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "异步加载材质",
+          "lines": [
+            [
+              "err",
+              "texture registered off main thread"
+            ],
+            [
+              "dim",
+              "（崩溃）"
+            ]
+          ]
+        },
+        "ch259-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "异步加载材质",
+          "lines": [
+            [
+              "ok",
+              "decode off-thread; register on main thread"
+            ],
+            [
+              "dim",
+              "（主线程注册）"
+            ]
+          ]
+        },
+        "ch259-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "异步加载材质",
+          "lines": [
+            [
+              "ok",
+              "8 textures/frame uploaded"
+            ],
+            [
+              "dim",
+              "（分批）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch259-001": {
+          "speaker": "narrator",
+          "text": "你把材质加载改成异步后，游戏偶尔崩溃，因为后台线程直接改了 Minecraft 的纹理缓存。\n问题就摆在眼前。",
+          "next": "ch259-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch259-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：安全地异步加载资源，理解主线程提交模型。",
+          "next": "ch259-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch259-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch259-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch259-005a": {
+          "speaker": "narrator",
+          "text": "你选了：后台只做文件读取和解码，所有纹理注册和 GPU 上传在主线程完成。\n这一步稳住了。",
+          "next": "ch259-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch259-005b": {
+          "speaker": "narrator",
+          "text": "你选了：在后台线程直接注册纹理。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch259-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch259-005c": {
+          "speaker": "narrator",
+          "text": "你选了：回到主线程同步加载。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch259-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch259-004": {
+          "speaker": "narrator",
+          "text": "异步加载导致崩溃，你决定——",
+          "choices": [
+            {
+              "text": "后台只做文件读取和解码，所有纹理注册和 GPU 上传在主线程完成",
+              "next": "ch259-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：后台只做文件读取和解码，所有纹理注册和 GPU 上传在主线程完成",
+              "why": "纹理注册和 OpenGL 上传必须主线程，后台只能处理纯数据。"
+            },
+            {
+              "text": "在后台线程直接注册纹理",
+              "next": "ch259-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：在后台线程直接注册纹理",
+              "why": "OpenGL 和 Minecraft 状态非线程安全，随时崩溃。"
+            },
+            {
+              "text": "回到主线程同步加载",
+              "next": "ch259-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：回到主线程同步加载",
+              "why": "卡顿问题回来了，异步化的意义没了。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch259-008a": {
+          "speaker": "narrator",
+          "text": "你选了：限制每帧上传数量，分批上传并显示加载进度，完成后一次性切换。\n这一步稳住了。",
+          "next": "ch259-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch259-008b": {
+          "speaker": "narrator",
+          "text": "你选了：一次上传全部纹理。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch259-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch259-008c": {
+          "speaker": "narrator",
+          "text": "你选了：边上传边切换，用户看到半成品。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch259-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch259-007": {
+          "speaker": "narrator",
+          "text": "主线程上传太多纹理仍卡，你决定——",
+          "choices": [
+            {
+              "text": "限制每帧上传数量，分批上传并显示加载进度，完成后一次性切换",
+              "next": "ch259-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：限制每帧上传数量，分批上传并显示加载进度，完成后一次性切换",
+              "why": "分摊到多帧避免尖峰，完成后再切换保证画面一致。"
+            },
+            {
+              "text": "一次上传全部纹理",
+              "next": "ch259-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：一次上传全部纹理",
+              "why": "单帧上传几百张纹理，造成严重卡顿。"
+            },
+            {
+              "text": "边上传边切换，用户看到半成品",
+              "next": "ch259-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：边上传边切换，用户看到半成品",
+              "why": "画面一半新一半旧，体验混乱。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch259-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch259-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch259-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch260",
+      "number": "260",
+      "title": "网络线程",
+      "tagline": "你把下载器放进 Rust 线程，结果它阻塞了 JVM 的网络线程，多人游戏开始掉线。",
+      "goal": "隔离 Mod 网络请求与 Minecraft 网络线程，防止影响多人游戏。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch260-001",
+      "complete": {
+        "title": "过关：网络线程",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch260-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "网络线程",
+          "lines": [
+            [
+              "err",
+              "multiplayer: connection lost during download"
+            ],
+            [
+              "dim",
+              "（网络线程被占）"
+            ]
+          ]
+        },
+        "ch260-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "网络线程",
+          "lines": [
+            [
+              "ok",
+              "separate http client; max 2 concurrent; 2MB/s cap"
+            ],
+            [
+              "dim",
+              "（独立线程 + 限速）"
+            ]
+          ]
+        },
+        "ch260-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "网络线程",
+          "lines": [
+            [
+              "ok",
+              "downloads don't affect ping"
+            ],
+            [
+              "dim",
+              "（不再掉线）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch260-001": {
+          "speaker": "narrator",
+          "text": "你把下载器放进 Rust 线程，结果它阻塞了 JVM 的网络线程，多人游戏开始掉线。\n问题就摆在眼前。",
+          "next": "ch260-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch260-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：隔离 Mod 网络请求与 Minecraft 网络线程，防止影响多人游戏。",
+          "next": "ch260-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch260-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch260-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch260-005a": {
+          "speaker": "narrator",
+          "text": "你选了：Mod 下载使用独立的 HTTP 客户端和线程池，不与 Minecraft 网络线程共用，限制并发。\n这一步稳住了。",
+          "next": "ch260-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch260-005b": {
+          "speaker": "narrator",
+          "text": "你选了：复用 Minecraft 的网络线程下载。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch260-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch260-005c": {
+          "speaker": "narrator",
+          "text": "你选了：下载时暂停游戏网络。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch260-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch260-004": {
+          "speaker": "narrator",
+          "text": "下载影响多人连接，你决定——",
+          "choices": [
+            {
+              "text": "Mod 下载使用独立的 HTTP 客户端和线程池，不与 Minecraft 网络线程共用，限制并发",
+              "next": "ch260-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：Mod 下载使用独立的 HTTP 客户端和线程池，不与 Minecraft 网络线程共用，限制并发",
+              "why": "Minecraft 网络线程负责和服务器通信，被阻塞会直接掉线。"
+            },
+            {
+              "text": "复用 Minecraft 的网络线程下载",
+              "next": "ch260-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：复用 Minecraft 的网络线程下载",
+              "why": "下载大文件会阻塞游戏数据包，直接掉线。"
+            },
+            {
+              "text": "下载时暂停游戏网络",
+              "next": "ch260-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：下载时暂停游戏网络",
+              "why": "暂停期间服务器会认为你掉线。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch260-008a": {
+          "speaker": "narrator",
+          "text": "你选了：限制下载速度和并发，低优先级传输，并提供暂停/继续选项。\n这一步稳住了。",
+          "next": "ch260-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch260-008b": {
+          "speaker": "narrator",
+          "text": "你选了：全速下载，反正带宽够。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch260-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch260-008c": {
+          "speaker": "narrator",
+          "text": "你选了：禁止游戏时下载。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch260-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch260-007": {
+          "speaker": "narrator",
+          "text": "下载占用带宽影响游戏延迟，你决定——",
+          "choices": [
+            {
+              "text": "限制下载速度和并发，低优先级传输，并提供暂停/继续选项",
+              "next": "ch260-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：限制下载速度和并发，低优先级传输，并提供暂停/继续选项",
+              "why": "限速避免占满上行带宽，玩家在游戏时可以选择暂停。"
+            },
+            {
+              "text": "全速下载，反正带宽够",
+              "next": "ch260-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：全速下载，反正带宽够",
+              "why": "带宽被占满时游戏延迟飙升，玩家掉线。"
+            },
+            {
+              "text": "禁止游戏时下载",
+              "next": "ch260-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：禁止游戏时下载",
+              "why": "玩家不能在游戏时下材质，体验受限。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch260-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch260-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch260-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch261",
+      "number": "261",
+      "title": "重写下载器",
+      "tagline": "你觉得 Rust 下载器还是不够快，决定用异步运行时重写，结果引入的 tokio 让游戏内存又涨了 200MB。",
+      "goal": "避免为小功能引入重型运行时，评估资源开销。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch261-001",
+      "complete": {
+        "title": "过关：重写下载器",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch261-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "重写下载器",
+          "lines": [
+            [
+              "warn",
+              "Rust memory +200MB after adding tokio"
+            ],
+            [
+              "dim",
+              "（运行时开销）"
+            ]
+          ]
+        },
+        "ch261-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "重写下载器",
+          "lines": [
+            [
+              "ok",
+              "std::thread::spawn(download) // no runtime"
+            ],
+            [
+              "dim",
+              "（轻量实现）"
+            ]
+          ]
+        },
+        "ch261-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "重写下载器",
+          "lines": [
+            [
+              "ok",
+              "Rust memory back to 30MB"
+            ],
+            [
+              "dim",
+              "（恢复）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch261-001": {
+          "speaker": "narrator",
+          "text": "你觉得 Rust 下载器还是不够快，决定用异步运行时重写，结果引入的 tokio 让游戏内存又涨了 200MB。\n问题就摆在眼前。",
+          "next": "ch261-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch261-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：避免为小功能引入重型运行时，评估资源开销。",
+          "next": "ch261-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch261-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch261-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch261-005a": {
+          "speaker": "narrator",
+          "text": "你选了：用轻量阻塞线程或标准库实现小规模下载，避免为单一功能引入完整运行时。\n这一步稳住了。",
+          "next": "ch261-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch261-005b": {
+          "speaker": "narrator",
+          "text": "你选了：引入 tokio 和全套异步库，为了性能。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch261-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch261-005c": {
+          "speaker": "narrator",
+          "text": "你选了：继续用同步下载，不优化。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch261-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch261-004": {
+          "speaker": "narrator",
+          "text": "下载器要不要用 tokio，你决定——",
+          "choices": [
+            {
+              "text": "用轻量阻塞线程或标准库实现小规模下载，避免为单一功能引入完整运行时",
+              "next": "ch261-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用轻量阻塞线程或标准库实现小规模下载，避免为单一功能引入完整运行时",
+              "why": "tokio 运行时会增加内存和二进制体积，对一个小下载器来说不划算。"
+            },
+            {
+              "text": "引入 tokio 和全套异步库，为了性能",
+              "next": "ch261-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：引入 tokio 和全套异步库，为了性能",
+              "why": "下载不是性能瓶颈，运行时开销反而更大。"
+            },
+            {
+              "text": "继续用同步下载，不优化",
+              "next": "ch261-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：继续用同步下载，不优化",
+              "why": "主线程被阻塞，游戏卡死。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch261-008a": {
+          "speaker": "narrator",
+          "text": "你选了：移除不必要的运行时依赖，检查 Rust 分配器和缓冲区生命周期，用工具确认内存来源。\n这一步稳住了。",
+          "next": "ch261-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch261-008b": {
+          "speaker": "narrator",
+          "text": "你选了：忽略内存问题，玩家电脑内存够大。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch261-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch261-008c": {
+          "speaker": "narrator",
+          "text": "你选了：加大 JVM 内存参数。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch261-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch261-007": {
+          "speaker": "narrator",
+          "text": "内存涨了怎么处理，你决定——",
+          "choices": [
+            {
+              "text": "移除不必要的运行时依赖，检查 Rust 分配器和缓冲区生命周期，用工具确认内存来源",
+              "next": "ch261-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：移除不必要的运行时依赖，检查 Rust 分配器和缓冲区生命周期，用工具确认内存来源",
+              "why": "内存问题要先定位来源，移除重型依赖通常立竿见影。"
+            },
+            {
+              "text": "忽略内存问题，玩家电脑内存够大",
+              "next": "ch261-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：忽略内存问题，玩家电脑内存够大",
+              "why": "Minecraft 本身吃内存，再加上 Mod 很容易 OOM。"
+            },
+            {
+              "text": "加大 JVM 内存参数",
+              "next": "ch261-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：加大 JVM 内存参数",
+              "why": "Rust 内存不在 JVM 堆内，调参数无效。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch261-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch261-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch261-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch262",
+      "number": "262",
+      "title": "用户流失",
+      "tagline": "Mod 的下载量在第三周开始下滑，评论里说“不如用原版”“装了反而更卡”。",
+      "goal": "正确面对负面反馈，决定继续投入还是止损。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch262-001",
+      "complete": {
+        "title": "过关：用户流失",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch262-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "用户流失",
+          "lines": [
+            [
+              "warn",
+              "downloads: 1.2k -> 400/week"
+            ],
+            [
+              "dim",
+              "（流失）"
+            ]
+          ]
+        },
+        "ch262-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "用户流失",
+          "lines": [
+            [
+              "ok",
+              "stop conditions: <300/week or crash >5%"
+            ],
+            [
+              "dim",
+              "（止损条件）"
+            ]
+          ]
+        },
+        "ch262-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "用户流失",
+          "lines": [
+            [
+              "ok",
+              "decision: focus on stability first"
+            ],
+            [
+              "dim",
+              "（回到核心）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch262-001": {
+          "speaker": "narrator",
+          "text": "Mod 的下载量在第三周开始下滑，评论里说“不如用原版”“装了反而更卡”。\n问题就摆在眼前。",
+          "next": "ch262-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch262-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：正确面对负面反馈，决定继续投入还是止损。",
+          "next": "ch262-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch262-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch262-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch262-005a": {
+          "speaker": "narrator",
+          "text": "你选了：分析流失原因和核心需求，判断 Mod 是否真的解决了玩家的问题。\n这一步稳住了。",
+          "next": "ch262-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch262-005b": {
+          "speaker": "narrator",
+          "text": "你选了：继续加更多功能吸引用户。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch262-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch262-005c": {
+          "speaker": "narrator",
+          "text": "你选了：怪玩家不懂技术。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch262-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch262-004": {
+          "speaker": "narrator",
+          "text": "用户流失，你决定——",
+          "choices": [
+            {
+              "text": "分析流失原因和核心需求，判断 Mod 是否真的解决了玩家的问题",
+              "next": "ch262-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：分析流失原因和核心需求，判断 Mod 是否真的解决了玩家的问题",
+              "why": "用户不关心实现语言，只关心是否好用，要回到真实需求。"
+            },
+            {
+              "text": "继续加更多功能吸引用户",
+              "next": "ch262-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：继续加更多功能吸引用户",
+              "why": "基础体验没解决，加功能只会让问题更严重。"
+            },
+            {
+              "text": "怪玩家不懂技术",
+              "next": "ch262-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：怪玩家不懂技术",
+              "why": "把责任推给用户不会改善产品，只会加速流失。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch262-008a": {
+          "speaker": "narrator",
+          "text": "你选了：设定明确的止损条件（如下载量、崩溃率），达不到就停止投入。\n这一步稳住了。",
+          "next": "ch262-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch262-008b": {
+          "speaker": "narrator",
+          "text": "你选了：不管数据，继续投入时间。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch262-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch262-008c": {
+          "speaker": "narrator",
+          "text": "你选了：立刻关停，不分析原因。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch262-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch262-007": {
+          "speaker": "narrator",
+          "text": "怎么判断是否继续，你决定——",
+          "choices": [
+            {
+              "text": "设定明确的止损条件（如下载量、崩溃率），达不到就停止投入",
+              "next": "ch262-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：设定明确的止损条件（如下载量、崩溃率），达不到就停止投入",
+              "why": "量化止损避免无底洞投入，把时间留给更有价值的事。"
+            },
+            {
+              "text": "不管数据，继续投入时间",
+              "next": "ch262-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：不管数据，继续投入时间",
+              "why": "沉没成本越来越大，最终浪费更多时间。"
+            },
+            {
+              "text": "立刻关停，不分析原因",
+              "next": "ch262-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：立刻关停，不分析原因",
+              "why": "可能只是某个可修问题，过早放弃可惜。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch262-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch262-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch262-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch263",
+      "number": "263",
+      "title": "反作弊",
+      "tagline": "有玩家在服务器被踢，理由是“检测到异常客户端修改”，而他们只装了你这个自动画质 Mod。",
+      "goal": "确保 Mod 不触发服务器反作弊，理解客户端修改的边界。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch263-001",
+      "complete": {
+        "title": "过关：反作弊",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch263-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "反作弊",
+          "lines": [
+            [
+              "err",
+              "kicked: suspicious client modification"
+            ],
+            [
+              "dim",
+              "（被误判）"
+            ]
+          ]
+        },
+        "ch263-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "反作弊",
+          "lines": [
+            [
+              "ok",
+              "// no packet changes; local settings only"
+            ],
+            [
+              "dim",
+              "（仅本地）"
+            ]
+          ]
+        },
+        "ch263-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "反作弊",
+          "lines": [
+            [
+              "ok",
+              "kill switch: disable all features"
+            ],
+            [
+              "dim",
+              "（可关闭）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch263-001": {
+          "speaker": "narrator",
+          "text": "有玩家在服务器被踢，理由是“检测到异常客户端修改”，而他们只装了你这个自动画质 Mod。\n问题就摆在眼前。",
+          "next": "ch263-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch263-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：确保 Mod 不触发服务器反作弊，理解客户端修改的边界。",
+          "next": "ch263-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch263-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch263-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch263-005a": {
+          "speaker": "narrator",
+          "text": "你选了：确认 Mod 不修改网络数据包、移动和攻击行为，只做本地渲染和设置调整。\n这一步稳住了。",
+          "next": "ch263-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch263-005b": {
+          "speaker": "narrator",
+          "text": "你选了：让玩家关闭反作弊再玩。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch263-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch263-005c": {
+          "speaker": "narrator",
+          "text": "你选了：修改客户端发送的 FOV 或视角数据。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch263-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch263-004": {
+          "speaker": "narrator",
+          "text": "玩家因 Mod 被踢，你决定——",
+          "choices": [
+            {
+              "text": "确认 Mod 不修改网络数据包、移动和攻击行为，只做本地渲染和设置调整",
+              "next": "ch263-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：确认 Mod 不修改网络数据包、移动和攻击行为，只做本地渲染和设置调整",
+              "why": "服务器只能检测网络行为，修改本地画质不应被当成作弊，但改包或移动会被检测。"
+            },
+            {
+              "text": "让玩家关闭反作弊再玩",
+              "next": "ch263-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：让玩家关闭反作弊再玩",
+              "why": "服务器反作弊不是玩家能关的，建议无效。"
+            },
+            {
+              "text": "修改客户端发送的 FOV 或视角数据",
+              "next": "ch263-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：修改客户端发送的 FOV 或视角数据",
+              "why": "这类数据异常正是反作弊重点检测的，容易被封。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch263-008a": {
+          "speaker": "narrator",
+          "text": "你选了：公开源码和功能说明，声明不修改网络行为，并提供关闭所有功能的开关。\n这一步稳住了。",
+          "next": "ch263-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch263-008b": {
+          "speaker": "narrator",
+          "text": "你选了：闭源，避免别人研究。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch263-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch263-008c": {
+          "speaker": "narrator",
+          "text": "你选了：声称绝无问题但不出示证据。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch263-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch263-007": {
+          "speaker": "narrator",
+          "text": "怎么证明 Mod 合规，你决定——",
+          "choices": [
+            {
+              "text": "公开源码和功能说明，声明不修改网络行为，并提供关闭所有功能的开关",
+              "next": "ch263-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：公开源码和功能说明，声明不修改网络行为，并提供关闭所有功能的开关",
+              "why": "透明和可关闭能让服务器管理员和玩家放心使用。"
+            },
+            {
+              "text": "闭源，避免别人研究",
+              "next": "ch263-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：闭源，避免别人研究",
+              "why": "闭源客户端更容易被怀疑，服务器可能直接禁止。"
+            },
+            {
+              "text": "声称绝无问题但不出示证据",
+              "next": "ch263-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：声称绝无问题但不出示证据",
+              "why": "没有依据的声明无法消除疑虑。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch263-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch263-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch263-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch264",
+      "number": "264",
+      "title": "合法性质疑",
+      "tagline": "有人问：“自动调画质算不算作弊？”你意识到 Mod 的边界比技术问题更复杂。",
+      "goal": "明确功能合规性，避免提供影响公平性的功能。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch264-001",
+      "complete": {
+        "title": "过关：合法性质疑",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch264-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "合法性质疑",
+          "lines": [
+            [
+              "warn",
+              "forum: is auto quality cheating?"
+            ],
+            [
+              "dim",
+              "（争议）"
+            ]
+          ]
+        },
+        "ch264-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "合法性质疑",
+          "lines": [
+            [
+              "ok",
+              "No auto-aim, no hidden info, no packet edits"
+            ],
+            [
+              "dim",
+              "（明确边界）"
+            ]
+          ]
+        },
+        "ch264-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "合法性质疑",
+          "lines": [
+            [
+              "ok",
+              "fairness policy documented"
+            ],
+            [
+              "dim",
+              "（合规说明）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch264-001": {
+          "speaker": "narrator",
+          "text": "有人问：“自动调画质算不算作弊？”你意识到 Mod 的边界比技术问题更复杂。\n问题就摆在眼前。",
+          "next": "ch264-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch264-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：明确功能合规性，避免提供影响公平性的功能。",
+          "next": "ch264-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch264-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch264-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch264-005a": {
+          "speaker": "narrator",
+          "text": "你选了：只提供玩家本可手动完成的优化，不自动获取额外信息或改变判定。\n这一步稳住了。",
+          "next": "ch264-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch264-005b": {
+          "speaker": "narrator",
+          "text": "你选了：加个自动瞄准，反正只是辅助。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch264-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch264-005c": {
+          "speaker": "narrator",
+          "text": "你选了：加显示隐藏敌人血量的功能。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch264-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch264-004": {
+          "speaker": "narrator",
+          "text": "功能是否合规，你决定——",
+          "choices": [
+            {
+              "text": "只提供玩家本可手动完成的优化，不自动获取额外信息或改变判定",
+              "next": "ch264-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：只提供玩家本可手动完成的优化，不自动获取额外信息或改变判定",
+              "why": "公平性底线是不提供原版做不到的优势，否则会被服务器禁止。"
+            },
+            {
+              "text": "加个自动瞄准，反正只是辅助",
+              "next": "ch264-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：加个自动瞄准，反正只是辅助",
+              "why": "自动瞄准严重破坏公平，Mod 会被永久封杀。"
+            },
+            {
+              "text": "加显示隐藏敌人血量的功能",
+              "next": "ch264-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：加显示隐藏敌人血量的功能",
+              "why": "原版看不到的信息属于作弊优势。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch264-008a": {
+          "speaker": "narrator",
+          "text": "你选了：列出支持和不支持的功能，明确不修改战斗和网络，并提醒遵守服务器规则。\n这一步稳住了。",
+          "next": "ch264-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch264-008b": {
+          "speaker": "narrator",
+          "text": "你选了：不写说明，让玩家自己试。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch264-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch264-008c": {
+          "speaker": "narrator",
+          "text": "你选了：宣称所有功能都合规。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch264-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch264-007": {
+          "speaker": "narrator",
+          "text": "怎么在说明里写边界，你决定——",
+          "choices": [
+            {
+              "text": "列出支持和不支持的功能，明确不修改战斗和网络，并提醒遵守服务器规则",
+              "next": "ch264-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：列出支持和不支持的功能，明确不修改战斗和网络，并提醒遵守服务器规则",
+              "why": "清晰边界帮助玩家正确使用，也减少服务器误解。"
+            },
+            {
+              "text": "不写说明，让玩家自己试",
+              "next": "ch264-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：不写说明，让玩家自己试",
+              "why": "玩家可能误用或误解，导致被服务器处理。"
+            },
+            {
+              "text": "宣称所有功能都合规",
+              "next": "ch264-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：宣称所有功能都合规",
+              "why": "不同服务器规则不同，绝对承诺不现实。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch264-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch264-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch264-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch265",
+      "number": "265",
+      "title": "服务器规则",
+      "tagline": "一个大型 PVP 服务器发布公告，禁止任何修改客户端渲染的 Mod，你的 Mod 被点名。",
+      "goal": "处理服务器限制，避免用户因使用 Mod 被处罚。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch265-001",
+      "complete": {
+        "title": "过关：服务器规则",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch265-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "服务器规则",
+          "lines": [
+            [
+              "err",
+              "server rule: no client render mods"
+            ],
+            [
+              "dim",
+              "（被点名）"
+            ]
+          ]
+        },
+        "ch265-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "服务器规则",
+          "lines": [
+            [
+              "ok",
+              "README: check server rules before use"
+            ],
+            [
+              "dim",
+              "（提示玩家）"
+            ]
+          ]
+        },
+        "ch265-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "服务器规则",
+          "lines": [
+            [
+              "ok",
+              "admin contacted, policy clarified"
+            ],
+            [
+              "dim",
+              "（沟通）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch265-001": {
+          "speaker": "narrator",
+          "text": "一个大型 PVP 服务器发布公告，禁止任何修改客户端渲染的 Mod，你的 Mod 被点名。\n问题就摆在眼前。",
+          "next": "ch265-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch265-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：处理服务器限制，避免用户因使用 Mod 被处罚。",
+          "next": "ch265-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch265-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch265-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch265-005a": {
+          "speaker": "narrator",
+          "text": "你选了：尊重服务器规则，在说明中提示玩家查看服务器政策，不鼓励绕过。\n这一步稳住了。",
+          "next": "ch265-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch265-005b": {
+          "speaker": "narrator",
+          "text": "你选了：教玩家伪装 Mod，绕过检测。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch265-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch265-005c": {
+          "speaker": "narrator",
+          "text": "你选了：公开和服务器对抗。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch265-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch265-004": {
+          "speaker": "narrator",
+          "text": "服务器禁止渲染修改，你决定——",
+          "choices": [
+            {
+              "text": "尊重服务器规则，在说明中提示玩家查看服务器政策，不鼓励绕过",
+              "next": "ch265-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：尊重服务器规则，在说明中提示玩家查看服务器政策，不鼓励绕过",
+              "why": "Mod 不能把用户置于封号风险中，尊重规则也是社区责任。"
+            },
+            {
+              "text": "教玩家伪装 Mod，绕过检测",
+              "next": "ch265-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：教玩家伪装 Mod，绕过检测",
+              "why": "这属于协助作弊，会导致 Mod 和用户一起被封。"
+            },
+            {
+              "text": "公开和服务器对抗",
+              "next": "ch265-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：公开和服务器对抗",
+              "why": "冲突升级只会让 Mod 被彻底禁止。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch265-008a": {
+          "speaker": "narrator",
+          "text": "你选了：提供纯客户端优化说明和可验证的合规声明，主动联系服务器管理员沟通。\n这一步稳住了。",
+          "next": "ch265-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch265-008b": {
+          "speaker": "narrator",
+          "text": "你选了：隐藏功能，让管理员看不出来。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch265-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch265-008c": {
+          "speaker": "narrator",
+          "text": "你选了：放弃所有渲染优化。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch265-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch265-007": {
+          "speaker": "narrator",
+          "text": "怎么让 Mod 更被接受，你决定——",
+          "choices": [
+            {
+              "text": "提供纯客户端优化说明和可验证的合规声明，主动联系服务器管理员沟通",
+              "next": "ch265-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：提供纯客户端优化说明和可验证的合规声明，主动联系服务器管理员沟通",
+              "why": "透明沟通和可验证声明能减少误解，争取合法使用空间。"
+            },
+            {
+              "text": "隐藏功能，让管理员看不出来",
+              "next": "ch265-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：隐藏功能，让管理员看不出来",
+              "why": "被发现后会被认定为恶意，后果更严重。"
+            },
+            {
+              "text": "放弃所有渲染优化",
+              "next": "ch265-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：放弃所有渲染优化",
+              "why": "Mod 失去核心价值，用户也会离开。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch265-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch265-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch265-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch266",
+      "number": "266",
+      "title": "放弃 Rust 模块",
+      "tagline": "经过反复测试，Rust 部分在所有场景下都没有明显收益，还引入了崩溃和兼容问题。你决定撤掉它。",
+      "goal": "果断回退没有收益的 Rust 模块，恢复纯 Java 实现。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch266-001",
+      "complete": {
+        "title": "过关：放弃 Rust 模块",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch266-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "放弃 Rust 模块",
+          "lines": [
+            [
+              "cmd",
+              "D:/MC/mod$ rm -rf native/ libs/modcore.dll"
+            ],
+            [
+              "ok",
+              "Rust module removed"
+            ]
+          ]
+        },
+        "ch266-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "放弃 Rust 模块",
+          "lines": [
+            [
+              "ok",
+              "pure Java build, crash rate 0.1%"
+            ],
+            [
+              "dim",
+              "（更稳定）"
+            ]
+          ]
+        },
+        "ch266-007": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "放弃 Rust 模块",
+          "lines": [
+            [
+              "cmd",
+              "D:/MC/mod>gradlew build"
+            ],
+            [
+              "ok",
+              "BUILD SUCCESSFUL"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch266-001": {
+          "speaker": "narrator",
+          "text": "经过反复测试，Rust 部分在所有场景下都没有明显收益，还引入了崩溃和兼容问题。你决定撤掉它。\n问题就摆在眼前。",
+          "next": "ch266-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch266-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：果断回退没有收益的 Rust 模块，恢复纯 Java 实现。",
+          "next": "ch266-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch266-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch266-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch266-005a": {
+          "speaker": "narrator",
+          "text": "你选了：移除 native 库和 JNI 调用，回退到 Java 实现，保留性能数据作为经验。\n这一步稳住了。",
+          "next": "ch266-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch266-005b": {
+          "speaker": "narrator",
+          "text": "你选了：继续保留 Rust，因为已经写了很久。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch266-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch266-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把 Rust 代码藏起来，只在需要时开。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch266-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch266-004": {
+          "speaker": "narrator",
+          "text": "Rust 模块怎么办，你决定——",
+          "choices": [
+            {
+              "text": "移除 native 库和 JNI 调用，回退到 Java 实现，保留性能数据作为经验",
+              "next": "ch266-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：移除 native 库和 JNI 调用，回退到 Java 实现，保留性能数据作为经验",
+              "why": "没有收益却增加崩溃面和分发复杂度，回退是最理性的选择。"
+            },
+            {
+              "text": "继续保留 Rust，因为已经写了很久",
+              "next": "ch266-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：继续保留 Rust，因为已经写了很久",
+              "why": "沉没成本不是保留的理由，维护成本会一直存在。"
+            },
+            {
+              "text": "把 Rust 代码藏起来，只在需要时开",
+              "next": "ch266-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把 Rust 代码藏起来，只在需要时开",
+              "why": "隐藏功能仍要维护和打包，问题没有消失。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch266-008a": {
+          "speaker": "narrator",
+          "text": "你选了：跑完整回归测试和性能对比，确认没有 Rust 时更稳定，清理构建脚本和发布包。\n这一步稳住了。",
+          "next": "ch266-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch266-008b": {
+          "speaker": "narrator",
+          "text": "你选了：删掉 Rust 代码就不管了。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch266-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch266-008c": {
+          "speaker": "narrator",
+          "text": "你选了：不做性能对比，相信回退是对的。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch266-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch266-007": {
+          "speaker": "narrator",
+          "text": "回退后怎么验证，你决定——",
+          "choices": [
+            {
+              "text": "跑完整回归测试和性能对比，确认没有 Rust 时更稳定，清理构建脚本和发布包",
+              "next": "ch266-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：跑完整回归测试和性能对比，确认没有 Rust 时更稳定，清理构建脚本和发布包",
+              "why": "回退也要验证，清理残留避免发布包里还带着 native 库。"
+            },
+            {
+              "text": "删掉 Rust 代码就不管了",
+              "next": "ch266-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：删掉 Rust 代码就不管了",
+              "why": "构建脚本和依赖残留可能导致后续构建失败。"
+            },
+            {
+              "text": "不做性能对比，相信回退是对的",
+              "next": "ch266-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：不做性能对比，相信回退是对的",
+              "why": "没有数据无法确认回退后是否真的更好。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch266-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch266-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch266-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch267",
+      "number": "267",
+      "title": "Java 版画质",
+      "tagline": "去掉 Rust 后，自动画质用纯 Java 实现，反而更流畅，因为它不再跨语言同步数据。",
+      "goal": "优化纯 Java 实现，确认自动画质的实际效果。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch267-001",
+      "complete": {
+        "title": "过关：Java 版画质",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch267-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Java 版画质",
+          "lines": [
+            [
+              "ok",
+              "// pure Java auto quality, no JNI"
+            ],
+            [
+              "dim",
+              "（更简单）"
+            ]
+          ]
+        },
+        "ch267-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Java 版画质",
+          "lines": [
+            [
+              "ok",
+              "auto quality: FPS +12%, stable"
+            ],
+            [
+              "dim",
+              "（有效）"
+            ]
+          ]
+        },
+        "ch267-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Java 版画质",
+          "lines": [
+            [
+              "ok",
+              "Changelog: removed Rust core, Java is faster"
+            ],
+            [
+              "dim",
+              "（透明说明）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch267-001": {
+          "speaker": "narrator",
+          "text": "去掉 Rust 后，自动画质用纯 Java 实现，反而更流畅，因为它不再跨语言同步数据。\n问题就摆在眼前。",
+          "next": "ch267-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch267-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：优化纯 Java 实现，确认自动画质的实际效果。",
+          "next": "ch267-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch267-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch267-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch267-005a": {
+          "speaker": "narrator",
+          "text": "你选了：用游戏自带的帧时间统计，避免频繁重建，按非战斗时机调整并保存用户偏好。\n这一步稳住了。",
+          "next": "ch267-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch267-005b": {
+          "speaker": "narrator",
+          "text": "你选了：为了性能继续引入复杂的异步框架。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch267-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch267-005c": {
+          "speaker": "narrator",
+          "text": "你选了：完全照搬 Rust 版的逻辑。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch267-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch267-004": {
+          "speaker": "narrator",
+          "text": "纯 Java 版自动画质怎么优化，你决定——",
+          "choices": [
+            {
+              "text": "用游戏自带的帧时间统计，避免频繁重建，按非战斗时机调整并保存用户偏好",
+              "next": "ch267-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用游戏自带的帧时间统计，避免频繁重建，按非战斗时机调整并保存用户偏好",
+              "why": "纯 Java 实现和游戏共享数据，没有跨语言开销，逻辑可以更简单。"
+            },
+            {
+              "text": "为了性能继续引入复杂的异步框架",
+              "next": "ch267-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：为了性能继续引入复杂的异步框架",
+              "why": "增加复杂度却不一定提升，反而引入新问题。"
+            },
+            {
+              "text": "完全照搬 Rust 版的逻辑",
+              "next": "ch267-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：完全照搬 Rust 版的逻辑",
+              "why": "Rust 版逻辑针对跨语言设计，在 Java 里反而多余。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch267-008a": {
+          "speaker": "narrator",
+          "text": "你选了：在更新说明中解释性能测试结果和回退原因，说明纯 Java 版本更稳定。\n这一步稳住了。",
+          "next": "ch267-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch267-008b": {
+          "speaker": "narrator",
+          "text": "你选了：悄悄去掉，不提 Rust。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch267-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch267-008c": {
+          "speaker": "narrator",
+          "text": "你选了：宣称 Rust 版还在开发中。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch267-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch267-007": {
+          "speaker": "narrator",
+          "text": "玩家问为什么没有 Rust 了，你决定——",
+          "choices": [
+            {
+              "text": "在更新说明中解释性能测试结果和回退原因，说明纯 Java 版本更稳定",
+              "next": "ch267-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在更新说明中解释性能测试结果和回退原因，说明纯 Java 版本更稳定",
+              "why": "透明说明让用户理解决定，减少猜测和不满。"
+            },
+            {
+              "text": "悄悄去掉，不提 Rust",
+              "next": "ch267-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：悄悄去掉，不提 Rust",
+              "why": "用户会发现变化，没有解释会引发更多猜测。"
+            },
+            {
+              "text": "宣称 Rust 版还在开发中",
+              "next": "ch267-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：宣称 Rust 版还在开发中",
+              "why": "误导用户等待不会到来的功能。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch267-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch267-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch267-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch268",
+      "number": "268",
+      "title": "Java 版市场",
+      "tagline": "材质市场也用 Java 重写后，界面不卡了，但玩家说“下载还是慢”。",
+      "goal": "优化材质市场下载体验，提升速度感知。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch268-001",
+      "complete": {
+        "title": "过关：Java 版市场",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch268-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Java 版市场",
+          "lines": [
+            [
+              "warn",
+              "download speed 200KB/s"
+            ],
+            [
+              "dim",
+              "（玩家嫌慢）"
+            ]
+          ]
+        },
+        "ch268-004": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Java 版市场",
+          "lines": [
+            [
+              "ok",
+              "Pack size: 12.4MB, speed 3.2MB/s"
+            ],
+            [
+              "dim",
+              "（信息透明）"
+            ]
+          ]
+        },
+        "ch268-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Java 版市场",
+          "lines": [
+            [
+              "ok",
+              "CDN enabled, downloads 5x faster"
+            ],
+            [
+              "dim",
+              "（优化）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch268-001": {
+          "speaker": "narrator",
+          "text": "材质市场也用 Java 重写后，界面不卡了，但玩家说“下载还是慢”。\n问题就摆在眼前。",
+          "next": "ch268-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch268-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：优化材质市场下载体验，提升速度感知。",
+          "next": "ch268-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch268-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch268-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch268-005a": {
+          "speaker": "narrator",
+          "text": "你选了：测量下载速度瓶颈在服务端、CDN 还是客户端，按数据优化并显示实时速度。\n这一步稳住了。",
+          "next": "ch268-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch268-005b": {
+          "speaker": "narrator",
+          "text": "你选了：继续改下载器代码，凭感觉优化。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch268-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch268-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把材质包压缩得更小，牺牲画质。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch268-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch268-004": {
+          "speaker": "narrator",
+          "text": "下载慢，你决定——",
+          "choices": [
+            {
+              "text": "测量下载速度瓶颈在服务端、CDN 还是客户端，按数据优化并显示实时速度",
+              "next": "ch268-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：测量下载速度瓶颈在服务端、CDN 还是客户端，按数据优化并显示实时速度",
+              "why": "先定位再优化，实时速度让用户知道进度而不是卡死。"
+            },
+            {
+              "text": "继续改下载器代码，凭感觉优化",
+              "next": "ch268-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：继续改下载器代码，凭感觉优化",
+              "why": "不知道瓶颈就改，可能完全无效。"
+            },
+            {
+              "text": "把材质包压缩得更小，牺牲画质",
+              "next": "ch268-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把材质包压缩得更小，牺牲画质",
+              "why": "画质下降影响体验，材质包的价值受损。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch268-008a": {
+          "speaker": "narrator",
+          "text": "你选了：支持预下载和后台更新，常用材质包本地缓存，下载前展示文件大小。\n这一步稳住了。",
+          "next": "ch268-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch268-008b": {
+          "speaker": "narrator",
+          "text": "你选了：下载时不显示大小，直接开始。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch268-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch268-008c": {
+          "speaker": "narrator",
+          "text": "你选了：限制只能下载一个材质包。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch268-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch268-007": {
+          "speaker": "narrator",
+          "text": "怎么提升体验，你决定——",
+          "choices": [
+            {
+              "text": "支持预下载和后台更新，常用材质包本地缓存，下载前展示文件大小",
+              "next": "ch268-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：支持预下载和后台更新，常用材质包本地缓存，下载前展示文件大小",
+              "why": "预下载和缓存减少等待，展示大小让用户有合理预期。"
+            },
+            {
+              "text": "下载时不显示大小，直接开始",
+              "next": "ch268-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：下载时不显示大小，直接开始",
+              "why": "用户不知道要等多久，容易取消。"
+            },
+            {
+              "text": "限制只能下载一个材质包",
+              "next": "ch268-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：限制只能下载一个材质包",
+              "why": "限制体验，玩家无法一次配置多套。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch268-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch268-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch268-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch269",
+      "number": "269",
+      "title": "再试一次",
+      "tagline": "你又不甘心：“也许是 Rust 方案不对，我再试一次，只重写最热的那段。”",
+      "goal": "判断是否值得再次尝试，避免无意义的重复投入。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch269-001",
+      "complete": {
+        "title": "过关：再试一次",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch269-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "再试一次",
+          "lines": [
+            [
+              "out",
+              "// experiment: Rust only for hot math, off by default"
+            ],
+            [
+              "dim",
+              "（实验开关）"
+            ]
+          ]
+        },
+        "ch269-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "再试一次",
+          "lines": [
+            [
+              "warn",
+              "experiment: no measurable gain"
+            ],
+            [
+              "dim",
+              "（数据不达标）"
+            ]
+          ]
+        },
+        "ch269-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "再试一次",
+          "lines": [
+            [
+              "cmd",
+              "D:/MC/mod$ git revert experiment/rust-core"
+            ],
+            [
+              "ok",
+              "experiment removed"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch269-001": {
+          "speaker": "narrator",
+          "text": "你又不甘心：“也许是 Rust 方案不对，我再试一次，只重写最热的那段。”\n问题就摆在眼前。",
+          "next": "ch269-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch269-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：判断是否值得再次尝试，避免无意义的重复投入。",
+          "next": "ch269-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch269-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch269-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch269-005a": {
+          "speaker": "narrator",
+          "text": "你选了：先确认这次和上次有本质不同的方案和可验证的收益假设，否则不重复投入。\n这一步稳住了。",
+          "next": "ch269-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch269-005b": {
+          "speaker": "narrator",
+          "text": "你选了：凭不甘心再试一次。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch269-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch269-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把上次的代码改改再发。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch269-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch269-004": {
+          "speaker": "narrator",
+          "text": "要不要再试一次 Rust，你决定——",
+          "choices": [
+            {
+              "text": "先确认这次和上次有本质不同的方案和可验证的收益假设，否则不重复投入",
+              "next": "ch269-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：先确认这次和上次有本质不同的方案和可验证的收益假设，否则不重复投入",
+              "why": "如果思路相同，结果大概率相同，只是浪费更多时间。"
+            },
+            {
+              "text": "凭不甘心再试一次",
+              "next": "ch269-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：凭不甘心再试一次",
+              "why": "情绪驱动的决定往往重蹈覆辙。"
+            },
+            {
+              "text": "把上次的代码改改再发",
+              "next": "ch269-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把上次的代码改改再发",
+              "why": "问题没变，崩溃和兼容性问题依旧。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch269-008a": {
+          "speaker": "narrator",
+          "text": "你选了：做成可开关的实验功能，默认关闭，先小范围测试，数据不达标立即删除。\n这一步稳住了。",
+          "next": "ch269-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch269-008b": {
+          "speaker": "narrator",
+          "text": "你选了：直接合并到主分支，默认开启。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch269-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch269-008c": {
+          "speaker": "narrator",
+          "text": "你选了：不设止损，做到成功为止。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch269-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch269-007": {
+          "speaker": "narrator",
+          "text": "决定再试，怎么控制风险，你决定——",
+          "choices": [
+            {
+              "text": "做成可开关的实验功能，默认关闭，先小范围测试，数据不达标立即删除",
+              "next": "ch269-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：做成可开关的实验功能，默认关闭，先小范围测试，数据不达标立即删除",
+              "why": "实验功能和明确止损条件把风险控制在小范围。"
+            },
+            {
+              "text": "直接合并到主分支，默认开启",
+              "next": "ch269-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接合并到主分支，默认开启",
+              "why": "所有玩家都受影响，出问题范围太大。"
+            },
+            {
+              "text": "不设止损，做到成功为止",
+              "next": "ch269-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：不设止损，做到成功为止",
+              "why": "可能陷入无限投入，问题没有解决。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch269-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch269-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch269-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch270",
+      "number": "270",
+      "title": "JNI 生成工具",
+      "tagline": "你听说可以用工具自动生成 JNI 绑定，省掉手写胶水代码，于是又看到了希望。",
+      "goal": "评估 JNI 生成工具的收益和限制，避免把工具当救命稻草。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch270-001",
+      "complete": {
+        "title": "过关：JNI 生成工具",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch270-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "JNI 生成工具",
+          "lines": [
+            [
+              "out",
+              "auto-generated JNI bindings: 1200 lines"
+            ],
+            [
+              "dim",
+              "（省了样板）"
+            ]
+          ]
+        },
+        "ch270-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "JNI 生成工具",
+          "lines": [
+            [
+              "warn",
+              "frame time unchanged after bindings"
+            ],
+            [
+              "dim",
+              "（性能没变）"
+            ]
+          ]
+        },
+        "ch270-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "JNI 生成工具",
+          "lines": [
+            [
+              "ok",
+              "decision: stop Rust investment"
+            ],
+            [
+              "dim",
+              "（止损）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch270-001": {
+          "speaker": "narrator",
+          "text": "你听说可以用工具自动生成 JNI 绑定，省掉手写胶水代码，于是又看到了希望。\n问题就摆在眼前。",
+          "next": "ch270-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch270-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：评估 JNI 生成工具的收益和限制，避免把工具当救命稻草。",
+          "next": "ch270-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch270-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch270-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch270-005a": {
+          "speaker": "narrator",
+          "text": "你选了：先看它是否解决之前的根本问题（调用开销、线程和数据边界），只减少样板不等于提升性能。\n这一步稳住了。",
+          "next": "ch270-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch270-005b": {
+          "speaker": "narrator",
+          "text": "你选了：换了工具性能就会变好。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch270-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch270-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把所有代码都自动生成绑定。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch270-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch270-004": {
+          "speaker": "narrator",
+          "text": "JNI 绑定生成工具值不值得用，你决定——",
+          "choices": [
+            {
+              "text": "先看它是否解决之前的根本问题（调用开销、线程和数据边界），只减少样板不等于提升性能",
+              "next": "ch270-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：先看它是否解决之前的根本问题（调用开销、线程和数据边界），只减少样板不等于提升性能",
+              "why": "生成工具省的是胶水代码，跨语言开销和架构限制依然存在。"
+            },
+            {
+              "text": "换了工具性能就会变好",
+              "next": "ch270-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：换了工具性能就会变好",
+              "why": "工具只改变写法，不改变 JNI 的运行时成本。"
+            },
+            {
+              "text": "把所有代码都自动生成绑定",
+              "next": "ch270-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把所有代码都自动生成绑定",
+              "why": "生成的接口更复杂，调试和崩溃排查更难。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch270-008a": {
+          "speaker": "narrator",
+          "text": "你选了：承认方案不适合 1.8.9 的架构，停止在 Rust 方向继续投入。\n这一步稳住了。",
+          "next": "ch270-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch270-008b": {
+          "speaker": "narrator",
+          "text": "你选了：再换一个生成工具试试。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch270-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch270-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把问题归咎于生成工具有 bug。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch270-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch270-007": {
+          "speaker": "narrator",
+          "text": "用工具后依然没提升，你决定——",
+          "choices": [
+            {
+              "text": "承认方案不适合 1.8.9 的架构，停止在 Rust 方向继续投入",
+              "next": "ch270-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：承认方案不适合 1.8.9 的架构，停止在 Rust 方向继续投入",
+              "why": "工具和框架换了一圈，根本约束没变，及时止损。"
+            },
+            {
+              "text": "再换一个生成工具试试",
+              "next": "ch270-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：再换一个生成工具试试",
+              "why": "重复同样的循环，只会继续浪费时间。"
+            },
+            {
+              "text": "把问题归咎于生成工具有 bug",
+              "next": "ch270-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把问题归咎于生成工具有 bug",
+              "why": "根因是架构不匹配，换工具解决不了。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch270-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch270-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch270-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch271",
+      "number": "271",
+      "title": "平台矩阵",
+      "tagline": "你决定最后一次认真做 Rust 版，开始统计玩家系统：Windows、Linux、macOS，还有 32 位 Java。",
+      "goal": "评估多平台支持的实际成本，明确可支持的平台。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch271-001",
+      "complete": {
+        "title": "过关：平台矩阵",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch271-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "平台矩阵",
+          "lines": [
+            [
+              "warn",
+              "player systems: win64 82%, linux 10%, mac 6%, win32 2%"
+            ],
+            [
+              "dim",
+              "（平台分布）"
+            ]
+          ]
+        },
+        "ch271-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "平台矩阵",
+          "lines": [
+            [
+              "ok",
+              "supported: win64, linux64, macos64"
+            ],
+            [
+              "dim",
+              "（明确范围）"
+            ]
+          ]
+        },
+        "ch271-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "平台矩阵",
+          "lines": [
+            [
+              "ok",
+              "32-bit detected: Java fallback active"
+            ],
+            [
+              "dim",
+              "（自动回退）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch271-001": {
+          "speaker": "narrator",
+          "text": "你决定最后一次认真做 Rust 版，开始统计玩家系统：Windows、Linux、macOS，还有 32 位 Java。\n问题就摆在眼前。",
+          "next": "ch271-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch271-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：评估多平台支持的实际成本，明确可支持的平台。",
+          "next": "ch271-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch271-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch271-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch271-005a": {
+          "speaker": "narrator",
+          "text": "你选了：只支持 64 位主流平台，32 位和冷门架构明确不支持并给出提示。\n这一步稳住了。",
+          "next": "ch271-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch271-005b": {
+          "speaker": "narrator",
+          "text": "你选了：所有平台都要支持，包括 32 位。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch271-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch271-005c": {
+          "speaker": "narrator",
+          "text": "你选了：只支持自己的系统，其他不管。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch271-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch271-004": {
+          "speaker": "narrator",
+          "text": "平台支持怎么定，你决定——",
+          "choices": [
+            {
+              "text": "只支持 64 位主流平台，32 位和冷门架构明确不支持并给出提示",
+              "next": "ch271-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：只支持 64 位主流平台，32 位和冷门架构明确不支持并给出提示",
+              "why": "每个平台都要单独编译和测试，冷门平台成本高收益低。"
+            },
+            {
+              "text": "所有平台都要支持，包括 32 位",
+              "next": "ch271-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：所有平台都要支持，包括 32 位",
+              "why": "构建和测试矩阵爆炸，维护负担无法承受。"
+            },
+            {
+              "text": "只支持自己的系统，其他不管",
+              "next": "ch271-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：只支持自己的系统，其他不管",
+              "why": "大量玩家无法使用，Mod 评价和下载量受损。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch271-008a": {
+          "speaker": "narrator",
+          "text": "你选了：加载前检测架构和系统，给出清晰提示，并自动回退到纯 Java 功能。\n这一步稳住了。",
+          "next": "ch271-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch271-008b": {
+          "speaker": "narrator",
+          "text": "你选了：直接崩溃，让玩家自己查。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch271-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch271-008c": {
+          "speaker": "narrator",
+          "text": "你选了：假装支持，实际加载失败。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch271-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch271-007": {
+          "speaker": "narrator",
+          "text": "32 位玩家报错看不懂，你决定——",
+          "choices": [
+            {
+              "text": "加载前检测架构和系统，给出清晰提示，并自动回退到纯 Java 功能",
+              "next": "ch271-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：加载前检测架构和系统，给出清晰提示，并自动回退到纯 Java 功能",
+              "why": "清晰提示和自动回退让玩家仍能使用，减少差评。"
+            },
+            {
+              "text": "直接崩溃，让玩家自己查",
+              "next": "ch271-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接崩溃，让玩家自己查",
+              "why": "玩家不知道原因，只会给差评或卸载。"
+            },
+            {
+              "text": "假装支持，实际加载失败",
+              "next": "ch271-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：假装支持，实际加载失败",
+              "why": "预期落空比明确不支持更伤害信任。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch271-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch271-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch271-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch272",
+      "number": "272",
+      "title": "CI 构建",
+      "tagline": "你配好了多平台 CI，但 ForgeGradle 2.x 在 CI 上总是缓存失效，每次构建要 20 分钟。",
+      "goal": "优化旧工具链的 CI 构建速度和稳定性。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch272-001",
+      "complete": {
+        "title": "过关：CI 构建",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch272-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "CI 构建",
+          "lines": [
+            [
+              "cmd",
+              "D:/MC/mod$ ./gradlew build"
+            ],
+            [
+              "warn",
+              "Downloading Forge deps... 18m"
+            ]
+          ]
+        },
+        "ch272-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "CI 构建",
+          "lines": [
+            [
+              "ok",
+              "cache: gradle, forge, cargo, target"
+            ],
+            [
+              "dim",
+              "（分层缓存）"
+            ]
+          ]
+        },
+        "ch272-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "CI 构建",
+          "lines": [
+            [
+              "ok",
+              "CI build: 2m 10s, load test passed"
+            ],
+            [
+              "dim",
+              "（快且可验证）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch272-001": {
+          "speaker": "narrator",
+          "text": "你配好了多平台 CI，但 ForgeGradle 2.x 在 CI 上总是缓存失效，每次构建要 20 分钟。\n问题就摆在眼前。",
+          "next": "ch272-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch272-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：优化旧工具链的 CI 构建速度和稳定性。",
+          "next": "ch272-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch272-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch272-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch272-005a": {
+          "speaker": "narrator",
+          "text": "你选了：缓存 Gradle 缓存、Forge 依赖和 Rust 的 cargo/target 分层，固定工具链版本。\n这一步稳住了。",
+          "next": "ch272-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch272-005b": {
+          "speaker": "narrator",
+          "text": "你选了：每次构建从零下载所有依赖。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch272-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch272-005c": {
+          "speaker": "narrator",
+          "text": "你选了：只在本地构建，不上 CI。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch272-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch272-004": {
+          "speaker": "narrator",
+          "text": "CI 构建太慢，你决定——",
+          "choices": [
+            {
+              "text": "缓存 Gradle 缓存、Forge 依赖和 Rust 的 cargo/target 分层，固定工具链版本",
+              "next": "ch272-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：缓存 Gradle 缓存、Forge 依赖和 Rust 的 cargo/target 分层，固定工具链版本",
+              "why": "旧工具链下载依赖非常慢，分层缓存能避免重复下载。"
+            },
+            {
+              "text": "每次构建从零下载所有依赖",
+              "next": "ch272-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：每次构建从零下载所有依赖",
+              "why": "每次构建浪费大量时间和带宽。"
+            },
+            {
+              "text": "只在本地构建，不上 CI",
+              "next": "ch272-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：只在本地构建，不上 CI",
+              "why": "多平台无法保证一致，发布容易出错。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch272-008a": {
+          "speaker": "narrator",
+          "text": "你选了：先构建对应平台的 native 库，再打包进 jar，最后运行游戏加载测试。\n这一步稳住了。",
+          "next": "ch272-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch272-008b": {
+          "speaker": "narrator",
+          "text": "你选了：先打包 jar 再编译 Rust，最后手动替换。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch272-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch272-008c": {
+          "speaker": "narrator",
+          "text": "你选了：只编译不测试加载。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch272-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch272-007": {
+          "speaker": "narrator",
+          "text": "CI 上 Rust 和 Java 构建顺序怎么排，你决定——",
+          "choices": [
+            {
+              "text": "先构建对应平台的 native 库，再打包进 jar，最后运行游戏加载测试",
+              "next": "ch272-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：先构建对应平台的 native 库，再打包进 jar，最后运行游戏加载测试",
+              "why": "顺序错误会导致 jar 缺库或加载失败，加载测试能验证最终产物。"
+            },
+            {
+              "text": "先打包 jar 再编译 Rust，最后手动替换",
+              "next": "ch272-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：先打包 jar 再编译 Rust，最后手动替换",
+              "why": "手动步骤容易遗漏，CI 不可复现。"
+            },
+            {
+              "text": "只编译不测试加载",
+              "next": "ch272-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：只编译不测试加载",
+              "why": "库路径或架构问题要到玩家手里才发现。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch272-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch272-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch272-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch273",
+      "number": "273",
+      "title": "发布 Native",
+      "tagline": "你把 native 库打进 jar 发布，结果文件从 300KB 涨到 12MB，下载站开始限速。",
+      "goal": "控制发布包体积，优化 native 库分发。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch273-001",
+      "complete": {
+        "title": "过关：发布 Native",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch273-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "发布 Native",
+          "lines": [
+            [
+              "cmd",
+              "D:/MC/mod$ ls -lh build/libs/pvptweaks.jar"
+            ],
+            [
+              "err",
+              "12MB pvptweaks.jar"
+            ]
+          ]
+        },
+        "ch273-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "发布 Native",
+          "lines": [
+            [
+              "ok",
+              "strip = true, lto = true, opt-level = \"z\""
+            ],
+            [
+              "dim",
+              "（裁剪二进制）"
+            ]
+          ]
+        },
+        "ch273-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "发布 Native",
+          "lines": [
+            [
+              "cmd",
+              "D:/MC/mod$ ls -lh build/libs/pvptweaks.jar"
+            ],
+            [
+              "ok",
+              "1.4MB pvptweaks.jar"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch273-001": {
+          "speaker": "narrator",
+          "text": "你把 native 库打进 jar 发布，结果文件从 300KB 涨到 12MB，下载站开始限速。\n问题就摆在眼前。",
+          "next": "ch273-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch273-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：控制发布包体积，优化 native 库分发。",
+          "next": "ch273-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch273-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch273-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch273-005a": {
+          "speaker": "narrator",
+          "text": "你选了：裁剪 Rust 二进制（strip、LTO、只保留需要的平台），压缩后按平台分发。\n这一步稳住了。",
+          "next": "ch273-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch273-005b": {
+          "speaker": "narrator",
+          "text": "你选了：把调试符号也一起发布，方便排查。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch273-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch273-005c": {
+          "speaker": "narrator",
+          "text": "你选了：所有平台打成一个包，不管大小。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch273-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch273-004": {
+          "speaker": "narrator",
+          "text": "发布包太大，你决定——",
+          "choices": [
+            {
+              "text": "裁剪 Rust 二进制（strip、LTO、只保留需要的平台），压缩后按平台分发",
+              "next": "ch273-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：裁剪 Rust 二进制（strip、LTO、只保留需要的平台），压缩后按平台分发",
+              "why": "未裁剪的二进制包含调试信息和多余代码，裁剪能显著减小体积。"
+            },
+            {
+              "text": "把调试符号也一起发布，方便排查",
+              "next": "ch273-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把调试符号也一起发布，方便排查",
+              "why": "体积翻倍，普通玩家根本用不上。"
+            },
+            {
+              "text": "所有平台打成一个包，不管大小",
+              "next": "ch273-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：所有平台打成一个包，不管大小",
+              "why": "玩家下载用不到的库，浪费带宽。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch273-008a": {
+          "speaker": "narrator",
+          "text": "你选了：提供一键诊断命令，检查库是否存在、架构是否匹配、权限是否正常。\n这一步稳住了。",
+          "next": "ch273-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch273-008b": {
+          "speaker": "narrator",
+          "text": "你选了：让玩家截图日志发到群里。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch273-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch273-008c": {
+          "speaker": "narrator",
+          "text": "你选了：要求玩家重装游戏和 Java。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch273-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch273-007": {
+          "speaker": "narrator",
+          "text": "玩家安装后加载失败，你决定——",
+          "choices": [
+            {
+              "text": "提供一键诊断命令，检查库是否存在、架构是否匹配、权限是否正常",
+              "next": "ch273-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：提供一键诊断命令，检查库是否存在、架构是否匹配、权限是否正常",
+              "why": "诊断工具能快速定位环境问题，减少来回沟通。"
+            },
+            {
+              "text": "让玩家截图日志发到群里",
+              "next": "ch273-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：让玩家截图日志发到群里",
+              "why": "信息不完整，沟通效率低。"
+            },
+            {
+              "text": "要求玩家重装游戏和 Java",
+              "next": "ch273-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：要求玩家重装游戏和 Java",
+              "why": "大多数问题重装解决不了，还会让玩家放弃。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch273-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch273-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch273-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch274",
+      "number": "274",
+      "title": "用户报毒",
+      "tagline": "发布后第二天，十几个用户说 Windows Defender 把 jar 里的 DLL 删了，游戏打不开。",
+      "goal": "处理安全软件误报，保证用户能正常安装。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch274-001",
+      "complete": {
+        "title": "过关：用户报毒",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch274-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "用户报毒",
+          "lines": [
+            [
+              "err",
+              "Windows Defender: Trojan:Win32/ModCore"
+            ],
+            [
+              "dim",
+              "（误报）"
+            ]
+          ]
+        },
+        "ch274-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "用户报毒",
+          "lines": [
+            [
+              "ok",
+              "Java-only build default; Rust build optional"
+            ],
+            [
+              "dim",
+              "（回退方案）"
+            ]
+          ]
+        },
+        "ch274-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "用户报毒",
+          "lines": [
+            [
+              "ok",
+              "appeal submitted to Microsoft"
+            ],
+            [
+              "dim",
+              "（已申诉）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch274-001": {
+          "speaker": "narrator",
+          "text": "发布后第二天，十几个用户说 Windows Defender 把 jar 里的 DLL 删了，游戏打不开。\n问题就摆在眼前。",
+          "next": "ch274-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch274-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：处理安全软件误报，保证用户能正常安装。",
+          "next": "ch274-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch274-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch274-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch274-005a": {
+          "speaker": "narrator",
+          "text": "你选了：收集误报样本和检测名，向微软等厂商提交申诉，并提供无 native 的 Java 版作为回退。\n这一步稳住了。",
+          "next": "ch274-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch274-005b": {
+          "speaker": "narrator",
+          "text": "你选了：让用户把整个游戏目录加入白名单。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch274-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch274-005c": {
+          "speaker": "narrator",
+          "text": "你选了：让用户关掉杀毒软件再玩。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch274-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch274-004": {
+          "speaker": "narrator",
+          "text": "DLL 被杀软删除，你决定——",
+          "choices": [
+            {
+              "text": "收集误报样本和检测名，向微软等厂商提交申诉，并提供无 native 的 Java 版作为回退",
+              "next": "ch274-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：收集误报样本和检测名，向微软等厂商提交申诉，并提供无 native 的 Java 版作为回退",
+              "why": "申诉需要具体样本和检测名，回退版本让用户能立即使用。"
+            },
+            {
+              "text": "让用户把整个游戏目录加入白名单",
+              "next": "ch274-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：让用户把整个游戏目录加入白名单",
+              "why": "范围过大降低安全性，且很多用户不会操作。"
+            },
+            {
+              "text": "让用户关掉杀毒软件再玩",
+              "next": "ch274-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：让用户关掉杀毒软件再玩",
+              "why": "让用户关闭安全软件是不负责任的建议。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch274-008a": {
+          "speaker": "narrator",
+          "text": "你选了：发布不含 native 的标准 Java 版作为默认，Rust 版作为可选实验，等误报解除再推广。\n这一步稳住了。",
+          "next": "ch274-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch274-008b": {
+          "speaker": "narrator",
+          "text": "你选了：坚持让所有用户等申诉结果。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch274-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch274-008c": {
+          "speaker": "narrator",
+          "text": "你选了：放弃申诉，换个壳重新打包。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch274-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch274-007": {
+          "speaker": "narrator",
+          "text": "申诉处理很慢，你决定——",
+          "choices": [
+            {
+              "text": "发布不含 native 的标准 Java 版作为默认，Rust 版作为可选实验，等误报解除再推广",
+              "next": "ch274-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：发布不含 native 的标准 Java 版作为默认，Rust 版作为可选实验，等误报解除再推广",
+              "why": "默认版本必须稳定可用，实验功能不能影响大多数用户。"
+            },
+            {
+              "text": "坚持让所有用户等申诉结果",
+              "next": "ch274-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：坚持让所有用户等申诉结果",
+              "why": "期间大量用户无法使用，下载量流失。"
+            },
+            {
+              "text": "放弃申诉，换个壳重新打包",
+              "next": "ch274-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：放弃申诉，换个壳重新打包",
+              "why": "可能再次被检测，而且没有解决根本问题。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch274-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch274-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch274-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch275",
+      "number": "275",
+      "title": "杀软申诉",
+      "tagline": "申诉交了三周没有回复，用户已经开始用“装 Rust 版会被删文件”来劝退新人。",
+      "goal": "评估申诉进展和社区影响，做出取舍。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch275-001",
+      "complete": {
+        "title": "过关：杀软申诉",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch275-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "杀软申诉",
+          "lines": [
+            [
+              "warn",
+              "forum: Rust version deletes files?"
+            ],
+            [
+              "dim",
+              "（谣言扩散）"
+            ]
+          ]
+        },
+        "ch275-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "杀软申诉",
+          "lines": [
+            [
+              "ok",
+              "native distribution paused"
+            ],
+            [
+              "dim",
+              "（暂停分发）"
+            ]
+          ]
+        },
+        "ch275-007": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "杀软申诉",
+          "lines": [
+            [
+              "ok",
+              "status update + source link posted"
+            ],
+            [
+              "dim",
+              "（透明沟通）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch275-001": {
+          "speaker": "narrator",
+          "text": "申诉交了三周没有回复，用户已经开始用“装 Rust 版会被删文件”来劝退新人。\n问题就摆在眼前。",
+          "next": "ch275-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch275-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：评估申诉进展和社区影响，做出取舍。",
+          "next": "ch275-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch275-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch275-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch275-005a": {
+          "speaker": "narrator",
+          "text": "你选了：暂停分发 native 版本，社区公告说明情况，避免更多用户被误报困扰。\n这一步稳住了。",
+          "next": "ch275-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch275-005b": {
+          "speaker": "narrator",
+          "text": "你选了：继续分发，告诉用户是误报。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch275-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch275-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把 DLL 加密藏起来绕过检测。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch275-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch275-004": {
+          "speaker": "narrator",
+          "text": "申诉遥遥无期，你决定——",
+          "choices": [
+            {
+              "text": "暂停分发 native 版本，社区公告说明情况，避免更多用户被误报困扰",
+              "next": "ch275-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：暂停分发 native 版本，社区公告说明情况，避免更多用户被误报困扰",
+              "why": "继续分发会造成更多困扰和负面口碑，暂停是负责任的选择。"
+            },
+            {
+              "text": "继续分发，告诉用户是误报",
+              "next": "ch275-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：继续分发，告诉用户是误报",
+              "why": "用户仍会遇到文件被删，体验和信任都受损。"
+            },
+            {
+              "text": "把 DLL 加密藏起来绕过检测",
+              "next": "ch275-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把 DLL 加密藏起来绕过检测",
+              "why": "这会被安全软件视为恶意行为，误报变实锤。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch275-008a": {
+          "speaker": "narrator",
+          "text": "你选了：公开问题、处理进展和最终决定，提供源码和可复现构建。\n这一步稳住了。",
+          "next": "ch275-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch275-008b": {
+          "speaker": "narrator",
+          "text": "你选了：删帖控制舆论。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch275-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch275-008c": {
+          "speaker": "narrator",
+          "text": "你选了：换个名字重新发布。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch275-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch275-007": {
+          "speaker": "narrator",
+          "text": "怎么挽回信任，你决定——",
+          "choices": [
+            {
+              "text": "公开问题、处理进展和最终决定，提供源码和可复现构建",
+              "next": "ch275-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：公开问题、处理进展和最终决定，提供源码和可复现构建",
+              "why": "透明处理比沉默更能恢复信任，可复现构建证明安全。"
+            },
+            {
+              "text": "删帖控制舆论",
+              "next": "ch275-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：删帖控制舆论",
+              "why": "删帖会引发更大反感，信任崩塌。"
+            },
+            {
+              "text": "换个名字重新发布",
+              "next": "ch275-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：换个名字重新发布",
+              "why": "逃避问题，被认出来更糟。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch275-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch275-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch275-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch276",
+      "number": "276",
+      "title": "性能回归",
+      "tagline": "申诉期间你顺手优化了 Rust 版，结果新版本比 Java 版慢了 30%，测试脚本还显示通过。",
+      "goal": "建立有效的性能回归检测，避免误报和漏报。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch276-001",
+      "complete": {
+        "title": "过关：性能回归",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch276-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "性能回归",
+          "lines": [
+            [
+              "warn",
+              "Rust build 30% slower than Java"
+            ],
+            [
+              "dim",
+              "（测试却通过）"
+            ]
+          ]
+        },
+        "ch276-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "性能回归",
+          "lines": [
+            [
+              "ok",
+              "bench threshold: p99 < 20ms"
+            ],
+            [
+              "dim",
+              "（性能门禁）"
+            ]
+          ]
+        },
+        "ch276-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "性能回归",
+          "lines": [
+            [
+              "err",
+              "bench failed: p99 26ms > 20ms"
+            ],
+            [
+              "dim",
+              "（拦住回退）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch276-001": {
+          "speaker": "narrator",
+          "text": "申诉期间你顺手优化了 Rust 版，结果新版本比 Java 版慢了 30%，测试脚本还显示通过。\n问题就摆在眼前。",
+          "next": "ch276-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch276-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：建立有效的性能回归检测，避免误报和漏报。",
+          "next": "ch276-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch276-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch276-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch276-005a": {
+          "speaker": "narrator",
+          "text": "你选了：把性能阈值写进基准测试，对比历史数据和 Java 基线，超出阈值就失败。\n这一步稳住了。",
+          "next": "ch276-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch276-005b": {
+          "speaker": "narrator",
+          "text": "你选了：继续看测试是否通过。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch276-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch276-005c": {
+          "speaker": "narrator",
+          "text": "你选了：凭感觉觉得差不多。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch276-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch276-004": {
+          "speaker": "narrator",
+          "text": "性能变慢但测试通过，你决定——",
+          "choices": [
+            {
+              "text": "把性能阈值写进基准测试，对比历史数据和 Java 基线，超出阈值就失败",
+              "next": "ch276-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：把性能阈值写进基准测试，对比历史数据和 Java 基线，超出阈值就失败",
+              "why": "功能测试不测性能，只有带阈值的基准才能拦住性能回退。"
+            },
+            {
+              "text": "继续看测试是否通过",
+              "next": "ch276-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：继续看测试是否通过",
+              "why": "性能问题不会被功能测试发现。"
+            },
+            {
+              "text": "凭感觉觉得差不多",
+              "next": "ch276-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：凭感觉觉得差不多",
+              "why": "感觉无法发现 30% 的回退。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch276-008a": {
+          "speaker": "narrator",
+          "text": "你选了：固定测试环境、预热 JVM、多次采样取中位数，并记录测试条件。\n这一步稳住了。",
+          "next": "ch276-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch276-008b": {
+          "speaker": "narrator",
+          "text": "你选了：只跑一次取最快值。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch276-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch276-008c": {
+          "speaker": "narrator",
+          "text": "你选了：不预热直接测。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch276-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch276-007": {
+          "speaker": "narrator",
+          "text": "基准结果不稳定，你决定——",
+          "choices": [
+            {
+              "text": "固定测试环境、预热 JVM、多次采样取中位数，并记录测试条件",
+              "next": "ch276-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：固定测试环境、预热 JVM、多次采样取中位数，并记录测试条件",
+              "why": "JIT 预热和环境波动影响大，规范和多次采样才能得到可靠数据。"
+            },
+            {
+              "text": "只跑一次取最快值",
+              "next": "ch276-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只跑一次取最快值",
+              "why": "最快值不能代表正常表现，容易掩盖回退。"
+            },
+            {
+              "text": "不预热直接测",
+              "next": "ch276-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：不预热直接测",
+              "why": "JIT 未编译时数据偏差极大。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch276-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch276-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch276-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch277",
+      "number": "277",
+      "title": "线程死锁",
+      "tagline": "玩家反馈游戏偶尔完全卡死，只能强杀进程，日志最后一行是“waiting for lock”。",
+      "goal": "排查和修复 Rust 与 JVM 之间的死锁。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch277-001",
+      "complete": {
+        "title": "过关：线程死锁",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch277-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "线程死锁",
+          "lines": [
+            [
+              "err",
+              "waiting for lock: main thread"
+            ],
+            [
+              "dim",
+              "（卡死）"
+            ]
+          ]
+        },
+        "ch277-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "线程死锁",
+          "lines": [
+            [
+              "ok",
+              "drop(lock); java_call(); // never hold lock across JNI"
+            ],
+            [
+              "dim",
+              "（不持锁回调）"
+            ]
+          ]
+        },
+        "ch277-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "线程死锁",
+          "lines": [
+            [
+              "ok",
+              "no deadlocks in 24h stress test"
+            ],
+            [
+              "dim",
+              "（修复）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch277-001": {
+          "speaker": "narrator",
+          "text": "玩家反馈游戏偶尔完全卡死，只能强杀进程，日志最后一行是“waiting for lock”。\n问题就摆在眼前。",
+          "next": "ch277-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch277-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：排查和修复 Rust 与 JVM 之间的死锁。",
+          "next": "ch277-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch277-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch277-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch277-005a": {
+          "speaker": "narrator",
+          "text": "你选了：抓取线程转储分析锁等待环，检查 Rust 线程和 JVM 主线程的锁顺序。\n这一步稳住了。",
+          "next": "ch277-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch277-005b": {
+          "speaker": "narrator",
+          "text": "你选了：让玩家重启游戏，概率很低。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch277-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch277-005c": {
+          "speaker": "narrator",
+          "text": "你选了：加大线程数或超时时间。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch277-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch277-004": {
+          "speaker": "narrator",
+          "text": "出现死锁卡死，你决定——",
+          "choices": [
+            {
+              "text": "抓取线程转储分析锁等待环，检查 Rust 线程和 JVM 主线程的锁顺序",
+              "next": "ch277-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：抓取线程转储分析锁等待环，检查 Rust 线程和 JVM 主线程的锁顺序",
+              "why": "死锁分析需要看到所有线程的等待关系，转储是最直接的证据。"
+            },
+            {
+              "text": "让玩家重启游戏，概率很低",
+              "next": "ch277-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：让玩家重启游戏，概率很低",
+              "why": "死锁一旦出现就必现，用户会反复卡死。"
+            },
+            {
+              "text": "加大线程数或超时时间",
+              "next": "ch277-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：加大线程数或超时时间",
+              "why": "不解决锁顺序问题，死锁概率只会更高。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch277-008a": {
+          "speaker": "narrator",
+          "text": "你选了：禁止持锁跨语言调用，改为释放锁后再回调，或用消息队列解耦。\n这一步稳住了。",
+          "next": "ch277-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch277-008b": {
+          "speaker": "narrator",
+          "text": "你选了：给锁加超时，超时就跳过。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch277-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch277-008c": {
+          "speaker": "narrator",
+          "text": "你选了：只用一把全局大锁。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch277-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch277-007": {
+          "speaker": "narrator",
+          "text": "找到是 Rust 持锁调用 Java 导致的，你决定——",
+          "choices": [
+            {
+              "text": "禁止持锁跨语言调用，改为释放锁后再回调，或用消息队列解耦",
+              "next": "ch277-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：禁止持锁跨语言调用，改为释放锁后再回调，或用消息队列解耦",
+              "why": "持锁回调最容易形成环路等待，释放锁或异步解耦能根除。"
+            },
+            {
+              "text": "给锁加超时，超时就跳过",
+              "next": "ch277-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：给锁加超时，超时就跳过",
+              "why": "跳过可能导致状态不一致，死锁只是变成错误。"
+            },
+            {
+              "text": "只用一把全局大锁",
+              "next": "ch277-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：只用一把全局大锁",
+              "why": "大锁严重降低并发，还可能和主线程争抢。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch277-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch277-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch277-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch278",
+      "number": "278",
+      "title": "死锁修复",
+      "tagline": "修复上线后死锁少了，但偶尔还是卡死，你发现是另一个路径在持锁时调用了 JNI。",
+      "goal": "彻底排查所有持锁跨语言调用路径。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch278-001",
+      "complete": {
+        "title": "过关：死锁修复",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch278-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "死锁修复",
+          "lines": [
+            [
+              "err",
+              "freeze: lock held during JNI call"
+            ],
+            [
+              "dim",
+              "（另一条路径）"
+            ]
+          ]
+        },
+        "ch278-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "死锁修复",
+          "lines": [
+            [
+              "ok",
+              "debug_assert!(!lock_held()); jni_call();"
+            ],
+            [
+              "dim",
+              "（运行时断言）"
+            ]
+          ]
+        },
+        "ch278-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "死锁修复",
+          "lines": [
+            [
+              "ok",
+              "stress test: 0 deadlocks"
+            ],
+            [
+              "dim",
+              "（稳定）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch278-001": {
+          "speaker": "narrator",
+          "text": "修复上线后死锁少了，但偶尔还是卡死，你发现是另一个路径在持锁时调用了 JNI。\n问题就摆在眼前。",
+          "next": "ch278-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch278-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：彻底排查所有持锁跨语言调用路径。",
+          "next": "ch278-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch278-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch278-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch278-005a": {
+          "speaker": "narrator",
+          "text": "你选了：全局搜索所有 JNI 调用点，审计调用前的持锁状态，并加运行时断言检测。\n这一步稳住了。",
+          "next": "ch278-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch278-005b": {
+          "speaker": "narrator",
+          "text": "你选了：只修已知的那条路径。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch278-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch278-005c": {
+          "speaker": "narrator",
+          "text": "你选了：给所有 JNI 调用加大超时。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch278-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch278-004": {
+          "speaker": "narrator",
+          "text": "还有遗漏的持锁调用，你决定——",
+          "choices": [
+            {
+              "text": "全局搜索所有 JNI 调用点，审计调用前的持锁状态，并加运行时断言检测",
+              "next": "ch278-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：全局搜索所有 JNI 调用点，审计调用前的持锁状态，并加运行时断言检测",
+              "why": "人工排查容易漏，断言能在开发阶段直接暴露违规调用。"
+            },
+            {
+              "text": "只修已知的那条路径",
+              "next": "ch278-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只修已知的那条路径",
+              "why": "其他路径仍会触发死锁，问题没有根治。"
+            },
+            {
+              "text": "给所有 JNI 调用加大超时",
+              "next": "ch278-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：给所有 JNI 调用加大超时",
+              "why": "死锁只是变成更长的卡顿，体验更差。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch278-008a": {
+          "speaker": "narrator",
+          "text": "你选了：加压力测试和死锁检测工具，在 CI 中运行，并文档化锁使用规则。\n这一步稳住了。",
+          "next": "ch278-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch278-008b": {
+          "speaker": "narrator",
+          "text": "你选了：上线后观察，出问题再修。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch278-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch278-008c": {
+          "speaker": "narrator",
+          "text": "你选了：删除并发代码，全部单线程。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch278-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch278-007": {
+          "speaker": "narrator",
+          "text": "怎么防止回归，你决定——",
+          "choices": [
+            {
+              "text": "加压力测试和死锁检测工具，在 CI 中运行，并文档化锁使用规则",
+              "next": "ch278-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：加压力测试和死锁检测工具，在 CI 中运行，并文档化锁使用规则",
+              "why": "并发问题靠测试和规则预防，文档让后续改动不重犯。"
+            },
+            {
+              "text": "上线后观察，出问题再修",
+              "next": "ch278-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：上线后观察，出问题再修",
+              "why": "玩家卡死就是差评，事后修复成本高。"
+            },
+            {
+              "text": "删除并发代码，全部单线程",
+              "next": "ch278-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：删除并发代码，全部单线程",
+              "why": "下载等功能仍需后台线程，无法完全避免。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch278-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch278-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch278-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch279",
+      "number": "279",
+      "title": "线上崩溃率",
+      "tagline": "Rust 实验版崩溃率 5%，Java 版只有 0.2%，数据摆在面前。",
+      "goal": "用数据评估是否继续 Rust 实验，做出停止决策。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch279-001",
+      "complete": {
+        "title": "过关：线上崩溃率",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch279-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "线上崩溃率",
+          "lines": [
+            [
+              "err",
+              "Rust build crash rate 5.0% vs Java 0.2%"
+            ],
+            [
+              "dim",
+              "（数据对比）"
+            ]
+          ]
+        },
+        "ch279-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "线上崩溃率",
+          "lines": [
+            [
+              "ok",
+              "Rust experiment distribution stopped"
+            ],
+            [
+              "dim",
+              "（停止分发）"
+            ]
+          ]
+        },
+        "ch279-007": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "线上崩溃率",
+          "lines": [
+            [
+              "ok",
+              "crash logs -> Java stability fixes"
+            ],
+            [
+              "dim",
+              "（转为改进 Java）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch279-001": {
+          "speaker": "narrator",
+          "text": "Rust 实验版崩溃率 5%，Java 版只有 0.2%，数据摆在面前。\n问题就摆在眼前。",
+          "next": "ch279-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch279-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：用数据评估是否继续 Rust 实验，做出停止决策。",
+          "next": "ch279-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch279-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch279-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch279-005a": {
+          "speaker": "narrator",
+          "text": "你选了：停止 Rust 实验版分发，把崩溃日志用于改进 Java 版稳定性。\n这一步稳住了。",
+          "next": "ch279-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch279-005b": {
+          "speaker": "narrator",
+          "text": "你选了：继续收集数据，再观察一个月。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch279-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch279-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把崩溃率藏起来，不公开。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch279-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch279-004": {
+          "speaker": "narrator",
+          "text": "崩溃率数据不利，你决定——",
+          "choices": [
+            {
+              "text": "停止 Rust 实验版分发，把崩溃日志用于改进 Java 版稳定性",
+              "next": "ch279-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：停止 Rust 实验版分发，把崩溃日志用于改进 Java 版稳定性",
+              "why": "崩溃率是用户最直接的伤害，继续实验代价太高。"
+            },
+            {
+              "text": "继续收集数据，再观察一个月",
+              "next": "ch279-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：继续收集数据，再观察一个月",
+              "why": "期间更多玩家遭遇崩溃，口碑持续恶化。"
+            },
+            {
+              "text": "把崩溃率藏起来，不公开",
+              "next": "ch279-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把崩溃率藏起来，不公开",
+              "why": "用户实际体验会暴露问题，隐瞒只会失去信任。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch279-008a": {
+          "speaker": "narrator",
+          "text": "你选了：用对比数据说明 Rust 方案在 1.8.9 架构下不适合，记录结论供以后参考。\n这一步稳住了。",
+          "next": "ch279-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch279-008b": {
+          "speaker": "narrator",
+          "text": "你选了：怪自己技术不行。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch279-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch279-008c": {
+          "speaker": "narrator",
+          "text": "你选了：说是玩家环境太差。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch279-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch279-007": {
+          "speaker": "narrator",
+          "text": "怎么和团队解释，你决定——",
+          "choices": [
+            {
+              "text": "用对比数据说明 Rust 方案在 1.8.9 架构下不适合，记录结论供以后参考",
+              "next": "ch279-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用对比数据说明 Rust 方案在 1.8.9 架构下不适合，记录结论供以后参考",
+              "why": "数据和结论让团队理解决定，避免以后重复踩坑。"
+            },
+            {
+              "text": "怪自己技术不行",
+              "next": "ch279-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：怪自己技术不行",
+              "why": "问题在架构约束，不是个人能力，错误归因影响判断。"
+            },
+            {
+              "text": "说是玩家环境太差",
+              "next": "ch279-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：说是玩家环境太差",
+              "why": "甩锅会失去团队和用户信任。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch279-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch279-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch279-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch280",
+      "number": "280",
+      "title": "回滚发布",
+      "tagline": "新版本上线后问题不断，你决定回滚到上一个稳定的纯 Java 版本。",
+      "goal": "干净地回滚版本并清理有问题的产物。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch280-001",
+      "complete": {
+        "title": "过关：回滚发布",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch280-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "回滚发布",
+          "lines": [
+            [
+              "cmd",
+              "D:/MC/mod$ ./release.sh rollback 1.1.0"
+            ],
+            [
+              "ok",
+              "restored 1.1.0 as latest"
+            ]
+          ]
+        },
+        "ch280-004": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "回滚发布",
+          "lines": [
+            [
+              "ok",
+              "Release 1.1.1 withdrawn; 1.1.0 stable"
+            ],
+            [
+              "dim",
+              "（公告）"
+            ]
+          ]
+        },
+        "ch280-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "回滚发布",
+          "lines": [
+            [
+              "ok",
+              "rollback recorded"
+            ],
+            [
+              "dim",
+              "（记录）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch280-001": {
+          "speaker": "narrator",
+          "text": "新版本上线后问题不断，你决定回滚到上一个稳定的纯 Java 版本。\n问题就摆在眼前。",
+          "next": "ch280-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch280-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：干净地回滚版本并清理有问题的产物。",
+          "next": "ch280-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch280-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch280-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch280-005a": {
+          "speaker": "narrator",
+          "text": "你选了：从发布页撤下问题版本，恢复上一个稳定版本的下载链接和说明，并保留回滚记录。\n这一步稳住了。",
+          "next": "ch280-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch280-005b": {
+          "speaker": "narrator",
+          "text": "你选了：只改说明，文件继续放着。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch280-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch280-005c": {
+          "speaker": "narrator",
+          "text": "你选了：直接删除所有版本，重新上传。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch280-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch280-004": {
+          "speaker": "narrator",
+          "text": "回滚怎么做，你决定——",
+          "choices": [
+            {
+              "text": "从发布页撤下问题版本，恢复上一个稳定版本的下载链接和说明，并保留回滚记录",
+              "next": "ch280-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：从发布页撤下问题版本，恢复上一个稳定版本的下载链接和说明，并保留回滚记录",
+              "why": "撤下问题版本避免新用户下载，保留记录便于复盘。"
+            },
+            {
+              "text": "只改说明，文件继续放着",
+              "next": "ch280-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只改说明，文件继续放着",
+              "why": "用户仍会下载到问题版本。"
+            },
+            {
+              "text": "直接删除所有版本，重新上传",
+              "next": "ch280-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：直接删除所有版本，重新上传",
+              "why": "老用户找不到原版本，更新链接也全部失效。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch280-008a": {
+          "speaker": "narrator",
+          "text": "你选了：发布公告说明问题和回滚决定，给出预计修复时间，并在稳定版修问题。\n这一步稳住了。",
+          "next": "ch280-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch280-008b": {
+          "speaker": "narrator",
+          "text": "你选了：悄悄回滚，不通知用户。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch280-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch280-008c": {
+          "speaker": "narrator",
+          "text": "你选了：承诺马上修复但没计划。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch280-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch280-007": {
+          "speaker": "narrator",
+          "text": "回滚后怎么安抚用户，你决定——",
+          "choices": [
+            {
+              "text": "发布公告说明问题和回滚决定，给出预计修复时间，并在稳定版修问题",
+              "next": "ch280-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：发布公告说明问题和回滚决定，给出预计修复时间，并在稳定版修问题",
+              "why": "诚实沟通和明确时间表能挽回信任。"
+            },
+            {
+              "text": "悄悄回滚，不通知用户",
+              "next": "ch280-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：悄悄回滚，不通知用户",
+              "why": "用户发现版本变化会困惑和不满。"
+            },
+            {
+              "text": "承诺马上修复但没计划",
+              "next": "ch280-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：承诺马上修复但没计划",
+              "why": "无法兑现的承诺再次伤害信任。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch280-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch280-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch280-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch281",
+      "number": "281",
+      "title": "维护成本",
+      "tagline": "你算了一笔账：Rust 版每次发布要维护 3 个平台、2 套构建、1 套 JNI 绑定，而收益几乎为零。",
+      "goal": "量化维护成本，为停止 Rust 方案提供依据。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch281-001",
+      "complete": {
+        "title": "过关：维护成本",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch281-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "维护成本",
+          "lines": [
+            [
+              "warn",
+              "Rust overhead: 60% of release time, 0% FPS gain"
+            ],
+            [
+              "dim",
+              "（成本高收益低）"
+            ]
+          ]
+        },
+        "ch281-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "维护成本",
+          "lines": [
+            [
+              "ok",
+              "release checklist: drop native builds"
+            ],
+            [
+              "dim",
+              "（简化发布）"
+            ]
+          ]
+        },
+        "ch281-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "维护成本",
+          "lines": [
+            [
+              "ok",
+              "focus back on Java features"
+            ],
+            [
+              "dim",
+              "（回归 Java）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch281-001": {
+          "speaker": "narrator",
+          "text": "你算了一笔账：Rust 版每次发布要维护 3 个平台、2 套构建、1 套 JNI 绑定，而收益几乎为零。\n问题就摆在眼前。",
+          "next": "ch281-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch281-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：量化维护成本，为停止 Rust 方案提供依据。",
+          "next": "ch281-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch281-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch281-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch281-005a": {
+          "speaker": "narrator",
+          "text": "你选了：统计每次发布在 Rust 相关构建、调试和兼容性上花的时间，对比带来的收益。\n这一步稳住了。",
+          "next": "ch281-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch281-005b": {
+          "speaker": "narrator",
+          "text": "你选了：凭印象觉得还能接受。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch281-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch281-005c": {
+          "speaker": "narrator",
+          "text": "你选了：只算开发时间，不算调试和分发。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch281-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch281-004": {
+          "speaker": "narrator",
+          "text": "怎么算维护成本，你决定——",
+          "choices": [
+            {
+              "text": "统计每次发布在 Rust 相关构建、调试和兼容性上花的时间，对比带来的收益",
+              "next": "ch281-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：统计每次发布在 Rust 相关构建、调试和兼容性上花的时间，对比带来的收益",
+              "why": "具体数据能把“感觉很麻烦”变成可讨论的事实。"
+            },
+            {
+              "text": "凭印象觉得还能接受",
+              "next": "ch281-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：凭印象觉得还能接受",
+              "why": "印象往往低估隐藏成本，问题持续累积。"
+            },
+            {
+              "text": "只算开发时间，不算调试和分发",
+              "next": "ch281-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：只算开发时间，不算调试和分发",
+              "why": "调试和分发往往占大头，漏算会严重低估。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch281-008a": {
+          "speaker": "narrator",
+          "text": "你选了：如果维护成本高且无显著收益，就停止投入，把精力放回 Java 版功能。\n这一步稳住了。",
+          "next": "ch281-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch281-008b": {
+          "speaker": "narrator",
+          "text": "你选了：继续维护，万一以后有用。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch281-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch281-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把维护工作丢给别人。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch281-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch281-007": {
+          "speaker": "narrator",
+          "text": "数据出来后怎么决策，你决定——",
+          "choices": [
+            {
+              "text": "如果维护成本高且无显著收益，就停止投入，把精力放回 Java 版功能",
+              "next": "ch281-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：如果维护成本高且无显著收益，就停止投入，把精力放回 Java 版功能",
+              "why": "资源有限，应该投在用户真正能感知价值的地方。"
+            },
+            {
+              "text": "继续维护，万一以后有用",
+              "next": "ch281-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：继续维护，万一以后有用",
+              "why": "“万一”不是理由，持续成本是确定的。"
+            },
+            {
+              "text": "把维护工作丢给别人",
+              "next": "ch281-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把维护工作丢给别人",
+              "why": "转移负担不解决问题，团队整体效率下降。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch281-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch281-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch281-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch282",
+      "number": "282",
+      "title": "社区反馈",
+      "tagline": "社区投票：“你最想要什么功能？”结果没人要 Rust，大家都在要修复卡顿和兼容性。",
+      "goal": "倾听社区真实需求，调整开发优先级。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch282-001",
+      "complete": {
+        "title": "过关：社区反馈",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch282-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "社区反馈",
+          "lines": [
+            [
+              "out",
+              "Poll: fix lag (61%), compatibility (28%), Rust (2%)"
+            ],
+            [
+              "dim",
+              "（用户投票）"
+            ]
+          ]
+        },
+        "ch282-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "社区反馈",
+          "lines": [
+            [
+              "ok",
+              "roadmap: stability > compatibility > features"
+            ],
+            [
+              "dim",
+              "（调整优先级）"
+            ]
+          ]
+        },
+        "ch282-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "社区反馈",
+          "lines": [
+            [
+              "ok",
+              "roadmap published"
+            ],
+            [
+              "dim",
+              "（公开路线图）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch282-001": {
+          "speaker": "narrator",
+          "text": "社区投票：“你最想要什么功能？”结果没人要 Rust，大家都在要修复卡顿和兼容性。\n问题就摆在眼前。",
+          "next": "ch282-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch282-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：倾听社区真实需求，调整开发优先级。",
+          "next": "ch282-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch282-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch282-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch282-005a": {
+          "speaker": "narrator",
+          "text": "你选了：按投票结果优先修稳定性和兼容性，暂停 Rust 相关开发。\n这一步稳住了。",
+          "next": "ch282-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch282-005b": {
+          "speaker": "narrator",
+          "text": "你选了：坚持自己的技术兴趣，继续 Rust。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch282-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch282-005c": {
+          "speaker": "narrator",
+          "text": "你选了：忽略投票，按自己想法排优先级。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch282-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch282-004": {
+          "speaker": "narrator",
+          "text": "社区需求很明确，你决定——",
+          "choices": [
+            {
+              "text": "按投票结果优先修稳定性和兼容性，暂停 Rust 相关开发",
+              "next": "ch282-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：按投票结果优先修稳定性和兼容性，暂停 Rust 相关开发",
+              "why": "用户投票直接反映痛点，跟着需求走才能提升满意度。"
+            },
+            {
+              "text": "坚持自己的技术兴趣，继续 Rust",
+              "next": "ch282-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：坚持自己的技术兴趣，继续 Rust",
+              "why": "做没人要的功能，用户会流失。"
+            },
+            {
+              "text": "忽略投票，按自己想法排优先级",
+              "next": "ch282-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：忽略投票，按自己想法排优先级",
+              "why": "闭门造车容易做出错误判断。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch282-008a": {
+          "speaker": "narrator",
+          "text": "你选了：公开说明优先级调整和原因，定期更新进展，邀请用户参与测试。\n这一步稳住了。",
+          "next": "ch282-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch282-008b": {
+          "speaker": "narrator",
+          "text": "你选了：不回应，默默改。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch282-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch282-008c": {
+          "speaker": "narrator",
+          "text": "你选了：只回复好评，忽略差评。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch282-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch282-007": {
+          "speaker": "narrator",
+          "text": "怎么回应社区，你决定——",
+          "choices": [
+            {
+              "text": "公开说明优先级调整和原因，定期更新进展，邀请用户参与测试",
+              "next": "ch282-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：公开说明优先级调整和原因，定期更新进展，邀请用户参与测试",
+              "why": "透明和参与感能建立信任，也能提前发现问题。"
+            },
+            {
+              "text": "不回应，默默改",
+              "next": "ch282-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：不回应，默默改",
+              "why": "用户不知道为什么变化，可能误解为放弃维护。"
+            },
+            {
+              "text": "只回复好评，忽略差评",
+              "next": "ch282-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：只回复好评，忽略差评",
+              "why": "差评里往往藏着最重要的改进信息。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch282-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch282-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch282-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch283",
+      "number": "283",
+      "title": "官方优化对比",
+      "tagline": "你发现 Minecraft 1.8.9 社区早有成熟的优化 Mod，功能比你多，兼容性比你好，还免费。",
+      "goal": "正视竞品和社区成果，避免重复造轮子。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch283-001",
+      "complete": {
+        "title": "过关：官方优化对比",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch283-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "官方优化对比",
+          "lines": [
+            [
+              "out",
+              "Community optimization mod: 1.2M downloads, 1.8.9"
+            ],
+            [
+              "dim",
+              "（成熟方案）"
+            ]
+          ]
+        },
+        "ch283-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "官方优化对比",
+          "lines": [
+            [
+              "ok",
+              "study compatibility layer, reuse ideas"
+            ],
+            [
+              "dim",
+              "（学习而非重复）"
+            ]
+          ]
+        },
+        "ch283-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "官方优化对比",
+          "lines": [
+            [
+              "ok",
+              "users recommend existing mod + our niche feature"
+            ],
+            [
+              "dim",
+              "（差异化定位）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch283-001": {
+          "speaker": "narrator",
+          "text": "你发现 Minecraft 1.8.9 社区早有成熟的优化 Mod，功能比你多，兼容性比你好，还免费。\n问题就摆在眼前。",
+          "next": "ch283-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch283-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：正视竞品和社区成果，避免重复造轮子。",
+          "next": "ch283-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch283-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch283-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch283-005a": {
+          "speaker": "narrator",
+          "text": "你选了：研究它们的设计和兼容性，复用可行思路或直接推荐用户使用。\n这一步稳住了。",
+          "next": "ch283-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch283-005b": {
+          "speaker": "narrator",
+          "text": "你选了：假装没看见，继续自己的方案。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch283-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch283-005c": {
+          "speaker": "narrator",
+          "text": "你选了：贬低其他 Mod 来抬高自己。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch283-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch283-004": {
+          "speaker": "narrator",
+          "text": "发现已有成熟方案，你决定——",
+          "choices": [
+            {
+              "text": "研究它们的设计和兼容性，复用可行思路或直接推荐用户使用",
+              "next": "ch283-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：研究它们的设计和兼容性，复用可行思路或直接推荐用户使用",
+              "why": "成熟方案经过大量用户验证，重复实现很难超越。"
+            },
+            {
+              "text": "假装没看见，继续自己的方案",
+              "next": "ch283-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：假装没看见，继续自己的方案",
+              "why": "用户会发现更好的替代品，你的 Mod 会被抛弃。"
+            },
+            {
+              "text": "贬低其他 Mod 来抬高自己",
+              "next": "ch283-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：贬低其他 Mod 来抬高自己",
+              "why": "社区反感这种态度，口碑受损。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch283-008a": {
+          "speaker": "narrator",
+          "text": "你选了：如果目标一致，考虑做兼容扩展或贡献代码，而不是另起炉灶。\n这一步稳住了。",
+          "next": "ch283-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch283-008b": {
+          "speaker": "narrator",
+          "text": "你选了：另起炉灶重写所有优化。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch283-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch283-008c": {
+          "speaker": "narrator",
+          "text": "你选了：完全放弃，什么都不做。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch283-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch283-007": {
+          "speaker": "narrator",
+          "text": "要不要直接基于现有优化 Mod 做扩展，你决定——",
+          "choices": [
+            {
+              "text": "如果目标一致，考虑做兼容扩展或贡献代码，而不是另起炉灶",
+              "next": "ch283-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：如果目标一致，考虑做兼容扩展或贡献代码，而不是另起炉灶",
+              "why": "协作能减少重复劳动，用户也能获得更好的整体体验。"
+            },
+            {
+              "text": "另起炉灶重写所有优化",
+              "next": "ch283-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：另起炉灶重写所有优化",
+              "why": "重复劳动且兼容性差，用户需要二选一。"
+            },
+            {
+              "text": "完全放弃，什么都不做",
+              "next": "ch283-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：完全放弃，什么都不做",
+              "why": "可能错过差异化的小功能，仍有价值。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch283-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch283-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch283-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch284",
+      "number": "284",
+      "title": "OptiFine 兼容",
+      "tagline": "八成 PVP 玩家都装 OptiFine，你的 Mod 和它同时装时画面闪烁，偶尔崩溃。",
+      "goal": "处理与 OptiFine 的兼容问题，优先保证不冲突。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch284-001",
+      "complete": {
+        "title": "过关：OptiFine 兼容",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch284-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "OptiFine 兼容",
+          "lines": [
+            [
+              "err",
+              "flicker with OptiFine: conflicting render hooks"
+            ],
+            [
+              "dim",
+              "（冲突）"
+            ]
+          ]
+        },
+        "ch284-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "OptiFine 兼容",
+          "lines": [
+            [
+              "ok",
+              "if (hasOptiFine()) disable(autoQuality)"
+            ],
+            [
+              "dim",
+              "（禁用重叠功能）"
+            ]
+          ]
+        },
+        "ch284-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "OptiFine 兼容",
+          "lines": [
+            [
+              "ok",
+              "OptiFine + market: no crash"
+            ],
+            [
+              "dim",
+              "（可共存）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch284-001": {
+          "speaker": "narrator",
+          "text": "八成 PVP 玩家都装 OptiFine，你的 Mod 和它同时装时画面闪烁，偶尔崩溃。\n问题就摆在眼前。",
+          "next": "ch284-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch284-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：处理与 OptiFine 的兼容问题，优先保证不冲突。",
+          "next": "ch284-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch284-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch284-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch284-005a": {
+          "speaker": "narrator",
+          "text": "你选了：检测到 OptiFine 时禁用重叠功能，只保留不冲突的材质市场部分。\n这一步稳住了。",
+          "next": "ch284-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch284-005b": {
+          "speaker": "narrator",
+          "text": "你选了：强行共存，冲突时让用户自己关。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch284-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch284-005c": {
+          "speaker": "narrator",
+          "text": "你选了：要求用户卸载 OptiFine。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch284-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch284-004": {
+          "speaker": "narrator",
+          "text": "和 OptiFine 冲突，你决定——",
+          "choices": [
+            {
+              "text": "检测到 OptiFine 时禁用重叠功能，只保留不冲突的材质市场部分",
+              "next": "ch284-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：检测到 OptiFine 时禁用重叠功能，只保留不冲突的材质市场部分",
+              "why": "OptiFine 覆盖面广，避开重叠功能比强行兼容更可靠。"
+            },
+            {
+              "text": "强行共存，冲突时让用户自己关",
+              "next": "ch284-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：强行共存，冲突时让用户自己关",
+              "why": "大多数用户不会排查，只会认为 Mod 坏了。"
+            },
+            {
+              "text": "要求用户卸载 OptiFine",
+              "next": "ch284-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：要求用户卸载 OptiFine",
+              "why": "多数玩家离不开 OptiFine，等于放弃用户。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch284-008a": {
+          "speaker": "narrator",
+          "text": "你选了：在装了 OptiFine 的干净环境测试常见功能组合，并记录兼容矩阵。\n这一步稳住了。",
+          "next": "ch284-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch284-008b": {
+          "speaker": "narrator",
+          "text": "你选了：只在不装 OptiFine 的环境测试。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch284-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch284-008c": {
+          "speaker": "narrator",
+          "text": "你选了：让用户报告后再处理。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch284-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch284-007": {
+          "speaker": "narrator",
+          "text": "怎么验证兼容性，你决定——",
+          "choices": [
+            {
+              "text": "在装了 OptiFine 的干净环境测试常见功能组合，并记录兼容矩阵",
+              "next": "ch284-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在装了 OptiFine 的干净环境测试常见功能组合，并记录兼容矩阵",
+              "why": "兼容矩阵让用户知道哪些功能可用，减少困惑和差评。"
+            },
+            {
+              "text": "只在不装 OptiFine 的环境测试",
+              "next": "ch284-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只在不装 OptiFine 的环境测试",
+              "why": "最主流的用户环境没测，问题必然出现。"
+            },
+            {
+              "text": "让用户报告后再处理",
+              "next": "ch284-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：让用户报告后再处理",
+              "why": "大量崩溃会快速拉低评分。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch284-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch284-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch284-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch285",
+      "number": "285",
+      "title": "共存失败",
+      "tagline": "即使禁用了重叠功能，OptiFine 的渲染钩子还是和材质市场的界面冲突，打开界面就黑屏。",
+      "goal": "判断是否值得继续解决兼容问题，接受现实限制。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch285-001",
+      "complete": {
+        "title": "过关：共存失败",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch285-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "共存失败",
+          "lines": [
+            [
+              "err",
+              "black screen: OptiFine hook conflict"
+            ],
+            [
+              "dim",
+              "（无法共存）"
+            ]
+          ]
+        },
+        "ch285-004": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "共存失败",
+          "lines": [
+            [
+              "ok",
+              "Open market in browser: http://localhost:8787"
+            ],
+            [
+              "dim",
+              "（外部界面）"
+            ]
+          ]
+        },
+        "ch285-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "共存失败",
+          "lines": [
+            [
+              "ok",
+              "market works without touching game renderer"
+            ],
+            [
+              "dim",
+              "（绕开冲突）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch285-001": {
+          "speaker": "narrator",
+          "text": "即使禁用了重叠功能，OptiFine 的渲染钩子还是和材质市场的界面冲突，打开界面就黑屏。\n问题就摆在眼前。",
+          "next": "ch285-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch285-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：判断是否值得继续解决兼容问题，接受现实限制。",
+          "next": "ch285-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch285-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch285-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch285-005a": {
+          "speaker": "narrator",
+          "text": "你选了：承认在 1.8.9 渲染管线中无法可靠共存，把材质市场做成独立界面或外部工具。\n这一步稳住了。",
+          "next": "ch285-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch285-005b": {
+          "speaker": "narrator",
+          "text": "你选了：继续修补兼容性，不信做不好。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch285-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch285-005c": {
+          "speaker": "narrator",
+          "text": "你选了：直接移除材质市场。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch285-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch285-004": {
+          "speaker": "narrator",
+          "text": "共存问题反复出现，你决定——",
+          "choices": [
+            {
+              "text": "承认在 1.8.9 渲染管线中无法可靠共存，把材质市场做成独立界面或外部工具",
+              "next": "ch285-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：承认在 1.8.9 渲染管线中无法可靠共存，把材质市场做成独立界面或外部工具",
+              "why": "继续对抗底层渲染限制成本高且不稳定，换形态更现实。"
+            },
+            {
+              "text": "继续修补兼容性，不信做不好",
+              "next": "ch285-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：继续修补兼容性，不信做不好",
+              "why": "底层钩子冲突无法完全控制，问题会不断出现。"
+            },
+            {
+              "text": "直接移除材质市场",
+              "next": "ch285-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：直接移除材质市场",
+              "why": "另一个核心功能被砍，用户期待落空。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch285-008a": {
+          "speaker": "narrator",
+          "text": "你选了：提供轻量游戏内入口，点击后打开外部浏览器或独立程序，避免在游戏内渲染。\n这一步稳住了。",
+          "next": "ch285-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch285-008b": {
+          "speaker": "narrator",
+          "text": "你选了：强制玩家离开游戏用网页。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch285-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch285-008c": {
+          "speaker": "narrator",
+          "text": "你选了：放弃材质市场功能。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch285-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch285-007": {
+          "speaker": "narrator",
+          "text": "改成外部工具后，玩家觉得不方便，你决定——",
+          "choices": [
+            {
+              "text": "提供轻量游戏内入口，点击后打开外部浏览器或独立程序，避免在游戏内渲染",
+              "next": "ch285-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：提供轻量游戏内入口，点击后打开外部浏览器或独立程序，避免在游戏内渲染",
+              "why": "用系统浏览器承担渲染和下载，绕开游戏内 GUI 冲突。"
+            },
+            {
+              "text": "强制玩家离开游戏用网页",
+              "next": "ch285-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：强制玩家离开游戏用网页",
+              "why": "体验割裂，很多人不会用。"
+            },
+            {
+              "text": "放弃材质市场功能",
+              "next": "ch285-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：放弃材质市场功能",
+              "why": "功能价值仍在，放弃太可惜。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch285-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch285-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch285-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch286",
+      "number": "286",
+      "title": "测试服延迟",
+      "tagline": "你在测试服和朋友 PVP，装了 Mod 后延迟从 40ms 涨到 120ms，大家以为是服务器问题。",
+      "goal": "确认 Mod 是否影响网络延迟，避免误判。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch286-001",
+      "complete": {
+        "title": "过关：测试服延迟",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch286-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "测试服延迟",
+          "lines": [
+            [
+              "warn",
+              "ping 40ms -> 120ms with mod"
+            ],
+            [
+              "dim",
+              "（延迟升高）"
+            ]
+          ]
+        },
+        "ch286-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "测试服延迟",
+          "lines": [
+            [
+              "ok",
+              "if (inMultiplayer()) pauseDownloads();"
+            ],
+            [
+              "dim",
+              "（游戏时暂停）"
+            ]
+          ]
+        },
+        "ch286-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "测试服延迟",
+          "lines": [
+            [
+              "ok",
+              "ping back to 40ms"
+            ],
+            [
+              "dim",
+              "（恢复）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch286-001": {
+          "speaker": "narrator",
+          "text": "你在测试服和朋友 PVP，装了 Mod 后延迟从 40ms 涨到 120ms，大家以为是服务器问题。\n问题就摆在眼前。",
+          "next": "ch286-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch286-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：确认 Mod 是否影响网络延迟，避免误判。",
+          "next": "ch286-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch286-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch286-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch286-005a": {
+          "speaker": "narrator",
+          "text": "你选了：在相同网络下对比装和不装 Mod 的延迟与丢包，确认是否是 Mod 占用带宽。\n这一步稳住了。",
+          "next": "ch286-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch286-005b": {
+          "speaker": "narrator",
+          "text": "你选了：直接怪服务器，要求管理员检查。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch286-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch286-005c": {
+          "speaker": "narrator",
+          "text": "你选了：忽略延迟，只关注帧率。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch286-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch286-004": {
+          "speaker": "narrator",
+          "text": "延迟变高，你决定——",
+          "choices": [
+            {
+              "text": "在相同网络下对比装和不装 Mod 的延迟与丢包，确认是否是 Mod 占用带宽",
+              "next": "ch286-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在相同网络下对比装和不装 Mod 的延迟与丢包，确认是否是 Mod 占用带宽",
+              "why": "对比测试能区分服务器问题和本地 Mod 影响。"
+            },
+            {
+              "text": "直接怪服务器，要求管理员检查",
+              "next": "ch286-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接怪服务器，要求管理员检查",
+              "why": "如果问题在自己这边，会浪费别人时间并显得不专业。"
+            },
+            {
+              "text": "忽略延迟，只关注帧率",
+              "next": "ch286-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：忽略延迟，只关注帧率",
+              "why": "PVP 手感同时受延迟影响，忽略会误判效果。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch286-008a": {
+          "speaker": "narrator",
+          "text": "你选了：检测到多人游戏时暂停或限速下载，单机时再继续。\n这一步稳住了。",
+          "next": "ch286-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch286-008b": {
+          "speaker": "narrator",
+          "text": "你选了：让玩家升级网络。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch286-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch286-008c": {
+          "speaker": "narrator",
+          "text": "你选了：减少下载线程但不暂停。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch286-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch286-007": {
+          "speaker": "narrator",
+          "text": "确认是后台下载占带宽，你决定——",
+          "choices": [
+            {
+              "text": "检测到多人游戏时暂停或限速下载，单机时再继续",
+              "next": "ch286-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：检测到多人游戏时暂停或限速下载，单机时再继续",
+              "why": "下载占满带宽会直接推高延迟，游戏时暂停最有效。"
+            },
+            {
+              "text": "让玩家升级网络",
+              "next": "ch286-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：让玩家升级网络",
+              "why": "Mod 自身行为导致的问题，不该推给用户。"
+            },
+            {
+              "text": "减少下载线程但不暂停",
+              "next": "ch286-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：减少下载线程但不暂停",
+              "why": "带宽仍被占用，延迟只是略好。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch286-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch286-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch286-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch287",
+      "number": "287",
+      "title": "帧率对比",
+      "tagline": "你认真做了最终对比测试：原版、纯 Java Mod、Rust 版，在同一台机器同一场景下跑 30 分钟。",
+      "goal": "用最终数据决定 Rust 方案的去留。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch287-001",
+      "complete": {
+        "title": "过关：帧率对比",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch287-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "帧率对比",
+          "lines": [
+            [
+              "out",
+              "vanilla: 118 FPS / Java mod: 121 / Rust: 112"
+            ],
+            [
+              "dim",
+              "（Rust 更慢）"
+            ]
+          ]
+        },
+        "ch287-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "帧率对比",
+          "lines": [
+            [
+              "warn",
+              "Rust: crash 5%, memory +200MB"
+            ],
+            [
+              "dim",
+              "（劣势明显）"
+            ]
+          ]
+        },
+        "ch287-007": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "帧率对比",
+          "lines": [
+            [
+              "ok",
+              "decision: keep Java only"
+            ],
+            [
+              "dim",
+              "（只保留 Java）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch287-001": {
+          "speaker": "narrator",
+          "text": "你认真做了最终对比测试：原版、纯 Java Mod、Rust 版，在同一台机器同一场景下跑 30 分钟。\n问题就摆在眼前。",
+          "next": "ch287-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch287-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：用最终数据决定 Rust 方案的去留。",
+          "next": "ch287-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch287-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch287-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch287-005a": {
+          "speaker": "narrator",
+          "text": "你选了：比较平均帧率、1% low、崩溃率和内存占用，综合判断 Rust 是否值得保留。\n这一步稳住了。",
+          "next": "ch287-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch287-005b": {
+          "speaker": "narrator",
+          "text": "你选了：只看最高帧率那一项。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch287-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch287-005c": {
+          "speaker": "narrator",
+          "text": "你选了：只看自己机器上的结果。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch287-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch287-004": {
+          "speaker": "narrator",
+          "text": "最终对比结果怎么解读，你决定——",
+          "choices": [
+            {
+              "text": "比较平均帧率、1% low、崩溃率和内存占用，综合判断 Rust 是否值得保留",
+              "next": "ch287-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：比较平均帧率、1% low、崩溃率和内存占用，综合判断 Rust 是否值得保留",
+              "why": "单一指标会误导，综合指标才能反映真实用户体验。"
+            },
+            {
+              "text": "只看最高帧率那一项",
+              "next": "ch287-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只看最高帧率那一项",
+              "why": "峰值容易被偶发情况拉高，不代表稳定体验。"
+            },
+            {
+              "text": "只看自己机器上的结果",
+              "next": "ch287-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：只看自己机器上的结果",
+              "why": "单台机器没有代表性，需要覆盖不同配置。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch287-008a": {
+          "speaker": "narrator",
+          "text": "你选了：接受结论，停止 Rust 方案，保留纯 Java 版本。\n这一步稳住了。",
+          "next": "ch287-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch287-008b": {
+          "speaker": "narrator",
+          "text": "你选了：再优化一版试试。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch287-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch287-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把 Rust 版作为隐藏功能保留。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch287-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch287-007": {
+          "speaker": "narrator",
+          "text": "数据显示 Rust 版没有任何优势，你决定——",
+          "choices": [
+            {
+              "text": "接受结论，停止 Rust 方案，保留纯 Java 版本",
+              "next": "ch287-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：接受结论，停止 Rust 方案，保留纯 Java 版本",
+              "why": "数据已经证明没有收益，继续投入只会增加负担。"
+            },
+            {
+              "text": "再优化一版试试",
+              "next": "ch287-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：再优化一版试试",
+              "why": "已经多轮优化无果，重复投入没有意义。"
+            },
+            {
+              "text": "把 Rust 版作为隐藏功能保留",
+              "next": "ch287-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把 Rust 版作为隐藏功能保留",
+              "why": "仍需维护和分发，成本和风险还在。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch287-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch287-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch287-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch288",
+      "number": "288",
+      "title": "数据分析",
+      "tagline": "你整理了所有实验数据，发现从头到尾，Rust 带来的收益从未超过 2%。",
+      "goal": "总结实验数据，形成可复用的结论。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch288-001",
+      "complete": {
+        "title": "过关：数据分析",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch288-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "数据分析",
+          "lines": [
+            [
+              "out",
+              "## Rust vs Java experiment"
+            ],
+            [
+              "ok",
+              "Max gain: 2%. Crash rate: 5% vs 0.2%."
+            ]
+          ]
+        },
+        "ch288-004": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "数据分析",
+          "lines": [
+            [
+              "ok",
+              "Tech article published"
+            ],
+            [
+              "dim",
+              "（分享经验）"
+            ]
+          ]
+        },
+        "ch288-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "数据分析",
+          "lines": [
+            [
+              "ok",
+              "conclusion: JNI overhead dominates"
+            ],
+            [
+              "dim",
+              "（根因明确）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch288-001": {
+          "speaker": "narrator",
+          "text": "你整理了所有实验数据，发现从头到尾，Rust 带来的收益从未超过 2%。\n问题就摆在眼前。",
+          "next": "ch288-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch288-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：总结实验数据，形成可复用的结论。",
+          "next": "ch288-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch288-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch288-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch288-005a": {
+          "speaker": "narrator",
+          "text": "你选了：记录假设、实验方法、数据结果和结论，明确哪些假设被证伪。\n这一步稳住了。",
+          "next": "ch288-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch288-005b": {
+          "speaker": "narrator",
+          "text": "你选了：只记一句“Rust 不行”。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch288-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch288-005c": {
+          "speaker": "narrator",
+          "text": "你选了：删掉失败数据，只留成功部分。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch288-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch288-004": {
+          "speaker": "narrator",
+          "text": "怎么整理结论，你决定——",
+          "choices": [
+            {
+              "text": "记录假设、实验方法、数据结果和结论，明确哪些假设被证伪",
+              "next": "ch288-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：记录假设、实验方法、数据结果和结论，明确哪些假设被证伪",
+              "why": "完整记录让结论可信，也帮助别人避免重复同样的实验。"
+            },
+            {
+              "text": "只记一句“Rust 不行”",
+              "next": "ch288-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只记一句“Rust 不行”",
+              "why": "没有依据的结论无法说服别人，也无法指导未来。"
+            },
+            {
+              "text": "删掉失败数据，只留成功部分",
+              "next": "ch288-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：删掉失败数据，只留成功部分",
+              "why": "失败数据最有价值，删掉等于浪费实验。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch288-008a": {
+          "speaker": "narrator",
+          "text": "你选了：写成技术文章或复盘，分享给社区和团队，说明边界条件和适用场景。\n这一步稳住了。",
+          "next": "ch288-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch288-008b": {
+          "speaker": "narrator",
+          "text": "你选了：藏着不告诉别人。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch288-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch288-008c": {
+          "speaker": "narrator",
+          "text": "你选了：夸大失败，说 Rust 一无是处。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch288-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch288-007": {
+          "speaker": "narrator",
+          "text": "结论怎么分享，你决定——",
+          "choices": [
+            {
+              "text": "写成技术文章或复盘，分享给社区和团队，说明边界条件和适用场景",
+              "next": "ch288-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：写成技术文章或复盘，分享给社区和团队，说明边界条件和适用场景",
+              "why": "分享能帮助别人少走弯路，也能建立个人和项目信誉。"
+            },
+            {
+              "text": "藏着不告诉别人",
+              "next": "ch288-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：藏着不告诉别人",
+              "why": "别人可能重复踩坑，社区整体效率降低。"
+            },
+            {
+              "text": "夸大失败，说 Rust 一无是处",
+              "next": "ch288-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：夸大失败，说 Rust 一无是处",
+              "why": "结论过度泛化，Rust 在其他场景依然有价值。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch288-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch288-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch288-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch289",
+      "number": "289",
+      "title": "团队会议",
+      "tagline": "周会上老板问：“Minecraft Mod 的 Rust 重写进展怎么样？”你深吸一口气。",
+      "goal": "诚实汇报结果并给出清晰建议。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch289-001",
+      "complete": {
+        "title": "过关：团队会议",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch289-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "团队会议",
+          "lines": [
+            [
+              "warn",
+              "meeting: Rust rewrite status?"
+            ],
+            [
+              "dim",
+              "（汇报）"
+            ]
+          ]
+        },
+        "ch289-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "团队会议",
+          "lines": [
+            [
+              "ok",
+              "decision: stop Rust, keep Java"
+            ],
+            [
+              "dim",
+              "（明确决定）"
+            ]
+          ]
+        },
+        "ch289-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "团队会议",
+          "lines": [
+            [
+              "ok",
+              "wind-down plan assigned"
+            ],
+            [
+              "dim",
+              "（收尾计划）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch289-001": {
+          "speaker": "narrator",
+          "text": "周会上老板问：“Minecraft Mod 的 Rust 重写进展怎么样？”你深吸一口气。\n问题就摆在眼前。",
+          "next": "ch289-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch289-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：诚实汇报结果并给出清晰建议。",
+          "next": "ch289-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch289-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch289-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch289-005a": {
+          "speaker": "narrator",
+          "text": "你选了：如实说明数据、失败原因和建议停止，展示下一步的 Java 版本计划。\n这一步稳住了。",
+          "next": "ch289-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch289-005b": {
+          "speaker": "narrator",
+          "text": "你选了：夸大成果，说还在优化中。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch289-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch289-005c": {
+          "speaker": "narrator",
+          "text": "你选了：隐瞒失败，偷偷继续。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch289-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch289-004": {
+          "speaker": "narrator",
+          "text": "怎么汇报，你决定——",
+          "choices": [
+            {
+              "text": "如实说明数据、失败原因和建议停止，展示下一步的 Java 版本计划",
+              "next": "ch289-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：如实说明数据、失败原因和建议停止，展示下一步的 Java 版本计划",
+              "why": "诚实汇报让团队基于事实决策，也能避免继续浪费资源。"
+            },
+            {
+              "text": "夸大成果，说还在优化中",
+              "next": "ch289-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：夸大成果，说还在优化中",
+              "why": "继续投入没有结果的方案，浪费团队资源。"
+            },
+            {
+              "text": "隐瞒失败，偷偷继续",
+              "next": "ch289-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：隐瞒失败，偷偷继续",
+              "why": "问题迟早暴露，信任受损更严重。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch289-008a": {
+          "speaker": "narrator",
+          "text": "你选了：制定清晰的收尾计划：归档代码、清理构建、更新文档、给用户说明。\n这一步稳住了。",
+          "next": "ch289-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch289-008b": {
+          "speaker": "narrator",
+          "text": "你选了：直接不管，放着烂掉。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch289-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch289-008c": {
+          "speaker": "narrator",
+          "text": "你选了：删除所有记录，当没发生过。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch289-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch289-007": {
+          "speaker": "narrator",
+          "text": "团队决定停止 Rust 方案，你决定——",
+          "choices": [
+            {
+              "text": "制定清晰的收尾计划：归档代码、清理构建、更新文档、给用户说明",
+              "next": "ch289-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：制定清晰的收尾计划：归档代码、清理构建、更新文档、给用户说明",
+              "why": "有序收尾避免留下半成品和混乱，也给用户明确交代。"
+            },
+            {
+              "text": "直接不管，放着烂掉",
+              "next": "ch289-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接不管，放着烂掉",
+              "why": "仓库和 CI 里残留的 native 构建会持续带来问题。"
+            },
+            {
+              "text": "删除所有记录，当没发生过",
+              "next": "ch289-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：删除所有记录，当没发生过",
+              "why": "失去宝贵的经验教训，以后可能重蹈覆辙。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch289-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch289-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch289-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch290",
+      "number": "290",
+      "title": "决定停止",
+      "tagline": "你在团队文档里写下最终决定：“停止 Rust 重写，Mod 回归纯 Java，专注稳定性。”",
+      "goal": "正式结束 Rust 重写，记录决策依据。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch290-001",
+      "complete": {
+        "title": "过关：决定停止",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch290-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "决定停止",
+          "lines": [
+            [
+              "out",
+              "## Decision: stop Rust rewrite"
+            ],
+            [
+              "ok",
+              "Date: 2026-03-15. Archived: native/, jni/, rust-core/"
+            ]
+          ]
+        },
+        "ch290-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "决定停止",
+          "lines": [
+            [
+              "ok",
+              "decision recorded"
+            ],
+            [
+              "dim",
+              "（正式决定）"
+            ]
+          ]
+        },
+        "ch290-007": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "决定停止",
+          "lines": [
+            [
+              "ok",
+              "roadmap: Java stability + compatibility"
+            ],
+            [
+              "dim",
+              "（新重点）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch290-001": {
+          "speaker": "narrator",
+          "text": "你在团队文档里写下最终决定：“停止 Rust 重写，Mod 回归纯 Java，专注稳定性。”\n问题就摆在眼前。",
+          "next": "ch290-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch290-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：正式结束 Rust 重写，记录决策依据。",
+          "next": "ch290-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch290-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch290-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch290-005a": {
+          "speaker": "narrator",
+          "text": "你选了：记录决定、数据依据、替代方案和停止日期，归档 Rust 代码和构建产物。\n这一步稳住了。",
+          "next": "ch290-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch290-005b": {
+          "speaker": "narrator",
+          "text": "你选了：只在口头说一声。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch290-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch290-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把代码全删掉，不留记录。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch290-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch290-004": {
+          "speaker": "narrator",
+          "text": "最终决定怎么写，你决定——",
+          "choices": [
+            {
+              "text": "记录决定、数据依据、替代方案和停止日期，归档 Rust 代码和构建产物",
+              "next": "ch290-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：记录决定、数据依据、替代方案和停止日期，归档 Rust 代码和构建产物",
+              "why": "正式记录让决定可追溯，归档防止误用。"
+            },
+            {
+              "text": "只在口头说一声",
+              "next": "ch290-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只在口头说一声",
+              "why": "口头决定容易被遗忘或误解，后续仍有人尝试。"
+            },
+            {
+              "text": "把代码全删掉，不留记录",
+              "next": "ch290-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把代码全删掉，不留记录",
+              "why": "失去参考价值，也无法解释为什么不做。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch290-008a": {
+          "speaker": "narrator",
+          "text": "你选了：专注纯 Java 版的核心功能、稳定性和兼容性，按社区需求迭代。\n这一步稳住了。",
+          "next": "ch290-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch290-008b": {
+          "speaker": "narrator",
+          "text": "你选了：马上开始下一个重写项目。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch290-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch290-008c": {
+          "speaker": "narrator",
+          "text": "你选了：停止所有维护。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch290-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch290-007": {
+          "speaker": "narrator",
+          "text": "停止后精力放哪，你决定——",
+          "choices": [
+            {
+              "text": "专注纯 Java 版的核心功能、稳定性和兼容性，按社区需求迭代",
+              "next": "ch290-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：专注纯 Java 版的核心功能、稳定性和兼容性，按社区需求迭代",
+              "why": "把资源投到用户真正需要的地方，项目才能持续。"
+            },
+            {
+              "text": "马上开始下一个重写项目",
+              "next": "ch290-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：马上开始下一个重写项目",
+              "why": "没有反思就换目标，容易重复同样的问题。"
+            },
+            {
+              "text": "停止所有维护",
+              "next": "ch290-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：停止所有维护",
+              "why": "现有用户还在用，完全放弃不负责任。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch290-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch290-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch290-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch291",
+      "number": "291",
+      "title": "清理 Rust 代码",
+      "tagline": "你开始删 Rust 代码，发现构建脚本、CI 配置、文档和发布流程里到处都有它的痕迹。",
+      "goal": "彻底清理 Rust 相关资产，避免残留问题。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch291-001",
+      "complete": {
+        "title": "过关：清理 Rust 代码",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch291-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "清理 Rust 代码",
+          "lines": [
+            [
+              "cmd",
+              "D:/MC/mod$ rg -i \"jni|native|cargo\" --glob '!*.md'"
+            ],
+            [
+              "warn",
+              "12 leftover references"
+            ]
+          ]
+        },
+        "ch291-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "清理 Rust 代码",
+          "lines": [
+            [
+              "ok",
+              "removed: native/, jni/, rust-core/, build.rs"
+            ],
+            [
+              "dim",
+              "（清理干净）"
+            ]
+          ]
+        },
+        "ch291-007": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "清理 Rust 代码",
+          "lines": [
+            [
+              "cmd",
+              "D:/MC/mod>gradlew clean build"
+            ],
+            [
+              "ok",
+              "BUILD SUCCESSFUL"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch291-001": {
+          "speaker": "narrator",
+          "text": "你开始删 Rust 代码，发现构建脚本、CI 配置、文档和发布流程里到处都有它的痕迹。\n问题就摆在眼前。",
+          "next": "ch291-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch291-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：彻底清理 Rust 相关资产，避免残留问题。",
+          "next": "ch291-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch291-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch291-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch291-005a": {
+          "speaker": "narrator",
+          "text": "你选了：全局搜索 JNI、native、cargo 引用，逐个移除构建步骤、依赖和文档说明。\n这一步稳住了。",
+          "next": "ch291-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch291-005b": {
+          "speaker": "narrator",
+          "text": "你选了：只删 Rust 源码目录，其他不管。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch291-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch291-005c": {
+          "speaker": "narrator",
+          "text": "你选了：保留构建脚本，万一以后用。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch291-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch291-004": {
+          "speaker": "narrator",
+          "text": "怎么清理残留，你决定——",
+          "choices": [
+            {
+              "text": "全局搜索 JNI、native、cargo 引用，逐个移除构建步骤、依赖和文档说明",
+              "next": "ch291-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：全局搜索 JNI、native、cargo 引用，逐个移除构建步骤、依赖和文档说明",
+              "why": "残留引用会让构建变慢或失败，彻底清理才能回到干净状态。"
+            },
+            {
+              "text": "只删 Rust 源码目录，其他不管",
+              "next": "ch291-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只删 Rust 源码目录，其他不管",
+              "why": "CI 还会尝试编译 native 库，构建直接失败。"
+            },
+            {
+              "text": "保留构建脚本，万一以后用",
+              "next": "ch291-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：保留构建脚本，万一以后用",
+              "why": "保留的东西会腐烂，还会继续拖慢构建。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch291-008a": {
+          "speaker": "narrator",
+          "text": "你选了：在干净环境完整构建、安装和启动游戏，确认没有 native 库也能正常运行。\n这一步稳住了。",
+          "next": "ch291-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch291-008b": {
+          "speaker": "narrator",
+          "text": "你选了：在本地直接跑，能启动就行。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch291-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch291-008c": {
+          "speaker": "narrator",
+          "text": "你选了：不验证，相信删干净了。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch291-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch291-007": {
+          "speaker": "narrator",
+          "text": "怎么验证清理干净，你决定——",
+          "choices": [
+            {
+              "text": "在干净环境完整构建、安装和启动游戏，确认没有 native 库也能正常运行",
+              "next": "ch291-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在干净环境完整构建、安装和启动游戏，确认没有 native 库也能正常运行",
+              "why": "干净环境验证能发现残留依赖和文档不一致。"
+            },
+            {
+              "text": "在本地直接跑，能启动就行",
+              "next": "ch291-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：在本地直接跑，能启动就行",
+              "why": "本地缓存可能掩盖缺失文件。"
+            },
+            {
+              "text": "不验证，相信删干净了",
+              "next": "ch291-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：不验证，相信删干净了",
+              "why": "遗漏很常见，用户会第一个遇到问题。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch291-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch291-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch291-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch292",
+      "number": "292",
+      "title": "归档仓库",
+      "tagline": "你给 Rust 分支打了个标签，准备写一份归档说明，告诉后来的人为什么这里有个死掉的分支。",
+      "goal": "妥善归档失败尝试，保留经验但避免误导。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch292-001",
+      "complete": {
+        "title": "过关：归档仓库",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch292-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "归档仓库",
+          "lines": [
+            [
+              "cmd",
+              "D:/MC/mod$ git tag archive/rust-rewrite"
+            ],
+            [
+              "ok",
+              "tag created on experimental branch"
+            ]
+          ]
+        },
+        "ch292-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "归档仓库",
+          "lines": [
+            [
+              "out",
+              "## Archived: Rust rewrite (2026-03-15)"
+            ],
+            [
+              "ok",
+              "Conclusion: JNI overhead > gains. Do not continue."
+            ]
+          ]
+        },
+        "ch292-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "归档仓库",
+          "lines": [
+            [
+              "ok",
+              "README updated: Java only"
+            ],
+            [
+              "dim",
+              "（说明清楚）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch292-001": {
+          "speaker": "narrator",
+          "text": "你给 Rust 分支打了个标签，准备写一份归档说明，告诉后来的人为什么这里有个死掉的分支。\n问题就摆在眼前。",
+          "next": "ch292-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch292-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：妥善归档失败尝试，保留经验但避免误导。",
+          "next": "ch292-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch292-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch292-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch292-005a": {
+          "speaker": "narrator",
+          "text": "你选了：保留分支和标签，写清实验目的、结论和为什么停止，避免继续开发。\n这一步稳住了。",
+          "next": "ch292-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch292-005b": {
+          "speaker": "narrator",
+          "text": "你选了：直接删分支和标签。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch292-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch292-005c": {
+          "speaker": "narrator",
+          "text": "你选了：保留但不写说明。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch292-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch292-004": {
+          "speaker": "narrator",
+          "text": "怎么归档，你决定——",
+          "choices": [
+            {
+              "text": "保留分支和标签，写清实验目的、结论和为什么停止，避免继续开发",
+              "next": "ch292-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：保留分支和标签，写清实验目的、结论和为什么停止，避免继续开发",
+              "why": "归档保留历史和经验，说明防止后来者误以为还在开发。"
+            },
+            {
+              "text": "直接删分支和标签",
+              "next": "ch292-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接删分支和标签",
+              "why": "历史记录丢失，以后无法参考当时的尝试。"
+            },
+            {
+              "text": "保留但不写说明",
+              "next": "ch292-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：保留但不写说明",
+              "why": "后来者可能花时间继续开发这个失败方向。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch292-008a": {
+          "speaker": "narrator",
+          "text": "你选了：在 README 和文档里说明只支持纯 Java 版本，把性能数据链接到归档说明。\n这一步稳住了。",
+          "next": "ch292-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch292-008b": {
+          "speaker": "narrator",
+          "text": "你选了：在 README 里还提 Rust 功能。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch292-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch292-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把归档说明藏在内部文档。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch292-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch292-007": {
+          "speaker": "narrator",
+          "text": "归档后还要做什么，你决定——",
+          "choices": [
+            {
+              "text": "在 README 和文档里说明只支持纯 Java 版本，把性能数据链接到归档说明",
+              "next": "ch292-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在 README 和文档里说明只支持纯 Java 版本，把性能数据链接到归档说明",
+              "why": "让用户和贡献者一眼知道现状，减少无效问题和 PR。"
+            },
+            {
+              "text": "在 README 里还提 Rust 功能",
+              "next": "ch292-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：在 README 里还提 Rust 功能",
+              "why": "用户会寻找不存在的功能，产生困惑和差评。"
+            },
+            {
+              "text": "把归档说明藏在内部文档",
+              "next": "ch292-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把归档说明藏在内部文档",
+              "why": "外部贡献者看不到，仍会提相关 PR。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch292-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch292-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch292-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch293",
+      "number": "293",
+      "title": "最后的 Java 补丁",
+      "tagline": "你回到 Java 版，花了一个晚上修好自动画质的卡顿问题，改动不到 30 行。",
+      "goal": "用简单可靠的方案修复核心问题，回归务实。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch293-001",
+      "complete": {
+        "title": "过关：最后的 Java 补丁",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch293-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "最后的 Java 补丁",
+          "lines": [
+            [
+              "ok",
+              "// 24 lines changed in AutoQuality.java"
+            ],
+            [
+              "dim",
+              "（最小修复）"
+            ]
+          ]
+        },
+        "ch293-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "最后的 Java 补丁",
+          "lines": [
+            [
+              "ok",
+              "testers: frame time 22ms -> 14ms"
+            ],
+            [
+              "dim",
+              "（用户验证）"
+            ]
+          ]
+        },
+        "ch293-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "最后的 Java 补丁",
+          "lines": [
+            [
+              "ok",
+              "v1.1.2 released: smooth auto quality"
+            ],
+            [
+              "dim",
+              "（稳定版）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch293-001": {
+          "speaker": "narrator",
+          "text": "你回到 Java 版，花了一个晚上修好自动画质的卡顿问题，改动不到 30 行。\n问题就摆在眼前。",
+          "next": "ch293-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch293-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：用简单可靠的方案修复核心问题，回归务实。",
+          "next": "ch293-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch293-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch293-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch293-005a": {
+          "speaker": "narrator",
+          "text": "你选了：定位卡顿原因后只做最小修复，补测试并在常见配置下验证。\n这一步稳住了。",
+          "next": "ch293-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch293-005b": {
+          "speaker": "narrator",
+          "text": "你选了：趁机大改架构，把问题一起解决。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch293-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch293-005c": {
+          "speaker": "narrator",
+          "text": "你选了：随便改改，能跑就行。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch293-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch293-004": {
+          "speaker": "narrator",
+          "text": "Java 版怎么改，你决定——",
+          "choices": [
+            {
+              "text": "定位卡顿原因后只做最小修复，补测试并在常见配置下验证",
+              "next": "ch293-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：定位卡顿原因后只做最小修复，补测试并在常见配置下验证",
+              "why": "最小修复风险低、易评审，验证确保不会引入新问题。"
+            },
+            {
+              "text": "趁机大改架构，把问题一起解决",
+              "next": "ch293-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：趁机大改架构，把问题一起解决",
+              "why": "改动过大引入新风险，且难以定位问题来源。"
+            },
+            {
+              "text": "随便改改，能跑就行",
+              "next": "ch293-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：随便改改，能跑就行",
+              "why": "没有验证的修复可能在其他场景失败。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch293-008a": {
+          "speaker": "narrator",
+          "text": "你选了：让反馈卡顿的玩家参与测试，对比修复前后的帧时间。\n这一步稳住了。",
+          "next": "ch293-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch293-008b": {
+          "speaker": "narrator",
+          "text": "你选了：自己测一下就算完。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch293-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch293-008c": {
+          "speaker": "narrator",
+          "text": "你选了：直接全量发布，不管反馈。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch293-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch293-007": {
+          "speaker": "narrator",
+          "text": "怎么确认修好了，你决定——",
+          "choices": [
+            {
+              "text": "让反馈卡顿的玩家参与测试，对比修复前后的帧时间",
+              "next": "ch293-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：让反馈卡顿的玩家参与测试，对比修复前后的帧时间",
+              "why": "真实用户环境是最终验证，参与感也能挽回信任。"
+            },
+            {
+              "text": "自己测一下就算完",
+              "next": "ch293-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：自己测一下就算完",
+              "why": "你的环境和玩家差异大，可能漏掉问题。"
+            },
+            {
+              "text": "直接全量发布，不管反馈",
+              "next": "ch293-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：直接全量发布，不管反馈",
+              "why": "如果没修好，用户会再次失望。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch293-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch293-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch293-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch294",
+      "number": "294",
+      "title": "放弃公告",
+      "tagline": "你写了一份公告：《关于停止 Rust 重写并回归纯 Java 的说明》。",
+      "goal": "清晰、诚实地向社区说明决定和后续计划。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch294-001",
+      "complete": {
+        "title": "过关：放弃公告",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch294-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "放弃公告",
+          "lines": [
+            [
+              "out",
+              "Sunset notice: Rust rewrite stopped"
+            ],
+            [
+              "ok",
+              "Next: Java stability updates monthly"
+            ]
+          ]
+        },
+        "ch294-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "放弃公告",
+          "lines": [
+            [
+              "ok",
+              "notice posted on 3 channels"
+            ],
+            [
+              "dim",
+              "（多渠道）"
+            ]
+          ]
+        },
+        "ch294-007": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "放弃公告",
+          "lines": [
+            [
+              "ok",
+              "README updated with status and FAQ"
+            ],
+            [
+              "dim",
+              "（文档同步）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch294-001": {
+          "speaker": "narrator",
+          "text": "你写了一份公告：《关于停止 Rust 重写并回归纯 Java 的说明》。\n问题就摆在眼前。",
+          "next": "ch294-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch294-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：清晰、诚实地向社区说明决定和后续计划。",
+          "next": "ch294-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch294-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch294-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch294-005a": {
+          "speaker": "narrator",
+          "text": "你选了：说明做了什么、数据结果、为什么停止，以及 Java 版的后续计划和时间表。\n这一步稳住了。",
+          "next": "ch294-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch294-005b": {
+          "speaker": "narrator",
+          "text": "你选了：只写一句“Rust 版不做了”。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch294-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch294-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把原因归咎于用户环境差。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch294-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch294-004": {
+          "speaker": "narrator",
+          "text": "公告怎么写，你决定——",
+          "choices": [
+            {
+              "text": "说明做了什么、数据结果、为什么停止，以及 Java 版的后续计划和时间表",
+              "next": "ch294-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：说明做了什么、数据结果、为什么停止，以及 Java 版的后续计划和时间表",
+              "why": "完整背景让用户理解决定，清晰计划让用户愿意留下。"
+            },
+            {
+              "text": "只写一句“Rust 版不做了”",
+              "next": "ch294-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只写一句“Rust 版不做了”",
+              "why": "用户不理解原因，会产生猜测和不满。"
+            },
+            {
+              "text": "把原因归咎于用户环境差",
+              "next": "ch294-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把原因归咎于用户环境差",
+              "why": "推卸责任会激怒社区。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch294-008a": {
+          "speaker": "narrator",
+          "text": "你选了：在发布页、Mod 页面和社区同时发布，并更新 README 和下载说明。\n这一步稳住了。",
+          "next": "ch294-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch294-008b": {
+          "speaker": "narrator",
+          "text": "你选了：只在内部群里说。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch294-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch294-008c": {
+          "speaker": "narrator",
+          "text": "你选了：不公告，直接换版本。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch294-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch294-007": {
+          "speaker": "narrator",
+          "text": "公告发在哪里，你决定——",
+          "choices": [
+            {
+              "text": "在发布页、Mod 页面和社区同时发布，并更新 README 和下载说明",
+              "next": "ch294-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在发布页、Mod 页面和社区同时发布，并更新 README 和下载说明",
+              "why": "多渠道触达确保用户能看到，避免下载到错误版本。"
+            },
+            {
+              "text": "只在内部群里说",
+              "next": "ch294-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只在内部群里说",
+              "why": "用户看不到，仍会来问或下载旧版本。"
+            },
+            {
+              "text": "不公告，直接换版本",
+              "next": "ch294-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：不公告，直接换版本",
+              "why": "用户困惑，信任受损。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch294-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch294-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch294-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch295",
+      "number": "295",
+      "title": "社区反应",
+      "tagline": "公告下面评论两极：有人说“早该如此”，有人说“我就想要 Rust 版，能不能继续做”。",
+      "goal": "理性回应社区反馈，坚持正确决定同时保留用户。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch295-001",
+      "complete": {
+        "title": "过关：社区反应",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch295-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "社区反应",
+          "lines": [
+            [
+              "out",
+              "Comments: 'finally, Java is faster'"
+            ],
+            [
+              "warn",
+              "Comments: 'can Rust continue?'"
+            ]
+          ]
+        },
+        "ch295-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "社区反应",
+          "lines": [
+            [
+              "ok",
+              "reply posted with data and roadmap"
+            ],
+            [
+              "dim",
+              "（理性回应）"
+            ]
+          ]
+        },
+        "ch295-007": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "社区反应",
+          "lines": [
+            [
+              "ok",
+              "archive branch opened for community"
+            ],
+            [
+              "dim",
+              "（开放接手）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch295-001": {
+          "speaker": "narrator",
+          "text": "公告下面评论两极：有人说“早该如此”，有人说“我就想要 Rust 版，能不能继续做”。\n问题就摆在眼前。",
+          "next": "ch295-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch295-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：理性回应社区反馈，坚持正确决定同时保留用户。",
+          "next": "ch295-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch295-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch295-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch295-005a": {
+          "speaker": "narrator",
+          "text": "你选了：感谢支持，对失望的用户说明数据和原因，邀请他们参与 Java 版改进。\n这一步稳住了。",
+          "next": "ch295-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch295-005b": {
+          "speaker": "narrator",
+          "text": "你选了：和反对者争吵。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch295-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch295-005c": {
+          "speaker": "narrator",
+          "text": "你选了：无视所有负面评论。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch295-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch295-004": {
+          "speaker": "narrator",
+          "text": "面对不同声音，你决定——",
+          "choices": [
+            {
+              "text": "感谢支持，对失望的用户说明数据和原因，邀请他们参与 Java 版改进",
+              "next": "ch295-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：感谢支持，对失望的用户说明数据和原因，邀请他们参与 Java 版改进",
+              "why": "理性沟通能化解不满，参与感让用户留下来。"
+            },
+            {
+              "text": "和反对者争吵",
+              "next": "ch295-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：和反对者争吵",
+              "why": "争吵只会扩大负面情绪，损害项目形象。"
+            },
+            {
+              "text": "无视所有负面评论",
+              "next": "ch295-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：无视所有负面评论",
+              "why": "用户觉得不被尊重，进一步流失。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch295-008a": {
+          "speaker": "narrator",
+          "text": "你选了：开放归档分支和文档，明确说明限制，让对方自主维护。\n这一步稳住了。",
+          "next": "ch295-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch295-008b": {
+          "speaker": "narrator",
+          "text": "你选了：直接拒绝，不给任何资料。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch295-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch295-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把维护责任全部推给对方。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch295-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch295-007": {
+          "speaker": "narrator",
+          "text": "有人提出愿意接手 Rust 版，你决定——",
+          "choices": [
+            {
+              "text": "开放归档分支和文档，明确说明限制，让对方自主维护",
+              "next": "ch295-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：开放归档分支和文档，明确说明限制，让对方自主维护",
+              "why": "社区接手可以延续尝试，明确边界避免责任不清。"
+            },
+            {
+              "text": "直接拒绝，不给任何资料",
+              "next": "ch295-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接拒绝，不给任何资料",
+              "why": "封闭资料会伤害社区协作氛围。"
+            },
+            {
+              "text": "把维护责任全部推给对方",
+              "next": "ch295-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把维护责任全部推给对方",
+              "why": "没有交接说明，接手者会重复踩坑。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch295-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch295-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch295-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch296",
+      "number": "296",
+      "title": "回应用户",
+      "tagline": "私信里有玩家问：“我装了 Rust 版结果崩溃了，怎么恢复？”你意识到还有用户在用旧版。",
+      "goal": "帮助用户安全迁移回稳定版。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch296-001",
+      "complete": {
+        "title": "过关：回应用户",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch296-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "回应用户",
+          "lines": [
+            [
+              "warn",
+              "DM: Rust build crashes, how to recover?"
+            ],
+            [
+              "dim",
+              "（用户求助）"
+            ]
+          ]
+        },
+        "ch296-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "回应用户",
+          "lines": [
+            [
+              "ok",
+              "Migration guide: backup saves, remove old jar, install 1.1.2"
+            ],
+            [
+              "dim",
+              "（清晰步骤）"
+            ]
+          ]
+        },
+        "ch296-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "回应用户",
+          "lines": [
+            [
+              "ok",
+              "old links redirect to migration guide"
+            ],
+            [
+              "dim",
+              "（入口引导）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch296-001": {
+          "speaker": "narrator",
+          "text": "私信里有玩家问：“我装了 Rust 版结果崩溃了，怎么恢复？”你意识到还有用户在用旧版。\n问题就摆在眼前。",
+          "next": "ch296-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch296-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：帮助用户安全迁移回稳定版。",
+          "next": "ch296-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch296-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch296-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch296-005a": {
+          "speaker": "narrator",
+          "text": "你选了：提供明确的卸载和回退步骤，提醒备份存档，并给出稳定版下载链接。\n这一步稳住了。",
+          "next": "ch296-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch296-005b": {
+          "speaker": "narrator",
+          "text": "你选了：回复“自己看公告”。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch296-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch296-005c": {
+          "speaker": "narrator",
+          "text": "你选了：让用户删除整个游戏目录重装。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch296-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch296-004": {
+          "speaker": "narrator",
+          "text": "旧版用户求助，你决定——",
+          "choices": [
+            {
+              "text": "提供明确的卸载和回退步骤，提醒备份存档，并给出稳定版下载链接",
+              "next": "ch296-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：提供明确的卸载和回退步骤，提醒备份存档，并给出稳定版下载链接",
+              "why": "具体步骤能帮用户快速恢复，备份避免数据丢失。"
+            },
+            {
+              "text": "回复“自己看公告”",
+              "next": "ch296-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：回复“自己看公告”",
+              "why": "用户找不到具体步骤，会觉得被敷衍。"
+            },
+            {
+              "text": "让用户删除整个游戏目录重装",
+              "next": "ch296-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：让用户删除整个游戏目录重装",
+              "why": "会丢失存档和配置，损失太大。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch296-008a": {
+          "speaker": "narrator",
+          "text": "你选了：在下载页标注稳定版，旧版链接指向迁移说明，更新器自动提示切换到稳定版。\n这一步稳住了。",
+          "next": "ch296-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch296-008b": {
+          "speaker": "narrator",
+          "text": "你选了：删除旧版所有下载链接，不留说明。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch296-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch296-008c": {
+          "speaker": "narrator",
+          "text": "你选了：不管旧版，反正会自然淘汰。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch296-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch296-007": {
+          "speaker": "narrator",
+          "text": "怎么减少旧版残留，你决定——",
+          "choices": [
+            {
+              "text": "在下载页标注稳定版，旧版链接指向迁移说明，更新器自动提示切换到稳定版",
+              "next": "ch296-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在下载页标注稳定版，旧版链接指向迁移说明，更新器自动提示切换到稳定版",
+              "why": "入口引导比逐个回复更高效，能覆盖更多用户。"
+            },
+            {
+              "text": "删除旧版所有下载链接，不留说明",
+              "next": "ch296-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：删除旧版所有下载链接，不留说明",
+              "why": "用户找不到来源，可能去第三方站点下到恶意版本。"
+            },
+            {
+              "text": "不管旧版，反正会自然淘汰",
+              "next": "ch296-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：不管旧版，反正会自然淘汰",
+              "why": "期间用户会持续遇到崩溃，口碑受损。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch296-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch296-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch296-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch297",
+      "number": "297",
+      "title": "经验总结",
+      "tagline": "从 100 章到 300 章，你终于明白：不是所有性能问题都值得用 Rust 解决。",
+      "goal": "总结这段失败经历的经验，形成可复用的判断标准。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch297-001",
+      "complete": {
+        "title": "过关：经验总结",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch297-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "经验总结",
+          "lines": [
+            [
+              "out",
+              "## Lessons from the Rust detour"
+            ],
+            [
+              "ok",
+              "1. Measure first 2. Respect boundaries 3. Set stop conditions"
+            ]
+          ]
+        },
+        "ch297-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "经验总结",
+          "lines": [
+            [
+              "ok",
+              "checklist added to team docs"
+            ],
+            [
+              "dim",
+              "（变成流程）"
+            ]
+          ]
+        },
+        "ch297-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "经验总结",
+          "lines": [
+            [
+              "ok",
+              "Java build: stable and faster"
+            ],
+            [
+              "dim",
+              "（结果说话）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch297-001": {
+          "speaker": "narrator",
+          "text": "从 100 章到 300 章，你终于明白：不是所有性能问题都值得用 Rust 解决。\n问题就摆在眼前。",
+          "next": "ch297-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch297-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：总结这段失败经历的经验，形成可复用的判断标准。",
+          "next": "ch297-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch297-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch297-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch297-005a": {
+          "speaker": "narrator",
+          "text": "你选了：先测量瓶颈再选方案，跨语言调用的开销和架构约束往往比语言本身更重要。\n这一步稳住了。",
+          "next": "ch297-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch297-005b": {
+          "speaker": "narrator",
+          "text": "你选了：结论是“Rust 不如 Java”。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch297-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch297-005c": {
+          "speaker": "narrator",
+          "text": "你选了：觉得失败是运气不好。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch297-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch297-004": {
+          "speaker": "narrator",
+          "text": "这段经历最该记住什么，你决定——",
+          "choices": [
+            {
+              "text": "先测量瓶颈再选方案，跨语言调用的开销和架构约束往往比语言本身更重要",
+              "next": "ch297-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：先测量瓶颈再选方案，跨语言调用的开销和架构约束往往比语言本身更重要",
+              "why": "失败不是因为 Rust 不好，而是忽略了调用边界和真实瓶颈。"
+            },
+            {
+              "text": "结论是“Rust 不如 Java”",
+              "next": "ch297-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：结论是“Rust 不如 Java”",
+              "why": "结论过度泛化，Rust 在合适场景仍然有优势。"
+            },
+            {
+              "text": "觉得失败是运气不好",
+              "next": "ch297-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：觉得失败是运气不好",
+              "why": "没有方法上的反思，下次还会重蹈覆辙。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch297-008a": {
+          "speaker": "narrator",
+          "text": "你选了：把“先测量、再优化、设止损”写成团队清单，做任何优化前先过一遍。\n这一步稳住了。",
+          "next": "ch297-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch297-008b": {
+          "speaker": "narrator",
+          "text": "你选了：只写一篇总结文章就结束。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch297-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch297-008c": {
+          "speaker": "narrator",
+          "text": "你选了：认为以后不需要做优化。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch297-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch297-007": {
+          "speaker": "narrator",
+          "text": "怎么把这些经验用起来，你决定——",
+          "choices": [
+            {
+              "text": "把“先测量、再优化、设止损”写成团队清单，做任何优化前先过一遍",
+              "next": "ch297-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：把“先测量、再优化、设止损”写成团队清单，做任何优化前先过一遍",
+              "why": "清单把经验变成流程，避免情绪化决策。"
+            },
+            {
+              "text": "只写一篇总结文章就结束",
+              "next": "ch297-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只写一篇总结文章就结束",
+              "why": "文章很快被遗忘，团队行为不会改变。"
+            },
+            {
+              "text": "认为以后不需要做优化",
+              "next": "ch297-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：认为以后不需要做优化",
+              "why": "走向另一个极端，同样不理性。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch297-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch297-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch297-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch298",
+      "number": "298",
+      "title": "如果重来",
+      "tagline": "你问自己：“如果一开始就知道这些，还会用 Rust 重写 Mod 吗？”",
+      "goal": "正确看待失败尝试的价值和边界。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch298-001",
+      "complete": {
+        "title": "过关：如果重来",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch298-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "如果重来",
+          "lines": [
+            [
+              "out",
+              "If I restart: prototype + timebox + stop rule"
+            ],
+            [
+              "dim",
+              "（有边界的尝试）"
+            ]
+          ]
+        },
+        "ch298-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "如果重来",
+          "lines": [
+            [
+              "ok",
+              "productive failure: data + Java fixes"
+            ],
+            [
+              "dim",
+              "（有产出）"
+            ]
+          ]
+        },
+        "ch298-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "如果重来",
+          "lines": [
+            [
+              "ok",
+              "users happy with stable Java build"
+            ],
+            [
+              "dim",
+              "（用户受益）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch298-001": {
+          "speaker": "narrator",
+          "text": "你问自己：“如果一开始就知道这些，还会用 Rust 重写 Mod 吗？”\n问题就摆在眼前。",
+          "next": "ch298-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch298-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：正确看待失败尝试的价值和边界。",
+          "next": "ch298-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch298-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch298-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch298-005a": {
+          "speaker": "narrator",
+          "text": "你选了：仍然可以先做最小原型验证，但设定明确的时间盒和止损条件，数据不达标就停。\n这一步稳住了。",
+          "next": "ch298-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch298-005b": {
+          "speaker": "narrator",
+          "text": "你选了：永远不再尝试任何跨语言方案。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch298-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch298-005c": {
+          "speaker": "narrator",
+          "text": "你选了：一开始就全量投入，不做原型。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch298-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch298-004": {
+          "speaker": "narrator",
+          "text": "如果重来会怎么做，你决定——",
+          "choices": [
+            {
+              "text": "仍然可以先做最小原型验证，但设定明确的时间盒和止损条件，数据不达标就停",
+              "next": "ch298-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：仍然可以先做最小原型验证，但设定明确的时间盒和止损条件，数据不达标就停",
+              "why": "小实验有价值，关键是有边界，不让兴趣变成无底洞。"
+            },
+            {
+              "text": "永远不再尝试任何跨语言方案",
+              "next": "ch298-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：永远不再尝试任何跨语言方案",
+              "why": "有些场景跨语言确实有巨大收益，不能因一次失败否定。"
+            },
+            {
+              "text": "一开始就全量投入，不做原型",
+              "next": "ch298-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：一开始就全量投入，不做原型",
+              "why": "风险最大，失败成本最高。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch298-008a": {
+          "speaker": "narrator",
+          "text": "你选了：这是一次有产出的失败：验证了假设、留下了数据和文章、修好了 Java 版问题。\n这一步稳住了。",
+          "next": "ch298-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch298-008b": {
+          "speaker": "narrator",
+          "text": "你选了：完全否定，觉得是黑历史。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch298-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch298-008c": {
+          "speaker": "narrator",
+          "text": "你选了：美化成巨大成功。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch298-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch298-007": {
+          "speaker": "narrator",
+          "text": "怎么看待这次“失败”，你决定——",
+          "choices": [
+            {
+              "text": "这是一次有产出的失败：验证了假设、留下了数据和文章、修好了 Java 版问题",
+              "next": "ch298-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：这是一次有产出的失败：验证了假设、留下了数据和文章、修好了 Java 版问题",
+              "why": "失败尝试带来的认知和用户价值是真实的，不只是浪费时间。"
+            },
+            {
+              "text": "完全否定，觉得是黑历史",
+              "next": "ch298-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：完全否定，觉得是黑历史",
+              "why": "否定经历会丢掉最有价值的教训。"
+            },
+            {
+              "text": "美化成巨大成功",
+              "next": "ch298-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：美化成巨大成功",
+              "why": "自欺欺人会阻碍真实反思。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch298-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch298-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch298-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch299",
+      "number": "299",
+      "title": "卸载 Rust",
+      "tagline": "你打开“应用和功能”，看着 Rust 工具链，犹豫了一下，还是点了卸载。",
+      "goal": "清理开发环境，回到专注和务实的状态。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch299-001",
+      "complete": {
+        "title": "过关：卸载 Rust",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch299-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "卸载 Rust",
+          "lines": [
+            [
+              "cmd",
+              "D:/MC/mod$ rustc --version"
+            ],
+            [
+              "ok",
+              "rustc 1.80.0 (kept for other projects)"
+            ]
+          ]
+        },
+        "ch299-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "卸载 Rust",
+          "lines": [
+            [
+              "ok",
+              "project: pure Java, no native deps"
+            ],
+            [
+              "dim",
+              "（项目干净）"
+            ]
+          ]
+        },
+        "ch299-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "卸载 Rust",
+          "lines": [
+            [
+              "ok",
+              "focus: user value and stability"
+            ],
+            [
+              "dim",
+              "（回到务实）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch299-001": {
+          "speaker": "narrator",
+          "text": "你打开“应用和功能”，看着 Rust 工具链，犹豫了一下，还是点了卸载。\n问题就摆在眼前。",
+          "next": "ch299-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch299-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：清理开发环境，回到专注和务实的状态。",
+          "next": "ch299-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch299-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch299-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch299-005a": {
+          "speaker": "narrator",
+          "text": "你选了：保留工具链但清理项目里的残留依赖，把精力放回 Java 版维护。\n这一步稳住了。",
+          "next": "ch299-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch299-005b": {
+          "speaker": "narrator",
+          "text": "你选了：一怒之下卸载所有相关工具。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch299-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch299-005c": {
+          "speaker": "narrator",
+          "text": "你选了：继续留着所有实验代码。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch299-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch299-004": {
+          "speaker": "narrator",
+          "text": "要不要卸载 Rust 工具链，你决定——",
+          "choices": [
+            {
+              "text": "保留工具链但清理项目里的残留依赖，把精力放回 Java 版维护",
+              "next": "ch299-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：保留工具链但清理项目里的残留依赖，把精力放回 Java 版维护",
+              "why": "工具本身没有问题，失败的是方案；保留工具不妨碍未来在合适场景使用。"
+            },
+            {
+              "text": "一怒之下卸载所有相关工具",
+              "next": "ch299-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：一怒之下卸载所有相关工具",
+              "why": "情绪化决定可能影响其他项目，也可能后悔。"
+            },
+            {
+              "text": "继续留着所有实验代码",
+              "next": "ch299-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：继续留着所有实验代码",
+              "why": "环境越来越乱，构建和排查成本上升。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch299-008a": {
+          "speaker": "narrator",
+          "text": "你选了：接受技术探索有失败，把注意力放回用户价值和稳定交付。\n这一步稳住了。",
+          "next": "ch299-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch299-008b": {
+          "speaker": "narrator",
+          "text": "你选了：继续纠结，反复想如果当初。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch299-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch299-008c": {
+          "speaker": "narrator",
+          "text": "你选了：再也不碰新工具。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch299-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch299-007": {
+          "speaker": "narrator",
+          "text": "怎么调整心态，你决定——",
+          "choices": [
+            {
+              "text": "接受技术探索有失败，把注意力放回用户价值和稳定交付",
+              "next": "ch299-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：接受技术探索有失败，把注意力放回用户价值和稳定交付",
+              "why": "成熟来自承认失败并继续前进，而不是证明自己没错。"
+            },
+            {
+              "text": "继续纠结，反复想如果当初",
+              "next": "ch299-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：继续纠结，反复想如果当初",
+              "why": "消耗精力，对现在和未来没有帮助。"
+            },
+            {
+              "text": "再也不碰新工具",
+              "next": "ch299-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：再也不碰新工具",
+              "why": "拒绝学习会失去成长机会。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch299-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch299-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch299-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch300",
+      "number": "300",
+      "title": "终章：回到 Java",
+      "tagline": "三百章走到最后。你坐在电脑前，Minecraft 1.8.9 的界面亮着，纯 Java 版 Mod 稳定运行。",
+      "goal": "给这段漫长的折腾画上句号，带着经验继续前行。",
+      "status": "ready",
+      "minutes": 140,
+      "start": "ch300-001",
+      "complete": {
+        "title": "过关：终章：回到 Java",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch300-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "终章：回到 Java",
+          "lines": [
+            [
+              "ok",
+              "PVP Tweaks v1.2.0 - pure Java, stable"
+            ],
+            [
+              "dim",
+              "（最终版）"
+            ]
+          ]
+        },
+        "ch300-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "终章：回到 Java",
+          "lines": [
+            [
+              "ok",
+              "auto quality + texture market working"
+            ],
+            [
+              "ok",
+              "no native deps, crash rate 0.1%"
+            ]
+          ]
+        },
+        "ch300-010": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "终章：回到 Java",
+          "lines": [
+            [
+              "out",
+              "300 chapters, one lesson: measure first"
+            ],
+            [
+              "ok",
+              "Thanks for playing."
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch300-001": {
+          "speaker": "narrator",
+          "text": "三百章走到最后。你坐在电脑前，Minecraft 1.8.9 的界面亮着，纯 Java 版 Mod 稳定运行。\n问题就摆在眼前。",
+          "next": "ch300-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch300-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：给这段漫长的折腾画上句号，带着经验继续前行。",
+          "next": "ch300-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch300-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch300-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch300-005a": {
+          "speaker": "narrator",
+          "text": "你选了：确认纯 Java 版功能完整、稳定，没有残留 native 依赖，文档说明清晰。\n这一步稳住了。",
+          "next": "ch300-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch300-005b": {
+          "speaker": "narrator",
+          "text": "你选了：再塞一个没做完的实验功能。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch300-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch300-005c": {
+          "speaker": "narrator",
+          "text": "你选了：直接发布，不做检查。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch300-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch300-004": {
+          "speaker": "narrator",
+          "text": "发布最终版前，你决定——",
+          "choices": [
+            {
+              "text": "确认纯 Java 版功能完整、稳定，没有残留 native 依赖，文档说明清晰",
+              "next": "ch300-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：确认纯 Java 版功能完整、稳定，没有残留 native 依赖，文档说明清晰",
+              "why": "最终版要给用户一个稳定可用的结果，而不是半成品。"
+            },
+            {
+              "text": "再塞一个没做完的实验功能",
+              "next": "ch300-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：再塞一个没做完的实验功能",
+              "why": "实验功能会破坏稳定性，违背这次教训。"
+            },
+            {
+              "text": "直接发布，不做检查",
+              "next": "ch300-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：直接发布，不做检查",
+              "why": "之前的反复问题正是缺少验证导致的。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch300-008a": {
+          "speaker": "narrator",
+          "text": "你选了：发布最终版并附上完整的折腾记录，感谢玩家反馈和参与。\n这一步稳住了。",
+          "next": "ch300-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch300-008b": {
+          "speaker": "narrator",
+          "text": "你选了：悄悄发布，不解释。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch300-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch300-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把折腾记录删掉，只留结果。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch300-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch300-007": {
+          "speaker": "narrator",
+          "text": "面对社区，你决定——",
+          "choices": [
+            {
+              "text": "发布最终版并附上完整的折腾记录，感谢玩家反馈和参与",
+              "next": "ch300-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：发布最终版并附上完整的折腾记录，感谢玩家反馈和参与",
+              "why": "透明的过程和真诚的感谢能赢得尊重，也给后来者参考。"
+            },
+            {
+              "text": "悄悄发布，不解释",
+              "next": "ch300-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：悄悄发布，不解释",
+              "why": "用户不知道发生了什么，也难以信任版本。"
+            },
+            {
+              "text": "把折腾记录删掉，只留结果",
+              "next": "ch300-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把折腾记录删掉，只留结果",
+              "why": "失败过程是最有价值的部分，删掉可惜。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch300-011a": {
+          "speaker": "narrator",
+          "text": "你选了：会，但会先测量、设边界、及时止损；折腾本身没错，盲目才是。\n这一步稳住了。",
+          "next": "ch300-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch300-011b": {
+          "speaker": "narrator",
+          "text": "你选了：再也不折腾，老老实实写业务。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch300-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch300-011c": {
+          "speaker": "narrator",
+          "text": "你选了：马上再开一个重写项目。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch300-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch300-010": {
+          "speaker": "narrator",
+          "text": "最后一个问题：以后还会再折腾吗？你决定——",
+          "choices": [
+            {
+              "text": "会，但会先测量、设边界、及时止损；折腾本身没错，盲目才是",
+              "next": "ch300-011a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：会，但会先测量、设边界、及时止损；折腾本身没错，盲目才是",
+              "why": "保持好奇和务实并不矛盾，这才是三百章真正的收获。"
+            },
+            {
+              "text": "再也不折腾，老老实实写业务",
+              "next": "ch300-011b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：再也不折腾，老老实实写业务",
+              "why": "失去探索欲，成长也会停滞。"
+            },
+            {
+              "text": "马上再开一个重写项目",
+              "next": "ch300-011c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：马上再开一个重写项目",
+              "why": "没有消化经验就重复冲动，容易再次失败。"
+            }
+          ],
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch300-013": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch300-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch300-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
     }
   ],
   "endings": {

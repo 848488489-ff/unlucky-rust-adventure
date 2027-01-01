@@ -1,0 +1,214 @@
+{
+  "chapters": [
+    {
+      "id": "ch211", "num": "211",
+      "title": ["全局引用", "Global References"],
+      "tagline": ["你把 Minecraft 的 `Minecraft` 实例存成全局引用，游戏退出后 Rust 还拿着它，直接崩溃。", "You store the Minecraft instance as a global ref; after the game exits Rust still holds it and crashes."],
+      "goal": ["安全使用 JNI 全局引用，管理生命周期。", "Use JNI global references safely and manage their lifetime."],
+      "steps": [
+        {"prompt": ["全局引用怎么管理，你决定——", "How do you manage global references? You decide —"],
+         "correct": {"text": ["只在需要时创建全局引用，模块卸载或游戏退出时显式释放，并记录所有权", "Create global refs only when needed, release them explicitly on unload or exit, and document ownership"], "why": ["全局引用不会被 JVM 自动回收，不释放会泄漏并可能访问已销毁对象。", "Global refs aren't auto-collected; leaks cause memory issues and use-after-free of destroyed objects."]},
+         "wrong": [{"text": ["全局引用随便存，不用管释放", "Store global refs and never release"], "why": ["退出时引用失效，后续访问会崩溃。", "After exit the ref becomes invalid and access crashes."]},
+                  {"text": ["每次调用都创建新全局引用", "Create a new global ref on every call"], "why": ["引用越积越多，内存和引用表都撑不住。", "Refs accumulate until memory and tables overflow."]}]},
+        {"prompt": ["Rust 后台线程需要访问 Java 对象，你决定——", "A Rust background thread needs Java objects. You decide —"],
+         "correct": {"text": ["后台线程通过 `JavaVM::attach_current_thread` 附加到 JVM，只读不可变数据，调用主线程执行修改", "Attach with `JavaVM::attach_current_thread`, read immutable data only, and dispatch mutations to the main thread"], "why": ["JNI 线程必须附加到 JVM，且 Minecraft 对象只能在主线程安全修改。", "JNI threads must attach to the JVM, and Minecraft objects can only be mutated on the main thread."]},
+         "wrong": [{"text": ["后台线程直接修改世界和实体", "Mutate the world and entities from the background thread"], "why": ["Minecraft 世界状态非线程安全，并发修改直接崩溃或数据损坏。", "Minecraft world state isn't thread-safe; concurrent edits crash or corrupt data."]},
+                  {"text": ["在后台线程直接调用 JNI 不附加", "Call JNI from the background thread without attaching"], "why": ["未附加的线程调用 JNI 是未定义行为，直接崩溃。", "Calling JNI from an unattached thread is undefined behavior and crashes."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "JNI ERROR: accessed stale global reference", "JNI ERROR: accessed stale global reference"], ["dim", "（退出后访问）", "(accessed after exit)"]]},
+        {"app": "vscode", "lines": [["ok", "attach_current_thread(); read_only(); detach();", "attach_current_thread(); read_only(); detach();"], ["dim", "（后台只读）", "(read-only background)"]]},
+        {"app": "log", "lines": [["ok", "shutdown: global refs released", "shutdown: global refs released"], ["dim", "（正确释放）", "(released properly)"]]}
+      ]
+    },
+    {
+      "id": "ch212", "num": "212",
+      "title": ["异常处理", "Exception Handling"],
+      "tagline": ["Java 端抛了异常，Rust 没检查，继续调用 JNI 方法，JVM 直接 abort。", "Java throws an exception, Rust doesn't check, keeps calling JNI, and the JVM aborts."],
+      "goal": ["正确处理 JNI 异常，防止未处理异常导致崩溃。", "Handle JNI exceptions properly so unhandled ones don't crash the JVM."],
+      "steps": [
+        {"prompt": ["Java 异常导致崩溃，你决定——", "A Java exception causes a crash. You decide —"],
+         "correct": {"text": ["每次 JNI 调用后检查 `ExceptionCheck`，有异常就清除并转换成 Rust 错误返回", "Check `ExceptionCheck` after every JNI call, clear it, and convert to a Rust error"], "why": ["JVM 有未处理异常时继续调用 JNI 是未定义行为，必须检查并清除。", "Calling JNI with a pending exception is undefined behavior; check and clear it."]},
+         "wrong": [{"text": ["异常直接忽略，继续执行", "Ignore the exception and continue"], "why": ["后续 JNI 调用会立即 abort 整个 JVM。", "The next JNI call aborts the whole JVM."]},
+                  {"text": ["让 Rust panic，靠 JVM 处理", "Let Rust panic and hope the JVM handles it"], "why": ["跨 FFI 边界 panic 是未定义行为，直接崩溃。", "Panicking across an FFI boundary is undefined behavior and crashes."]}]},
+        {"prompt": ["错误怎么返回给 Java，你决定——", "How do you return errors to Java? You decide —"],
+         "correct": {"text": ["返回错误码或抛出明确的 Java 异常，并记录日志，避免静默失败", "Return error codes or throw explicit Java exceptions and log them, avoiding silent failures"], "why": ["清晰的错误让调用方能处理，日志能帮助定位。", "Clear errors let callers handle failures and logs help diagnosis."]},
+         "wrong": [{"text": ["出错就返回 0，让 Java 自己猜", "Return 0 on error and let Java guess"], "why": ["0 可能也是合法值，调用方无法区分成功和失败。", "0 may be valid; callers can't tell success from failure."]},
+                  {"text": ["把所有错误都变成 panic", "Turn every error into a panic"], "why": ["panic 会直接终止游戏，体验极差。", "Panics kill the game outright, a terrible experience."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "JVM abort: pending exception in JNI call", "JVM abort: pending exception in JNI call"], ["dim", "（未检查异常）", "(unchecked exception)"]]},
+        {"app": "vscode", "lines": [["ok", "if env.exception_check().unwrap_or(false) { env.exception_clear(); }", "if env.exception_check().unwrap_or(false) { env.exception_clear(); }"], ["dim", "（检查并清除）", "(check and clear)"]]},
+        {"app": "log", "lines": [["ok", "error returned to Java as exception", "error returned to Java as exception"], ["dim", "（可控错误）", "(controlled error)"]]}
+      ]
+    },
+    {
+      "id": "ch213", "num": "213",
+      "title": ["数组拷贝", "Array Copies"],
+      "tagline": ["每帧把 10 万个方块数据从 Java 数组拷到 Rust `Vec`，帧率直接掉了一半。", "Every frame copies 100k block entries from a Java array to a Rust `Vec`, cutting FPS in half."],
+      "goal": ["优化 JNI 数组访问，避免不必要的拷贝和阻塞。", "Optimize JNI array access to avoid unnecessary copies and blocking."],
+      "steps": [
+        {"prompt": ["数组拷贝太慢，你决定——", "Array copying is too slow. You decide —"],
+         "correct": {"text": ["用 `get_primitive_array_region` 一次批量拷贝，避免逐元素 JNI 调用，并测量拷贝耗时", "Use `get_primitive_array_region` for one bulk copy instead of per-element JNI calls, and measure copy cost"], "why": ["逐元素调用有固定开销，批量拷贝能大幅减少跨边界次数。", "Per-element calls have fixed overhead; bulk copies cut crossings dramatically."]},
+         "wrong": [{"text": ["循环里每个元素单独调用 JNI", "Call JNI per element in a loop"], "why": ["10 万次 JNI 调用的开销远超计算本身。", "100k JNI calls cost far more than the computation."]},
+                  {"text": ["用 `GetPrimitiveArrayCritical` 并在里面调用其他 JNI 方法", "Use `GetPrimitiveArrayCritical` and call other JNI methods inside"], "why": ["临界区内不能调用可能阻塞或分配内存的 JNI 方法，容易死锁或崩溃。", "Critical sections forbid blocking or allocating JNI calls, risking deadlock or crash."]}]},
+        {"prompt": ["拷贝后仍卡，你决定——", "Still stuttering after copying. You decide —"],
+         "correct": {"text": ["减少拷贝频率或只传变化的数据，评估是否值得跨语言处理", "Reduce copy frequency or send only deltas, and reconsider whether crossing languages is worth it"], "why": ["如果数据量大且每帧都要传，跨语言方案本身可能不划算。", "If data is large and transferred every frame, the cross-language approach may not pay off."]},
+         "wrong": [{"text": ["继续加大数组，把所有数据都传过去", "Send even bigger arrays"], "why": ["拷贝和内存占用继续增长，性能更差。", "Copy cost and memory grow, worsening performance."]},
+                  {"text": ["加个缓存，缓存所有数组", "Cache every array"], "why": ["数据每帧都在变，缓存几乎不命中还占内存。", "Data changes every frame; caches rarely hit and consume memory."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "copy blocks: 100k elements x 4 bytes", "copy blocks: 100k elements x 4 bytes"], ["err", "FPS 120 -> 58", "FPS 120 -> 58"]]},
+        {"app": "vscode", "lines": [["ok", "env.get_primitive_array_region(&arr, 0, &mut buf)", "env.get_primitive_array_region(&arr, 0, &mut buf)"], ["dim", "（一次批量拷贝）", "(one bulk copy)"]]},
+        {"app": "log", "lines": [["ok", "FPS 120 -> 112 (still slower than Java)", "FPS 120 -> 112 (still slower than Java)"], ["dim", "（没赢）", "(no win)"]]}
+      ]
+    },
+    {
+      "id": "ch214", "num": "214",
+      "title": ["第一版：Rust 算数学", "Rust Does Math"],
+      "tagline": ["你把击退向量的计算搬进 Rust，功能正常，但帧率几乎没有变化。", "You move knockback vector math into Rust; it works, but FPS barely changes."],
+      "goal": ["用基准数据判断 Rust 重写是否真的带来性能提升。", "Use benchmarks to judge whether the Rust rewrite actually improves performance."],
+      "steps": [
+        {"prompt": ["功能正常但没变快，你决定——", "It works but isn't faster. You decide —"],
+         "correct": {"text": ["对比纯 Java 和 JNI 版本的实际帧时间，确认瓶颈是否在跨语言调用", "Compare actual frame times of pure Java vs JNI and confirm whether the bottleneck is the cross-language call"], "why": ["没有数据就无法判断优化方向，跨边界开销常常抵消收益。", "Without data you can't choose direction; boundary overhead often cancels gains."]},
+         "wrong": [{"text": ["觉得 Rust 肯定更快，继续重写更多逻辑", "Assume Rust is faster and rewrite more logic"], "why": ["如果瓶颈是 JNI 开销，重写越多反而越慢。", "If JNI overhead is the bottleneck, rewriting more makes it slower."]},
+                  {"text": ["宣布成功，不做对比测试", "Declare success without comparison"], "why": ["没有证据的优化可能只是心理安慰。", "Unproven optimizations may only be placebo."]}]},
+        {"prompt": ["确认 JNI 抵消了收益，你决定——", "You confirm JNI cancels the gain. You decide —"],
+         "correct": {"text": ["缩小跨语言范围，只把计算密集且无需回传数据的部分放 Rust", "Narrow the Rust scope to compute-heavy work with no data sent back"], "why": ["跨边界次数越少，Rust 的优势越容易体现。", "Fewer boundary crossings let Rust's advantages show."]},
+         "wrong": [{"text": ["把所有数学函数都换成 Rust，哪怕只算一次", "Move every math function to Rust even if called once"], "why": ["调用一次也跨边界，收益微乎其微。", "Even one call crosses the boundary; gains are negligible."]},
+                  {"text": ["把 JNI 换成自己写的协议通信", "Replace JNI with a custom protocol"], "why": ["协议通信更慢更复杂，问题没有解决。", "Protocol messaging is slower and more complex; the problem remains."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["ok", "knockback math: Java 0.4ms vs Rust+JNI 0.5ms", "knockback math: Java 0.4ms vs Rust+JNI 0.5ms"], ["dim", "（反而更慢）", "(slower)"]]},
+        {"app": "vscode", "lines": [["ok", "// only pure computation, no callbacks", "// only pure computation, no callbacks"], ["dim", "（减少跨界）", "(fewer crossings)"]]},
+        {"app": "log", "lines": [["warn", "overall FPS unchanged", "overall FPS unchanged"], ["dim", "（没有提升）", "(no improvement)"]]}
+      ]
+    },
+    {
+      "id": "ch215", "num": "215",
+      "title": ["性能测试", "Benchmarking"],
+      "tagline": ["你测了一下午，发现 Rust 版在低配机器上更慢，因为 JNI 调用延迟被放大了。", "You benchmark all afternoon and find the Rust version is slower on low-end machines because JNI latency is amplified."],
+      "goal": ["在不同硬件和场景下正确测量性能，避免错误结论。", "Measure performance across hardware and scenarios correctly to avoid wrong conclusions."],
+      "steps": [
+        {"prompt": ["怎么测 Rust 重写效果，你决定——", "How do you measure the Rust rewrite? You decide —"],
+         "correct": {"text": ["在低配和高配机器上分别测帧时间分布和 1% low，对比 Java 原版", "Measure frame time distribution and 1% low on low-end and high-end machines against the Java original"], "why": ["平均值会掩盖卡顿，不同硬件对跨语言开销的敏感度不同。", "Averages hide stutter, and hardware sensitivity to boundary overhead differs."]},
+         "wrong": [{"text": ["只在自己的高配电脑上看平均 FPS", "Only check average FPS on your high-end PC"], "why": ["高配机器掩盖问题，低配玩家才是多数。", "High-end hardware hides issues; most players are on lower-end machines."]},
+                  {"text": ["只看第一次启动的结果", "Trust the first run"], "why": ["JIT 预热和缓存影响很大，单次结果不可靠。", "JIT warmup and caches skew single runs."]}]},
+        {"prompt": ["测试结果对 Rust 不利，你决定——", "Results are bad for Rust. You decide —"],
+         "correct": {"text": ["如实记录数据，评估是否继续投入或回退到纯 Java 实现", "Record the data honestly and decide whether to continue or revert to pure Java"], "why": ["沉没成本不是继续的理由，数据说明方向不对就该调整。", "Sunk cost isn't a reason to continue; data says adjust."]},
+         "wrong": [{"text": ["修改测试方法让 Rust 看起来更快", "Change the test method to make Rust look faster"], "why": ["自欺欺人的数据会误导后续所有决策。", "Self-deceptive data misleads every later decision."]},
+                  {"text": ["忽略低配数据，只报高配结果", "Ignore low-end data and report only high-end"], "why": ["选择性报告会伤害用户信任。", "Selective reporting harms user trust."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "low-end: Java 58 FPS vs Rust 49 FPS", "low-end: Java 58 FPS vs Rust 49 FPS"], ["dim", "（Rust 更慢）", "(Rust slower)"]]},
+        {"app": "vscode", "lines": [["ok", "bench: 1% low, p99 frame time, 3 hardware tiers", "bench: 1% low, p99 frame time, 3 hardware tiers"], ["dim", "（严谨测量）", "(rigorous measurement)"]]},
+        {"app": "log", "lines": [["err", "decision point: continue or revert", "decision point: continue or revert"], ["dim", "（数据不利）", "(data unfavorable)"]]}
+      ]
+    },
+    {
+      "id": "ch216", "num": "216",
+      "title": ["重写粒子", "Particles in Rust"],
+      "tagline": ["你想把粒子系统搬到 Rust，但粒子对象全是 Java 的 `EntityFX`，每帧要传几千个对象。", "You want particles in Rust, but particles are Java `EntityFX` objects and thousands cross the boundary every frame."],
+      "goal": ["判断粒子系统是否适合跨语言重写，并处理对象边界。", "Judge whether particles suit a cross-language rewrite and handle object boundaries."],
+      "steps": [
+        {"prompt": ["粒子系统怎么重写，你决定——", "How do you rewrite particles? You decide —"],
+         "correct": {"text": ["把粒子状态打包成连续数值数组传给 Rust 计算，结果再写回 Java 对象", "Pack particle state into contiguous numeric arrays for Rust, then write results back to Java objects"], "why": ["避免传对象引用和回调，跨边界数据更少更快。", "Avoiding object refs and callbacks minimizes cross-boundary data."]},
+         "wrong": [{"text": ["在 Rust 里直接操作 Java 粒子对象", "Manipulate Java particle objects directly from Rust"], "why": ["每次字段访问都是 JNI 调用，开销比原 Java 代码还大。", "Every field access is a JNI call, costing more than Java."]},
+                  {"text": ["把粒子渲染也搬到 Rust", "Move particle rendering to Rust too"], "why": ["渲染依赖 OpenGL 上下文和 Minecraft 渲染管线，无法直接操作。", "Rendering depends on the OpenGL context and Minecraft's pipeline, which Rust can't access directly."]}]},
+        {"prompt": ["打包数据后效果仍不好，你决定——", "Packing data still doesn't help. You decide —"],
+         "correct": {"text": ["分析粒子更新的实际耗时占比，若很小则停止重写", "Profile the actual share of particle update time and stop the rewrite if it's small"], "why": ["优化占比小的部分对整体帧率影响有限，应该先测再改。", "Optimizing a small share barely affects FPS; measure before changing."]},
+         "wrong": [{"text": ["继续重写，觉得做得不够多", "Keep rewriting, thinking it's not enough"], "why": ["投入增加但整体性能没变化，时间全浪费。", "More investment with no overall gain wastes time."]},
+                  {"text": ["把粒子数量强制减半来提帧", "Force particle count to half for FPS"], "why": ["这改变了游戏体验，不是优化。", "That changes gameplay, not optimization."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "particle update: 6% of frame time", "particle update: 6% of frame time"], ["dim", "（占比很小）", "(small share)"]]},
+        {"app": "vscode", "lines": [["ok", "struct Particle { x: f32, y: f32, vx: f32, vy: f32 }", "struct Particle { x: f32, y: f32, vx: f32, vy: f32 }"], ["dim", "（连续数组）", "(contiguous arrays)"]]},
+        {"app": "log", "lines": [["ok", "particle time: 6% -> 5.6%", "particle time: 6% -> 5.6%"], ["dim", "（几乎没变）", "(barely changed)"]]}
+      ]
+    },
+    {
+      "id": "ch217", "num": "217",
+      "title": ["重写区块", "Chunks in Rust"],
+      "tagline": ["你试图用 Rust 重写区块加载逻辑，发现区块数据是 Minecraft 的 `Chunk` 对象，里面有上万个 Java 引用。", "You try to rewrite chunk loading in Rust and find chunks are Minecraft `Chunk` objects with thousands of Java references."],
+      "goal": ["理解区块数据的 JVM 依赖，判断重写可行性。", "Understand chunk data's JVM dependencies and judge rewrite feasibility."],
+      "steps": [
+        {"prompt": ["区块逻辑怎么处理，你决定——", "How do you handle chunk logic? You decide —"],
+         "correct": {"text": ["先确认区块加载瓶颈在磁盘 IO、网络还是计算，若是 IO 或网络则 Rust 无法解决", "First confirm whether chunk loading is bound by disk IO, network, or computation; Rust can't fix IO or network"], "why": ["区块加载慢常常不是计算问题，换语言解决不了。", "Slow chunk loading is often not compute-bound; changing languages won't help."]},
+         "wrong": [{"text": ["把区块数据全部拷到 Rust 重写", "Copy all chunk data into Rust and rewrite"], "why": ["数据量大且需双向同步，拷贝成本远超计算收益。", "Data is huge and needs two-way sync; copy cost dwarfs compute gains."]},
+                  {"text": ["直接在 Rust 里读写区块文件，绕过 Minecraft", "Read and write chunk files directly in Rust"], "why": ["和 Minecraft 内存状态不同步，容易损坏存档。", "It desyncs from Minecraft's memory state and can corrupt saves."]}]},
+        {"prompt": ["分析后发现是磁盘 IO 慢，你决定——", "Analysis shows disk IO is the bottleneck. You decide —"],
+         "correct": {"text": ["优化 IO：异步预读、减少重复读写，而不是换语言重写", "Optimize IO with async prefetch and fewer duplicate reads instead of rewriting languages"], "why": ["针对真正瓶颈优化才有收益，语言不是主要因素。", "Optimizing the real bottleneck pays off; language isn't the main factor."]},
+         "wrong": [{"text": ["继续用 Rust 重写，把 IO 也包进 Rust", "Wrap the IO in Rust too"], "why": ["IO 延迟由磁盘决定，换语言不会变快。", "Disk latency dominates; language won't speed it up."]},
+                  {"text": ["把区块全部预加载到内存", "Preload all chunks into memory"], "why": ["内存占用暴涨，玩家电脑承受不了。", "Memory use explodes and players' PCs can't handle it."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "chunk load: 80% waiting on disk IO", "chunk load: 80% waiting on disk IO"], ["dim", "（不是计算问题）", "(not compute-bound)"]]},
+        {"app": "vscode", "lines": [["ok", "async prefetch next chunk while rendering", "async prefetch next chunk while rendering"], ["dim", "（优化 IO）", "(optimize IO)"]]},
+        {"app": "log", "lines": [["ok", "chunk load time: 120ms -> 45ms", "chunk load time: 120ms -> 45ms"], ["dim", "（Rust 无关）", "(nothing to do with Rust)"]]}
+      ]
+    },
+    {
+      "id": "ch218", "num": "218",
+      "title": ["重写实体", "Entities in Rust"],
+      "tagline": ["你把实体移动计算搬进 Rust，结果每次读取实体位置都要跨 JNI 调用，FPS 从 120 掉到 95。", "You move entity movement math to Rust; every position read crosses JNI and FPS drops from 120 to 95."],
+      "goal": ["处理 JVM 对象与 Rust 之间的数据同步，避免性能倒退。", "Handle data sync between JVM objects and Rust to avoid regressions."],
+      "steps": [
+        {"prompt": ["实体重写反而变慢，你决定——", "Entity rewrite is slower. You decide —"],
+         "correct": {"text": ["批量读取实体数据到 Rust 数组，计算后批量写回，减少跨边界次数", "Batch-read entity data into Rust arrays, compute, then batch-write back to cut boundary crossings"], "why": ["逐字段 JNI 访问代价高，批量传输能显著降低开销。", "Per-field JNI access is costly; batched transfer cuts overhead sharply."]},
+         "wrong": [{"text": ["继续逐字段调用，觉得 Rust 会追上来", "Keep per-field calls and hope Rust catches up"], "why": ["开销是结构性的，不会随运行时间减少。", "The overhead is structural and won't shrink over time."]},
+                  {"text": ["把所有实体都复制到 Rust 维护一份", "Mirror all entities in Rust"], "why": ["两份状态需要同步，任何不同步都会导致位置错乱。", "Two states need syncing; any desync causes position glitches."]}]},
+        {"prompt": ["批量同步后仍然没有提升，你决定——", "Batching still shows no gain. You decide —"],
+         "correct": {"text": ["回退实体移动逻辑到 Java，把精力放在真正热点上", "Revert entity movement to Java and focus on real hot spots"], "why": ["及时止损避免继续浪费时间，性能优化要跟着数据走。", "Cutting losses early saves time; optimization follows data."]},
+         "wrong": [{"text": ["加大力度继续优化 Rust 实现", "Push harder on the Rust implementation"], "why": ["方向错了，越优化越投入。", "The direction is wrong; more effort yields less."]},
+                  {"text": ["强行降低实体更新频率来提帧", "Lower entity update rate for FPS"], "why": ["会影响 PVP 命中判定，手感更差。", "It hurts PVP hit detection and feel."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "FPS 120 -> 95 after entity Rust", "FPS 120 -> 95 after entity Rust"], ["dim", "（越改越慢）", "(slower)"]]},
+        {"app": "vscode", "lines": [["ok", "batch read positions into Vec<f32>", "batch read positions into Vec<f32>"], ["dim", "（批量同步）", "(batched sync)"]]},
+        {"app": "log", "lines": [["warn", "FPS 95 -> 101 (still below 120)", "FPS 95 -> 101 (still below 120)"], ["dim", "（仍未追平）", "(still behind)"]]}
+      ]
+    },
+    {
+      "id": "ch219", "num": "219",
+      "title": ["命中检测", "Hit Detection"],
+      "tagline": ["你想用 Rust 加速射线命中检测，结果玩家反馈“打不中”，因为跨语言浮点精度和更新时序不一致。", "You try to speed up ray hit detection in Rust, but players say hits don't register because of float precision and update timing mismatches."],
+      "goal": ["保证命中检测的正确性优先于性能，理解时序和精度问题。", "Prioritize correctness in hit detection and understand timing and precision issues."],
+      "steps": [
+        {"prompt": ["命中检测出现偏差，你决定——", "Hit detection drifts. You decide —"],
+         "correct": {"text": ["对比 Java 和 Rust 的输入、浮点类型和计算顺序，逐帧校验结果一致", "Compare inputs, float types, and operation order between Java and Rust frame by frame to verify identical results"], "why": ["浮点运算顺序和 f32/f64 差异会改变结果，PVP 对判定精度极其敏感。", "Float order and f32/f64 differences change results, and PVP is sensitive to precision."]},
+         "wrong": [{"text": ["忽略差异，觉得玩家感觉不到", "Ignore the difference; players won't notice"], "why": ["PVP 玩家对判定非常敏感，会立刻发现。", "PVP players are highly sensitive and notice immediately."]},
+                  {"text": ["用更大的碰撞箱补偿误差", "Enlarge hitboxes to compensate"], "why": ["这改变了游戏规则，还可能导致误判。", "That changes game rules and can cause false hits."]}]},
+        {"prompt": ["确认精度问题难解决，你决定——", "Precision issues are hard to fix. You decide —"],
+         "correct": {"text": ["把命中检测保留在 Java 侧，避免跨语言引入不一致", "Keep hit detection in Java to avoid cross-language inconsistency"], "why": ["正确性比性能重要，跨语言收益不足以抵消风险。", "Correctness beats speed; cross-language gains don't justify the risk."]},
+         "wrong": [{"text": ["在 Rust 里用完全相同的算法重写一遍", "Rewrite the exact algorithm in Rust"], "why": ["即使算法相同，浮点和时序差异仍可能引入偏差。", "Even with the same algorithm, float and timing differences can introduce drift."]},
+                  {"text": ["让 Rust 只做粗略预判，最终由 Java 决定", "Use Rust for rough pre-check and let Java decide"], "why": ["预判同样跨边界，复杂度和收益不成正比。", "The pre-check still crosses the boundary; complexity outweighs benefit."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "hit mismatch: Java=true Rust=false", "hit mismatch: Java=true Rust=false"], ["dim", "（玩家打不中）", "(hits not registering)"]]},
+        {"app": "vscode", "lines": [["ok", "assert_eq!(java_result, rust_result)", "assert_eq!(java_result, rust_result)"], ["dim", "（逐帧校验）", "(frame-by-frame check)"]]},
+        {"app": "log", "lines": [["ok", "hit detection kept in Java", "hit detection kept in Java"], ["dim", "（回退）", "(reverted)"]]}
+      ]
+    },
+    {
+      "id": "ch220", "num": "220",
+      "title": ["多线程", "Multithreading"],
+      "tagline": ["你想用 Rust 多线程并行计算实体逻辑，结果刚启动就崩溃，日志说主线程不能从其他线程访问世界。", "You try parallel entity logic in Rust, and it crashes immediately: the world can't be accessed from other threads."],
+      "goal": ["理解 Minecraft 1.8.9 的线程模型，避免并发访问世界状态。", "Understand Minecraft 1.8.9's threading model and avoid concurrent world access."],
+      "steps": [
+        {"prompt": ["多线程崩溃，你决定——", "Multithreading crashes. You decide —"],
+         "correct": {"text": ["确认 Minecraft 世界和实体只能在主线程访问，Rust 线程只处理无 JVM 依赖的数据", "Confirm the world and entities are main-thread only; Rust threads handle only data with no JVM dependencies"], "why": ["1.8.9 的世界状态不是线程安全的，后台线程访问会导致崩溃或数据损坏。", "1.8.9 world state isn't thread-safe; background access crashes or corrupts data."]},
+         "wrong": [{"text": ["加锁保护世界访问", "Add locks around world access"], "why": ["锁住主线程渲染会严重掉帧，还解决不了所有并发问题。", "Locking against main-thread rendering tanks FPS and doesn't fix concurrency."]},
+                  {"text": ["强行从后台线程调用并捕获异常", "Call from the background and catch exceptions"], "why": ["并发修改可能不抛异常，而是悄悄破坏世界数据。", "Concurrent mutation may not throw; it silently corrupts world data."]}]},
+        {"prompt": ["并行计算没带来提升，你决定——", "Parallelism gives no gain. You decide —"],
+         "correct": {"text": ["把线程池限制在少量无副作用任务，测帧时间确认是否值得，不值得就撤掉", "Limit the pool to a few side-effect-free tasks, measure frame time, and remove it if not worth it"], "why": ["线程调度和同步也有成本，1.8.9 的主线程瓶颈不在这些任务上。", "Threads and sync cost too, and 1.8.9's main-thread bottleneck isn't in these tasks."]},
+         "wrong": [{"text": ["开更多线程，觉得并行越多越快", "Add more threads for more parallelism"], "why": ["线程切换和锁竞争会让主线程更卡。", "Context switching and contention make the main thread stutter more."]},
+                  {"text": ["把主线程也放进线程池", "Put the main thread in the pool too"], "why": ["破坏 Minecraft 单线程模型，必崩。", "It breaks Minecraft's single-thread model and crashes."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "java.lang.IllegalStateException: main thread only", "java.lang.IllegalStateException: main thread only"], ["dim", "（后台访问世界）", "(background world access)"]]},
+        {"app": "vscode", "lines": [["ok", "// only pure data in worker threads", "// only pure data in worker threads"], ["dim", "（不碰世界）", "(no world access)"]]},
+        {"app": "log", "lines": [["ok", "worker pool: 2 threads, 0 crashes", "worker pool: 2 threads, 0 crashes"], ["dim", "（稳定但无提升）", "(stable, no gain)"]]}
+      ]
+    }
+  ]
+}

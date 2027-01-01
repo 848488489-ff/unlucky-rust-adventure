@@ -1,0 +1,214 @@
+{
+  "chapters": [
+    {
+      "id": "ch251", "num": "251",
+      "title": ["JNI 调用瓶颈", "JNI Bottleneck"],
+      "tagline": ["性能分析显示 Rust 代码本身很快，但每帧 6000 次 JNI 调用花了 1.8ms。", "Profiling shows Rust code is fast, but 6,000 JNI calls per frame cost 1.8ms."],
+      "goal": ["理解 JNI 调用开销并减少跨边界次数。", "Understand JNI call overhead and reduce boundary crossings."],
+      "steps": [
+        {"prompt": ["JNI 调用太多，你决定——", "Too many JNI calls. You decide —"],
+         "correct": {"text": ["合并每帧调用：一次传入批量数据，一次取回结果，把高频小调用变成低频大调用", "Merge per-frame calls: pass batched data in and fetch results out once, turning many small calls into few large ones"], "why": ["JNI 每次调用有固定开销，减少次数是最直接的优化。", "JNI has fixed per-call overhead; fewer calls is the direct optimization."]},
+         "wrong": [{"text": ["把 Rust 函数内联到 JNI 导出函数里，减少一层", "Inline Rust functions into the JNI export"], "why": ["这只减少内部调用，跨边界次数不变。", "That only removes internal calls; boundary crossings stay the same."]},
+                  {"text": ["换更快的 Rust 编译器选项", "Use faster Rust compiler flags"], "why": ["开销在 JNI 边界，编译器优化帮助很小。", "The cost is at the JNI boundary; compiler flags barely help."]}]},
+        {"prompt": ["批量调用后仍有开销，你决定——", "Batching still has overhead. You decide —"],
+         "correct": {"text": ["评估是否值得继续：若收益小于 JNI 开销，把逻辑移回 Java 或改用事件驱动", "Evaluate whether it's worth continuing: if gains are below JNI overhead, move logic back to Java or go event-driven"], "why": ["跨语言有固有成本，收益不足时应承认方案不适合。", "Cross-language has inherent cost; when gains are insufficient, the approach doesn't fit."]},
+         "wrong": [{"text": ["继续把更多逻辑搬去 Rust", "Move more logic to Rust"], "why": ["边界次数增加，性能可能继续下降。", "More crossings may further reduce performance."]},
+                  {"text": ["用 `unsafe` 跳过 JNI 检查提速", "Use `unsafe` to skip JNI checks"], "why": ["跳过检查可能导致崩溃，提升微乎其微。", "Skipping checks risks crashes for negligible gains."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "JNI: 6000 calls/frame = 1.8ms", "JNI: 6000 calls/frame = 1.8ms"], ["dim", "（跨边界开销）", "(boundary overhead)"]]},
+        {"app": "vscode", "lines": [["ok", "// one batch call per frame", "// one batch call per frame"], ["dim", "（合并调用）", "(merged calls)"]]},
+        {"app": "log", "lines": [["ok", "JNI: 4 calls/frame = 0.02ms", "JNI: 4 calls/frame = 0.02ms"], ["dim", "（次数减少）", "(fewer calls)"]]}
+      ]
+    },
+    {
+      "id": "ch252", "num": "252",
+      "title": ["批量仍慢", "Batch Still Slow"],
+      "tagline": ["JNI 次数降到 4 次了，但每帧打包和解包数组又花了 1.5ms，总帧时间反而更长。", "JNI calls dropped to 4, but packing and unpacking arrays costs 1.5ms per frame, making frames longer."],
+      "goal": ["优化跨语言数据序列化，避免拷贝和分配开销。", "Optimize cross-language serialization to avoid copy and allocation overhead."],
+      "steps": [
+        {"prompt": ["批量数据传输慢，你决定——", "Bulk transfer is slow. You decide —"],
+         "correct": {"text": ["使用预分配的直接缓冲区并复用，只传变化字段，避免每帧分配和转换", "Use preallocated direct buffers, reuse them, and transfer only changed fields to avoid per-frame allocation"], "why": ["每帧分配和转换的开销可能超过计算收益，复用和增量传输能降低。", "Per-frame allocation and conversion can exceed compute gains; reuse and deltas reduce them."]},
+         "wrong": [{"text": ["把数组转成 JSON 字符串再传", "Convert arrays to JSON strings"], "why": ["序列化开销更大，数据量也变大。", "Serialization costs more and data gets bigger."]},
+                  {"text": ["增加数组大小，一次性传更多", "Send bigger arrays to transfer more at once"], "why": ["拷贝和内存带宽成为新瓶颈。", "Copying and memory bandwidth become new bottlenecks."]}]},
+        {"prompt": ["怎么验证是否值得，你决定——", "How do you verify whether it's worth it? You decide —"],
+         "correct": {"text": ["测量端到端帧时间而不是局部函数耗时，确认整体是否真的变快", "Measure end-to-end frame time, not local function time, to confirm real gains"], "why": ["局部优化可能把成本转移到别处，只有整体指标才说明问题。", "Local optimizations can shift costs; only overall metrics prove gains."]},
+         "wrong": [{"text": ["只看 Rust 函数耗时变短就认为成功", "Declare success when the Rust function is faster"], "why": ["打包和解包成本在别处，整体可能更慢。", "Packing and unpacking costs elsewhere may make it slower overall."]},
+                  {"text": ["不测量，相信优化有效", "Don't measure; trust the optimization"], "why": ["没有数据无法知道是否白忙。", "Without data you can't tell if it's wasted effort."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "pack/unpack: 1.5ms per frame", "pack/unpack: 1.5ms per frame"], ["dim", "（数据转换）", "(data conversion)"]]},
+        {"app": "vscode", "lines": [["ok", "reuse buffer; send only changed fields", "reuse buffer; send only changed fields"], ["dim", "（复用 + 增量）", "(reuse + delta)"]]},
+        {"app": "log", "lines": [["ok", "pack/unpack: 0.3ms", "pack/unpack: 0.3ms"], ["dim", "（降低）", "(reduced)"]]}
+      ]
+    },
+    {
+      "id": "ch253", "num": "253",
+      "title": ["缓存 Java 对象", "Caching Java Objects"],
+      "tagline": ["为了减少 JNI 查找，你缓存了 Java 类和对象引用，结果热重载后引用全部失效。", "To reduce JNI lookups you cache Java classes and objects, and after hot reload the refs are invalid."],
+      "goal": ["安全地缓存 JNI 类和方法 ID，处理生命周期。", "Cache JNI classes and method IDs safely with lifecycle handling."],
+      "steps": [
+        {"prompt": ["缓存引用失效，你决定——", "Cached references become invalid. You decide —"],
+         "correct": {"text": ["缓存全局类引用和方法 ID，在类加载器变化或 Mod 重载时重新初始化", "Cache global class refs and method IDs, and reinitialize when the classloader changes or the mod reloads"], "why": ["JNI 类引用绑定加载器，重载后旧引用失效，必须感知生命周期。", "JNI class refs bind to classloaders; after reload they're stale, so lifecycle awareness is required."]},
+         "wrong": [{"text": ["假设类永远不变，不处理重载", "Assume classes never change and ignore reload"], "why": ["开发热重载或多世界加载时直接崩溃。", "Hot reload or multi-world loading crashes outright."]},
+                  {"text": ["每次调用都重新查找类和方法", "Look up classes and methods every call"], "why": ["查找开销大，优化目的落空。", "Lookup overhead is high, defeating the optimization."]}]},
+        {"prompt": ["方法 ID 缓存怎么管理，你决定——", "How do you manage method ID caches? You decide —"],
+         "correct": {"text": ["按类和签名缓存方法 ID，初始化时校验签名不存在则报错，避免运行时找不到", "Cache method IDs by class and signature, validating at init so missing methods fail early"], "why": ["提前校验避免运行到一半才发现签名不对，缓存也能提高调用效率。", "Early validation catches wrong signatures and caching speeds calls."]},
+         "wrong": [{"text": ["按方法名缓存，不管签名", "Cache by method name only"], "why": ["重载方法可能匹配错误签名，调用失败或崩溃。", "Overloads may match the wrong signature and fail or crash."]},
+                  {"text": ["不缓存方法 ID，每次现查", "Don't cache method IDs; look up each time"], "why": ["每次 JNI 查找成本高，性能受影响。", "Each JNI lookup is costly and hurts performance."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "stale JNI class ref after reload", "stale JNI class ref after reload"], ["dim", "（引用失效）", "(invalid ref)"]]},
+        {"app": "vscode", "lines": [["ok", "init_cache(); // on mod reload", "init_cache(); // on mod reload"], ["dim", "（重新初始化）", "(reinitialize)"]]},
+        {"app": "log", "lines": [["ok", "cache valid after reload", "cache valid after reload"], ["dim", "（生命周期正确）", "(correct lifecycle)"]]}
+      ]
+    },
+    {
+      "id": "ch254", "num": "254",
+      "title": ["OpenGL 上下文", "OpenGL Context"],
+      "tagline": ["你想用 Rust 重写粒子渲染，结果发现 OpenGL 上下文绑定在 JVM 主线程上，Rust 根本拿不到。", "You want to rewrite particle rendering in Rust, but the OpenGL context is bound to the JVM main thread and Rust can't access it."],
+      "goal": ["理解 Minecraft 1.8.9 的渲染架构和 OpenGL 线程限制。", "Understand Minecraft 1.8.9's rendering architecture and OpenGL thread constraints."],
+      "steps": [
+        {"prompt": ["渲染怎么处理，你决定——", "How do you handle rendering? You decide —"],
+         "correct": {"text": ["渲染保留在 Java/LWJGL 中，Rust 只提供计算结果，不直接调用 OpenGL", "Keep rendering in Java/LWJGL; Rust supplies computed results and never calls OpenGL directly"], "why": ["OpenGL 上下文绑定线程，跨语言调用 GL 状态极易出错且无法共享。", "The OpenGL context is thread-bound; calling GL across languages breaks state and can't be shared."]},
+         "wrong": [{"text": ["在 Rust 里加载 OpenGL 库直接调用", "Load OpenGL in Rust and call it directly"], "why": ["拿不到当前上下文，所有调用无效或崩溃。", "It can't access the current context; calls fail or crash."]},
+                  {"text": ["新建一个 Rust 渲染线程", "Create a separate Rust render thread"], "why": ["Minecraft 的 GL 状态和资源都在主线程，多上下文无法直接共享。", "Minecraft's GL state and resources live on the main thread; contexts can't be shared."]}]},
+        {"prompt": ["不能直接渲染，你决定——", "You can't render directly. You decide —"],
+         "correct": {"text": ["把 Rust 的定位限定为数据计算，渲染交回 Java，并用基准确认收益", "Limit Rust to data computation, return rendering to Java, and benchmark the gain"], "why": ["架构边界决定了优化范围，强行越界只会增加风险。", "Architecture bounds optimization scope; forcing across it adds risk."]},
+         "wrong": [{"text": ["绕过 Minecraft 自己建窗口渲染", "Bypass Minecraft and create your own window"], "why": ["无法与游戏画面叠加，还会抢焦点和输入。", "It can't overlay the game and steals focus and input."]},
+                  {"text": ["把整个渲染管线替换掉", "Replace the entire render pipeline"], "why": ["工作量等同重写 Minecraft，完全不现实。", "The effort equals rewriting Minecraft; completely unrealistic."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "GL error: no current context on Rust thread", "GL error: no current context on Rust thread"], ["dim", "（无上下文）", "(no context)"]]},
+        {"app": "vscode", "lines": [["ok", "// Rust returns vertex data; Java draws", "// Rust returns vertex data; Java draws"], ["dim", "（职责分离）", "(separated roles)"]]},
+        {"app": "log", "lines": [["ok", "render stays in Java/LWJGL", "render stays in Java/LWJGL"], ["dim", "（保留 Java 渲染）", "(Java rendering kept)"]]}
+      ]
+    },
+    {
+      "id": "ch255", "num": "255",
+      "title": ["LWJGL 2 限制", "LWJGL 2 Limits"],
+      "tagline": ["你想用现代 OpenGL 特性加速渲染，发现 1.8.9 用的是 LWJGL 2 和 OpenGL 2.1 时代的老管线。", "You want modern OpenGL features for rendering, but 1.8.9 uses LWJGL 2 and an OpenGL 2.1-era pipeline."],
+      "goal": ["理解 LWJGL 2 和 1.8.9 渲染限制，不做不可行优化。", "Understand LWJGL 2 and 1.8.9 render limits to avoid impossible optimizations."],
+      "steps": [
+        {"prompt": ["想用现代渲染特性，你决定——", "You want modern rendering features. You decide —"],
+         "correct": {"text": ["接受 1.8.9 的渲染限制，在现有固定管线内做小优化，不尝试替换 LWJGL", "Accept 1.8.9's render limits, make small optimizations in the existing fixed pipeline, and don't replace LWJGL"], "why": ["替换 LWJGL 等于重写整个渲染层，和其他 Mod 也不兼容。", "Replacing LWJGL means rewriting the whole renderer and breaks mod compatibility."]},
+         "wrong": [{"text": ["把 LWJGL 2 替换成 LWJGL 3", "Replace LWJGL 2 with LWJGL 3"], "why": ["Minecraft 1.8.9 的代码依赖 LWJGL 2 API，无法直接替换。", "Minecraft 1.8.9 depends on LWJGL 2 APIs and can't be swapped directly."]},
+                  {"text": ["强制开启高版本 OpenGL 上下文", "Force a higher OpenGL context"], "why": ["旧管线代码不兼容，画面错误或崩溃。", "Old pipeline code is incompatible, causing visual errors or crashes."]}]},
+        {"prompt": ["小优化怎么选，你决定——", "How do you pick small optimizations? You decide —"],
+         "correct": {"text": ["减少状态切换和重复绘制，合并相同材质的批次，测量帧时间变化", "Reduce state changes and redundant draws, batch same-material geometry, and measure frame time"], "why": ["状态切换和重复绘制是旧管线的常见瓶颈，改动小收益直接。", "State changes and redundant draws are common bottlenecks in old pipelines with direct, small wins."]},
+         "wrong": [{"text": ["重写着色器管线", "Rewrite the shader pipeline"], "why": ["1.8.9 的管线深度耦合，风险极高且可能和 OptiFine 冲突。", "1.8.9's pipeline is deeply coupled; high risk and conflicts with OptiFine."]},
+                  {"text": ["降低渲染精度来提速", "Lower render precision for speed"], "why": ["画面变差，PVP 玩家不接受。", "Visuals degrade and PVP players won't accept it."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "Minecraft 1.8.9 uses LWJGL 2 / OpenGL 2.1", "Minecraft 1.8.9 uses LWJGL 2 / OpenGL 2.1"], ["dim", "（旧管线）", "(old pipeline)"]]},
+        {"app": "vscode", "lines": [["ok", "batch same-texture draws; reduce glBindTexture", "batch same-texture draws; reduce glBindTexture"], ["dim", "（减少状态切换）", "(fewer state changes)"]]},
+        {"app": "log", "lines": [["ok", "draw calls -35%", "draw calls -35%"], ["dim", "（小优化）", "(small optimization)"]]}
+      ]
+    },
+    {
+      "id": "ch256", "num": "256",
+      "title": ["着色器", "Shaders"],
+      "tagline": ["玩家装了 OptiFine 光影，你的 Mod 一开就黑屏，因为你的渲染假设和光影管线冲突。", "Players use OptiFine shaders; your mod shows a black screen because its rendering assumptions clash with the shader pipeline."],
+      "goal": ["处理与其他渲染 Mod 的兼容性，保证基本画面可用。", "Handle compatibility with other rendering mods so basic visuals work."],
+      "steps": [
+        {"prompt": ["和光影冲突黑屏，你决定——", "Shader conflicts cause a black screen. You decide —"],
+         "correct": {"text": ["检测 OptiFine 等渲染 Mod 存在时禁用或降级自定义渲染，并提示用户", "Detect rendering mods like OptiFine and disable or degrade custom rendering with a user notice"], "why": ["渲染管线被第三方接管时强行介入容易黑屏，降级能保证可用。", "When third parties take over rendering, forcing in causes black screens; degrading keeps things usable."]},
+         "wrong": [{"text": ["忽略冲突，让用户自己卸载光影", "Ignore conflicts; tell users to remove shaders"], "why": ["很多玩家离不开光影，强行要求会流失用户。", "Many players rely on shaders and would leave."]},
+                  {"text": ["强制覆盖光影的渲染设置", "Override shader render settings"], "why": ["可能破坏光影效果，引发更多崩溃。", "It breaks shaders and causes more crashes."]}]},
+        {"prompt": ["怎么测试兼容性，你决定——", "How do you test compatibility? You decide —"],
+         "correct": {"text": ["在干净的 1.8.9 + Forge 环境和常见光影、优化 Mod 组合下分别测试", "Test in clean 1.8.9 + Forge and in common shader and optimization mod combinations"], "why": ["兼容问题只有在真实组合下才能暴露，单环境测试不够。", "Compatibility issues only surface in real combinations; single-environment tests aren't enough."]},
+         "wrong": [{"text": ["只在没有其他 Mod 的环境测试", "Test only with no other mods"], "why": ["玩家环境复杂，问题会在他们那里出现。", "Players run complex setups and issues appear there."]},
+                  {"text": ["让用户反馈再修", "Wait for user reports"], "why": ["大量崩溃会迅速拉低评价。", "Widespread crashes tank ratings quickly."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "black screen with OptiFine shaders", "black screen with OptiFine shaders"], ["dim", "（渲染冲突）", "(render conflict)"]]},
+        {"app": "vscode", "lines": [["ok", "if (hasOptiFine()) disableCustomRender();", "if (hasOptiFine()) disableCustomRender();"], ["dim", "（检测并降级）", "(detect and degrade)"]]},
+        {"app": "log", "lines": [["ok", "OptiFine detected, safe mode", "OptiFine detected, safe mode"], ["dim", "（可用）", "(usable)"]]}
+      ]
+    },
+    {
+      "id": "ch257", "num": "257",
+      "title": ["帧时间目标", "Frame Time Target"],
+      "tagline": ["你一直追求平均 144 FPS，但 PVP 玩家要的是稳定 16.6ms 的帧时间，不能有尖峰。", "You chase average 144 FPS, but PVP players need steady 16.6ms frame times without spikes."],
+      "goal": ["以帧时间稳定性为目标优化，而不是平均帧率。", "Optimize for frame-time stability rather than average FPS."],
+      "steps": [
+        {"prompt": ["优化目标怎么定，你决定——", "How do you set the optimization target? You decide —"],
+         "correct": {"text": ["以 99 分位帧时间和 1% low 为目标，先消除长帧尖峰，再提升平均帧率", "Target p99 frame time and 1% low, eliminating long frame spikes before raising average FPS"], "why": ["操作手感由最慢的帧决定，尖峰会让点击和移动明显延迟。", "Feel is determined by the slowest frames; spikes delay clicks and movement."]},
+         "wrong": [{"text": ["只看平均 FPS 越高越好", "Only chase higher average FPS"], "why": ["平均帧率掩盖尖峰，实际手感仍然卡顿。", "Averages hide spikes and the game still feels laggy."]},
+                  {"text": ["把帧率上限调到无限", "Uncap FPS"], "why": ["帧率波动更大，硬件发热和功耗也增加。", "Frame variance grows and hardware heat and power rise."]}]},
+        {"prompt": ["尖峰来自区块重建和资源加载，你决定——", "Spikes come from chunk rebuilds and resource loads. You decide —"],
+         "correct": {"text": ["把重建和加载分散到多帧完成，限制每帧工作量，避免集中在一帧", "Spread rebuilds and loads across frames with per-frame budgets instead of bunching them"], "why": ["集中处理会造成长帧，分散到多帧能保持帧时间平稳。", "Bunching causes long frames; spreading keeps frame times smooth."]},
+         "wrong": [{"text": ["把所有重建放在玩家进入世界时一次完成", "Do all rebuilds once on world join"], "why": ["进服卡几十秒，体验极差。", "Joining freezes for tens of seconds."]},
+                  {"text": ["降低重建质量来减少耗时", "Lower rebuild quality to save time"], "why": ["画面出现空洞或错块，影响游戏。", "Holes and wrong blocks appear, hurting play."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "avg 144 FPS, p99 frame 48ms", "avg 144 FPS, p99 frame 48ms"], ["dim", "（尖峰明显）", "(obvious spikes)"]]},
+        {"app": "vscode", "lines": [["ok", "budget: max 2 chunk rebuilds per frame", "budget: max 2 chunk rebuilds per frame"], ["dim", "（每帧限额）", "(per-frame budget)"]]},
+        {"app": "log", "lines": [["ok", "p99 frame 19ms, 1% low 70", "p99 frame 19ms, 1% low 70"], ["dim", "（更稳）", "(steadier)"]]}
+      ]
+    },
+    {
+      "id": "ch258", "num": "258",
+      "title": ["卡顿根因", "Root Cause"],
+      "tagline": ["你优化了 Rust 计算、粒子、渲染，玩家还是说卡。最后发现是 Mod 每帧在主线程做了一次文件 IO。", "You optimized Rust math, particles, and rendering; players still lag. The cause is the mod doing file IO on the main thread every frame."],
+      "goal": ["找到真正根因，避免在非瓶颈处反复优化。", "Find the real root cause instead of optimizing non-bottlenecks."],
+      "steps": [
+        {"prompt": ["反复优化无效，你决定——", "Repeated optimizations don't help. You decide —"],
+         "correct": {"text": ["重新做全链路采样，包括磁盘、网络和锁等待，找出非 CPU 瓶颈", "Re-sample the whole pipeline including disk, network, and lock waits to find non-CPU bottlenecks"], "why": ["CPU 采样看不到 IO 和锁等待，卡顿根因常隐藏在那里。", "CPU sampling misses IO and lock waits, where root causes often hide."]},
+         "wrong": [{"text": ["继续优化 CPU 代码", "Keep optimizing CPU code"], "why": ["瓶颈不在 CPU，投入没有回报。", "The bottleneck isn't CPU; effort yields nothing."]},
+                  {"text": ["把问题归咎于玩家网络", "Blame players' networks"], "why": ["本地帧卡顿和网络无关，用户不会接受。", "Local frame stutter is unrelated to network; users won't accept it."]}]},
+        {"prompt": ["找到是主线程文件 IO，你决定——", "Found main-thread file IO. You decide —"],
+         "correct": {"text": ["把配置文件读写移到后台线程，内存中缓存结果，只在需要时异步刷新", "Move config file IO to a background thread, cache in memory, and refresh asynchronously when needed"], "why": ["磁盘 IO 在主线程会造成几十毫秒尖峰，异步化是根本修复。", "Main-thread disk IO causes tens-of-ms spikes; async is the real fix."]},
+         "wrong": [{"text": ["把文件缓存到内存但每帧仍同步检查文件修改时间", "Cache in memory but still stat the file every frame"], "why": ["同步 stat 仍是系统调用，尖峰还在。", "Synchronous stat is still a syscall; spikes remain."]},
+                  {"text": ["减少配置保存频率但不改线程", "Save config less often but keep it on the main thread"], "why": ["保存时的卡顿还在，只是变少。", "Saves still stutter, just less often."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "main thread: file read 38ms", "main thread: file read 38ms"], ["dim", "（根因）", "(root cause)"]]},
+        {"app": "vscode", "lines": [["ok", "spawn(|| load_config()); main_thread.cache = result", "spawn(|| load_config()); main_thread.cache = result"], ["dim", "（异步加载）", "(async load)"]]},
+        {"app": "log", "lines": [["ok", "main-thread IO removed", "main-thread IO removed"], ["dim", "（真正修复）", "(real fix)"]]}
+      ]
+    },
+    {
+      "id": "ch259", "num": "259",
+      "title": ["异步加载材质", "Async Pack Loading"],
+      "tagline": ["你把材质加载改成异步后，游戏偶尔崩溃，因为后台线程直接改了 Minecraft 的纹理缓存。", "After making pack loading async, the game sometimes crashes because the background thread mutates Minecraft's texture cache."],
+      "goal": ["安全地异步加载资源，理解主线程提交模型。", "Load resources asynchronously safely and understand main-thread commit models."],
+      "steps": [
+        {"prompt": ["异步加载导致崩溃，你决定——", "Async loading causes crashes. You decide —"],
+         "correct": {"text": ["后台只做文件读取和解码，所有纹理注册和 GPU 上传在主线程完成", "Do only file reads and decoding off-thread; register textures and upload to GPU on the main thread"], "why": ["纹理注册和 OpenGL 上传必须主线程，后台只能处理纯数据。", "Texture registration and GL uploads must be main-thread; background work is pure data."]},
+         "wrong": [{"text": ["在后台线程直接注册纹理", "Register textures on the background thread"], "why": ["OpenGL 和 Minecraft 状态非线程安全，随时崩溃。", "OpenGL and Minecraft state aren't thread-safe and crash."]},
+                  {"text": ["回到主线程同步加载", "Revert to synchronous main-thread loading"], "why": ["卡顿问题回来了，异步化的意义没了。", "Stutter returns, defeating async loading."]}]},
+        {"prompt": ["主线程上传太多纹理仍卡，你决定——", "Too many texture uploads still stutter. You decide —"],
+         "correct": {"text": ["限制每帧上传数量，分批上传并显示加载进度，完成后一次性切换", "Cap uploads per frame, batch with progress, and swap in when complete"], "why": ["分摊到多帧避免尖峰，完成后再切换保证画面一致。", "Spreading across frames avoids spikes, and swapping after completion keeps visuals consistent."]},
+         "wrong": [{"text": ["一次上传全部纹理", "Upload all textures at once"], "why": ["单帧上传几百张纹理，造成严重卡顿。", "Uploading hundreds of textures in one frame causes severe stutter."]},
+                  {"text": ["边上传边切换，用户看到半成品", "Swap while uploading so users see partial results"], "why": ["画面一半新一半旧，体验混乱。", "Half-new visuals confuse users."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "texture registered off main thread", "texture registered off main thread"], ["dim", "（崩溃）", "(crash)"]]},
+        {"app": "vscode", "lines": [["ok", "decode off-thread; register on main thread", "decode off-thread; register on main thread"], ["dim", "（主线程注册）", "(main-thread registration)"]]},
+        {"app": "log", "lines": [["ok", "8 textures/frame uploaded", "8 textures/frame uploaded"], ["dim", "（分批）", "(batched)"]]}
+      ]
+    },
+    {
+      "id": "ch260", "num": "260",
+      "title": ["网络线程", "Network Threads"],
+      "tagline": ["你把下载器放进 Rust 线程，结果它阻塞了 JVM 的网络线程，多人游戏开始掉线。", "You put the downloader in a Rust thread, and it blocks the JVM network thread, causing multiplayer disconnects."],
+      "goal": ["隔离 Mod 网络请求与 Minecraft 网络线程，防止影响多人游戏。", "Isolate mod network requests from Minecraft's network thread to protect multiplayer."],
+      "steps": [
+        {"prompt": ["下载影响多人连接，你决定——", "Downloads affect multiplayer. You decide —"],
+         "correct": {"text": ["Mod 下载使用独立的 HTTP 客户端和线程池，不与 Minecraft 网络线程共用，限制并发", "Use a separate HTTP client and thread pool for mod downloads, never sharing Minecraft's network thread, with limited concurrency"], "why": ["Minecraft 网络线程负责和服务器通信，被阻塞会直接掉线。", "Minecraft's network thread talks to servers; blocking it causes disconnects."]},
+         "wrong": [{"text": ["复用 Minecraft 的网络线程下载", "Reuse Minecraft's network thread for downloads"], "why": ["下载大文件会阻塞游戏数据包，直接掉线。", "Large downloads block game packets and cause disconnects."]},
+                  {"text": ["下载时暂停游戏网络", "Pause game networking during downloads"], "why": ["暂停期间服务器会认为你掉线。", "The server thinks you disconnected during the pause."]}]},
+        {"prompt": ["下载占用带宽影响游戏延迟，你决定——", "Download bandwidth hurts game latency. You decide —"],
+         "correct": {"text": ["限制下载速度和并发，低优先级传输，并提供暂停/继续选项", "Throttle download speed and concurrency, lower priority, and offer pause/resume"], "why": ["限速避免占满上行带宽，玩家在游戏时可以选择暂停。", "Throttling avoids saturating bandwidth and players can pause while playing."]},
+         "wrong": [{"text": ["全速下载，反正带宽够", "Download at full speed"], "why": ["带宽被占满时游戏延迟飙升，玩家掉线。", "Saturating bandwidth spikes latency and drops players."]},
+                  {"text": ["禁止游戏时下载", "Forbid downloads while playing"], "why": ["玩家不能在游戏时下材质，体验受限。", "Players can't download packs while playing, limiting UX."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "multiplayer: connection lost during download", "multiplayer: connection lost during download"], ["dim", "（网络线程被占）", "(network thread blocked)"]]},
+        {"app": "vscode", "lines": [["ok", "separate http client; max 2 concurrent; 2MB/s cap", "separate http client; max 2 concurrent; 2MB/s cap"], ["dim", "（独立线程 + 限速）", "(separate thread + throttle)"]]},
+        {"app": "log", "lines": [["ok", "downloads don't affect ping", "downloads don't affect ping"], ["dim", "（不再掉线）", "(no disconnects)"]]}
+      ]
+    }
+  ]
+}

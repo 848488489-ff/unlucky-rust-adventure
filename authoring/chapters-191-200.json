@@ -1,0 +1,214 @@
+{
+  "chapters": [
+    {
+      "id": "ch191", "num": "191",
+      "title": ["省额度", "Saving Quota"],
+      "tagline": ["AGENTS.md 生效后额度降了一半，但你还是会在深夜和 AI 聊几百轮需求。", "AGENTS.md cut quota in half, but you still chat hundreds of rounds with the AI late at night."],
+      "goal": ["进一步控制额度消耗，把预算花在关键任务上。", "Further control quota usage and spend budget on key tasks."],
+      "steps": [
+        {"prompt": ["额度还是不够用，你决定——", "Quota is still short. You decide —"],
+         "correct": {"text": ["明确每次会话的目标和结束条件，避免无目的探索和反复闲聊", "Set a clear goal and stop condition per session to avoid aimless exploration and chatter"], "why": ["大部分额度花在没有进展的对话上，明确目标能显著减少浪费。", "Most quota goes to conversations without progress; clear goals cut waste."]},
+         "wrong": [{"text": ["少用 AI，能自己写就自己写", "Use AI less; write it yourself"], "why": ["完全不用会失去效率优势，关键是控制而非停用。", "Stopping entirely loses the efficiency gain; control beats abstinence."]},
+                  {"text": ["换更便宜但更差的模型硬撑", "Switch to a cheaper, weaker model"], "why": ["返工增加，总成本未必更低。", "Rework rises and total cost may not drop."]}]},
+        {"prompt": ["怎么让单次会话更高效，你决定——", "How do you make each session efficient? You decide —"],
+         "correct": {"text": ["把需求整理成清单和验收标准，一次给全，减少来回澄清", "Prepare a requirements list and acceptance criteria up front to reduce back-and-forth"], "why": ["前期多花几分钟整理，能省下大量往返和额度。", "A few minutes of prep saves many round trips and quota."]},
+         "wrong": [{"text": ["想到哪说到哪，边聊边改需求", "Figure out requirements as you chat"], "why": ["需求反复变化导致 AI 重做，额度消耗更大。", "Shifting requirements make AI redo work and burn quota."]},
+                  {"text": ["把验收标准藏起来，让 AI 自己猜", "Hide acceptance criteria and let AI guess"], "why": ["猜错就要重来，反而更贵。", "Wrong guesses mean rework and higher cost."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "session: 47 turns, no progress", "session: 47 turns, no progress"], ["dim", "（深夜闲聊）", "(late-night chatter)"]]},
+        {"app": "vscode", "lines": [["ok", "Goal + acceptance criteria in prompt", "Goal + acceptance criteria in prompt"], ["dim", "（一次说清）", "(stated up front)"]]},
+        {"app": "log", "lines": [["ok", "quota down 30% again", "quota down 30% again"], ["dim", "（更省）", "(even cheaper)"]]}
+      ]
+    },
+    {
+      "id": "ch192", "num": "192",
+      "title": ["团队共享", "Team Sharing"],
+      "tagline": ["只有你在用 AGENTS.md，同事的 AI 还是天天改错目录、跑错命令。", "Only you use AGENTS.md; your colleagues' AI still edits the wrong dirs and runs wrong commands."],
+      "goal": ["把 AGENTS.md 和最佳实践推广到团队。", "Spread AGENTS.md and best practices across the team."],
+      "steps": [
+        {"prompt": ["怎么让团队都用起来，你决定——", "How do you get the team to adopt it? You decide —"],
+         "correct": {"text": ["分享自己的数据和案例，做一次简短演示，把模板加入新项目脚手架", "Share your data and examples, give a short demo, and add the template to new-project scaffolding"], "why": ["数据和演示比说教有说服力，脚手架让新项目默认就有。", "Data and demos persuade better than lectures, and scaffolding makes it default."]},
+         "wrong": [{"text": ["强制所有人必须用，不解释原因", "Mandate it without explanation"], "why": ["不了解价值就抵触，执行流于形式。", "People resist what they don't understand and comply superficially."]},
+                  {"text": ["自己用好就行，不管别人", "Keep it to yourself"], "why": ["团队效率提升有限，协作中仍会互相踩坑。", "Team gains stay small and collaboration still hits traps."]}]},
+        {"prompt": ["团队版本怎么维护，你决定——", "How do you maintain the shared version? You decide —"],
+         "correct": {"text": ["由项目维护者负责合并更新，变更走 PR 评审，避免各写各的", "Let maintainers merge updates through PR review instead of everyone editing separately"], "why": ["统一维护避免文件分叉和冲突，评审保证内容准确。", "Central maintenance avoids forks and conflicts, and review keeps it accurate."]},
+         "wrong": [{"text": ["每个人随意改，谁想加就加", "Let anyone edit freely"], "why": ["文档越来越长越来越乱，最后没人维护。", "The doc grows messy and eventually nobody maintains it."]},
+                  {"text": ["锁死内容，谁都不许改", "Freeze it completely"], "why": ["项目变化后文档过时，反而误导 AI。", "It goes stale and misleads the AI."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "colleague AI edited wrong dir again", "colleague AI edited wrong dir again"], ["dim", "（没读 AGENTS.md）", "(didn't read AGENTS.md)"]]},
+        {"app": "vscode", "lines": [["ok", "new-project template includes AGENTS.md", "new-project template includes AGENTS.md"], ["dim", "（脚手架自带）", "(included in scaffolding)"]]},
+        {"app": "log", "lines": [["ok", "team adoption: 9/9 repos", "team adoption: 9/9 repos"], ["dim", "（全团队使用）", "(team-wide)"]]}
+      ]
+    },
+    {
+      "id": "ch193", "num": "193",
+      "title": ["维护", "Maintenance"],
+      "tagline": ["半年后 AGENTS.md 还写着已经废弃的命令，新人照着跑直接报错。", "Six months later AGENTS.md still lists a deprecated command and newcomers hit errors."],
+      "goal": ["建立 AGENTS.md 的维护机制，防止过时。", "Set up maintenance for AGENTS.md so it doesn't go stale."],
+      "steps": [
+        {"prompt": ["文档过时了，你决定——", "The doc is stale. You decide —"],
+         "correct": {"text": ["把文档检查加入 CI，命令不可执行或路径不存在时失败", "Add doc checks to CI that fail on broken commands or missing paths"], "why": ["自动检查能及时暴露过时内容，不依赖人的记性。", "Automated checks expose staleness without relying on memory."]},
+         "wrong": [{"text": ["等有人踩坑再说", "Wait until someone hits the error"], "why": ["踩坑成本比自动检查高得多。", "Hitting the error costs far more than automated checks."]},
+                  {"text": ["定期全量重写，平时不管", "Rewrite it wholesale periodically and ignore it otherwise"], "why": ["期间一直误导 AI，重写也容易遗漏。", "It misleads AI in between and rewrites miss details."]}]},
+        {"prompt": ["维护责任怎么定，你决定——", "Who owns maintenance? You decide —"],
+         "correct": {"text": ["由模块负责人共同维护对应部分，变更命令和结构时在同一个 PR 更新", "Have module owners maintain their sections and update it in the same PR as command or structure changes"], "why": ["变更时同步更新成本最低，责任人明确不会互相推诿。", "Updating alongside changes is cheapest, and clear owners prevent buck-passing."]},
+         "wrong": [{"text": ["全丢给一个人维护", "Assign it all to one person"], "why": ["单点负担重，那个人休假时文档就停更。", "One person is a bottleneck and it stalls when they're away."]},
+                  {"text": ["没人负责，谁看到谁改", "Nobody owns it; whoever sees it fixes it"], "why": ["大家都会觉得别人会改，最后没人改。", "Everyone assumes someone else will fix it, so nobody does."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "AGENTS.md command failed: cargo test-all", "AGENTS.md command failed: cargo test-all"], ["dim", "（命令已废弃）", "(deprecated command)"]]},
+        {"app": "vscode", "lines": [["ok", "CI: verify AGENTS.md commands", "CI: verify AGENTS.md commands"], ["dim", "（自动校验）", "(automated check)"]]},
+        {"app": "log", "lines": [["ok", "AGENTS.md updated in PR #512", "AGENTS.md updated in PR #512"], ["dim", "（同步更新）", "(updated together)"]]}
+      ]
+    },
+    {
+      "id": "ch194", "num": "194",
+      "title": ["边界", "Boundaries"],
+      "tagline": ["你开始把所有事都交给 AI：写需求、做决策、甚至回复老板邮件。", "You start giving everything to AI: requirements, decisions, even replies to your boss."],
+      "goal": ["明确 AI 使用的边界，保留人的判断和责任。", "Define boundaries for AI use and keep human judgment and responsibility."],
+      "steps": [
+        {"prompt": ["哪些事不该交给 AI，你决定——", "What shouldn't be handed to AI? You decide —"],
+         "correct": {"text": ["架构决策、安全敏感操作、对外承诺和人事相关事项由人负责", "Architecture decisions, security-sensitive operations, external commitments, and people matters stay with humans"], "why": ["这些事项需要责任主体和上下文判断，AI 无法承担责任。", "These need accountability and context; AI can't be responsible."]},
+         "wrong": [{"text": ["AI 说什么就是什么，完全依赖", "Do whatever AI says, fully reliant"], "why": ["出错时没人负责，后果由你和团队承担。", "When it fails, you and the team bear the consequences."]},
+                  {"text": ["任何事都不让 AI 碰，回到全手写", "Let AI touch nothing; back to all hand-writing"], "why": ["放弃效率提升，也不是理性的边界管理。", "That abandons efficiency and isn't rational boundary management."]}]},
+        {"prompt": ["怎么保持自己的判断力，你决定——", "How do you keep your own judgment? You decide —"],
+         "correct": {"text": ["对 AI 的关键建议要求给出理由和依据，自己独立判断后再采纳", "Ask AI to justify key suggestions and form your own judgment before adopting"], "why": ["理解理由才能发现错误，也能积累经验。", "Understanding reasons reveals errors and builds experience."]},
+         "wrong": [{"text": ["AI 说的都记下来，不再思考", "Note everything AI says and stop thinking"], "why": ["长期依赖会削弱判断力，遇到新问题更无力。", "Long-term reliance weakens judgment and leaves you helpless on new problems."]},
+                  {"text": ["从不采纳 AI 建议", "Never adopt AI suggestions"], "why": ["可能错过有价值的方案，工具价值浪费。", "You may miss valuable ideas and waste the tool's value."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "AI drafted reply to boss: 'we will ship Friday'", "AI drafted reply to boss: 'we will ship Friday'"], ["dim", "（对外承诺）", "(external commitment)"]]},
+        {"app": "vscode", "lines": [["ok", "Human review required for external replies", "Human review required for external replies"], ["dim", "（人工把关）", "(human gate)"]]},
+        {"app": "log", "lines": [["ok", "decision made with AI input, human sign-off", "decision made with AI input, human sign-off"], ["dim", "（人负责）", "(human accountable)"]]}
+      ]
+    },
+    {
+      "id": "ch195", "num": "195",
+      "title": ["人工把关", "Human Sign-Off"],
+      "tagline": ["AI 生成的代码上线后出了事故，复盘时发现没人真正理解那段逻辑。", "AI-generated code causes an incident, and the review finds nobody truly understood that logic."],
+      "goal": ["建立 AI 代码的人工把关机制，确保有人能维护。", "Establish human sign-off so someone can maintain AI code."],
+      "steps": [
+        {"prompt": ["怎么把关 AI 代码，你决定——", "How do you gate AI code? You decide —"],
+         "correct": {"text": ["合并前由人工评审并确认作者能解释逻辑，关键路径要求手写或配对评审", "Require human review confirming the author can explain the logic, and hand-write or pair-review critical paths"], "why": ["能解释才代表理解了代码，事故时有人能修。", "Explaining proves understanding, so someone can fix it during incidents."]},
+         "wrong": [{"text": ["测试过就合并，不需要人看", "Merge if tests pass; no human needed"], "why": ["测试覆盖不全，没人理解的代码是定时炸弹。", "Tests are incomplete; ununderstood code is a time bomb."]},
+                  {"text": ["全部要求手写，不用 AI", "Require everything hand-written"], "why": ["回到效率低下的老路，失去了引入工具的意义。", "Back to slow manual work, losing the tool's purpose."]}]},
+        {"prompt": ["事故后怎么补，你决定——", "How do you remediate after the incident? You decide —"],
+         "correct": {"text": ["把事故原因写成测试和评审检查项，并组织一次代码走读", "Turn the cause into tests and review checklist items, and hold a code walkthrough"], "why": ["测试和检查项防止复发，走读让团队真正理解代码。", "Tests and checklists prevent recurrence, and walkthroughs build understanding."]},
+         "wrong": [{"text": ["把那段 AI 代码删了重写", "Delete the AI code and rewrite"], "why": ["不总结原因可能再次写出同样问题。", "Without understanding the cause, the same bug returns."]},
+                  {"text": ["以后禁止用 AI", "Ban AI going forward"], "why": ["因噎废食，无法解决根因。", "Overreacting doesn't fix the root cause."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "incident: nobody understood the retry logic", "incident: nobody understood the retry logic"], ["dim", "（无人能修）", "(nobody could fix it)"]]},
+        {"app": "vscode", "lines": [["ok", "Review: author must explain the change", "Review: author must explain the change"], ["dim", "（人工把关）", "(human sign-off)"]]},
+        {"app": "log", "lines": [["ok", "walkthrough done, test added", "walkthrough done, test added"], ["dim", "（真正理解）", "(truly understood)"]]}
+      ]
+    },
+    {
+      "id": "ch196", "num": "196",
+      "title": ["工具不是银弹", "No Silver Bullet"],
+      "tagline": ["老板听说 AI 能提效，问：“既然有 Claude Code，为什么还要三个人？”", "Your boss hears AI boosts productivity and asks: 'With Claude Code, why do we still need three people?'"],
+      "goal": ["正确看待 AI 工具的价值和局限。", "Understand the value and limits of AI tooling."],
+      "steps": [
+        {"prompt": ["怎么回答老板，你决定——", "How do you answer your boss? You decide —"],
+         "correct": {"text": ["用数据说明 AI 节省的是重复劳动时间，设计、评审和责任仍需要人", "Use data to show AI saves repetitive work while design, review, and accountability still need people"], "why": ["准确描述收益和边界，避免不切实际的预期。", "Accurate framing of benefits and limits avoids unrealistic expectations."]},
+         "wrong": [{"text": ["吹嘘 AI 能替代所有人", "Claim AI can replace everyone"], "why": ["预期落空后团队会失去信任，也可能被裁员反噬。", "Unmet expectations destroy trust and may backfire on the team."]},
+                  {"text": ["说 AI 没什么用", "Say AI is useless"], "why": ["否认实际效果，失去改进流程的机会。", "Denying real gains forfeits process improvement."]}]},
+        {"prompt": ["怎么持续提升，你决定——", "How do you keep improving? You decide —"],
+         "correct": {"text": ["把节省的时间投入到测试、文档和架构，提升整体质量", "Invest saved time into tests, docs, and architecture to raise overall quality"], "why": ["效率提升应该转化为质量，而不是更多加班任务。", "Efficiency gains should become quality, not more busywork."]},
+         "wrong": [{"text": ["节省的时间用来接更多需求", "Use saved time for more feature requests"], "why": ["质量债越积越多，最终拖垮交付。", "Quality debt piles up and eventually cripples delivery."]},
+                  {"text": ["节省的时间摸鱼", "Slack off with saved time"], "why": ["短期舒服，长期失去信任和成长。", "Comfortable short term, but trust and growth suffer."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "boss: can AI replace the team?", "boss: can AI replace the team?"], ["dim", "（不切实际预期）", "(unrealistic expectation)"]]},
+        {"app": "vscode", "lines": [["ok", "AI saves 30% on boilerplate, 0% on design", "AI saves 30% on boilerplate, 0% on design"], ["dim", "（用数据说话）", "(data-driven)"]]},
+        {"app": "log", "lines": [["ok", "saved time -> more tests", "saved time -> more tests"], ["dim", "（投入质量）", "(invested in quality)"]]}
+      ]
+    },
+    {
+      "id": "ch197", "num": "197",
+      "title": ["阶段总结", "Milestone"],
+      "tagline": ["从装 Git 到 200 章，你回头一看，项目终于像个正经东西了。", "From installing Git to chapter 200, you look back and the project finally feels real."],
+      "goal": ["总结前 200 章的经验，为下一阶段做准备。", "Summarize lessons from the first 200 chapters and prepare for the next stage."],
+      "steps": [
+        {"prompt": ["怎么总结这段经历，你决定——", "How do you summarize this journey? You decide —"],
+         "correct": {"text": ["记录每个阶段的坑和解法，形成团队可复用的检查清单", "Record each stage's pitfalls and fixes as a reusable team checklist"], "why": ["经验变成清单才能复用，下次遇到类似问题能快速解决。", "Turning experience into checklists makes it reusable next time."]},
+         "wrong": [{"text": ["觉得自己已经无敌，开始挑战更离谱的项目", "Think you're invincible and start something wilder"], "why": ["过度自信是下一个大坑的开始。", "Overconfidence starts the next big trap."]},
+                  {"text": ["觉得一切都是运气", "Dismiss it all as luck"], "why": ["忽视积累的方法论，下次还会从头踩坑。", "Ignoring accumulated methods means repeating pitfalls."]}]},
+        {"prompt": ["接下来做什么，你决定——", "What's next? You decide —"],
+         "correct": {"text": ["选一个真正感兴趣的小项目练手，先把范围控制住", "Pick a small project you genuinely care about and keep scope controlled"], "why": ["兴趣驱动能坚持，小范围能快速验证能力。", "Interest sustains effort, and small scope validates skills fast."]},
+         "wrong": [{"text": ["直接立项一个需要十个人的大项目", "Start a big project that needs ten people"], "why": ["范围太大，容易再次陷入失控和放弃。", "Too large; you risk losing control and giving up again."]},
+                  {"text": ["什么都不做，回去刷剧", "Do nothing and go back to shows"], "why": ["刚建立的信心和手感会很快退化。", "Freshly built confidence and skills fade quickly."]}]}
+      ],
+      "screens": [
+        {"app": "vscode", "lines": [["out", "## 200 chapters of lessons", "## 200 chapters of lessons"], ["ok", "- checklist: migrations, licenses, AI review", "- checklist: migrations, licenses, AI review"]]},
+        {"app": "log", "lines": [["ok", "v3.0.1 stable in production", "v3.0.1 stable in production"], ["dim", "（项目稳定）", "(project stable)"]]},
+        {"app": "browser", "lines": [["out", "Next: a small project?", "Next: a small project?"], ["dim", "（先控制范围）", "(keep scope small)"]]}
+      ]
+    },
+    {
+      "id": "ch198", "num": "198",
+      "title": ["新的诱惑", "A New Temptation"],
+      "tagline": ["周末你玩 Minecraft 1.8.9 PVP，被延迟和帧率折磨得想砸键盘：“我要写个提升手感的 Mod！”", "On the weekend you play Minecraft 1.8.9 PVP, get tortured by lag and FPS, and think: \"I'll write a mod to improve the feel!\""],
+      "goal": ["评估写 Minecraft Mod 的想法和潜在风险。", "Assess the idea of writing a Minecraft mod and its risks."],
+      "steps": [
+        {"prompt": ["想写 Mod 提升 PVP 手感，你决定——", "You want to write a mod to improve PVP feel. You decide —"],
+         "correct": {"text": ["先明确要解决的问题和版本，评估开发、分发和维护成本", "Clarify the problem and version first, and estimate development, distribution, and maintenance costs"], "why": ["Mod 生态复杂，版本兼容和维护成本常常被低估。", "The mod ecosystem is complex; version compatibility and maintenance are often underestimated."]},
+         "wrong": [{"text": ["直接开始写，边写边想", "Start coding and figure it out as you go"], "why": ["没有目标容易半途而废，或者做出来没人用。", "Without a goal you may abandon it or build something nobody uses."]},
+                  {"text": ["先买一台新电脑，觉得是硬件问题", "Buy a new PC thinking it's hardware"], "why": ["花钱不一定解决问题，可能是软件和网络问题。", "Money may not fix it; the issue could be software or network."]}]},
+        {"prompt": ["功能范围怎么定，你决定——", "How do you scope features? You decide —"],
+         "correct": {"text": ["先做一个最小功能：自动调整画质，验证是否真的有效", "Start with one minimal feature: automatic quality adjustment, and verify it works"], "why": ["小功能能快速验证方向，避免一次做太多全部失败。", "A small feature validates the direction before a big investment."]},
+         "wrong": [{"text": ["一次做齐画质、材质市场和性能优化", "Build quality, texture market, and performance all at once"], "why": ["范围过大，每个都做不好，最后一起烂尾。", "Too much scope; each part suffers and all stall."]},
+                  {"text": ["先做材质市场，因为听起来最酷", "Start with the texture market because it sounds cool"], "why": ["和提升手感的核心目标偏离，复杂度还最高。", "It drifts from the core goal and is the most complex part."]}]}
+      ],
+      "screens": [
+        {"app": "browser", "lines": [["out", "Minecraft 1.8.9 PVP: 42 FPS, 180ms", "Minecraft 1.8.9 PVP: 42 FPS, 180ms"], ["dim", "（想砸键盘）", "(frustrated)"]]},
+        {"app": "vscode", "lines": [["ok", "MVP: auto-adjust render distance on FPS drop", "MVP: auto-adjust render distance on FPS drop"], ["dim", "（最小功能）", "(minimal feature)"]]},
+        {"app": "log", "lines": [["ok", "scope: 1 feature first", "scope: 1 feature first"], ["dim", "（控制范围）", "(scope controlled)"]]}
+      ]
+    },
+    {
+      "id": "ch199", "num": "199",
+      "title": ["选择版本", "Pick a Version"],
+      "tagline": ["PVP 圈子都在玩 1.8.9，你决定用 Forge 1.8.9 写 Mod，打开项目页面发现最后更新是 2017 年。", "The PVP scene plays 1.8.9, so you choose Forge 1.8.9; its project page was last updated in 2017."],
+      "goal": ["了解 Forge 1.8.9 的开发环境限制和工具链。", "Understand the Forge 1.8.9 dev environment limits and toolchain."],
+      "steps": [
+        {"prompt": ["选哪个版本和加载器，你决定——", "Which version and loader? You decide —"],
+         "correct": {"text": ["确认目标玩家都在 1.8.9 且用 Forge，准备好 JDK 8 和老版 Gradle 环境", "Confirm players are on 1.8.9 with Forge, and prepare JDK 8 and the old Gradle setup"], "why": ["1.8.9 生态依赖 Java 8 和旧工具链，新 JDK 直接跑不起来。", "1.8.9 relies on Java 8 and old tooling; modern JDKs won't run it."]},
+         "wrong": [{"text": ["直接用最新的 JDK 和 Gradle 写 1.8.9 Mod", "Use the latest JDK and Gradle for a 1.8.9 mod"], "why": ["ForgeGradle 2.x 和新 JDK 不兼容，构建阶段就会失败。", "ForgeGradle 2.x is incompatible with new JDKs and fails at build time."]},
+                  {"text": ["换成最新版本 Minecraft，反正玩法差不多", "Use the latest Minecraft; gameplay is similar"], "why": ["PVP 社区在 1.8.9，换版本没人用你的 Mod。", "The PVP community is on 1.8.9; nobody would use the mod on another version."]}]},
+        {"prompt": ["旧工具链怎么搭，你决定——", "How do you set up the old toolchain? You decide —"],
+         "correct": {"text": ["装 JDK 8，用 Forge 1.8.9 对应的 MDK 和 Gradle 2.x，固定版本避免环境漂移", "Install JDK 8, use the matching Forge 1.8.9 MDK and Gradle 2.x, and pin versions to avoid drift"], "why": ["老项目对新版本极其敏感，固定版本才能稳定构建。", "Old projects are sensitive to new versions; pinning keeps builds stable."]},
+         "wrong": [{"text": ["环境随便装，能跑就行", "Install whatever and hope it runs"], "why": ["版本不匹配会导致奇怪的编译和运行时错误。", "Version mismatches cause strange compile and runtime errors."]},
+                  {"text": ["用 Docker 跑新 JDK 再装旧插件", "Use Docker with a new JDK and old plugins"], "why": ["根本兼容性问题没解决，只是换了个地方报错。", "The core incompatibility remains; errors just move elsewhere."]}]}
+      ],
+      "screens": [
+        {"app": "browser", "lines": [["out", "Forge 1.8.9 - 11.15.1.2318 (2017)", "Forge 1.8.9 - 11.15.1.2318 (2017)"], ["dim", "（老版本）", "(old version)"]]},
+        {"app": "bash", "lines": [["cmd", "D:/MC/mod$ java -version", "D:/MC/mod$ java -version"], ["ok", "java version \"1.8.0_402\"", "java version \"1.8.0_402\""]]},
+        {"app": "cmd", "lines": [["cmd", "D:/MC/mod>gradlew build", "D:/MC/mod>gradlew build"], ["ok", "BUILD SUCCESSFUL", "BUILD SUCCESSFUL"]]}
+      ]
+    },
+    {
+      "id": "ch200", "num": "200",
+      "title": ["决定：Rust 重写 Mod 逻辑", "Rust Rewrite for the Mod"],
+      "tagline": ["你觉得 Java 太慢，决定：“用 Rust 重写 Mod 的部分逻辑，性能肯定起飞。”", "You think Java is slow and decide: \"Rewrite part of the mod's logic in Rust and performance will fly.\""],
+      "goal": ["规划 Rust 与 Forge 1.8.9 的集成方式，并评估可行性。", "Plan how Rust integrates with Forge 1.8.9 and assess feasibility."],
+      "steps": [
+        {"prompt": ["怎么把 Rust 接进 Forge 1.8.9 Mod，你决定——", "How do you bring Rust into a Forge 1.8.9 mod? You decide —"],
+         "correct": {"text": ["先确认 Java 8 只能用 JNI 调用本地库，并评估每帧调用的开销是否值得", "Confirm Java 8 can only call native libraries via JNI, and assess whether per-frame call overhead is worth it"], "why": ["Java 8 没有 Panama，跨语言调用只能走 JNI，开销和跨平台打包都要考虑。", "Java 8 has no Panama, so JNI is the only bridge, with overhead and cross-platform packaging to consider."]},
+         "wrong": [{"text": ["把整个 Mod 都用 Rust 写，通过 JNI 调 Minecraft", "Write the whole mod in Rust and call Minecraft through JNI"], "why": ["Minecraft 的对象和渲染都在 JVM，跨边界调用会让性能更差。", "Minecraft objects and rendering live in the JVM; crossing the boundary makes it slower."]},
+                  {"text": ["假设 Rust 一定比 Java 快，先写再说", "Assume Rust is faster than Java and start coding"], "why": ["性能取决于边界和数据结构，不验证假设很可能白忙。", "Performance depends on boundaries and data structures; unverified assumptions waste effort."]}]},
+        {"prompt": ["Rust 部分负责什么，你决定——", "What should the Rust part handle? You decide —"],
+         "correct": {"text": ["只把纯计算、无 JVM 对象依赖的逻辑放 Rust，并先做基准验证收益", "Put only pure computation with no JVM object dependencies in Rust, and benchmark the benefit first"], "why": ["纯计算最容易跨语言传递，收益也能独立测量。", "Pure computation is easiest to pass across languages and its benefit is measurable."]},
+         "wrong": [{"text": ["把渲染、实体和网络全部用 Rust 重写", "Rewrite rendering, entities, and networking all in Rust"], "why": ["这些都深度依赖 JVM 对象和 OpenGL 上下文，几乎不可能。", "They depend deeply on JVM objects and the OpenGL context; nearly impossible."]},
+                  {"text": ["凭感觉选最热的部分，不做基准", "Pick the hottest part by feeling without benchmarks"], "why": ["热点可能在渲染或 GC，不在你以为的逻辑里。", "The hot spot may be rendering or GC, not the logic you assume."]}]}
+      ],
+      "screens": [
+        {"app": "vscode", "lines": [["out", "// Plan: Rust core via JNI for Forge 1.8.9", "// Plan: Rust core via JNI for Forge 1.8.9"], ["ok", "System.loadLibrary(\"modcore\")", "System.loadLibrary(\"modcore\")"]]},
+        {"app": "cmd", "lines": [["cmd", "D:/MC/mod>cargo build --release", "D:/MC/mod>cargo build --release"], ["ok", "libmodcore.dll built", "libmodcore.dll built"]]},
+        {"app": "log", "lines": [["ok", "Rust core loaded in JVM", "Rust core loaded in JVM"], ["dim", "（雄心勃勃）", "(ambitious)"]]}
+      ]
+    }
+  ]
+}

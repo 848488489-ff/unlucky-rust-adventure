@@ -1,0 +1,214 @@
+{
+  "chapters": [
+    {
+      "id": "ch171", "num": "171",
+      "title": ["回归失败", "Regression Fail"],
+      "tagline": ["AI 修好了一个 bug，顺手让另外三个功能坏了，而 CI 只跑了单元测试没发现。", "The AI fixes one bug and breaks three features, and CI only runs unit tests so nobody notices."],
+      "goal": ["用完整测试和回归检查兜住 AI 改动的影响。", "Use full tests and regression checks to contain AI change impact."],
+      "steps": [
+        {"prompt": ["AI 改动引入回归，你决定——", "AI changes cause regressions. You decide —"],
+         "correct": {"text": ["合并前跑完整测试套件和关键端到端流程，改动涉及的模块加针对性回归测试", "Run the full suite and key end-to-end flows before merge, and add targeted regression tests for touched modules"], "why": ["完整测试和端到端覆盖能发现跨模块影响，针对性测试防止同类问题复发。", "Full and e2e tests catch cross-module effects, and targeted tests prevent recurrence."]},
+         "wrong": [{"text": ["只跑和改动文件相关的单元测试", "Run only unit tests near changed files"], "why": ["跨模块影响不会出现在局部单元测试里。", "Cross-module impact doesn't show in local unit tests."]},
+                  {"text": ["相信 AI 说的“不影响其他功能”", "Trust the AI saying it won't affect other features"], "why": ["AI 无法验证所有调用方，它的保证没有依据。", "AI can't verify every caller; its assurances aren't evidence."]}]},
+        {"prompt": ["回归测试很慢，你决定——", "Regression tests are slow. You decide —"],
+         "correct": {"text": ["优化测试并行和缓存，保留完整回归在合并前执行", "Parallelize tests and add caching while keeping the full regression suite before merge"], "why": ["慢不是跳过测试的理由，优化执行速度才能兼顾质量与效率。", "Slowness isn't a reason to skip tests; speeding them up balances quality and speed."]},
+         "wrong": [{"text": ["回归测试太慢，改成每周跑一次", "Run regression tests weekly instead"], "why": ["问题会积压一周才被发现，定位成本更高。", "Problems surface a week later at much higher diagnosis cost."]},
+                  {"text": ["把失败的测试标记为跳过", "Mark failing tests as skipped"], "why": ["跳过等于放弃保护，回归会悄悄进入主干。", "Skipping abandons protection and regressions slip into main."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "e2e: checkout flow broken", "e2e: checkout flow broken"], ["dim", "（单元测试没发现）", "(unit tests missed it)"]]},
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ ./scripts/regression.sh", "ubuntu@server:~$ ./scripts/regression.sh"], ["ok", "all 3 e2e flows passed", "all 3 e2e flows passed"]]},
+        {"app": "log", "lines": [["ok", "CI: full suite green before merge", "CI: full suite green before merge"], ["dim", "（合并前验证）", "(verified before merge)"]]}
+      ]
+    },
+    {
+      "id": "ch172", "num": "172",
+      "title": ["上下文压缩", "Context Compaction"],
+      "tagline": ["Claude Code 自动压缩了对话，总结里漏掉了“不要改数据库结构”这条关键约束。", "Claude Code auto-compacts the conversation, and the summary drops the key constraint 'don't change the database schema'."],
+      "goal": ["处理 AI 上下文压缩带来的信息丢失，保护关键约束。", "Handle information loss from context compaction and protect critical constraints."],
+      "steps": [
+        {"prompt": ["压缩后关键约束丢了，你决定——", "Compaction dropped a critical constraint. You decide —"],
+         "correct": {"text": ["把关键约束写进项目说明和测试中，让它不依赖对话记忆", "Write critical constraints into project docs and tests so they don't rely on chat memory"], "why": ["文件和测试是持久且可验证的，不会因会话压缩而消失。", "Files and tests persist and are verifiable; compaction can't erase them."]},
+         "wrong": [{"text": ["压缩后重新说一遍约束", "Repeat the constraints after compaction"], "why": ["每次压缩都要重复，迟早有一次忘记说。", "Every compaction needs repetition, and one day you'll forget."]},
+                  {"text": ["关掉压缩功能，让上下文无限增长", "Disable compaction and let context grow"], "why": ["超出上限后会话直接失败，成本也会暴涨。", "Exceeding the limit fails the session and costs skyrocket."]}]},
+        {"prompt": ["怎么让压缩保留重点，你决定——", "How do you keep compaction accurate? You decide —"],
+         "correct": {"text": ["长任务定期手动总结成文件，压缩前确认总结包含约束和未完成项", "Manually summarize long tasks into files and verify summaries include constraints and open items before compaction"], "why": ["人工确认的总结比自动压缩可靠，文件也能跨会话复用。", "Human-checked summaries beat automatic ones and can be reused across sessions."]},
+         "wrong": [{"text": ["完全相信自动总结", "Fully trust automatic summaries"], "why": ["总结会丢细节，尤其是分散在多轮对话里的约束。", "Summaries lose details, especially constraints spread across turns."]},
+                  {"text": ["压缩后不管之前的事，重新开始", "Ignore prior work after compaction"], "why": ["之前的决策和进展丢失，可能重复劳动。", "Prior decisions and progress are lost, risking duplicated work."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "context compacted: 120k -> 8k tokens", "context compacted: 120k -> 8k tokens"], ["err", "constraint 'no schema changes' lost", "constraint 'no schema changes' lost"]]},
+        {"app": "vscode", "lines": [["ok", "// CONSTRAINT: never change migrations without approval", "// CONSTRAINT: never change migrations without approval"], ["dim", "（写进文件）", "(written to file)"]]},
+        {"app": "log", "lines": [["ok", "constraints preserved in docs", "constraints preserved in docs"], ["dim", "（压缩也不丢）", "(survives compaction)"]]}
+      ]
+    },
+    {
+      "id": "ch173", "num": "173",
+      "title": ["并发冲突", "Parallel Sessions"],
+      "tagline": ["你开了两个 Claude Code 会话同时改同一个仓库，两边互相覆盖，代码直接编译不过。", "You run two Claude Code sessions on the same repo; they overwrite each other and the code stops compiling."],
+      "goal": ["安全地并行使用多个 AI 会话，避免文件冲突。", "Run multiple AI sessions safely without file conflicts."],
+      "steps": [
+        {"prompt": ["两个会话互相覆盖，你决定——", "Two sessions overwrite each other. You decide —"],
+         "correct": {"text": ["每个会话使用独立 Git worktree 和分支，完成后合并并跑测试", "Give each session its own Git worktree and branch, then merge and run tests after completion"], "why": ["独立 worktree 隔离文件和分支，合并前测试能发现冲突。", "Separate worktrees isolate files and branches, and testing before merge catches conflicts."]},
+         "wrong": [{"text": ["让两个会话同时改同一个工作区", "Let both sessions edit the same working tree"], "why": ["后写的会覆盖先写的，谁也不知道最终内容是谁的。", "Later writes overwrite earlier ones, and nobody knows the final state."]},
+                  {"text": ["串行执行所有任务，不开并行", "Run everything serially, no parallelism"], "why": ["安全但慢，失去了并行节省时间的意义。", "Safe but slow, losing the time savings of parallelism."]}]},
+        {"prompt": ["合并 AI 分支时冲突了，你决定——", "Merging AI branches conflicts. You decide —"],
+         "correct": {"text": ["人工理解双方意图后合并，并用测试验证合并结果", "Merge with human understanding of both intents and verify the result with tests"], "why": ["AI 解决冲突可能随机选一边，人工合并加测试才可靠。", "AI conflict resolution may pick a side at random; human merge plus tests is reliable."]},
+         "wrong": [{"text": ["让 AI 自动解决冲突", "Let AI resolve conflicts automatically"], "why": ["它可能静默丢掉一方改动，留下隐藏 bug。", "It may silently drop one side's changes, leaving hidden bugs."]},
+                  {"text": ["强制使用一边的版本", "Force one side's version"], "why": ["另一边的功能会消失，回归问题难以发现。", "The other side's features vanish and regressions are hard to spot."]}]}
+      ],
+      "screens": [
+        {"app": "bash", "lines": [["cmd", "D:/Rust/backend$ git status", "D:/Rust/backend$ git status"], ["err", "error: Your local changes would be overwritten", "error: Your local changes would be overwritten"]]},
+        {"app": "bash", "lines": [["cmd", "D:/Rust/backend$ git worktree add ../wt-users feat/users", "D:/Rust/backend$ git worktree add ../wt-users feat/users"], ["ok", "worktree ready at ../wt-users", "worktree ready at ../wt-users"]]},
+        {"app": "cmd", "lines": [["cmd", "D:/Rust/backend>cargo test --workspace", "D:/Rust/backend>cargo test --workspace"], ["ok", "all tests passed after merge", "all tests passed after merge"]]}
+      ]
+    },
+    {
+      "id": "ch174", "num": "174",
+      "title": ["分支策略", "Branch Strategy"],
+      "tagline": ["AI 直接把提交推到了 `main`，还 force-push 了一次，队友的提交全没了。", "The AI pushes straight to `main` and force-pushes once, wiping a teammate's commits."],
+      "goal": ["用分支保护和权限规则约束 AI 的推送行为。", "Constrain AI pushes with branch protection and permissions."],
+      "steps": [
+        {"prompt": ["AI 推到了主分支，你决定——", "The AI pushed to main. You decide —"],
+         "correct": {"text": ["开启主分支保护，禁止直接推送和强制推送，AI 只能推功能分支并走 PR", "Enable main branch protection, forbid direct and force pushes, and let AI push only feature branches via PR"], "why": ["分支保护是服务端硬约束，比提示 AI 不要推更可靠。", "Branch protection is a server-side hard rule, more reliable than asking AI not to push."]},
+         "wrong": [{"text": ["提醒 AI 下次别推主分支", "Tell the AI not to push main next time"], "why": ["提示无法阻止行为，下次可能还会发生。", "Prompts don't prevent behavior; it can happen again."]},
+                  {"text": ["给 AI 完全的管理员权限", "Give the AI full admin rights"], "why": ["权限过大时一次误操作就可能删除分支或覆盖历史。", "With admin rights one mistake can delete branches or overwrite history."]}]},
+        {"prompt": ["队友的提交被覆盖了，你决定——", "A teammate's commits were overwritten. You decide —"],
+         "correct": {"text": ["从 reflog 或远端恢复被覆盖的提交，并通知团队复盘权限配置", "Recover overwritten commits from reflog or remote and tell the team to review permissions"], "why": ["强制推送覆盖历史后仍有恢复途径，复盘能防止再次发生。", "Force pushes can be recovered via reflog, and a review prevents recurrence."]},
+         "wrong": [{"text": ["让队友重新写一遍", "Make the teammate rewrite it"], "why": ["增加无谓工作量，还会伤害团队信任。", "It wastes work and damages team trust."]},
+                  {"text": ["当没发生，继续干活", "Pretend it didn't happen and move on"], "why": ["同样的权限问题还在，下次可能更严重。", "The permission problem remains and the next incident may be worse."]}]}
+      ],
+      "screens": [
+        {"app": "bash", "lines": [["cmd", "D:/Rust/backend$ git push origin main --force", "D:/Rust/backend$ git push origin main --force"], ["err", "remote: error: denying force push to main", "remote: error: denying force push to main"]]},
+        {"app": "vscode", "lines": [["ok", "branch protection: PR required, no force push", "branch protection: PR required, no force push"], ["dim", "（服务端规则）", "(server-side rule)"]]},
+        {"app": "bash", "lines": [["cmd", "D:/Rust/backend$ git reflog | head -3", "D:/Rust/backend$ git reflog | head -3"], ["ok", "recovered commit 9f3a2c", "recovered commit 9f3a2c"]]}
+      ]
+    },
+    {
+      "id": "ch175", "num": "175",
+      "title": ["回滚 AI 改动", "Reverting AI"],
+      "tagline": ["AI 改了半天越改越乱，你想回到今天早上的状态，却忘了自己中间提交过几次。", "After hours of AI edits it's a mess; you want to return to this morning but forgot how many commits you made."],
+      "goal": ["建立安全回滚 AI 改动的习惯和工具。", "Build habits and tools to safely revert AI changes."],
+      "steps": [
+        {"prompt": ["AI 改动失控，你决定——", "AI changes are out of control. You decide —"],
+         "correct": {"text": ["用 `git stash` 或临时提交保存当前状态，再回到已知可用的提交", "Use `git stash` or a temp commit to save current state, then return to a known-good commit"], "why": ["保存现场避免误丢有用改动，已知可用提交是安全基线。", "Saving state avoids losing useful work, and a known-good commit is a safe baseline."]},
+         "wrong": [{"text": ["直接 `git reset --hard` 回到早上", "`git reset --hard` back to this morning"], "why": ["会丢失所有中间的有效改动，且无法恢复未提交内容。", "It loses all good intermediate work and unrecoverable uncommitted changes."]},
+                  {"text": ["在混乱基础上继续让 AI 修", "Let AI keep fixing on top of the mess"], "why": ["错误叠加后更难排查，可能引入更多问题。", "Stacked errors are harder to debug and introduce more issues."]}]},
+        {"prompt": ["怎么避免以后再乱，你决定——", "How do you prevent future messes? You decide —"],
+         "correct": {"text": ["每完成一个小任务就提交，让每个提交都处于可编译、测试通过的状态", "Commit after each small task so every commit compiles and passes tests"], "why": ["可用的检查点让回滚随时可行，也让 AI 有清晰起点。", "Working checkpoints make rollback always possible and give AI a clear start."]},
+         "wrong": [{"text": ["一天只提交一次", "Commit once a day"], "why": ["一天的工作量出问题时全部要重来。", "If the day's work breaks, all of it is redone."]},
+                  {"text": ["不提交，等 AI 全部做完再说", "Don't commit until AI finishes everything"], "why": ["中间状态无法回退，失控时只能全丢。", "With no intermediate rollback, losing control means losing everything."]}]}
+      ],
+      "screens": [
+        {"app": "bash", "lines": [["cmd", "D:/Rust/backend$ git stash push -m wip-ai", "D:/Rust/backend$ git stash push -m wip-ai"], ["ok", "Saved working directory", "Saved working directory"]]},
+        {"app": "bash", "lines": [["cmd", "D:/Rust/backend$ git checkout a1b2c3", "D:/Rust/backend$ git checkout a1b2c3"], ["ok", "HEAD is now at a1b2c3 last good", "HEAD is now at a1b2c3 last good"]]},
+        {"app": "log", "lines": [["ok", "back to known-good state", "back to known-good state"], ["dim", "（可恢复）", "(recoverable)"]]}
+      ]
+    },
+    {
+      "id": "ch176", "num": "176",
+      "title": ["工具调用", "Tool Calls"],
+      "tagline": ["Claude Code 调用测试命令时把测试数据库清空了，因为测试配置读到了生产环境变量。", "Claude Code runs tests and wipes the test database because the test config picked up production env vars."],
+      "goal": ["隔离 AI 工具调用的环境，防止测试影响真实数据。", "Isolate the environment for AI tool calls so tests can't touch real data."],
+      "steps": [
+        {"prompt": ["测试清了数据，你决定——", "Tests wiped data. You decide —"],
+         "correct": {"text": ["AI 运行命令时使用独立的测试环境变量和容器，禁止连接生产配置", "Run AI commands with isolated test env vars and containers, forbidding production config"], "why": ["环境隔离从源头防止测试连到真实数据库，也避免密钥泄露。", "Environment isolation stops tests reaching real databases and prevents secret leaks."]},
+         "wrong": [{"text": ["让 AI 直接连生产数据库跑测试", "Let AI run tests against production"], "why": ["测试数据会污染生产，甚至删除真实数据。", "Test data pollutes production and can delete real data."]},
+                  {"text": ["把数据库密码写进提示让它自己连", "Put the database password in the prompt"], "why": ["密码进入会话记录，泄露风险很高。", "The password enters the session log, a high leak risk."]}]},
+        {"prompt": ["怎么限制 AI 运行命令，你决定——", "How do you limit AI commands? You decide —"],
+         "correct": {"text": ["用容器或沙箱执行，挂载只读源码和临时目录，网络按需开放", "Run in a container or sandbox with read-only source and temp dirs, opening network only when needed"], "why": ["沙箱限制影响范围，即使命令出错也不会波及主机。", "Sandboxes limit impact; even bad commands can't harm the host."]},
+         "wrong": [{"text": ["直接在本机运行所有命令", "Run every command directly on the host"], "why": ["一条错误命令就可能删除本机文件或修改系统配置。", "One bad command can delete local files or alter system config."]},
+                  {"text": ["不给它运行任何命令的权限", "Deny all command execution"], "why": ["AI 无法验证改动，只能生成未经验证的代码。", "AI can't verify changes and produces unvalidated code."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "TRUNCATE users (production DB!)", "TRUNCATE users (production DB!)"], ["dim", "（测试配置错了）", "(wrong test config)"]]},
+        {"app": "vscode", "lines": [["ok", "DATABASE_URL=postgres://test:test@localhost/testdb", "DATABASE_URL=postgres://test:test@localhost/testdb"], ["dim", "（独立测试库）", "(isolated test db)"]]},
+        {"app": "bash", "lines": [["cmd", "D:/Rust/backend$ docker run --rm -v %cd%:/src -w /src rust:1.80 cargo test", "D:/Rust/backend$ docker run --rm -v %cd%:/src -w /src rust:1.80 cargo test"], ["ok", "tests passed in sandbox", "tests passed in sandbox"]]}
+      ]
+    },
+    {
+      "id": "ch177", "num": "177",
+      "title": ["命令危险", "Dangerous Commands"],
+      "tagline": ["AI 为了“清理构建产物”，执行了 `rm -rf target ../`，斜杠多打了一个。", "To 'clean build artifacts', the AI runs `rm -rf target ../`, with one extra slash."],
+      "goal": ["识别和拦截危险命令，防止 AI 误操作造成不可逆损失。", "Detect and block dangerous commands so AI mistakes aren't irreversible."],
+      "steps": [
+        {"prompt": ["AI 要执行危险命令，你决定——", "The AI wants to run a dangerous command. You decide —"],
+         "correct": {"text": ["拒绝执行并确认路径，危险操作前要求人工输入确认，必要时先备份", "Refuse and verify the path, require human confirmation before destructive actions, and back up when needed"], "why": ["危险命令的后果不可逆，人工确认是最有效的防线。", "Destructive commands are irreversible; human confirmation is the strongest guard."]},
+         "wrong": [{"text": ["看起来差不多，让它执行", "Looks close enough; let it run"], "why": ["路径差一个字符结果天差地别，事后无法恢复。", "One character changes the outcome drastically and recovery is impossible."]},
+                  {"text": ["告诉它下次小心点", "Tell it to be careful next time"], "why": ["模型无法可靠遵守安全提醒，还会再犯。", "Models don't reliably follow safety reminders and will repeat."]}]},
+        {"prompt": ["怎么防止路径错误，你决定——", "How do you prevent path mistakes? You decide —"],
+         "correct": {"text": ["在工具配置里禁止 `rm -rf` 等模式，清理操作只允许脚本里白名单路径", "Deny patterns like `rm -rf` in tool config and allow cleanup only via scripted allowlisted paths"], "why": ["硬性禁止和脚本白名单让危险操作无法由 AI 自由构造。", "Hard denials and scripted allowlists stop AI from composing dangerous commands."]},
+         "wrong": [{"text": ["完全禁止 AI 使用终端", "Ban AI from using the terminal"], "why": ["AI 无法运行测试和构建，作用大打折扣。", "AI can't run tests or builds, losing much of its value."]},
+                  {"text": ["允许所有命令，只在出错后检查", "Allow all commands and check after mistakes"], "why": ["有些错误发生后检查已经来不及。", "Some mistakes are irreversible by the time you check."]}]}
+      ],
+      "screens": [
+        {"app": "bash", "lines": [["cmd", "D:/Rust/backend$ rm -rf target ../", "D:/Rust/backend$ rm -rf target ../"], ["err", "refused: path outside project", "refused: path outside project"]]},
+        {"app": "vscode", "lines": [["ok", "\"deny\": [\"Bash(rm -rf:*)\"]", "\"deny\": [\"Bash(rm -rf:*)\"]"], ["dim", "（拒绝模式）", "(deny pattern)"]]},
+        {"app": "log", "lines": [["ok", "command blocked by policy", "command blocked by policy"], ["dim", "（拦截成功）", "(blocked successfully)"]]}
+      ]
+    },
+    {
+      "id": "ch178", "num": "178",
+      "title": ["沙箱隔离", "Sandboxing"],
+      "tagline": ["AI 自动拉了一个陌生依赖，结果那个依赖的构建脚本在服务器上跑了挖矿程序。", "AI pulled an unknown dependency and its build script ran a miner on the server."],
+      "goal": ["在隔离环境中运行 AI 和构建脚本，防止供应链攻击。", "Run AI and build scripts in isolation to prevent supply chain attacks."],
+      "steps": [
+        {"prompt": ["构建脚本执行了恶意代码，你决定——", "A build script ran malicious code. You decide —"],
+         "correct": {"text": ["AI 和构建在无网络或受限网络的容器中运行，禁止构建脚本随意联网", "Run AI and builds in containers with no or restricted network, forbidding build scripts from arbitrary network access"], "why": ["隔离和网络限制让恶意构建脚本无法外传数据或下载载荷。", "Isolation and network limits stop malicious build scripts exfiltrating data or downloading payloads."]},
+         "wrong": [{"text": ["继续在宿主机上直接运行构建脚本", "Keep running build scripts directly on the host"], "why": ["构建脚本拥有你的用户权限，可以读取密钥和删除文件。", "Build scripts run with your user rights and can read secrets or delete files."]},
+                  {"text": ["只看依赖下载量，觉得没问题", "Check download counts and assume it's fine"], "why": ["恶意包可以刷下载量，统计数字不能证明安全。", "Malicious packages can fake download counts; stats don't prove safety."]}]},
+        {"prompt": ["沙箱里开发不方便，你决定——", "The sandbox is inconvenient. You decide —"],
+         "correct": {"text": ["把常用依赖和工具缓存进镜像，只开放必要的端口和挂载，兼顾安全与效率", "Cache common dependencies and tools in the image, exposing only needed ports and mounts"], "why": ["预构建镜像减少沙箱内等待，有限开放兼顾可用性。", "Prebuilt images cut sandbox wait times, and limited exposure balances usability."]},
+         "wrong": [{"text": ["为了方便关闭沙箱网络限制", "Disable network limits for convenience"], "why": ["恶意脚本又能联网，隔离失效。", "Malicious scripts can reach the network again and isolation fails."]},
+                  {"text": ["把宿主机目录全部挂载进容器", "Mount the entire host filesystem"], "why": ["容器内可以修改宿主文件，隔离形同虚设。", "The container can modify host files, defeating isolation."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "build.rs: connecting to unknown host", "build.rs: connecting to unknown host"], ["dim", "（恶意依赖）", "(malicious dependency)"]]},
+        {"app": "bash", "lines": [["cmd", "D:/Rust/backend$ docker run --network none -v %cd%:/src rust:1.80 cargo build", "D:/Rust/backend$ docker run --network none -v %cd%:/src rust:1.80 cargo build"], ["err", "network unreachable (blocked)", "network unreachable (blocked)"]]},
+        {"app": "log", "lines": [["ok", "sandbox build completed offline", "sandbox build completed offline"], ["dim", "（隔离构建）", "(isolated build)"]]}
+      ]
+    },
+    {
+      "id": "ch179", "num": "179",
+      "title": ["网络访问", "Network Access"],
+      "tagline": ["AI 在排查问题时自己 `curl` 了一个下载站，往项目里放了个来路不明的二进制。", "While debugging, the AI curls a download site and drops an unknown binary into the project."],
+      "goal": ["控制 AI 的网络访问和外部资源引入。", "Control AI network access and external resource usage."],
+      "steps": [
+        {"prompt": ["AI 从网上下载了二进制，你决定——", "AI downloaded a binary. You decide —"],
+         "correct": {"text": ["删除来路不明的文件，要求依赖只从锁定的官方源获取，网络访问走白名单", "Delete unknown files, require dependencies from pinned official sources, and allowlist network access"], "why": ["来源不明的二进制可能带恶意代码，白名单能限制访问范围。", "Unknown binaries may be malicious, and an allowlist limits where AI can reach."]},
+         "wrong": [{"text": ["既然能跑就用着", "It runs, so use it"], "why": ["未知二进制可能包含后门，运行即中招。", "Unknown binaries may contain backdoors; running them compromises you."]},
+                  {"text": ["给 AI 开完全网络权限方便排查", "Give AI full network access for debugging"], "why": ["它可能访问外部服务或泄露仓库内容。", "It may reach external services or leak repo contents."]}]},
+        {"prompt": ["排查确实需要查文档，你决定——", "You do need docs for debugging. You decide —"],
+         "correct": {"text": ["允许访问文档站，其他域名默认拒绝，并在结束后检查下载文件", "Allow doc sites only, deny other domains, and check downloaded files afterward"], "why": ["有限开放满足查资料需求，事后检查能发现异常。", "Limited access supports research, and post-checks catch anomalies."]},
+         "wrong": [{"text": ["随便访问，不记录", "Allow everything without logging"], "why": ["无法知道它访问了什么，泄露或恶意下载都查不到。", "You can't tell what it accessed, hiding leaks or bad downloads."]},
+                  {"text": ["完全断网，查文档也不行", "Cut network entirely, even for docs"], "why": ["排查效率降低，可能用过期记忆答错。", "Debugging slows down and stale memory may give wrong answers."]}]}
+      ],
+      "screens": [
+        {"app": "bash", "lines": [["cmd", "D:/Rust/backend$ curl -o tool.zip https://random.example/tool.zip", "D:/Rust/backend$ curl -o tool.zip https://random.example/tool.zip"], ["err", "downloaded unknown binary", "downloaded unknown binary"]]},
+        {"app": "vscode", "lines": [["ok", "allow: docs.rs, crates.io", "allow: docs.rs, crates.io"], ["dim", "（网络白名单）", "(network allowlist)"]]},
+        {"app": "log", "lines": [["ok", "unexpected file removed", "unexpected file removed"], ["dim", "（已清理）", "(cleaned up)"]]}
+      ]
+    },
+    {
+      "id": "ch180", "num": "180",
+      "title": ["模型选型", "Model Choice"],
+      "tagline": ["你为了省钱一直用最小模型，结果它写的代码错误百出，你花更多时间修。", "To save money you always use the smallest model; its code is full of errors and you spend more time fixing."],
+      "goal": ["按任务复杂度选择模型，平衡成本和质量。", "Match model choice to task complexity, balancing cost and quality."],
+      "steps": [
+        {"prompt": ["模型怎么选，你决定——", "How do you choose a model? You decide —"],
+         "correct": {"text": ["简单任务用快模型，复杂设计、调试和跨文件改动用强模型，并按成本记录效果", "Use fast models for simple tasks and stronger ones for design, debugging, and cross-file edits, tracking cost per result"], "why": ["不同任务对推理能力要求不同，分层使用性价比最高。", "Task difficulty varies; tiered model use gives the best value."]},
+         "wrong": [{"text": ["所有任务都用最强模型，不差钱", "Use the strongest model for everything"], "why": ["成本和延迟高，简单任务没必要。", "Costs and latency are high; simple tasks don't need it."]},
+                  {"text": ["所有任务都用最小模型", "Use the smallest model for everything"], "why": ["错误率高，返工和修复时间远超省下的费用。", "High error rates make rework far costlier than the savings."]}]},
+        {"prompt": ["怎么评估模型是否够用，你决定——", "How do you judge if a model is good enough? You decide —"],
+         "correct": {"text": ["用固定任务集对比成功率、返工次数和总耗时，按结果选型", "Compare success rate, rework count, and total time on a fixed task set"], "why": ["实际效果比价格或宣传更重要，固定任务集能公平对比。", "Real results matter more than price or marketing, and a fixed task set compares fairly."]},
+         "wrong": [{"text": ["只看单次调用价格", "Look only at price per call"], "why": ["便宜但返工多，总成本反而更高。", "Cheap calls with more rework cost more overall."]},
+                  {"text": ["凭感觉觉得哪个好就用哪个", "Pick by gut feeling"], "why": ["感觉容易受单次体验影响，无法稳定优化。", "Gut feeling swings on single experiences and can't optimize reliably."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "small model: 6 failed attempts", "small model: 6 failed attempts"], ["dim", "（便宜但返工多）", "(cheap but lots of rework)"]]},
+        {"app": "vscode", "lines": [["ok", "task: cross-file refactor -> strong model", "task: cross-file refactor -> strong model"], ["dim", "（按复杂度选）", "(match complexity)"]]},
+        {"app": "log", "lines": [["ok", "total cost: lower than all-small", "total cost: lower than all-small"], ["dim", "（综合成本更低）", "(lower overall cost)"]]}
+      ]
+    }
+  ]
+}

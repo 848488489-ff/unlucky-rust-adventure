@@ -1,0 +1,214 @@
+{
+  "chapters": [
+    {
+      "id": "ch261", "num": "261",
+      "title": ["重写下载器", "Rewrite Downloader"],
+      "tagline": ["你觉得 Rust 下载器还是不够快，决定用异步运行时重写，结果引入的 tokio 让游戏内存又涨了 200MB。", "You rewrite the Rust downloader with an async runtime; adding tokio raises game memory by another 200MB."],
+      "goal": ["避免为小功能引入重型运行时，评估资源开销。", "Avoid heavy runtimes for small features and assess resource cost."],
+      "steps": [
+        {"prompt": ["下载器要不要用 tokio，你决定——", "Should the downloader use tokio? You decide —"],
+         "correct": {"text": ["用轻量阻塞线程或标准库实现小规模下载，避免为单一功能引入完整运行时", "Use lightweight blocking threads or std for small downloads, avoiding a full runtime for one feature"], "why": ["tokio 运行时会增加内存和二进制体积，对一个小下载器来说不划算。", "A tokio runtime adds memory and binary size, a poor trade for a small downloader."]},
+         "wrong": [{"text": ["引入 tokio 和全套异步库，为了性能", "Pull in tokio and async crates for performance"], "why": ["下载不是性能瓶颈，运行时开销反而更大。", "Downloading isn't the bottleneck; runtime overhead is worse."]},
+                  {"text": ["继续用同步下载，不优化", "Keep synchronous downloads"], "why": ["主线程被阻塞，游戏卡死。", "It blocks the main thread and freezes the game."]}]},
+        {"prompt": ["内存涨了怎么处理，你决定——", "Memory grew. What do you do? You decide —"],
+         "correct": {"text": ["移除不必要的运行时依赖，检查 Rust 分配器和缓冲区生命周期，用工具确认内存来源", "Remove unnecessary runtime deps, inspect Rust allocator and buffer lifetimes, and verify memory sources with tools"], "why": ["内存问题要先定位来源，移除重型依赖通常立竿见影。", "Locate the source first; removing heavy deps usually helps immediately."]},
+         "wrong": [{"text": ["忽略内存问题，玩家电脑内存够大", "Ignore memory; players have enough RAM"], "why": ["Minecraft 本身吃内存，再加上 Mod 很容易 OOM。", "Minecraft already uses lots of RAM; the mod easily causes OOM."]},
+                  {"text": ["加大 JVM 内存参数", "Increase JVM memory flags"], "why": ["Rust 内存不在 JVM 堆内，调参数无效。", "Rust memory isn't in the JVM heap; flags won't help."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "Rust memory +200MB after adding tokio", "Rust memory +200MB after adding tokio"], ["dim", "（运行时开销）", "(runtime overhead)"]]},
+        {"app": "vscode", "lines": [["ok", "std::thread::spawn(download) // no runtime", "std::thread::spawn(download) // no runtime"], ["dim", "（轻量实现）", "(lightweight)"]]},
+        {"app": "log", "lines": [["ok", "Rust memory back to 30MB", "Rust memory back to 30MB"], ["dim", "（恢复）", "(recovered)"]]}
+      ]
+    },
+    {
+      "id": "ch262", "num": "262",
+      "title": ["用户流失", "Users Leaving"],
+      "tagline": ["Mod 的下载量在第三周开始下滑，评论里说“不如用原版”“装了反而更卡”。", "Downloads decline in week three, with comments saying 'better without it' and 'laggier with it installed'."],
+      "goal": ["正确面对负面反馈，决定继续投入还是止损。", "Face negative feedback and decide whether to continue or cut losses."],
+      "steps": [
+        {"prompt": ["用户流失，你决定——", "Users are leaving. You decide —"],
+         "correct": {"text": ["分析流失原因和核心需求，判断 Mod 是否真的解决了玩家的问题", "Analyze churn causes and core needs to see whether the mod truly solves players' problems"], "why": ["用户不关心实现语言，只关心是否好用，要回到真实需求。", "Users care about usefulness, not language; return to real needs."]},
+         "wrong": [{"text": ["继续加更多功能吸引用户", "Add more features to attract users"], "why": ["基础体验没解决，加功能只会让问题更严重。", "Without fixing basics, more features worsen things."]},
+                  {"text": ["怪玩家不懂技术", "Blame players for not understanding"], "why": ["把责任推给用户不会改善产品，只会加速流失。", "Blaming users doesn't improve the product and speeds churn."]}]},
+        {"prompt": ["怎么判断是否继续，你决定——", "How do you decide whether to continue? You decide —"],
+         "correct": {"text": ["设定明确的止损条件（如下载量、崩溃率），达不到就停止投入", "Set clear stop conditions like downloads and crash rate, and stop investing if unmet"], "why": ["量化止损避免无底洞投入，把时间留给更有价值的事。", "Quantified stop conditions prevent endless investment and free time for better work."]},
+         "wrong": [{"text": ["不管数据，继续投入时间", "Ignore data and keep investing"], "why": ["沉没成本越来越大，最终浪费更多时间。", "Sunk costs grow and waste more time."]},
+                  {"text": ["立刻关停，不分析原因", "Shut down immediately without analysis"], "why": ["可能只是某个可修问题，过早放弃可惜。", "It may be a fixable issue; quitting early is a waste."]}]}
+      ],
+      "screens": [
+        {"app": "browser", "lines": [["warn", "downloads: 1.2k -> 400/week", "downloads: 1.2k -> 400/week"], ["dim", "（流失）", "(users leaving)"]]},
+        {"app": "vscode", "lines": [["ok", "stop conditions: <300/week or crash >5%", "stop conditions: <300/week or crash >5%"], ["dim", "（止损条件）", "(stop conditions)"]]},
+        {"app": "log", "lines": [["ok", "decision: focus on stability first", "decision: focus on stability first"], ["dim", "（回到核心）", "(back to core)"]]}
+      ]
+    },
+    {
+      "id": "ch263", "num": "263",
+      "title": ["反作弊", "Anticheat"],
+      "tagline": ["有玩家在服务器被踢，理由是“检测到异常客户端修改”，而他们只装了你这个自动画质 Mod。", "Players get kicked from servers for 'abnormal client modification' while only using your auto quality mod."],
+      "goal": ["确保 Mod 不触发服务器反作弊，理解客户端修改的边界。", "Ensure the mod doesn't trigger server anticheat and understand client modification limits."],
+      "steps": [
+        {"prompt": ["玩家因 Mod 被踢，你决定——", "Players get kicked because of the mod. You decide —"],
+         "correct": {"text": ["确认 Mod 不修改网络数据包、移动和攻击行为，只做本地渲染和设置调整", "Ensure the mod never modifies packets, movement, or attacks and only adjusts local rendering and settings"], "why": ["服务器只能检测网络行为，修改本地画质不应被当成作弊，但改包或移动会被检测。", "Servers detect network behavior; local quality tweaks aren't cheating, but packet or movement changes are."]},
+         "wrong": [{"text": ["让玩家关闭反作弊再玩", "Tell players to disable anticheat"], "why": ["服务器反作弊不是玩家能关的，建议无效。", "Players can't disable server anticheat; the advice is useless."]},
+                  {"text": ["修改客户端发送的 FOV 或视角数据", "Modify FOV or view data sent to the server"], "why": ["这类数据异常正是反作弊重点检测的，容易被封。", "Anomalies in such data are exactly what anticheat flags."]}]},
+        {"prompt": ["怎么证明 Mod 合规，你决定——", "How do you prove the mod is compliant? You decide —"],
+         "correct": {"text": ["公开源码和功能说明，声明不修改网络行为，并提供关闭所有功能的开关", "Open-source the code, document that networking isn't modified, and provide a kill switch for all features"], "why": ["透明和可关闭能让服务器管理员和玩家放心使用。", "Transparency and a kill switch reassure server admins and players."]},
+         "wrong": [{"text": ["闭源，避免别人研究", "Keep it closed source"], "why": ["闭源客户端更容易被怀疑，服务器可能直接禁止。", "Closed clients are more suspect and servers may ban them outright."]},
+                  {"text": ["声称绝无问题但不出示证据", "Claim it's clean without evidence"], "why": ["没有依据的声明无法消除疑虑。", "Unsupported claims don't ease concerns."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "kicked: suspicious client modification", "kicked: suspicious client modification"], ["dim", "（被误判）", "(false positive)"]]},
+        {"app": "vscode", "lines": [["ok", "// no packet changes; local settings only", "// no packet changes; local settings only"], ["dim", "（仅本地）", "(local only)"]]},
+        {"app": "browser", "lines": [["ok", "kill switch: disable all features", "kill switch: disable all features"], ["dim", "（可关闭）", "(can disable)"]]}
+      ]
+    },
+    {
+      "id": "ch264", "num": "264",
+      "title": ["合法性质疑", "Legality"],
+      "tagline": ["有人问：“自动调画质算不算作弊？”你意识到 Mod 的边界比技术问题更复杂。", "Someone asks: 'Is auto quality cheating?' You realize the mod's boundaries are more complex than technical ones."],
+      "goal": ["明确功能合规性，避免提供影响公平性的功能。", "Clarify feature compliance and avoid fairness-affecting features."],
+      "steps": [
+        {"prompt": ["功能是否合规，你决定——", "Is the feature compliant? You decide —"],
+         "correct": {"text": ["只提供玩家本可手动完成的优化，不自动获取额外信息或改变判定", "Only offer optimizations players could do manually, without granting extra info or altering hit results"], "why": ["公平性底线是不提供原版做不到的优势，否则会被服务器禁止。", "Fairness means not granting advantages vanilla can't; otherwise servers ban it."]},
+         "wrong": [{"text": ["加个自动瞄准，反正只是辅助", "Add auto-aim; it's only assistance"], "why": ["自动瞄准严重破坏公平，Mod 会被永久封杀。", "Auto-aim destroys fairness and gets the mod permanently banned."]},
+                  {"text": ["加显示隐藏敌人血量的功能", "Show hidden enemy health"], "why": ["原版看不到的信息属于作弊优势。", "Information vanilla hides is a cheating advantage."]}]},
+        {"prompt": ["怎么在说明里写边界，你决定——", "How do you document boundaries? You decide —"],
+         "correct": {"text": ["列出支持和不支持的功能，明确不修改战斗和网络，并提醒遵守服务器规则", "List supported and unsupported features, state no combat or network changes, and remind users to follow server rules"], "why": ["清晰边界帮助玩家正确使用，也减少服务器误解。", "Clear boundaries guide players and reduce server misunderstandings."]},
+         "wrong": [{"text": ["不写说明，让玩家自己试", "Leave it undocumented"], "why": ["玩家可能误用或误解，导致被服务器处理。", "Players may misuse it and get punished by servers."]},
+                  {"text": ["宣称所有功能都合规", "Claim every feature is compliant"], "why": ["不同服务器规则不同，绝对承诺不现实。", "Server rules differ; absolute claims aren't realistic."]}]}
+      ],
+      "screens": [
+        {"app": "browser", "lines": [["warn", "forum: is auto quality cheating?", "forum: is auto quality cheating?"], ["dim", "（争议）", "(debate)"]]},
+        {"app": "vscode", "lines": [["ok", "No auto-aim, no hidden info, no packet edits", "No auto-aim, no hidden info, no packet edits"], ["dim", "（明确边界）", "(clear boundaries)"]]},
+        {"app": "log", "lines": [["ok", "fairness policy documented", "fairness policy documented"], ["dim", "（合规说明）", "(compliance notes)"]]}
+      ]
+    },
+    {
+      "id": "ch265", "num": "265",
+      "title": ["服务器规则", "Server Rules"],
+      "tagline": ["一个大型 PVP 服务器发布公告，禁止任何修改客户端渲染的 Mod，你的 Mod 被点名。", "A large PVP server bans any client-rendering mods and names your mod."],
+      "goal": ["处理服务器限制，避免用户因使用 Mod 被处罚。", "Handle server restrictions so users aren't punished for using the mod."],
+      "steps": [
+        {"prompt": ["服务器禁止渲染修改，你决定——", "Servers ban render modifications. You decide —"],
+         "correct": {"text": ["尊重服务器规则，在说明中提示玩家查看服务器政策，不鼓励绕过", "Respect server rules, remind players to check server policies, and never encourage bypassing"], "why": ["Mod 不能把用户置于封号风险中，尊重规则也是社区责任。", "The mod mustn't put users at ban risk; respecting rules is community duty."]},
+         "wrong": [{"text": ["教玩家伪装 Mod，绕过检测", "Teach players to disguise the mod"], "why": ["这属于协助作弊，会导致 Mod 和用户一起被封。", "That's assisting cheating and gets both mod and users banned."]},
+                  {"text": ["公开和服务器对抗", "Publicly fight the server"], "why": ["冲突升级只会让 Mod 被彻底禁止。", "Escalation gets the mod completely banned."]}]},
+        {"prompt": ["怎么让 Mod 更被接受，你决定——", "How do you make the mod more acceptable? You decide —"],
+         "correct": {"text": ["提供纯客户端优化说明和可验证的合规声明，主动联系服务器管理员沟通", "Provide client-only optimization docs and verifiable compliance statements, and contact server admins proactively"], "why": ["透明沟通和可验证声明能减少误解，争取合法使用空间。", "Transparency and verifiable statements reduce misunderstandings and earn acceptance."]},
+         "wrong": [{"text": ["隐藏功能，让管理员看不出来", "Hide features from admins"], "why": ["被发现后会被认定为恶意，后果更严重。", "When discovered it's seen as malicious and penalized harder."]},
+                  {"text": ["放弃所有渲染优化", "Drop all rendering optimizations"], "why": ["Mod 失去核心价值，用户也会离开。", "The mod loses its core value and users leave."]}]}
+      ],
+      "screens": [
+        {"app": "browser", "lines": [["err", "server rule: no client render mods", "server rule: no client render mods"], ["dim", "（被点名）", "(named)"]]},
+        {"app": "vscode", "lines": [["ok", "README: check server rules before use", "README: check server rules before use"], ["dim", "（提示玩家）", "(warn players)"]]},
+        {"app": "log", "lines": [["ok", "admin contacted, policy clarified", "admin contacted, policy clarified"], ["dim", "（沟通）", "(communicated)"]]}
+      ]
+    },
+    {
+      "id": "ch266", "num": "266",
+      "title": ["放弃 Rust 模块", "Drop the Rust Module"],
+      "tagline": ["经过反复测试，Rust 部分在所有场景下都没有明显收益，还引入了崩溃和兼容问题。你决定撤掉它。", "After repeated testing, the Rust part shows no clear gains in any scenario and adds crashes and compatibility issues. You decide to remove it."],
+      "goal": ["果断回退没有收益的 Rust 模块，恢复纯 Java 实现。", "Decisively revert the Rust module with no gains and restore pure Java."],
+      "steps": [
+        {"prompt": ["Rust 模块怎么办，你决定——", "What about the Rust module? You decide —"],
+         "correct": {"text": ["移除 native 库和 JNI 调用，回退到 Java 实现，保留性能数据作为经验", "Remove the native library and JNI calls, revert to Java, and keep the performance data as a lesson"], "why": ["没有收益却增加崩溃面和分发复杂度，回退是最理性的选择。", "With no gains and added crash and distribution complexity, reverting is the rational choice."]},
+         "wrong": [{"text": ["继续保留 Rust，因为已经写了很久", "Keep Rust because you spent a long time on it"], "why": ["沉没成本不是保留的理由，维护成本会一直存在。", "Sunk cost isn't a reason; maintenance costs persist."]},
+                  {"text": ["把 Rust 代码藏起来，只在需要时开", "Hide the Rust code and enable it occasionally"], "why": ["隐藏功能仍要维护和打包，问题没有消失。", "Hidden features still need maintenance and packaging; problems remain."]}]},
+        {"prompt": ["回退后怎么验证，你决定——", "How do you verify after reverting? You decide —"],
+         "correct": {"text": ["跑完整回归测试和性能对比，确认没有 Rust 时更稳定，清理构建脚本和发布包", "Run full regression and performance comparisons, confirm it's more stable without Rust, and clean build scripts and packages"], "why": ["回退也要验证，清理残留避免发布包里还带着 native 库。", "Reverts need verification, and cleanup keeps native libs out of releases."]},
+         "wrong": [{"text": ["删掉 Rust 代码就不管了", "Delete the Rust code and move on"], "why": ["构建脚本和依赖残留可能导致后续构建失败。", "Leftover build scripts and deps can break future builds."]},
+                  {"text": ["不做性能对比，相信回退是对的", "Skip comparison; assume revert is right"], "why": ["没有数据无法确认回退后是否真的更好。", "Without data you can't confirm the revert is better."]}]}
+      ],
+      "screens": [
+        {"app": "bash", "lines": [["cmd", "D:/MC/mod$ rm -rf native/ libs/modcore.dll", "D:/MC/mod$ rm -rf native/ libs/modcore.dll"], ["ok", "Rust module removed", "Rust module removed"]]},
+        {"app": "log", "lines": [["ok", "pure Java build, crash rate 0.1%", "pure Java build, crash rate 0.1%"], ["dim", "（更稳定）", "(more stable)"]]},
+        {"app": "cmd", "lines": [["cmd", "D:/MC/mod>gradlew build", "D:/MC/mod>gradlew build"], ["ok", "BUILD SUCCESSFUL", "BUILD SUCCESSFUL"]]}
+      ]
+    },
+    {
+      "id": "ch267", "num": "267",
+      "title": ["Java 版画质", "Java Auto Quality"],
+      "tagline": ["去掉 Rust 后，自动画质用纯 Java 实现，反而更流畅，因为它不再跨语言同步数据。", "Without Rust, auto quality in pure Java runs smoother because it no longer syncs data across languages."],
+      "goal": ["优化纯 Java 实现，确认自动画质的实际效果。", "Optimize the pure Java implementation and confirm auto quality's real effect."],
+      "steps": [
+        {"prompt": ["纯 Java 版自动画质怎么优化，你决定——", "How do you optimize Java auto quality? You decide —"],
+         "correct": {"text": ["用游戏自带的帧时间统计，避免频繁重建，按非战斗时机调整并保存用户偏好", "Use the game's frame-time stats, avoid frequent rebuilds, adjust outside combat, and save user preferences"], "why": ["纯 Java 实现和游戏共享数据，没有跨语言开销，逻辑可以更简单。", "Pure Java shares data with the game without boundary overhead, so logic can be simpler."]},
+         "wrong": [{"text": ["为了性能继续引入复杂的异步框架", "Add complex async frameworks for performance"], "why": ["增加复杂度却不一定提升，反而引入新问题。", "It adds complexity without guaranteed gains and brings new bugs."]},
+                  {"text": ["完全照搬 Rust 版的逻辑", "Copy the Rust logic exactly"], "why": ["Rust 版逻辑针对跨语言设计，在 Java 里反而多余。", "Rust logic was designed for cross-language and is unnecessary in Java."]}]},
+        {"prompt": ["玩家问为什么没有 Rust 了，你决定——", "Players ask why Rust is gone. You decide —"],
+         "correct": {"text": ["在更新说明中解释性能测试结果和回退原因，说明纯 Java 版本更稳定", "Explain test results and reasons in the changelog, noting pure Java is more stable"], "why": ["透明说明让用户理解决定，减少猜测和不满。", "Transparency helps users understand and reduces speculation."]},
+         "wrong": [{"text": ["悄悄去掉，不提 Rust", "Remove it quietly without mentioning Rust"], "why": ["用户会发现变化，没有解释会引发更多猜测。", "Users notice changes; no explanation breeds speculation."]},
+                  {"text": ["宣称 Rust 版还在开发中", "Claim Rust is still in development"], "why": ["误导用户等待不会到来的功能。", "It misleads users waiting for a feature that won't come."]}]}
+      ],
+      "screens": [
+        {"app": "vscode", "lines": [["ok", "// pure Java auto quality, no JNI", "// pure Java auto quality, no JNI"], ["dim", "（更简单）", "(simpler)"]]},
+        {"app": "log", "lines": [["ok", "auto quality: FPS +12%, stable", "auto quality: FPS +12%, stable"], ["dim", "（有效）", "(effective)"]]},
+        {"app": "browser", "lines": [["ok", "Changelog: removed Rust core, Java is faster", "Changelog: removed Rust core, Java is faster"], ["dim", "（透明说明）", "(transparent)"]]}
+      ]
+    },
+    {
+      "id": "ch268", "num": "268",
+      "title": ["Java 版市场", "Java Market"],
+      "tagline": ["材质市场也用 Java 重写后，界面不卡了，但玩家说“下载还是慢”。", "The market rewritten in Java no longer stutters, but players say downloads are still slow."],
+      "goal": ["优化材质市场下载体验，提升速度感知。", "Optimize the market download experience and improve perceived speed."],
+      "steps": [
+        {"prompt": ["下载慢，你决定——", "Downloads are slow. You decide —"],
+         "correct": {"text": ["测量下载速度瓶颈在服务端、CDN 还是客户端，按数据优化并显示实时速度", "Measure whether the bottleneck is server, CDN, or client, optimize by data, and show live speed"], "why": ["先定位再优化，实时速度让用户知道进度而不是卡死。", "Measure first, and live speed shows progress instead of a hang."]},
+         "wrong": [{"text": ["继续改下载器代码，凭感觉优化", "Keep tweaking the downloader by feel"], "why": ["不知道瓶颈就改，可能完全无效。", "Tweaking without knowing the bottleneck may do nothing."]},
+                  {"text": ["把材质包压缩得更小，牺牲画质", "Compress packs smaller at the cost of quality"], "why": ["画质下降影响体验，材质包的价值受损。", "Lower quality hurts UX and the packs' value."]}]},
+        {"prompt": ["怎么提升体验，你决定——", "How do you improve UX? You decide —"],
+         "correct": {"text": ["支持预下载和后台更新，常用材质包本地缓存，下载前展示文件大小", "Support pre-download and background updates, cache common packs, and show file sizes before download"], "why": ["预下载和缓存减少等待，展示大小让用户有合理预期。", "Pre-download and caching cut waits, and sizes set expectations."]},
+         "wrong": [{"text": ["下载时不显示大小，直接开始", "Start downloads without showing size"], "why": ["用户不知道要等多久，容易取消。", "Users don't know how long it takes and cancel."]},
+                  {"text": ["限制只能下载一个材质包", "Allow only one pack at a time"], "why": ["限制体验，玩家无法一次配置多套。", "It restricts UX and players can't set up multiple packs."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "download speed 200KB/s", "download speed 200KB/s"], ["dim", "（玩家嫌慢）", "(players say slow)"]]},
+        {"app": "browser", "lines": [["ok", "Pack size: 12.4MB, speed 3.2MB/s", "Pack size: 12.4MB, speed 3.2MB/s"], ["dim", "（信息透明）", "(transparent)"]]},
+        {"app": "log", "lines": [["ok", "CDN enabled, downloads 5x faster", "CDN enabled, downloads 5x faster"], ["dim", "（优化）", "(optimized)"]]}
+      ]
+    },
+    {
+      "id": "ch269", "num": "269",
+      "title": ["再试一次", "One More Try"],
+      "tagline": ["你又不甘心：“也许是 Rust 方案不对，我再试一次，只重写最热的那段。”", "You can't let it go: 'Maybe the Rust approach was wrong. I'll try once more, only the hottest part.'"],
+      "goal": ["判断是否值得再次尝试，避免无意义的重复投入。", "Judge whether another attempt is worthwhile and avoid pointless repetition."],
+      "steps": [
+        {"prompt": ["要不要再试一次 Rust，你决定——", "Should you try Rust again? You decide —"],
+         "correct": {"text": ["先确认这次和上次有本质不同的方案和可验证的收益假设，否则不重复投入", "Confirm this attempt differs fundamentally and has a testable benefit hypothesis before investing again"], "why": ["如果思路相同，结果大概率相同，只是浪费更多时间。", "The same approach likely yields the same result, wasting more time."]},
+         "wrong": [{"text": ["凭不甘心再试一次", "Try again out of stubbornness"], "why": ["情绪驱动的决定往往重蹈覆辙。", "Emotion-driven decisions tend to repeat mistakes."]},
+                  {"text": ["把上次的代码改改再发", "Tweak last time's code and ship"], "why": ["问题没变，崩溃和兼容性问题依旧。", "Nothing changed; crashes and compatibility issues remain."]}]},
+        {"prompt": ["决定再试，怎么控制风险，你决定——", "You decide to try again. How do you control risk? You decide —"],
+         "correct": {"text": ["做成可开关的实验功能，默认关闭，先小范围测试，数据不达标立即删除", "Ship it as an off-by-default experiment, test with a small group, and delete it if data falls short"], "why": ["实验功能和明确止损条件把风险控制在小范围。", "An off-by-default experiment with stop conditions contains risk."]},
+         "wrong": [{"text": ["直接合并到主分支，默认开启", "Merge to main and enable by default"], "why": ["所有玩家都受影响，出问题范围太大。", "All players are affected and the blast radius is huge."]},
+                  {"text": ["不设止损，做到成功为止", "No stop conditions; keep going until it works"], "why": ["可能陷入无限投入，问题没有解决。", "You may sink endless effort without solving it."]}]}
+      ],
+      "screens": [
+        {"app": "vscode", "lines": [["out", "// experiment: Rust only for hot math, off by default", "// experiment: Rust only for hot math, off by default"], ["dim", "（实验开关）", "(experiment flag)"]]},
+        {"app": "log", "lines": [["warn", "experiment: no measurable gain", "experiment: no measurable gain"], ["dim", "（数据不达标）", "(target missed)"]]},
+        {"app": "bash", "lines": [["cmd", "D:/MC/mod$ git revert experiment/rust-core", "D:/MC/mod$ git revert experiment/rust-core"], ["ok", "experiment removed", "experiment removed"]]}
+      ]
+    },
+    {
+      "id": "ch270", "num": "270",
+      "title": ["JNI 生成工具", "JNI Bindings"],
+      "tagline": ["你听说可以用工具自动生成 JNI 绑定，省掉手写胶水代码，于是又看到了希望。", "You hear tools can generate JNI bindings automatically, skipping hand-written glue, and feel hopeful again."],
+      "goal": ["评估 JNI 生成工具的收益和限制，避免把工具当救命稻草。", "Assess JNI binding tools' benefits and limits without treating them as a silver bullet."],
+      "steps": [
+        {"prompt": ["JNI 绑定生成工具值不值得用，你决定——", "Are JNI binding generators worth using? You decide —"],
+         "correct": {"text": ["先看它是否解决之前的根本问题（调用开销、线程和数据边界），只减少样板不等于提升性能", "Check whether it solves the root issues (call overhead, threads, data boundaries); less boilerplate isn't performance"], "why": ["生成工具省的是胶水代码，跨语言开销和架构限制依然存在。", "Generators save glue code; boundary overhead and architecture limits remain."]},
+         "wrong": [{"text": ["换了工具性能就会变好", "New tooling will make it faster"], "why": ["工具只改变写法，不改变 JNI 的运行时成本。", "Tools change syntax, not JNI runtime costs."]},
+                  {"text": ["把所有代码都自动生成绑定", "Auto-generate bindings for everything"], "why": ["生成的接口更复杂，调试和崩溃排查更难。", "Generated interfaces are more complex and harder to debug."]}]},
+        {"prompt": ["用工具后依然没提升，你决定——", "Still no gains with the tool. You decide —"],
+         "correct": {"text": ["承认方案不适合 1.8.9 的架构，停止在 Rust 方向继续投入", "Accept the approach doesn't fit 1.8.9's architecture and stop investing in Rust"], "why": ["工具和框架换了一圈，根本约束没变，及时止损。", "Tools and frameworks changed but the core constraints didn't; stop losses."]},
+         "wrong": [{"text": ["再换一个生成工具试试", "Try yet another generator"], "why": ["重复同样的循环，只会继续浪费时间。", "Repeating the loop wastes more time."]},
+                  {"text": ["把问题归咎于生成工具有 bug", "Blame the generator for bugs"], "why": ["根因是架构不匹配，换工具解决不了。", "The root cause is architectural mismatch; another tool won't fix it."]}]}
+      ],
+      "screens": [
+        {"app": "vscode", "lines": [["out", "auto-generated JNI bindings: 1200 lines", "auto-generated JNI bindings: 1200 lines"], ["dim", "（省了样板）", "(less boilerplate)"]]},
+        {"app": "log", "lines": [["warn", "frame time unchanged after bindings", "frame time unchanged after bindings"], ["dim", "（性能没变）", "(no perf change)"]]},
+        {"app": "log", "lines": [["ok", "decision: stop Rust investment", "decision: stop Rust investment"], ["dim", "（止损）", "(cut losses)"]]}
+      ]
+    }
+  ]
+}

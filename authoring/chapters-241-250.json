@@ -1,0 +1,214 @@
+{
+  "chapters": [
+    {
+      "id": "ch241", "num": "241",
+      "title": ["市场服务端", "Market Server"],
+      "tagline": ["你为材质市场写了个服务端，上线第一天就被人刷接口，把带宽跑满了。", "You build a market server; on day one someone abuses the API and saturates your bandwidth."],
+      "goal": ["给材质市场服务端加上限流、鉴权和防盗刷。", "Add rate limiting, auth, and anti-abuse to the market server."],
+      "steps": [
+        {"prompt": ["服务端怎么防刷，你决定——", "How do you stop abuse? You decide —"],
+         "correct": {"text": ["接口按 IP 和账号限流，下载链接使用带签名的临时地址，限制并发和频率", "Rate-limit by IP and account, use signed temporary download URLs, and cap concurrency and frequency"], "why": ["限流和临时签名地址能防止盗链和刷流量。", "Rate limits and signed URLs prevent hotlinking and traffic abuse."]},
+         "wrong": [{"text": ["不做限制，带宽不够就加钱", "No limits; pay for more bandwidth"], "why": ["带宽成本随刷量无限上涨，服务端容易被拖垮。", "Costs grow unbounded with abuse and the server gets overloaded."]},
+                  {"text": ["只隐藏接口地址", "Only hide the API path"], "why": ["客户端里能找到地址，隐藏没有意义。", "The client contains the URL, so hiding it is meaningless."]}]},
+        {"prompt": ["材质列表怎么防篡改，你决定——", "How do you prevent list tampering? You decide —"],
+         "correct": {"text": ["列表和下载内容都使用 HTTPS 并对关键字段签名校验", "Serve lists and downloads over HTTPS and sign key fields for verification"], "why": ["签名能验证来源和完整性，防止中间人替换下载地址。", "Signatures verify origin and integrity, preventing MITM URL swaps."]},
+         "wrong": [{"text": ["只依赖 HTTPS，不校验内容", "Rely on HTTPS without verifying content"], "why": ["服务端或 CDN 被攻破时无法发现内容被替换。", "If the server or CDN is compromised, swaps go undetected."]},
+                  {"text": ["把签名密钥放在客户端里", "Put the signing key in the client"], "why": ["客户端可被反编译，密钥泄露后签名形同虚设。", "Clients can be decompiled; a leaked key makes signatures useless."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "bandwidth 100%: 50k req/min from one IP", "bandwidth 100%: 50k req/min from one IP"], ["dim", "（被刷）", "(abused)"]]},
+        {"app": "vscode", "lines": [["ok", "rate_limit: 60 req/min per ip, signed url ttl 5m", "rate_limit: 60 req/min per ip, signed url ttl 5m"], ["dim", "（限流 + 签名）", "(limits + signed urls)"]]},
+        {"app": "log", "lines": [["ok", "market server stable", "market server stable"], ["dim", "（稳定）", "(stable)"]]}
+      ]
+    },
+    {
+      "id": "ch242", "num": "242",
+      "title": ["下载进度", "Download Progress"],
+      "tagline": ["进度条每次从 0 跳到 100 再回 0，因为多线程下载各自汇报进度。", "The progress bar jumps 0 to 100 and back because parallel download threads each report progress."],
+      "goal": ["正确汇总多线程下载进度，避免界面混乱。", "Aggregate multi-threaded download progress correctly."],
+      "steps": [
+        {"prompt": ["进度条乱跳，你决定——", "The progress bar jumps around. You decide —"],
+         "correct": {"text": ["按分块汇总已下载字节数，计算总进度，只在主线程统一更新", "Sum downloaded bytes across chunks, compute total progress, and update only on the main thread"], "why": ["分块进度独立汇报会互相覆盖，汇总后的总进度才准确。", "Per-chunk reports overwrite each other; summed progress is accurate."]},
+         "wrong": [{"text": ["取最后一个线程的进度", "Use the last thread's progress"], "why": ["各线程速度不同，进度会来回跳。", "Threads differ in speed and progress jumps back and forth."]},
+                  {"text": ["每个线程各自画进度条", "Draw a progress bar per thread"], "why": ["界面混乱，用户看不懂。", "The UI is chaotic and confusing."]}]},
+        {"prompt": ["下载失败后进度怎么处理，你决定——", "What happens to progress on failure? You decide —"],
+         "correct": {"text": ["保留已完成分块并支持续传，失败时显示明确错误和重试按钮", "Keep completed chunks for resume, and show a clear error and retry button on failure"], "why": ["保留进度避免重下，明确错误让用户知道下一步。", "Keeping progress avoids re-downloading, and clear errors tell users what to do."]},
+         "wrong": [{"text": ["失败就清空所有进度从头来", "Clear all progress on failure"], "why": ["大文件重下耗时且浪费带宽。", "Re-downloading large files wastes time and bandwidth."]},
+                  {"text": ["静默重试，不告诉用户", "Retry silently without telling the user"], "why": ["用户不知道发生了什么，可能以为卡死。", "Users don't know what's happening and assume a hang."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "progress: 12% 87% 4% 61%", "progress: 12% 87% 4% 61%"], ["dim", "（进度乱跳）", "(jumping progress)"]]},
+        {"app": "vscode", "lines": [["ok", "done_bytes += n; total = done_bytes * 100 / total_bytes", "done_bytes += n; total = done_bytes * 100 / total_bytes"], ["dim", "（汇总进度）", "(aggregated)"]]},
+        {"app": "browser", "lines": [["ok", "Downloading 64% (2.1/3.3 MB)", "Downloading 64% (2.1/3.3 MB)"], ["dim", "（平滑）", "(smooth)"]]}
+      ]
+    },
+    {
+      "id": "ch243", "num": "243",
+      "title": ["断点续传", "Resume Downloads"],
+      "tagline": ["玩家网络不稳定，每次断线都要重新下载 50MB 材质包，骂声一片。", "Players' connections drop; every disconnect restarts a 50MB download and complaints flood in."],
+      "goal": ["实现断点续传和文件完整性校验。", "Implement resume and file integrity checks."],
+      "steps": [
+        {"prompt": ["断线重下体验差，你决定——", "Restarting on disconnect is bad. You decide —"],
+         "correct": {"text": ["使用 Range 请求续传，服务端返回 ETag 和文件哈希，完成后校验", "Resume with Range requests, return ETag and file hash from the server, and verify after completion"], "why": ["续传节省流量和时间，哈希校验保证续传后文件仍然完整。", "Resume saves bandwidth and time, and hashes ensure the file is intact."]},
+         "wrong": [{"text": ["继续整包重下", "Keep re-downloading the whole file"], "why": ["网络差时永远下不完，用户体验极差。", "On bad connections downloads never finish."]},
+                  {"text": ["续传但不校验，直接使用", "Resume without verifying"], "why": ["分块错位或损坏会导致材质包无法加载。", "Misaligned or corrupt chunks break pack loading."]}]},
+        {"prompt": ["续传后文件损坏怎么发现，你决定——", "How do you detect corruption after resume? You decide —"],
+         "correct": {"text": ["下载完成校验哈希，不一致则删除并重新下载，记录失败原因", "Verify the hash on completion; delete and re-download on mismatch, logging the cause"], "why": ["哈希是完整性的最终证明，自动重试能修复偶发问题。", "A hash is the final integrity proof, and auto-retry fixes transient issues."]},
+         "wrong": [{"text": ["相信续传结果，不校验", "Trust resume results"], "why": ["文件损坏后游戏加载失败，玩家会怪 Mod。", "Corrupt files fail to load and players blame the mod."]},
+                  {"text": ["校验失败就提示用户重下", "Tell users to re-download on mismatch"], "why": ["应自动处理可恢复问题，减少用户操作。", "Recoverable issues should be automatic to reduce user effort."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "download interrupted at 40%", "download interrupted at 40%"], ["dim", "（重新下载）", "(restarting)"]]},
+        {"app": "vscode", "lines": [["ok", "GET /pack.zip Range: bytes=20971520-", "GET /pack.zip Range: bytes=20971520-"], ["dim", "（断点续传）", "(resume)"]]},
+        {"app": "log", "lines": [["ok", "resumed and hash verified", "resumed and hash verified"], ["dim", "（校验通过）", "(verified)"]]}
+      ]
+    },
+    {
+      "id": "ch244", "num": "244",
+      "title": ["离线缓存", "Offline Cache"],
+      "tagline": ["玩家下载了十几个材质包，`.minecraft` 目录涨到 5GB，游戏启动都变慢了。", "Players download a dozen packs, `.minecraft` grows to 5GB, and game startup slows down."],
+      "goal": ["管理本地缓存大小和清理策略，避免磁盘膨胀。", "Manage cache size and cleanup so disk usage doesn't balloon."],
+      "steps": [
+        {"prompt": ["缓存太大，你决定——", "Cache is too large. You decide —"],
+         "correct": {"text": ["设置缓存上限和 LRU 清理策略，显示占用空间，允许用户手动清理", "Set a cache cap with LRU cleanup, show usage, and allow manual clearing"], "why": ["有上限的缓存防止磁盘无限增长，用户也能掌控自己的空间。", "A cap prevents unbounded growth and gives users control."]},
+         "wrong": [{"text": ["不限制，玩家硬盘够大", "No limit; players have big disks"], "why": ["长期使用会占满磁盘，尤其小容量 SSD 用户。", "Long-term use fills disks, especially small SSDs."]},
+                  {"text": ["每次启动清空缓存", "Clear the cache on every launch"], "why": ["每次都要重新下载，离线不可用，体验极差。", "Everything re-downloads each launch, offline use breaks, and UX suffers."]}]},
+        {"prompt": ["清理缓存误删正在用的材质包，你决定——", "Cleanup deletes a pack in use. You decide —"],
+         "correct": {"text": ["清理时跳过当前启用和最近使用的材质包，并记录清理日志", "Skip the active pack and recently used ones during cleanup, and log what was removed"], "why": ["正在使用的包被删会导致材质丢失，日志帮助排查。", "Deleting the active pack causes missing textures, and logs aid debugging."]},
+         "wrong": [{"text": ["清理时全部删除，重新下载就行", "Delete everything; re-download later"], "why": ["玩家正在游戏时材质突然消失，体验很差。", "Textures vanish mid-game, a bad experience."]},
+                  {"text": ["不清理，等玩家自己发现", "Don't clean; let players notice"], "why": ["磁盘满了才发现，可能已经影响系统和存档。", "They notice when the disk is full, possibly harming the system and saves."]}]}
+      ],
+      "screens": [
+        {"app": "bash", "lines": [["cmd", "D:/MC/mod$ du -sh .minecraft/pvpmarket", "D:/MC/mod$ du -sh .minecraft/pvpmarket"], ["err", "5.2G .minecraft/pvpmarket", "5.2G .minecraft/pvpmarket"]]},
+        {"app": "vscode", "lines": [["ok", "cache_limit = 1GB; evict least-recently-used", "cache_limit = 1GB; evict least-recently-used"], ["dim", "（LRU 清理）", "(LRU eviction)"]]},
+        {"app": "log", "lines": [["ok", "cache: 1.0GB / 1.0GB, active pack kept", "cache: 1.0GB / 1.0GB, active pack kept"], ["dim", "（可控）", "(controlled)"]]}
+      ]
+    },
+    {
+      "id": "ch245", "num": "245",
+      "title": ["多版本兼容", "Multi-Version"],
+      "tagline": ["有人问能不能出 1.7.10 版本，因为那个版本的 PVP 也有不少人玩。", "Someone asks for a 1.7.10 version since plenty of people PVP there too."],
+      "goal": ["评估多版本维护成本，避免范围失控。", "Assess multi-version maintenance cost and avoid scope creep."],
+      "steps": [
+        {"prompt": ["要不要支持 1.7.10，你决定——", "Should you support 1.7.10? You decide —"],
+         "correct": {"text": ["明确只支持 1.8.9，把精力放在核心功能和稳定性上，多版本需求等以后评估", "State support for 1.8.9 only, focus on core features and stability, and evaluate multi-version later"], "why": ["不同版本的 Forge 和渲染差异很大，多版本维护会成倍增加成本。", "Forge and rendering differ greatly across versions; multi-version work multiplies cost."]},
+         "wrong": [{"text": ["立刻开分支支持所有 PVP 热门版本", "Branch immediately for every popular PVP version"], "why": ["维护量爆炸，每个版本都要单独调试和发布。", "Maintenance explodes; every version needs separate debugging and releases."]},
+                  {"text": ["写一套代码兼容所有版本", "Write one codebase compatible with all versions"], "why": ["旧版本 API 差异极大，一套代码很难同时兼容。", "Old-version APIs differ hugely; one codebase rarely fits all."]}]},
+        {"prompt": ["用户不断提版本需求，你决定——", "Users keep requesting versions. You decide —"],
+         "correct": {"text": ["在说明里写清支持范围和不支持原因，引导用户反馈优先级", "State the supported scope and reasons in docs, and direct users to vote on priorities"], "why": ["明确范围减少无效需求，用户投票帮助判断投入价值。", "Clear scope cuts noise, and voting shows what's worth investing in."]},
+         "wrong": [{"text": ["每个需求都答应，之后再说", "Promise every request and figure it out later"], "why": ["无法兑现的承诺会伤害用户信任。", "Unfulfilled promises damage trust."]},
+                  {"text": ["对所有版本请求都不理", "Ignore all version requests"], "why": ["可能错过真正有价值的需求。", "You may miss genuinely valuable requests."]}]}
+      ],
+      "screens": [
+        {"app": "browser", "lines": [["out", "Feature request: port to 1.7.10?", "Feature request: port to 1.7.10?"], ["dim", "（用户需求）", "(user request)"]]},
+        {"app": "vscode", "lines": [["ok", "Supported: Minecraft 1.8.9 + Forge only", "Supported: Minecraft 1.8.9 + Forge only"], ["dim", "（范围明确）", "(clear scope)"]]},
+        {"app": "log", "lines": [["ok", "scope locked to 1.8.9", "scope locked to 1.8.9"], ["dim", "（不扩范围）", "(no scope creep)"]]}
+      ]
+    },
+    {
+      "id": "ch246", "num": "246",
+      "title": ["更新器", "Auto Updater"],
+      "tagline": ["你写了个自动更新器，结果它更新失败把旧版 jar 删了，玩家游戏直接打不开。", "Your auto updater deletes the old jar on failure, and players can't launch the game."],
+      "goal": ["安全地实现自动更新，失败可回退。", "Implement safe auto-updates with rollback on failure."],
+      "steps": [
+        {"prompt": ["自动更新怎么保证安全，你决定——", "How do you make auto-updates safe? You decide —"],
+         "correct": {"text": ["先下载新版本到临时目录并校验，成功后原子替换，保留旧版本可回退", "Download and verify to a temp dir, then atomically replace while keeping the old version for rollback"], "why": ["先验证后替换避免破坏可用版本，保留旧版给失败留退路。", "Verify-then-swap avoids breaking the working version, and keeping the old one allows rollback."]},
+         "wrong": [{"text": ["直接覆盖旧 jar，失败了再说", "Overwrite the old jar and hope"], "why": ["下载不完整或校验失败时，游戏彻底无法启动。", "A partial download or failed check leaves the game unlaunchable."]},
+                  {"text": ["启动时自动删除所有旧版本", "Delete all old versions on launch"], "why": ["新版本有问题时没有回退选择。", "There's no fallback when the new version has issues."]}]},
+        {"prompt": ["更新器要不要自动更新，你决定——", "Should the updater run automatically? You decide —"],
+         "correct": {"text": ["更新前询问用户，显示版本说明，并允许跳过或固定版本", "Ask before updating, show release notes, and allow skipping or pinning a version"], "why": ["用户需要掌控更新时机，尤其在比赛或直播时不能突然更新。", "Users need control over timing, especially during matches or streams."]},
+         "wrong": [{"text": ["强制静默更新，玩家无法选择", "Force silent updates"], "why": ["玩家可能正需要某个旧版功能，强制更新引发不满。", "Players may rely on older versions; forced updates cause complaints."]},
+                  {"text": ["永不更新，发新版让用户手动下", "Never update; make users download manually"], "why": ["用户不知道有新版本，漏洞和问题长期不修。", "Users never learn of new versions and bugs stay unfixed."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "update failed: old jar deleted", "update failed: old jar deleted"], ["dim", "（游戏打不开）", "(game won't start)"]]},
+        {"app": "vscode", "lines": [["ok", "download -> verify -> rename(old, bak) -> move(new)", "download -> verify -> rename(old, bak) -> move(new)"], ["dim", "（原子替换）", "(atomic swap)"]]},
+        {"app": "browser", "lines": [["ok", "Update to 1.2.0? [Later] [Skip] [Update]", "Update to 1.2.0? [Later] [Skip] [Update]"], ["dim", "（用户选择）", "(user choice)"]]}
+      ]
+    },
+    {
+      "id": "ch247", "num": "247",
+      "title": ["发布签名", "Signing"],
+      "tagline": ["你发布了 Mod 的 jar，杀毒软件报毒，Windows 直接删掉了下载的文件。", "You release the mod jar, antivirus flags it, and Windows deletes the download."],
+      "goal": ["处理误报和分发问题，提高用户信任。", "Handle false positives and distribution issues to build trust."],
+      "steps": [
+        {"prompt": ["杀毒软件误报，你决定——", "Antivirus false positives. You decide —"],
+         "correct": {"text": ["对 jar 签名并提供校验和，向杀毒厂商提交误报申诉，在官网说明", "Sign the jar, publish checksums, file false-positive reports with vendors, and explain on the site"], "why": ["签名和校验和证明文件来源，申诉能解决误报，说明减少用户恐慌。", "Signatures and checksums prove origin, appeals fix false positives, and docs calm users."]},
+         "wrong": [{"text": ["让用户关闭杀毒软件", "Tell users to disable antivirus"], "why": ["让用户关闭安全软件是不负责任且危险的。", "Asking users to disable security software is irresponsible and dangerous."]},
+                  {"text": ["换个文件名重新上传，不管了", "Rename and re-upload; ignore it"], "why": ["误报还在，用户仍会被拦截，信任受损。", "The false positive remains and users still get blocked."]}]},
+        {"prompt": ["怎么让用户信任下载，你决定——", "How do you build download trust? You decide —"],
+         "correct": {"text": ["发布页提供 SHA-256、源代码链接和构建说明，保证可复现", "Provide SHA-256, source links, and build instructions on the release page for reproducibility"], "why": ["可验证的来源和构建过程能消除用户对安全的疑虑。", "Verifiable origins and builds ease security concerns."]},
+         "wrong": [{"text": ["只提供编译好的 jar，不给源码", "Only ship the compiled jar, no source"], "why": ["闭源客户端容易被怀疑有后门，尤其 PVP 圈子。", "Closed clients are suspected of backdoors, especially in PVP."]},
+                  {"text": ["不提供校验和，用户直接下载", "Skip checksums for easier downloads"], "why": ["用户无法确认下载文件未被篡改。", "Users can't confirm downloads weren't tampered with."]}]}
+      ],
+      "screens": [
+        {"app": "browser", "lines": [["err", "Windows Defender: threat found", "Windows Defender: threat found"], ["dim", "（误报）", "(false positive)"]]},
+        {"app": "vscode", "lines": [["ok", "SHA256SUMS + source link on release page", "SHA256SUMS + source link on release page"], ["dim", "（可验证）", "(verifiable)"]]},
+        {"app": "log", "lines": [["ok", "antivirus appeal accepted", "antivirus appeal accepted"], ["dim", "（误报解除）", "(cleared)"]]}
+      ]
+    },
+    {
+      "id": "ch248", "num": "248",
+      "title": ["用户反馈太卡", "Users Say It Lags"],
+      "tagline": ["Mod 发布一周，评论区全是“装了更卡”“帧率反而降了”。", "A week after release, comments are all 'laggier with the mod' and 'FPS went down'."],
+      "goal": ["正确收集和分析用户反馈，定位性能问题。", "Collect and analyze user feedback properly to find performance issues."],
+      "steps": [
+        {"prompt": ["收到大量卡顿反馈，你决定——", "Lots of lag reports. You decide —"],
+         "correct": {"text": ["收集硬件配置、游戏设置和帧时间数据，按场景分类复现", "Collect hardware, settings, and frame-time data, and reproduce by scenario"], "why": ["没有环境和数据无法判断原因，分类后能发现共性。", "Without environment and data you can't diagnose; grouping reveals patterns."]},
+         "wrong": [{"text": ["回复“我这边不卡”，关闭 issue", "Reply 'works for me' and close issues"], "why": ["忽视用户反馈会让问题持续，口碑迅速变差。", "Ignoring feedback lets problems persist and ruins reputation."]},
+                  {"text": ["让用户重装系统和游戏", "Tell users to reinstall OS and game"], "why": ["这是推卸责任，大多数用户不会照做。", "It shifts blame and most users won't do it."]}]},
+        {"prompt": ["反馈里有人说是材质市场导致卡，你决定——", "Some say the market causes lag. You decide —"],
+         "correct": {"text": ["分别测试开启和关闭材质市场、下载功能时的帧时间，确认影响来源", "Benchmark frame time with the market and downloader on and off to isolate the cause"], "why": ["分项测试能定位是哪个功能导致卡顿，而不是整体猜测。", "Isolating features pinpoints the cause instead of guessing."]},
+         "wrong": [{"text": ["直接怪用户电脑配置低", "Blame users' low-end PCs"], "why": ["低配用户也是目标用户，Mod 应该适配而不是嫌弃。", "Low-end users are target users; the mod should adapt, not blame."]},
+                  {"text": ["把材质市场删掉，避免问题", "Delete the market to avoid the issue"], "why": ["核心功能被砍，Mod 失去意义。", "Cutting a core feature defeats the mod's purpose."]}]}
+      ],
+      "screens": [
+        {"app": "browser", "lines": [["warn", "reviews: 'laggier than vanilla'", "reviews: 'laggier than vanilla'"], ["dim", "（差评）", "(negative reviews)"]]},
+        {"app": "log", "lines": [["warn", "market open: FPS -12, market closed: FPS -2", "market open: FPS -12, market closed: FPS -2"], ["dim", "（市场影响大）", "(market is the cause)"]]},
+        {"app": "vscode", "lines": [["ok", "profile market UI rendering", "profile market UI rendering"], ["dim", "（定位问题）", "(locate the issue)"]]}
+      ]
+    },
+    {
+      "id": "ch249", "num": "249",
+      "title": ["定位卡顿", "Finding the Lag"],
+      "tagline": ["你打开游戏自带的调试界面，发现帧时间在打开市场界面时暴涨，但不知道是哪段代码。", "You open the debug overlay and see frame time spike when the market UI opens, but don't know which code."],
+      "goal": ["用性能分析工具定位卡顿来源。", "Use profiling tools to locate the source of lag."],
+      "steps": [
+        {"prompt": ["怎么定位卡顿，你决定——", "How do you locate the lag? You decide —"],
+         "correct": {"text": ["用 VisualVM 或 JFR 采样 CPU 热点，结合 Rust 侧计时日志找出耗时函数", "Sample CPU hot spots with VisualVM or JFR and combine with Rust-side timing logs to find slow functions"], "why": ["采样能直接显示热点函数，跨语言场景需要两边同时计时。", "Sampling shows hot functions, and cross-language cases need timing on both sides."]},
+         "wrong": [{"text": ["凭经验猜是 GC 或 JNI", "Guess it's GC or JNI"], "why": ["猜测可能错，浪费优化时间。", "Guessing can be wrong and wastes optimization time."]},
+                  {"text": ["在每行代码里加日志计时", "Add timing logs to every line"], "why": ["日志本身影响性能，数据失真。", "Logging itself affects performance and skews data."]}]},
+        {"prompt": ["采样发现打开市场时渲染了所有缩略图，你决定——", "Sampling shows all thumbnails render on open. You decide —"],
+         "correct": {"text": ["改为按需加载可见缩略图，缓存解码后的纹理，限制每帧上传数量", "Load only visible thumbnails, cache decoded textures, and cap uploads per frame"], "why": ["缩略图解码和上传占用主线程，按需和限流能消除卡顿。", "Thumbnail decode and upload occupy the main thread; lazy loading and caps remove stutter."]},
+         "wrong": [{"text": ["预加载所有缩略图，启动时一次做完", "Preload all thumbnails at startup"], "why": ["启动卡顿更严重，内存占用也高。", "Startup stutter gets worse and memory use rises."]},
+                  {"text": ["取消缩略图，只显示文字", "Drop thumbnails and show text only"], "why": ["功能体验受损，问题没真正解决。", "UX suffers and the problem isn't solved."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "market open: frame time 16ms -> 240ms", "market open: frame time 16ms -> 240ms"], ["dim", "（界面卡顿）", "(UI stutter)"]]},
+        {"app": "vscode", "lines": [["ok", "profile: 78% in thumbnail decode", "profile: 78% in thumbnail decode"], ["dim", "（热点函数）", "(hot function)"]]},
+        {"app": "log", "lines": [["ok", "market open: 16ms -> 22ms", "market open: 16ms -> 22ms"], ["dim", "（优化后）", "(after optimization)"]]}
+      ]
+    },
+    {
+      "id": "ch250", "num": "250",
+      "title": ["性能分析", "Profiling"],
+      "tagline": ["你花了三天优化 Rust 代码，结果发现 Rust 部分只占总耗时的 2%。", "You spend three days optimizing Rust code and find it accounts for only 2% of total time."],
+      "goal": ["建立整体性能视图，避免优化错地方。", "Build a whole-system performance view and avoid optimizing the wrong place."],
+      "steps": [
+        {"prompt": ["怎么看待优化结果，你决定——", "How do you view the optimization result? You decide —"],
+         "correct": {"text": ["先画出各模块耗时占比图，按占比排序优化，优先解决最大的瓶颈", "Chart time share per module, rank by share, and fix the biggest bottleneck first"], "why": ["优化占比 2% 的代码最多只能提升 2%，整体视图决定优先级。", "Optimizing 2% of time can gain at most 2%; the overall view sets priorities."]},
+         "wrong": [{"text": ["继续优化 Rust，觉得是没优化到位", "Keep optimizing Rust, thinking it's not enough"], "why": ["投入产出比极低，真正瓶颈还在。", "Payoff is tiny while the real bottleneck remains."]},
+                  {"text": ["放弃性能优化，反正就这样", "Give up on optimization"], "why": ["明明找到问题却放弃，用户仍在受苦。", "Giving up after finding issues leaves users suffering."]}]},
+        {"prompt": ["最大瓶颈是 Java 渲染和资源加载，你决定——", "The biggest bottleneck is Java rendering and resource loading. You decide —"],
+         "correct": {"text": ["在 Java 侧做优化，Rust 只保留确实有收益的小部分，必要时全部回退 Java", "Optimize on the Java side, keep only Rust parts with proven gains, and revert to Java if needed"], "why": ["优化要跟着瓶颈走，语言选择不是目标。", "Optimization follows bottlenecks; language choice isn't the goal."]},
+         "wrong": [{"text": ["继续把 Java 渲染改成 Rust 重写", "Rewrite Java rendering in Rust"], "why": ["渲染与 JVM/OpenGL 深度耦合，重写几乎不可行。", "Rendering is deeply tied to JVM/OpenGL; rewriting is nearly impossible."]},
+                  {"text": ["把整个项目改成 C++ 重写", "Rewrite the whole thing in C++"], "why": ["重蹈覆辙，成本更高且不能保证更快。", "Repeating the mistake at higher cost with no speed guarantee."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "profile: Java 71%, GC 19%, Rust 2%, other 8%", "profile: Java 71%, GC 19%, Rust 2%, other 8%"], ["dim", "（Rust 占比很小）", "(Rust share tiny)"]]},
+        {"app": "vscode", "lines": [["ok", "optimize by time share, not by language", "optimize by time share, not by language"], ["dim", "（按占比优化）", "(optimize by share)"]]},
+        {"app": "log", "lines": [["ok", "Java render path: -18% frame time", "Java render path: -18% frame time"], ["dim", "（Java 优化有效）", "(Java fix works)"]]}
+      ]
+    }
+  ]
+}

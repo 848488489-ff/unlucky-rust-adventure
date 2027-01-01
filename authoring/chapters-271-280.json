@@ -1,0 +1,214 @@
+{
+  "chapters": [
+    {
+      "id": "ch271", "num": "271",
+      "title": ["平台矩阵", "Platform Matrix"],
+      "tagline": ["你决定最后一次认真做 Rust 版，开始统计玩家系统：Windows、Linux、macOS，还有 32 位 Java。", "You give Rust one last serious try and survey players: Windows, Linux, macOS, and even 32-bit Java."],
+      "goal": ["评估多平台支持的实际成本，明确可支持的平台。", "Assess real multi-platform costs and define supported platforms."],
+      "steps": [
+        {"prompt": ["平台支持怎么定，你决定——", "How do you define platform support? You decide —"],
+         "correct": {"text": ["只支持 64 位主流平台，32 位和冷门架构明确不支持并给出提示", "Support only mainstream 64-bit platforms and clearly reject 32-bit and niche architectures with a message"], "why": ["每个平台都要单独编译和测试，冷门平台成本高收益低。", "Each platform needs separate builds and testing; niche platforms cost more than they return."]},
+         "wrong": [{"text": ["所有平台都要支持，包括 32 位", "Support every platform including 32-bit"], "why": ["构建和测试矩阵爆炸，维护负担无法承受。", "The build and test matrix explodes and maintenance is unbearable."]},
+                  {"text": ["只支持自己的系统，其他不管", "Support only your own OS"], "why": ["大量玩家无法使用，Mod 评价和下载量受损。", "Many players can't use it, hurting reviews and downloads."]}]},
+        {"prompt": ["32 位玩家报错看不懂，你决定——", "32-bit players get cryptic errors. You decide —"],
+         "correct": {"text": ["加载前检测架构和系统，给出清晰提示，并自动回退到纯 Java 功能", "Detect architecture and OS before loading, show a clear message, and fall back to pure Java features"], "why": ["清晰提示和自动回退让玩家仍能使用，减少差评。", "Clear messages and fallback keep the mod usable and reduce bad reviews."]},
+         "wrong": [{"text": ["直接崩溃，让玩家自己查", "Crash and let players figure it out"], "why": ["玩家不知道原因，只会给差评或卸载。", "Players don't know why and leave bad reviews or uninstall."]},
+                  {"text": ["假装支持，实际加载失败", "Claim support but fail at load"], "why": ["预期落空比明确不支持更伤害信任。", "Broken expectations hurt trust more than honest limits."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "player systems: win64 82%, linux 10%, mac 6%, win32 2%", "player systems: win64 82%, linux 10%, mac 6%, win32 2%"], ["dim", "（平台分布）", "(platform split)"]]},
+        {"app": "vscode", "lines": [["ok", "supported: win64, linux64, macos64", "supported: win64, linux64, macos64"], ["dim", "（明确范围）", "(clear scope)"]]},
+        {"app": "log", "lines": [["ok", "32-bit detected: Java fallback active", "32-bit detected: Java fallback active"], ["dim", "（自动回退）", "(auto fallback)"]]}
+      ]
+    },
+    {
+      "id": "ch272", "num": "272",
+      "title": ["CI 构建", "CI Builds"],
+      "tagline": ["你配好了多平台 CI，但 ForgeGradle 2.x 在 CI 上总是缓存失效，每次构建要 20 分钟。", "You set up multi-platform CI, but ForgeGradle 2.x caches miss and every build takes 20 minutes."],
+      "goal": ["优化旧工具链的 CI 构建速度和稳定性。", "Speed up and stabilize CI for the old toolchain."],
+      "steps": [
+        {"prompt": ["CI 构建太慢，你决定——", "CI builds are slow. You decide —"],
+         "correct": {"text": ["缓存 Gradle 缓存、Forge 依赖和 Rust 的 cargo/target 分层，固定工具链版本", "Cache Gradle, Forge deps, and Rust cargo/target in layers with pinned toolchain versions"], "why": ["旧工具链下载依赖非常慢，分层缓存能避免重复下载。", "Old toolchains download slowly; layered caches avoid repeats."]},
+         "wrong": [{"text": ["每次构建从零下载所有依赖", "Download everything from scratch each build"], "why": ["每次构建浪费大量时间和带宽。", "Every build wastes time and bandwidth."]},
+                  {"text": ["只在本地构建，不上 CI", "Build locally only, no CI"], "why": ["多平台无法保证一致，发布容易出错。", "Multi-platform consistency suffers and releases go wrong."]}]},
+        {"prompt": ["CI 上 Rust 和 Java 构建顺序怎么排，你决定——", "How do you order Rust and Java builds in CI? You decide —"],
+         "correct": {"text": ["先构建对应平台的 native 库，再打包进 jar，最后运行游戏加载测试", "Build the native lib for each platform, package it into the jar, then run a load test in game"], "why": ["顺序错误会导致 jar 缺库或加载失败，加载测试能验证最终产物。", "Wrong order leaves jars without libs, and a load test validates the artifact."]},
+         "wrong": [{"text": ["先打包 jar 再编译 Rust，最后手动替换", "Package the jar first, compile Rust, and swap manually"], "why": ["手动步骤容易遗漏，CI 不可复现。", "Manual steps get missed and CI isn't reproducible."]},
+                  {"text": ["只编译不测试加载", "Build without a load test"], "why": ["库路径或架构问题要到玩家手里才发现。", "Library path and architecture issues surface at players."]}]}
+      ],
+      "screens": [
+        {"app": "bash", "lines": [["cmd", "D:/MC/mod$ ./gradlew build", "D:/MC/mod$ ./gradlew build"], ["warn", "Downloading Forge deps... 18m", "Downloading Forge deps... 18m"]]},
+        {"app": "vscode", "lines": [["ok", "cache: gradle, forge, cargo, target", "cache: gradle, forge, cargo, target"], ["dim", "（分层缓存）", "(layered cache)"]]},
+        {"app": "log", "lines": [["ok", "CI build: 2m 10s, load test passed", "CI build: 2m 10s, load test passed"], ["dim", "（快且可验证）", "(fast and verified)"]]}
+      ]
+    },
+    {
+      "id": "ch273", "num": "273",
+      "title": ["发布 Native", "Shipping Native"],
+      "tagline": ["你把 native 库打进 jar 发布，结果文件从 300KB 涨到 12MB，下载站开始限速。", "You bundle native libs into the jar and it grows from 300KB to 12MB; download sites throttle it."],
+      "goal": ["控制发布包体积，优化 native 库分发。", "Control release size and optimize native distribution."],
+      "steps": [
+        {"prompt": ["发布包太大，你决定——", "The release is too big. You decide —"],
+         "correct": {"text": ["裁剪 Rust 二进制（strip、LTO、只保留需要的平台），压缩后按平台分发", "Strip and LTO the Rust binary, keep only needed platforms, and compress per platform"], "why": ["未裁剪的二进制包含调试信息和多余代码，裁剪能显著减小体积。", "Unstripped binaries carry debug info and dead code; trimming shrinks them a lot."]},
+         "wrong": [{"text": ["把调试符号也一起发布，方便排查", "Ship debug symbols for easier debugging"], "why": ["体积翻倍，普通玩家根本用不上。", "Size doubles and regular players never use them."]},
+                  {"text": ["所有平台打成一个包，不管大小", "Bundle all platforms in one archive"], "why": ["玩家下载用不到的库，浪费带宽。", "Players download unused libs, wasting bandwidth."]}]},
+        {"prompt": ["玩家安装后加载失败，你决定——", "Players fail to load after install. You decide —"],
+         "correct": {"text": ["提供一键诊断命令，检查库是否存在、架构是否匹配、权限是否正常", "Provide a one-command diagnostic checking library presence, architecture match, and permissions"], "why": ["诊断工具能快速定位环境问题，减少来回沟通。", "A diagnostic quickly finds environment issues and reduces back-and-forth."]},
+         "wrong": [{"text": ["让玩家截图日志发到群里", "Ask players to screenshot logs into chat"], "why": ["信息不完整，沟通效率低。", "Incomplete info and slow communication."]},
+                  {"text": ["要求玩家重装游戏和 Java", "Tell players to reinstall game and Java"], "why": ["大多数问题重装解决不了，还会让玩家放弃。", "Reinstalling rarely fixes it and drives players away."]}]}
+      ],
+      "screens": [
+        {"app": "bash", "lines": [["cmd", "D:/MC/mod$ ls -lh build/libs/pvptweaks.jar", "D:/MC/mod$ ls -lh build/libs/pvptweaks.jar"], ["err", "12MB pvptweaks.jar", "12MB pvptweaks.jar"]]},
+        {"app": "vscode", "lines": [["ok", "strip = true, lto = true, opt-level = \"z\"", "strip = true, lto = true, opt-level = \"z\""], ["dim", "（裁剪二进制）", "(trimmed binary)"]]},
+        {"app": "bash", "lines": [["cmd", "D:/MC/mod$ ls -lh build/libs/pvptweaks.jar", "D:/MC/mod$ ls -lh build/libs/pvptweaks.jar"], ["ok", "1.4MB pvptweaks.jar", "1.4MB pvptweaks.jar"]]}
+      ]
+    },
+    {
+      "id": "ch274", "num": "274",
+      "title": ["用户报毒", "False Positives"],
+      "tagline": ["发布后第二天，十几个用户说 Windows Defender 把 jar 里的 DLL 删了，游戏打不开。", "The day after release, a dozen users say Windows Defender deleted the DLL inside the jar and the game won't launch."],
+      "goal": ["处理安全软件误报，保证用户能正常安装。", "Handle security software false positives so users can install normally."],
+      "steps": [
+        {"prompt": ["DLL 被杀软删除，你决定——", "Antivirus deletes the DLL. You decide —"],
+         "correct": {"text": ["收集误报样本和检测名，向微软等厂商提交申诉，并提供无 native 的 Java 版作为回退", "Collect samples and detection names, file appeals with Microsoft and others, and offer a Java-only fallback"], "why": ["申诉需要具体样本和检测名，回退版本让用户能立即使用。", "Appeals need samples and detection names, and a fallback keeps users running."]},
+         "wrong": [{"text": ["让用户把整个游戏目录加入白名单", "Tell users to whitelist the whole game folder"], "why": ["范围过大降低安全性，且很多用户不会操作。", "Too broad and many users won't do it."]},
+                  {"text": ["让用户关掉杀毒软件再玩", "Tell users to disable antivirus"], "why": ["让用户关闭安全软件是不负责任的建议。", "Asking users to disable security software is irresponsible."]}]},
+        {"prompt": ["申诉处理很慢，你决定——", "Appeals are slow. You decide —"],
+         "correct": {"text": ["发布不含 native 的标准 Java 版作为默认，Rust 版作为可选实验，等误报解除再推广", "Make the standard Java version the default without natives, offer Rust as an optional experiment, and promote it after appeals clear"], "why": ["默认版本必须稳定可用，实验功能不能影响大多数用户。", "The default must be stable; experimental features shouldn't affect most users."]},
+         "wrong": [{"text": ["坚持让所有用户等申诉结果", "Make everyone wait for the appeal"], "why": ["期间大量用户无法使用，下载量流失。", "Users can't use it meanwhile and downloads churn."]},
+                  {"text": ["放弃申诉，换个壳重新打包", "Skip the appeal and repack with a different wrapper"], "why": ["可能再次被检测，而且没有解决根本问题。", "It may be flagged again and doesn't fix the root cause."]}]}
+      ],
+      "screens": [
+        {"app": "browser", "lines": [["err", "Windows Defender: Trojan:Win32/ModCore", "Windows Defender: Trojan:Win32/ModCore"], ["dim", "（误报）", "(false positive)"]]},
+        {"app": "vscode", "lines": [["ok", "Java-only build default; Rust build optional", "Java-only build default; Rust build optional"], ["dim", "（回退方案）", "(fallback)"]]},
+        {"app": "log", "lines": [["ok", "appeal submitted to Microsoft", "appeal submitted to Microsoft"], ["dim", "（已申诉）", "(appealed)"]]}
+      ]
+    },
+    {
+      "id": "ch275", "num": "275",
+      "title": ["杀软申诉", "Appeal Process"],
+      "tagline": ["申诉交了三周没有回复，用户已经开始用“装 Rust 版会被删文件”来劝退新人。", "Three weeks and no reply; users now warn newcomers that the Rust version deletes files."],
+      "goal": ["评估申诉进展和社区影响，做出取舍。", "Assess appeal progress and community impact and make a trade-off."],
+      "steps": [
+        {"prompt": ["申诉遥遥无期，你决定——", "The appeal is going nowhere. You decide —"],
+         "correct": {"text": ["暂停分发 native 版本，社区公告说明情况，避免更多用户被误报困扰", "Suspend native builds, announce the situation, and stop more users hitting false positives"], "why": ["继续分发会造成更多困扰和负面口碑，暂停是负责任的选择。", "Continued distribution causes more trouble and bad word of mouth; pausing is responsible."]},
+         "wrong": [{"text": ["继续分发，告诉用户是误报", "Keep shipping and tell users it's a false positive"], "why": ["用户仍会遇到文件被删，体验和信任都受损。", "Users still lose files, hurting UX and trust."]},
+                  {"text": ["把 DLL 加密藏起来绕过检测", "Encrypt the DLL to evade detection"], "why": ["这会被安全软件视为恶意行为，误报变实锤。", "Security software treats evasion as malicious, making it worse."]}]},
+        {"prompt": ["怎么挽回信任，你决定——", "How do you rebuild trust? You decide —"],
+         "correct": {"text": ["公开问题、处理进展和最终决定，提供源码和可复现构建", "Publish the issue, progress, and final decision with source and reproducible builds"], "why": ["透明处理比沉默更能恢复信任，可复现构建证明安全。", "Transparency rebuilds trust better than silence, and reproducible builds prove safety."]},
+         "wrong": [{"text": ["删帖控制舆论", "Delete posts to control opinion"], "why": ["删帖会引发更大反感，信任崩塌。", "Deleting posts fuels backlash and destroys trust."]},
+                  {"text": ["换个名字重新发布", "Rename and republish"], "why": ["逃避问题，被认出来更糟。", "Avoiding the issue is worse when discovered."]}]}
+      ],
+      "screens": [
+        {"app": "browser", "lines": [["warn", "forum: Rust version deletes files?", "forum: Rust version deletes files?"], ["dim", "（谣言扩散）", "(rumor spreading)"]]},
+        {"app": "log", "lines": [["ok", "native distribution paused", "native distribution paused"], ["dim", "（暂停分发）", "(distribution paused)"]]},
+        {"app": "vscode", "lines": [["ok", "status update + source link posted", "status update + source link posted"], ["dim", "（透明沟通）", "(transparent)"]]}
+      ]
+    },
+    {
+      "id": "ch276", "num": "276",
+      "title": ["性能回归", "Perf Regression"],
+      "tagline": ["申诉期间你顺手优化了 Rust 版，结果新版本比 Java 版慢了 30%，测试脚本还显示通过。", "While waiting on the appeal you tweak the Rust build; it's 30% slower than Java and the test script still says pass."],
+      "goal": ["建立有效的性能回归检测，避免误报和漏报。", "Build effective performance regression detection and avoid false and missed signals."],
+      "steps": [
+        {"prompt": ["性能变慢但测试通过，你决定——", "Performance regressed but tests pass. You decide —"],
+         "correct": {"text": ["把性能阈值写进基准测试，对比历史数据和 Java 基线，超出阈值就失败", "Add performance thresholds to benchmarks against history and the Java baseline, failing on regression"], "why": ["功能测试不测性能，只有带阈值的基准才能拦住性能回退。", "Functional tests don't measure performance; thresholded benchmarks catch regressions."]},
+         "wrong": [{"text": ["继续看测试是否通过", "Keep relying on pass/fail tests"], "why": ["性能问题不会被功能测试发现。", "Functional tests never catch performance issues."]},
+                  {"text": ["凭感觉觉得差不多", "Feel like it's about the same"], "why": ["感觉无法发现 30% 的回退。", "Feelings can't detect a 30% regression."]}]},
+        {"prompt": ["基准结果不稳定，你决定——", "Benchmarks are unstable. You decide —"],
+         "correct": {"text": ["固定测试环境、预热 JVM、多次采样取中位数，并记录测试条件", "Fix the environment, warm up the JVM, take medians of multiple runs, and record conditions"], "why": ["JIT 预热和环境波动影响大，规范和多次采样才能得到可靠数据。", "JIT warmup and environment noise skew results; rules and repeated sampling stabilize data."]},
+         "wrong": [{"text": ["只跑一次取最快值", "Run once and take the best value"], "why": ["最快值不能代表正常表现，容易掩盖回退。", "Best-case runs don't represent normal performance and hide regressions."]},
+                  {"text": ["不预热直接测", "Measure without warmup"], "why": ["JIT 未编译时数据偏差极大。", "Without JIT compilation data is heavily skewed."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "Rust build 30% slower than Java", "Rust build 30% slower than Java"], ["dim", "（测试却通过）", "(tests still pass)"]]},
+        {"app": "vscode", "lines": [["ok", "bench threshold: p99 < 20ms", "bench threshold: p99 < 20ms"], ["dim", "（性能门禁）", "(perf gate)"]]},
+        {"app": "log", "lines": [["err", "bench failed: p99 26ms > 20ms", "bench failed: p99 26ms > 20ms"], ["dim", "（拦住回退）", "(regression caught)"]]}
+      ]
+    },
+    {
+      "id": "ch277", "num": "277",
+      "title": ["线程死锁", "Deadlock"],
+      "tagline": ["玩家反馈游戏偶尔完全卡死，只能强杀进程，日志最后一行是“waiting for lock”。", "Players report occasional complete freezes requiring force-quit; the last log line is 'waiting for lock'."],
+      "goal": ["排查和修复 Rust 与 JVM 之间的死锁。", "Diagnose and fix deadlocks between Rust and the JVM."],
+      "steps": [
+        {"prompt": ["出现死锁卡死，你决定——", "Deadlocks freeze the game. You decide —"],
+         "correct": {"text": ["抓取线程转储分析锁等待环，检查 Rust 线程和 JVM 主线程的锁顺序", "Capture thread dumps to analyze the wait-for cycle and check lock order between Rust and JVM threads"], "why": ["死锁分析需要看到所有线程的等待关系，转储是最直接的证据。", "Deadlock analysis needs all thread waits; thread dumps are direct evidence."]},
+         "wrong": [{"text": ["让玩家重启游戏，概率很低", "Tell players to restart; it's rare"], "why": ["死锁一旦出现就必现，用户会反复卡死。", "Once present, deadlocks recur and users freeze repeatedly."]},
+                  {"text": ["加大线程数或超时时间", "Increase thread count or timeouts"], "why": ["不解决锁顺序问题，死锁概率只会更高。", "Without fixing lock order, deadlocks become more likely."]}]},
+        {"prompt": ["找到是 Rust 持锁调用 Java 导致的，你决定——", "Found Rust holding a lock while calling Java. You decide —"],
+         "correct": {"text": ["禁止持锁跨语言调用，改为释放锁后再回调，或用消息队列解耦", "Forbid cross-language calls while holding locks; release first or decouple with a message queue"], "why": ["持锁回调最容易形成环路等待，释放锁或异步解耦能根除。", "Holding locks across callbacks forms wait cycles; releasing or decoupling removes them."]},
+         "wrong": [{"text": ["给锁加超时，超时就跳过", "Add lock timeouts and skip on timeout"], "why": ["跳过可能导致状态不一致，死锁只是变成错误。", "Skipping can leave inconsistent state; deadlock becomes errors."]},
+                  {"text": ["只用一把全局大锁", "Use one global lock"], "why": ["大锁严重降低并发，还可能和主线程争抢。", "A global lock kills concurrency and contends with the main thread."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "waiting for lock: main thread", "waiting for lock: main thread"], ["dim", "（卡死）", "(frozen)"]]},
+        {"app": "vscode", "lines": [["ok", "drop(lock); java_call(); // never hold lock across JNI", "drop(lock); java_call(); // never hold lock across JNI"], ["dim", "（不持锁回调）", "(no callback under lock)"]]},
+        {"app": "log", "lines": [["ok", "no deadlocks in 24h stress test", "no deadlocks in 24h stress test"], ["dim", "（修复）", "(fixed)"]]}
+      ]
+    },
+    {
+      "id": "ch278", "num": "278",
+      "title": ["死锁修复", "Deadlock Fix"],
+      "tagline": ["修复上线后死锁少了，但偶尔还是卡死，你发现是另一个路径在持锁时调用了 JNI。", "The fix reduces deadlocks, but occasional freezes remain; another path calls JNI while holding a lock."],
+      "goal": ["彻底排查所有持锁跨语言调用路径。", "Find every path that calls across languages while holding locks."],
+      "steps": [
+        {"prompt": ["还有遗漏的持锁调用，你决定——", "More lock-holding calls remain. You decide —"],
+         "correct": {"text": ["全局搜索所有 JNI 调用点，审计调用前的持锁状态，并加运行时断言检测", "Audit every JNI call site for held locks and add runtime assertions to detect violations"], "why": ["人工排查容易漏，断言能在开发阶段直接暴露违规调用。", "Manual review misses sites; assertions expose violations during development."]},
+         "wrong": [{"text": ["只修已知的那条路径", "Fix only the known path"], "why": ["其他路径仍会触发死锁，问题没有根治。", "Other paths still deadlock; the root cause remains."]},
+                  {"text": ["给所有 JNI 调用加大超时", "Add long timeouts to all JNI calls"], "why": ["死锁只是变成更长的卡顿，体验更差。", "Deadlocks become longer freezes, worsening UX."]}]},
+        {"prompt": ["怎么防止回归，你决定——", "How do you prevent regression? You decide —"],
+         "correct": {"text": ["加压力测试和死锁检测工具，在 CI 中运行，并文档化锁使用规则", "Add stress tests and deadlock detection tools to CI, and document lock rules"], "why": ["并发问题靠测试和规则预防，文档让后续改动不重犯。", "Concurrency needs tests and rules; docs keep future changes from repeating it."]},
+         "wrong": [{"text": ["上线后观察，出问题再修", "Watch after release and fix later"], "why": ["玩家卡死就是差评，事后修复成本高。", "Player freezes bring bad reviews and costly fixes."]},
+                  {"text": ["删除并发代码，全部单线程", "Remove concurrency; single-thread everything"], "why": ["下载等功能仍需后台线程，无法完全避免。", "Downloads still need background threads; can't avoid it entirely."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "freeze: lock held during JNI call", "freeze: lock held during JNI call"], ["dim", "（另一条路径）", "(another path)"]]},
+        {"app": "vscode", "lines": [["ok", "debug_assert!(!lock_held()); jni_call();", "debug_assert!(!lock_held()); jni_call();"], ["dim", "（运行时断言）", "(runtime assertion)"]]},
+        {"app": "log", "lines": [["ok", "stress test: 0 deadlocks", "stress test: 0 deadlocks"], ["dim", "（稳定）", "(stable)"]]}
+      ]
+    },
+    {
+      "id": "ch279", "num": "279",
+      "title": ["线上崩溃率", "Crash Rate"],
+      "tagline": ["Rust 实验版崩溃率 5%，Java 版只有 0.2%，数据摆在面前。", "The Rust experiment has a 5% crash rate vs 0.2% for Java, and the data is right in front of you."],
+      "goal": ["用数据评估是否继续 Rust 实验，做出停止决策。", "Use data to decide whether to continue the Rust experiment."],
+      "steps": [
+        {"prompt": ["崩溃率数据不利，你决定——", "Crash rate data is bad. You decide —"],
+         "correct": {"text": ["停止 Rust 实验版分发，把崩溃日志用于改进 Java 版稳定性", "Stop distributing the Rust experiment and use crash logs to improve Java stability"], "why": ["崩溃率是用户最直接的伤害，继续实验代价太高。", "Crash rate directly harms users; continuing costs too much."]},
+         "wrong": [{"text": ["继续收集数据，再观察一个月", "Collect data for another month"], "why": ["期间更多玩家遭遇崩溃，口碑持续恶化。", "More players crash meanwhile and reputation worsens."]},
+                  {"text": ["把崩溃率藏起来，不公开", "Hide the crash rate"], "why": ["用户实际体验会暴露问题，隐瞒只会失去信任。", "Users experience crashes anyway; hiding loses trust."]}]},
+        {"prompt": ["怎么和团队解释，你决定——", "How do you explain to the team? You decide —"],
+         "correct": {"text": ["用对比数据说明 Rust 方案在 1.8.9 架构下不适合，记录结论供以后参考", "Use comparative data to explain Rust doesn't fit 1.8.9's architecture and record the conclusion"], "why": ["数据和结论让团队理解决定，避免以后重复踩坑。", "Data and conclusions help the team understand and avoid repeats."]},
+         "wrong": [{"text": ["怪自己技术不行", "Blame your own skills"], "why": ["问题在架构约束，不是个人能力，错误归因影响判断。", "The issue is architectural, not personal; wrong attribution clouds judgment."]},
+                  {"text": ["说是玩家环境太差", "Blame players' environments"], "why": ["甩锅会失去团队和用户信任。", "Blaming others loses team and user trust."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "Rust build crash rate 5.0% vs Java 0.2%", "Rust build crash rate 5.0% vs Java 0.2%"], ["dim", "（数据对比）", "(data comparison)"]]},
+        {"app": "log", "lines": [["ok", "Rust experiment distribution stopped", "Rust experiment distribution stopped"], ["dim", "（停止分发）", "(stopped)"]]},
+        {"app": "vscode", "lines": [["ok", "crash logs -> Java stability fixes", "crash logs -> Java stability fixes"], ["dim", "（转为改进 Java）", "(redirected to Java)"]]}
+      ]
+    },
+    {
+      "id": "ch280", "num": "280",
+      "title": ["回滚发布", "Rollback Release"],
+      "tagline": ["新版本上线后问题不断，你决定回滚到上一个稳定的纯 Java 版本。", "The new release has endless issues; you decide to roll back to the last stable Java-only build."],
+      "goal": ["干净地回滚版本并清理有问题的产物。", "Cleanly roll back and remove faulty artifacts."],
+      "steps": [
+        {"prompt": ["回滚怎么做，你决定——", "How do you roll back? You decide —"],
+         "correct": {"text": ["从发布页撤下问题版本，恢复上一个稳定版本的下载链接和说明，并保留回滚记录", "Remove the bad build, restore the previous stable download and notes, and keep a rollback record"], "why": ["撤下问题版本避免新用户下载，保留记录便于复盘。", "Removing the bad build protects new users, and records help review."]},
+         "wrong": [{"text": ["只改说明，文件继续放着", "Update the notes but leave the files"], "why": ["用户仍会下载到问题版本。", "Users still download the broken build."]},
+                  {"text": ["直接删除所有版本，重新上传", "Delete everything and re-upload"], "why": ["老用户找不到原版本，更新链接也全部失效。", "Old users lose the working build and update links break."]}]},
+        {"prompt": ["回滚后怎么安抚用户，你决定——", "How do you reassure users after rollback? You decide —"],
+         "correct": {"text": ["发布公告说明问题和回滚决定，给出预计修复时间，并在稳定版修问题", "Post an announcement explaining the issue and rollback, give an ETA, and fix in the stable line"], "why": ["诚实沟通和明确时间表能挽回信任。", "Honest communication and a clear timeline rebuild trust."]},
+         "wrong": [{"text": ["悄悄回滚，不通知用户", "Roll back silently"], "why": ["用户发现版本变化会困惑和不满。", "Users notice version changes and get confused."]},
+                  {"text": ["承诺马上修复但没计划", "Promise a quick fix with no plan"], "why": ["无法兑现的承诺再次伤害信任。", "Unfulfilled promises damage trust again."]}]}
+      ],
+      "screens": [
+        {"app": "bash", "lines": [["cmd", "D:/MC/mod$ ./release.sh rollback 1.1.0", "D:/MC/mod$ ./release.sh rollback 1.1.0"], ["ok", "restored 1.1.0 as latest", "restored 1.1.0 as latest"]]},
+        {"app": "browser", "lines": [["ok", "Release 1.1.1 withdrawn; 1.1.0 stable", "Release 1.1.1 withdrawn; 1.1.0 stable"], ["dim", "（公告）", "(announcement)"]]},
+        {"app": "log", "lines": [["ok", "rollback recorded", "rollback recorded"], ["dim", "（记录）", "(recorded)"]]}
+      ]
+    }
+  ]
+}

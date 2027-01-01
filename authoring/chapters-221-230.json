@@ -1,0 +1,214 @@
+{
+  "chapters": [
+    {
+      "id": "ch221", "num": "221",
+      "title": ["主线程安全", "Main Thread Safety"],
+      "tagline": ["你的 Rust 代码在主线程外读取了实体列表，游戏偶尔闪退，崩溃日志指向 `ConcurrentModificationException`。", "Your Rust code reads entity lists off the main thread; the game occasionally crashes with `ConcurrentModificationException`."],
+      "goal": ["确保所有世界相关操作都在主线程执行。", "Ensure all world-related operations run on the main thread."],
+      "steps": [
+        {"prompt": ["偶发并发崩溃，你决定——", "Intermittent concurrency crashes. You decide —"],
+         "correct": {"text": ["所有实体和世界访问都通过主线程调度，Rust 只处理复制出来的纯数据", "Route all entity and world access through the main thread; Rust handles only copied pure data"], "why": ["主线程之外访问世界随时可能和渲染线程冲突，必须严格隔离。", "Off-main-thread world access can collide with rendering at any time and must be isolated."]},
+         "wrong": [{"text": ["加 `try/catch` 吞掉异常继续跑", "Swallow exceptions with try/catch and continue"], "why": ["异常被吞但状态已损坏，后续会出现更奇怪的问题。", "Swallowing hides corruption that causes stranger bugs later."]},
+                  {"text": ["只在测试时复现，上线不管", "Ignore it if it only shows in tests"], "why": ["并发问题随机器和时序变化，上线更容易出现。", "Concurrency bugs vary with timing and are more likely in production."]}]},
+        {"prompt": ["怎么把任务切回主线程，你决定——", "How do you schedule tasks on the main thread? You decide —"],
+         "correct": {"text": ["用 `Minecraft.addScheduledTask` 在下一帧主线程执行，Rust 任务提交后不阻塞等待", "Use `Minecraft.addScheduledTask` to run next tick on the main thread; Rust tasks submit without blocking"], "why": ["主线程调度安全且符合游戏循环，不阻塞避免卡帧。", "Main-thread scheduling is safe and fits the game loop; non-blocking avoids frame stalls."]},
+         "wrong": [{"text": ["从后台线程直接调用世界方法", "Call world methods directly from the background"], "why": ["违反 Minecraft 线程模型，随时崩溃。", "It violates Minecraft's threading model and crashes randomly."]},
+                  {"text": ["后台线程阻塞等待主线程结果", "Block the background thread waiting for the main thread"], "why": ["主线程在等渲染，双方互等容易卡死或掉帧。", "The main thread is rendering; mutual waiting stalls frames."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "ConcurrentModificationException in entity list", "ConcurrentModificationException in entity list"], ["dim", "（非主线程访问）", "(off-thread access)"]]},
+        {"app": "vscode", "lines": [["ok", "mc.addScheduledTask(() -> applyResult(data));", "mc.addScheduledTask(() -> applyResult(data));"], ["dim", "（主线程执行）", "(main thread execution)"]]},
+        {"app": "log", "lines": [["ok", "0 concurrency crashes in 2h", "0 concurrency crashes in 2h"], ["dim", "（稳定）", "(stable)"]]}
+      ]
+    },
+    {
+      "id": "ch222", "num": "222",
+      "title": ["线程池卡帧", "Pool Stutter"],
+      "tagline": ["你在每帧提交上百个 Rust 任务给线程池，结果任务排队越来越长，帧时间忽高忽低。", "You submit hundreds of Rust tasks per frame to a thread pool; the queue grows and frame times swing wildly."],
+      "goal": ["正确使用线程池，避免任务堆积导致主线程卡顿。", "Use thread pools correctly so task buildup doesn't stall the main thread."],
+      "steps": [
+        {"prompt": ["线程池导致卡帧，你决定——", "The thread pool causes stutter. You decide —"],
+         "correct": {"text": ["限制每帧提交任务数量并丢弃过期任务，用有界队列防止堆积", "Cap tasks per frame, drop stale tasks, and use a bounded queue to prevent buildup"], "why": ["任务积压会占用内存和同步时间，过期结果对当前帧也没意义。", "Backlog consumes memory and sync time, and stale results are useless."]},
+         "wrong": [{"text": ["用无界队列，任务再多也不怕", "Use an unbounded queue; tasks can't overflow"], "why": ["队列无限增长，内存和延迟越来越糟。", "The queue grows without bound, worsening memory and latency."]},
+                  {"text": ["每帧同步等待所有任务完成", "Wait synchronously for all tasks each frame"], "why": ["主线程被阻塞，帧率直接掉到个位数。", "The main thread blocks and FPS drops to single digits."]}]},
+        {"prompt": ["发现 Rust 线程池和 JVM 线程互相等待，你决定——", "Rust pool and JVM threads wait on each other. You decide —"],
+         "correct": {"text": ["避免在持锁时跨语言调用，规定锁顺序，并给等待设超时", "Never call across languages while holding a lock, define lock order, and add timeouts"], "why": ["跨语言持锁最容易死锁，固定顺序和超时能打破环路。", "Holding locks across languages invites deadlock; order and timeouts break cycles."]},
+         "wrong": [{"text": ["在持锁时回调 Java 再回调 Rust", "Call Java from Rust while holding a lock"], "why": ["回调重新进入同一把锁，直接死锁。", "The callback re-enters the same lock and deadlocks."]},
+                  {"text": ["死锁就重启游戏，用户会自己重开", "Restart the game on deadlock"], "why": ["玩家频繁重开体验极差，问题还在。", "Players restarting constantly is awful and the bug remains."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "task queue: 12000 pending", "task queue: 12000 pending"], ["dim", "（任务堆积）", "(task backlog)"]]},
+        {"app": "vscode", "lines": [["ok", "queue.try_push(task).ok(); // bounded 256", "queue.try_push(task).ok(); // bounded 256"], ["dim", "（有界队列）", "(bounded queue)"]]},
+        {"app": "log", "lines": [["err", "deadlock: main waits pool, pool waits main", "deadlock: main waits pool, pool waits main"], ["dim", "（互相等待）", "(mutual wait)"]]}
+      ]
+    },
+    {
+      "id": "ch223", "num": "223",
+      "title": ["JVM 崩溃", "JVM Crash"],
+      "tagline": ["游戏启动后直接闪退，没有 Java 异常，只有 `hs_err_pid.log` 和一个 `EXCEPTION_ACCESS_VIOLATION`。", "The game crashes on launch with no Java exception, just `hs_err_pid.log` and `EXCEPTION_ACCESS_VIOLATION`."],
+      "goal": ["分析 JVM 崩溃日志，定位 native 层错误。", "Analyze JVM crash logs to locate native-layer errors."],
+      "steps": [
+        {"prompt": ["JVM 直接崩溃，你决定——", "The JVM crashes outright. You decide —"],
+         "correct": {"text": ["查看 `hs_err_pid` 里的崩溃线程和 native 栈，确认是 Rust 库还是 JVM 自身问题", "Read the crashing thread and native stack in `hs_err_pid` to identify Rust vs JVM"], "why": ["崩溃日志包含 native 调用栈和寄存器信息，是定位 FFI 问题的关键。", "Crash logs contain native stacks and registers, key to diagnosing FFI issues."]},
+         "wrong": [{"text": ["反复重启游戏，看能不能碰巧好", "Restart repeatedly hoping it works"], "why": ["确定性的 native 崩溃不会自己消失。", "Deterministic native crashes don't vanish on restart."]},
+                  {"text": ["直接重写整个 Rust 部分", "Rewrite the whole Rust part"], "why": ["没定位原因就重写，可能引入同样的问题。", "Rewriting without diagnosis can reintroduce the same bug."]}]},
+        {"prompt": ["崩溃栈指向 Rust 解引用空指针，你决定——", "The stack points to a Rust null dereference. You decide —"],
+         "correct": {"text": ["检查 JNI 返回值是否为空并处理，边界处加空指针校验，用调试符号重新编译定位", "Check and handle null JNI returns, validate at boundaries, and rebuild with debug symbols to locate"], "why": ["Java 方法可能返回 null，Rust 侧直接解引用必然崩溃。", "Java methods can return null; dereferencing it in Rust always crashes."]},
+         "wrong": [{"text": ["假设返回值永远不为空", "Assume return values are never null"], "why": ["JNI 调用失败或业务返回空时就会崩溃。", "Failed JNI calls or null business results crash."]},
+                  {"text": ["用 `unsafe` 强制跳过检查", "Use `unsafe` to skip checks"], "why": ["空指针解引用是未定义行为，崩溃只会更隐蔽。", "Null dereference is undefined behavior and crashes become subtler."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "EXCEPTION_ACCESS_VIOLATION at modcore.dll+0x1a2b", "EXCEPTION_ACCESS_VIOLATION at modcore.dll+0x1a2b"], ["dim", "（native 崩溃）", "(native crash)"]]},
+        {"app": "vscode", "lines": [["ok", "if ptr.is_null() { return Err(JniError::NullPointer); }", "if ptr.is_null() { return Err(JniError::NullPointer); }"], ["dim", "（空指针检查）", "(null check)"]]},
+        {"app": "log", "lines": [["ok", "no crash after null checks", "no crash after null checks"], ["dim", "（修复）", "(fixed)"]]}
+      ]
+    },
+    {
+      "id": "ch224", "num": "224",
+      "title": ["崩溃排查", "Debugging Crashes"],
+      "tagline": ["你加了日志，但崩溃时日志没刷盘，最后一行还停留在三分钟前。", "You add logs, but on crash they aren't flushed and the last line is three minutes old."],
+      "goal": ["建立有效的崩溃排查手段，保留现场信息。", "Build effective crash diagnostics that preserve evidence."],
+      "steps": [
+        {"prompt": ["崩溃日志缺失，你决定——", "Crash logs are missing. You decide —"],
+         "correct": {"text": ["在关键路径使用带缓冲刷新或错误级别立即输出的日志，保留调用参数摘要", "Use flushed logging on critical paths or error-level immediate output, and keep argument summaries"], "why": ["崩溃前未刷新的日志会丢失，错误级别和刷新保证现场可查。", "Unflushed logs are lost on crash; error level and flushing preserve evidence."]},
+         "wrong": [{"text": ["只在调试时打日志，发布版去掉", "Log only in debug and strip release"], "why": ["用户崩溃时没有信息，只能盲猜。", "When users crash there's no data and you guess."]},
+                  {"text": ["把每个函数入口都打日志", "Log every function entry"], "why": ["日志量爆炸影响性能，真正有用的信息被淹没。", "Log volume explodes, hurting performance and drowning useful info."]}]},
+        {"prompt": ["怎么复现崩溃，你决定——", "How do you reproduce the crash? You decide —"],
+         "correct": {"text": ["用崩溃堆栈和输入条件构造最小复现用例，并加入回归测试", "Build a minimal repro from the stack and inputs, and add a regression test"], "why": ["最小复现能验证修复，回归测试防止再次出现。", "A minimal repro verifies the fix and a regression test prevents recurrence."]},
+         "wrong": [{"text": ["根据猜测试着改，不验证", "Try fixes based on guesses without verification"], "why": ["可能改错地方，问题依旧存在。", "You may fix the wrong place and the bug remains."]},
+                  {"text": ["修了就不再测试，相信没问题了", "Fix and trust it"], "why": ["没有验证的修复可能在别的条件下照样崩。", "Unverified fixes may still crash under other conditions."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "last log line: 3 minutes ago", "last log line: 3 minutes ago"], ["dim", "（日志没刷新）", "(unflushed logs)"]]},
+        {"app": "vscode", "lines": [["ok", "error!(entity = ?id, \"update failed\");", "error!(entity = ?id, \"update failed\");"], ["dim", "（错误级别立即输出）", "(error level immediate)"]]},
+        {"app": "log", "lines": [["ok", "repro: 3 entities, 1 chunk, crash on tick 42", "repro: 3 entities, 1 chunk, crash on tick 42"], ["dim", "（最小复现）", "(minimal repro)"]]}
+      ]
+    },
+    {
+      "id": "ch225", "num": "225",
+      "title": ["内存泄漏", "Memory Leaks"],
+      "tagline": ["游戏开久了内存一路涨到 8GB，Java 堆只用了 1GB，剩下的全在 native 内存里。", "Memory climbs to 8GB during long sessions; the Java heap uses 1GB and the rest is native."],
+      "goal": ["定位和修复 native 内存泄漏。", "Locate and fix native memory leaks."],
+      "steps": [
+        {"prompt": ["native 内存持续上涨，你决定——", "Native memory keeps climbing. You decide —"],
+         "correct": {"text": ["检查 Rust 分配和 JNI 引用释放，用内存分析工具或分配计数器确认泄漏点", "Check Rust allocations and JNI ref release, using memory tools or allocation counters to find leaks"], "why": ["native 内存不在 Java 堆里，GC 看不到，必须单独监控。", "Native memory isn't in the Java heap; GC can't see it, so monitor separately."]},
+         "wrong": [{"text": ["让玩家定时重启游戏", "Tell players to restart periodically"], "why": ["掩盖问题且体验差，泄漏会越来越快。", "It hides the bug, hurts UX, and leaks accelerate."]},
+                  {"text": ["调大 JVM 堆，让 GC 多回收", "Increase the JVM heap for more GC"], "why": ["native 内存不受 JVM 堆影响，调大没用。", "Native memory isn't governed by the JVM heap; resizing won't help."]}]},
+        {"prompt": ["找到是 JNI 全局引用没释放，你决定——", "Found unreleased JNI global refs. You decide —"],
+         "correct": {"text": ["在对象生命周期结束时释放全局引用，加调试统计引用数量并在测试中校验", "Release global refs at end of lifecycle, track ref counts in debug builds, and assert in tests"], "why": ["引用计数和测试能把泄漏在开发阶段暴露出来。", "Ref counts and tests expose leaks during development."]},
+         "wrong": [{"text": ["设置引用数量上限，超了就崩", "Cap ref count and crash when exceeded"], "why": ["崩溃不能解决泄漏，玩家照样受影响。", "Crashing doesn't fix leaks and still hurts players."]},
+                  {"text": ["让 JVM 自己回收全局引用", "Let the JVM collect global refs"], "why": ["全局引用不会被自动回收，这是设计如此。", "Global refs are never auto-collected by design."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "native memory: 2.1GB -> 7.8GB", "native memory: 2.1GB -> 7.8GB"], ["dim", "（不在 Java 堆）", "(outside Java heap)"]]},
+        {"app": "vscode", "lines": [["ok", "debug_assert_eq!(global_refs, 0);", "debug_assert_eq!(global_refs, 0);"], ["dim", "（引用计数校验）", "(ref count assertion)"]]},
+        {"app": "log", "lines": [["ok", "native memory stable at 300MB", "native memory stable at 300MB"], ["dim", "（稳定）", "(stable)"]]}
+      ]
+    },
+    {
+      "id": "ch226", "num": "226",
+      "title": ["GC 压力", "GC Pressure"],
+      "tagline": ["Rust 里为了省事，每帧创建上千个临时 `String` 和 `Vec`，Java 侧的 GC 暂停反而更频繁了。", "To keep it simple, Rust allocates thousands of temporary `String`s and `Vec`s per frame, and GC pauses on the Java side get more frequent."],
+      "goal": ["减少跨语言调用中的内存分配，降低 GC 压力。", "Reduce allocations in cross-language calls to lower GC pressure."],
+      "steps": [
+        {"prompt": ["GC 暂停变多，你决定——", "GC pauses increase. You decide —"],
+         "correct": {"text": ["复用缓冲区，避免每帧创建临时字符串和集合，把热点路径改为栈上或预分配内存", "Reuse buffers, avoid per-frame temporary strings and collections, and use stack or preallocated memory on hot paths"], "why": ["临时对象会进入 GC，频率高时暂停明显，复用能显著减少分配。", "Temporaries enter GC; at high rates pauses show, and reuse cuts allocations."]},
+         "wrong": [{"text": ["调大 GC 堆或换收集器", "Increase heap size or switch collectors"], "why": ["分配率不降，GC 压力依然存在。", "Allocation rate stays high; GC pressure remains."]},
+                  {"text": ["把 GC 日志关掉，看不到就不烦", "Disable GC logs to ignore it"], "why": ["暂停还在，玩家会感受到卡顿。", "Pauses continue and players feel stutter."]}]},
+        {"prompt": ["怎么确认 GC 是问题，你决定——", "How do you confirm GC is the problem? You decide —"],
+         "correct": {"text": ["开启 GC 日志看暂停次数和时长，对比优化前后的帧时间", "Enable GC logs to inspect pause count and duration, comparing frame time before and after"], "why": ["GC 日志直接显示暂停原因和时长，数据能验证优化效果。", "GC logs show pause causes and durations, validating optimization."]},
+         "wrong": [{"text": ["凭感觉觉得是 GC", "Feel like it's GC"], "why": ["感觉可能错误，优化错方向。", "Feelings can be wrong and optimization misses."]},
+                  {"text": ["不管 GC，只优化 Rust 代码", "Ignore GC and optimize only Rust"], "why": ["如果瓶颈在 GC，Rust 优化不会带来改善。", "If GC is the bottleneck, Rust tweaks won't help."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "GC pause: 180ms, 12 times/min", "GC pause: 180ms, 12 times/min"], ["dim", "（暂停明显）", "(noticeable pauses)"]]},
+        {"app": "vscode", "lines": [["ok", "let mut buf = Vec::with_capacity(1024); // reused", "let mut buf = Vec::with_capacity(1024); // reused"], ["dim", "（复用缓冲）", "(reused buffer)"]]},
+        {"app": "log", "lines": [["ok", "GC pause: 12ms, 2 times/min", "GC pause: 12ms, 2 times/min"], ["dim", "（分配减少）", "(fewer allocations)"]]}
+      ]
+    },
+    {
+      "id": "ch227", "num": "227",
+      "title": ["自动画质模块", "Auto Quality Module"],
+      "tagline": ["你终于做出自动画质模块，但它每调一次画质就重建所有区块，卡顿比不调还严重。", "You finally ship auto quality, but every adjustment rebuilds all chunks, causing worse stutter than before."],
+      "goal": ["让自动画质调整平滑，避免触发大规模重建。", "Make auto quality changes smooth without large rebuilds."],
+      "steps": [
+        {"prompt": ["调整画质引发卡顿，你决定——", "Quality changes cause stutter. You decide —"],
+         "correct": {"text": ["只调整不触发区块重建的选项（粒子、云、实体距离），调视距时逐步变化并限频", "Adjust only options that don't rebuild chunks (particles, clouds, entity distance), and ramp render distance gradually with rate limits"], "why": ["视距变化会重建大量区块，是卡顿的主要来源，需要谨慎和限频。", "Render distance changes rebuild many chunks, the main stutter source, so slow and limit them."]},
+         "wrong": [{"text": ["每次调整都直接改视距，一步到位", "Change render distance in one step every time"], "why": ["瞬间重建所有可见区块，造成明显卡顿。", "It rebuilds all visible chunks at once, causing obvious stutter."]},
+                  {"text": ["调整后立刻再评估，不等稳定", "Re-evaluate immediately after changes"], "why": ["重建期间帧率必然低，会触发更多错误调整。", "FPS is low during rebuilds, triggering more bad adjustments."]}]},
+        {"prompt": ["玩家反馈画质忽高忽低，你决定——", "Players say quality jumps up and down. You decide —"],
+         "correct": {"text": ["加入迟滞区间和冷却时间，只有持续不达标才降档，达标一段时间才升档", "Add hysteresis and cooldown: downgrade only after sustained misses, upgrade after sustained success"], "why": ["迟滞防止临界值附近反复切换，冷却给画面稳定时间。", "Hysteresis prevents oscillation near thresholds and cooldown stabilizes visuals."]},
+         "wrong": [{"text": ["按瞬时 FPS 实时调整", "Adjust on instantaneous FPS"], "why": ["FPS 瞬时波动大，会不停切换档位。", "Instant FPS fluctuates wildly and toggles presets constantly."]},
+                  {"text": ["让玩家手动调，自动模式关掉", "Disable auto mode and make players adjust manually"], "why": ["自动画质是核心功能，关掉等于放弃。", "Auto quality is the core feature; disabling it abandons it."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "render distance 12 -> 8: rebuilding 289 chunks", "render distance 12 -> 8: rebuilding 289 chunks"], ["dim", "（大面积重建）", "(large rebuild)"]]},
+        {"app": "vscode", "lines": [["ok", "if low_fps_for(5s) && cooldown_ok() { lower_preset(); }", "if low_fps_for(5s) && cooldown_ok() { lower_preset(); }"], ["dim", "（迟滞 + 冷却）", "(hysteresis + cooldown)"]]},
+        {"app": "log", "lines": [["ok", "auto quality: smooth, 1 change per minute", "auto quality: smooth, 1 change per minute"], ["dim", "（平滑）", "(smooth)"]]}
+      ]
+    },
+    {
+      "id": "ch228", "num": "228",
+      "title": ["FPS 统计", "FPS Measurement"],
+      "tagline": ["你的自动画质读的是 Minecraft 的平均 FPS，结果卡顿峰值被平均掉了，调整总慢半拍。", "Your auto quality reads Minecraft's average FPS; spikes get averaged out and adjustments lag."],
+      "goal": ["正确采集帧时间数据，避免被平均值误导。", "Collect frame time data correctly and avoid being misled by averages."],
+      "steps": [
+        {"prompt": ["自动画质反应迟钝，你决定——", "Auto quality reacts slowly. You decide —"],
+         "correct": {"text": ["统计最近几秒的帧时间均值和 1% low，而不是瞬时或长期平均 FPS", "Track recent frame-time average and 1% low instead of instant or long-term average FPS"], "why": ["帧时间均值和 1% low 能反映卡顿，瞬时值噪声大，长期值反应慢。", "Frame-time mean and 1% low reflect stutter; instant values are noisy and long-term ones lag."]},
+         "wrong": [{"text": ["继续用 Minecraft 的 FPS 计数器", "Keep using Minecraft's FPS counter"], "why": ["更新频率低且被平均，卡顿峰值看不出来。", "It updates slowly and averages out spikes."]},
+                  {"text": ["用单帧耗时直接判断", "Judge by a single frame time"], "why": ["单帧噪声极大，会导致频繁误判。", "Single frames are noisy and cause false triggers."]}]},
+        {"prompt": ["统计方式怎么实现，你决定——", "How do you implement measurement? You decide —"],
+         "correct": {"text": ["用滑动窗口记录帧时间，在渲染循环里轻量采集，避免每帧分配", "Use a sliding window of frame times sampled lightly in the render loop without per-frame allocations"], "why": ["滑动窗口兼顾实时性和稳定性，轻量采集不影响性能。", "Sliding windows balance responsiveness and stability, and light sampling avoids overhead."]},
+         "wrong": [{"text": ["每帧记录到新的 `Vec` 里", "Record into a new `Vec` every frame"], "why": ["采集本身制造 GC 压力和内存分配。", "Measurement itself creates GC pressure and allocations."]},
+                  {"text": ["每秒只采样一次", "Sample once per second"], "why": ["太稀疏，短时卡顿完全捕捉不到。", "Too sparse to catch brief stutters."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "avg FPS 60 but 1% low 18", "avg FPS 60 but 1% low 18"], ["dim", "（卡顿被平均）", "(stutter averaged out)"]]},
+        {"app": "vscode", "lines": [["ok", "ring_buffer[frame_idx % 300] = dt;", "ring_buffer[frame_idx % 300] = dt;"], ["dim", "（滑动窗口）", "(sliding window)"]]},
+        {"app": "log", "lines": [["ok", "auto quality reacts in 2s", "auto quality reacts in 2s"], ["dim", "（反应及时）", "(responsive)"]]}
+      ]
+    },
+    {
+      "id": "ch229", "num": "229",
+      "title": ["动态调整", "Dynamic Adjust"],
+      "tagline": ["自动画质终于稳定了，但玩家发现它总是在战斗最激烈的时候降画质，视野突然变糊。", "Auto quality is stable now, but it lowers quality during the most intense fights and the view suddenly blurs."],
+      "goal": ["在合适的时机调整画质，避免影响 PVP 关键时刻。", "Adjust quality at appropriate times so PVP moments aren't ruined."],
+      "steps": [
+        {"prompt": ["战斗时降画质影响体验，你决定——", "Quality drops during fights hurt the experience. You decide —"],
+         "correct": {"text": ["在非战斗或加载时调整，战斗中只做无感的小幅调整，避免切视距和资源重载", "Adjust outside combat or during loading; during fights only make imperceptible small changes and avoid distance or resource reloads"], "why": ["PVP 关键时刻视野变化直接影响操作，调整时机和幅度必须克制。", "Vision changes during PVP directly hurt control, so timing and magnitude must be restrained."]},
+         "wrong": [{"text": ["只看帧率，不管是否在战斗", "Watch only FPS, ignoring combat"], "why": ["战斗中降画质会让玩家瞬间失去视野优势。", "Lowering quality mid-fight removes the player's vision advantage."]},
+                  {"text": ["把画质固定到最低，永远不会卡", "Lock quality to minimum so it never lags"], "why": ["牺牲体验换稳定，自动画质没有意义。", "It sacrifices experience for stability, defeating auto quality."]}]},
+        {"prompt": ["怎么判断是否在战斗，你决定——", "How do you detect combat? You decide —"],
+         "correct": {"text": ["检测最近几秒是否有攻击、受伤或附近玩家交战事件，没有才允许降档", "Check for attacks, damage, or nearby player combat in the last few seconds; only downgrade when none"], "why": ["用游戏事件判断比猜测准确，避免在关键时刻干扰玩家。", "Game events are more accurate than guessing and avoid interfering at key moments."]},
+         "wrong": [{"text": ["按玩家血量判断", "Judge by player health"], "why": ["满血也可能在战斗，血量低也可能在逃跑。", "Full-health players can be fighting and low-health players may be fleeing."]},
+                  {"text": ["随时都可以调整，不用管时机", "Adjust anytime, ignore timing"], "why": ["战斗时视野突变会让玩家非常恼火。", "Sudden vision changes during fights infuriate players."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "auto quality lowered during fight", "auto quality lowered during fight"], ["dim", "（战斗中变糊）", "(blurred mid-fight)"]]},
+        {"app": "vscode", "lines": [["ok", "if !in_combat(5s) && cooldown_ok() { downgrade(); }", "if !in_combat(5s) && cooldown_ok() { downgrade(); }"], ["dim", "（非战斗才调）", "(only out of combat)"]]},
+        {"app": "log", "lines": [["ok", "auto quality: no changes during combat", "auto quality: no changes during combat"], ["dim", "（不干扰）", "(no interference)"]]}
+      ]
+    },
+    {
+      "id": "ch230", "num": "230",
+      "title": ["降低视距", "Render Distance"],
+      "tagline": ["你把视距从 12 调到 8，帧率只提升了 5%，但玩家抱怨“看不到远处的人”。", "You lower render distance from 12 to 8; FPS improves only 5% and players complain they can't see distant opponents."],
+      "goal": ["权衡视距与性能，找到真正影响帧率的因素。", "Balance render distance and performance and find what truly affects FPS."],
+      "steps": [
+        {"prompt": ["降视距收益很小，你决定——", "Lowering render distance barely helps. You decide —"],
+         "correct": {"text": ["分析帧时间构成，确认瓶颈是 CPU、GPU 还是 GC，再决定优化方向", "Break down frame time to see whether CPU, GPU, or GC is the bottleneck before optimizing"], "why": ["不同瓶颈对应不同优化，盲目降视距只牺牲体验。", "Different bottlenecks need different fixes; blind distance cuts sacrifice UX."]},
+         "wrong": [{"text": ["继续降低视距到 4", "Lower render distance to 4"], "why": ["体验严重受损，性能提升仍然有限。", "Experience is ruined while gains stay limited."]},
+                  {"text": ["把画质全调到最低，先保证帧率", "Set everything to minimum for FPS"], "why": ["过度牺牲体验，PVP 玩家不会接受。", "Over-sacrificing UX; PVP players won't accept it."]}]},
+        {"prompt": ["分析发现 GPU 瓶颈，你决定——", "Analysis shows a GPU bottleneck. You decide —"],
+         "correct": {"text": ["优化渲染相关设置，如粒子、平滑光照和云，并保留视距给玩家", "Optimize rendering options like particles, smooth lighting, and clouds while keeping render distance for players"], "why": ["针对 GPU 瓶颈调整渲染选项更有效，视距留给玩家视野优势。", "GPU-targeted options are more effective, leaving render distance for vision."]},
+         "wrong": [{"text": ["让玩家自己加钱换显卡", "Tell players to buy better GPUs"], "why": ["Mod 的价值就是帮玩家优化，推给硬件没有意义。", "The mod's value is optimizing for players, not telling them to buy hardware."]},
+                  {"text": ["关闭所有渲染优化，直接黑屏", "Disable all rendering and show a black screen"], "why": ["游戏没法玩，问题没有解决。", "The game is unplayable; nothing is solved."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "distance 12->8: FPS +5%, view -33%", "distance 12->8: FPS +5%, view -33%"], ["dim", "（不划算）", "(bad trade)"]]},
+        {"app": "vscode", "lines": [["ok", "profile: GPU bound 70%, GC 20%", "profile: GPU bound 70%, GC 20%"], ["dim", "（找到瓶颈）", "(bottleneck found)"]]},
+        {"app": "log", "lines": [["ok", "particles/clouds off: FPS +22%", "particles/clouds off: FPS +22%"], ["dim", "（更有效）", "(more effective)"]]}
+      ]
+    }
+  ]
+}

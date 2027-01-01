@@ -1,0 +1,214 @@
+{
+  "chapters": [
+    {
+      "id": "ch231", "num": "231",
+      "title": ["关闭粒子", "Particles Off"],
+      "tagline": ["为了帧率你把粒子全部关掉，PVP 玩家立刻骂街：“看不到暴击粒子，我怎么判断对面有没有开挂？”", "You disable particles for FPS and PVP players rage: 'Without crit particles, how do I tell if they're cheating?'"],
+      "goal": ["在性能和 PVP 信息之间找平衡，理解粒子对战局的作用。", "Balance performance and PVP information, understanding particles' role in fights."],
+      "steps": [
+        {"prompt": ["粒子关闭引发不满，你决定——", "Disabling particles causes complaints. You decide —"],
+         "correct": {"text": ["只降低环境粒子，保留战斗相关粒子（暴击、攻击、药水），让玩家可选", "Reduce ambient particles only, keep combat particles (crits, attacks, potions), and make it configurable"], "why": ["战斗粒子承载关键信息，环境粒子对玩法影响小。", "Combat particles carry key information; ambient ones barely affect play."]},
+         "wrong": [{"text": ["继续全部关闭，帧率优先", "Keep all particles off for FPS"], "why": ["影响 PVP 信息判断，玩家会直接卸载 Mod。", "It removes PVP information and players will uninstall."]},
+                  {"text": ["全部打开，不管性能", "Turn all particles on regardless of performance"], "why": ["低配机器卡顿，违背了 Mod 的初衷。", "Low-end machines lag, defeating the mod's purpose."]}]},
+        {"prompt": ["粒子系统怎么优化，你决定——", "How do you optimize particles? You decide —"],
+         "correct": {"text": ["限制同屏粒子数量并降低远处粒子的更新频率，而不是直接删除", "Cap on-screen particles and update distant ones less often instead of deleting them"], "why": ["限量和降频能保留关键视觉信息，同时明显减少开销。", "Caps and throttling keep key visuals while cutting overhead."]},
+         "wrong": [{"text": ["把粒子渲染改成方块渲染", "Render particles as blocks"], "why": ["观感奇怪，性能也不一定更好。", "It looks odd and may not be faster."]},
+                  {"text": ["删除粒子系统代码", "Delete the particle system"], "why": ["游戏画面和战斗反馈都受影响，无法接受。", "Visuals and combat feedback suffer; unacceptable."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "particles: all off -> no crit feedback", "particles: all off -> no crit feedback"], ["dim", "（玩家不满）", "(players unhappy)"]]},
+        {"app": "vscode", "lines": [["ok", "ambient: 25%, combat: 100%", "ambient: 25%, combat: 100%"], ["dim", "（分类控制）", "(categorized control)"]]},
+        {"app": "log", "lines": [["ok", "FPS +15%, combat feedback kept", "FPS +15%, combat feedback kept"], ["dim", "（平衡）", "(balanced)"]]}
+      ]
+    },
+    {
+      "id": "ch232", "num": "232",
+      "title": ["自动亮度", "Auto Gamma"],
+      "tagline": ["你想加“自动亮度”提升暗处可见度，但调 gamma 到最高时，玩家在服务器被当成用了亮度作弊。", "You add auto brightness for dark areas, but max gamma gets players accused of brightness cheating on servers."],
+      "goal": ["理解客户端修改的合规边界和服务器规则。", "Understand the compliance limits of client tweaks and server rules."],
+      "steps": [
+        {"prompt": ["自动亮度有风险，你决定——", "Auto gamma is risky. You decide —"],
+         "correct": {"text": ["不修改影响公平性的视觉参数，改为提示玩家使用游戏自带亮度设置", "Don't change fairness-affecting visual parameters; point players to the in-game brightness setting"], "why": ["亮度增强在 PVP 服务器常被视为作弊，Mod 不能把用户置于封号风险中。", "Brightness boosts are often treated as cheating on PVP servers; the mod mustn't risk bans."]},
+         "wrong": [{"text": ["自动调到最大亮度，反正是客户端", "Max out brightness; it's client-side"], "why": ["服务器反作弊可能检测客户端参数，导致玩家被封。", "Server anticheat may detect client settings and ban players."]},
+                  {"text": ["加一个隐藏开关，默认开启", "Add a hidden toggle enabled by default"], "why": ["默认开启会让不知情的玩家承担风险。", "Default-on puts unaware players at risk."]}]},
+        {"prompt": ["功能被砍，你怎么处理，你决定——", "The feature is cut. What do you do? You decide —"],
+         "correct": {"text": ["在说明中写清不提供亮度修改，并提供更安全的可见度辅助（如提高远处名牌可见性）", "Document that brightness isn't modified and offer safer visibility aids like clearer distant nametags"], "why": ["明确边界并给出合规替代，既保护玩家也保留价值。", "Clear boundaries and compliant alternatives protect players and keep value."]},
+         "wrong": [{"text": ["偷偷保留，用户不会发现", "Keep it secretly; users won't notice"], "why": ["一旦被反作弊检测到，Mod 会被整体抵制。", "If anticheat detects it, the whole mod gets boycotted."]},
+                  {"text": ["什么可见度功能都不做了", "Drop all visibility features"], "why": ["因噎废食，失去改进机会。", "Overreacting loses the chance to improve safely."]}]}
+      ],
+      "screens": [
+        {"app": "browser", "lines": [["warn", "server: brightness modification = cheat", "server: brightness modification = cheat"], ["dim", "（可能封号）", "(ban risk)"]]},
+        {"app": "vscode", "lines": [["ok", "// no gamma override; suggest in-game setting", "// no gamma override; suggest in-game setting"], ["dim", "（合规）", "(compliant)"]]},
+        {"app": "log", "lines": [["ok", "feature removed, safer alternative added", "feature removed, safer alternative added"], ["dim", "（边界清晰）", "(clear boundary)"]]}
+      ]
+    },
+    {
+      "id": "ch233", "num": "233",
+      "title": ["材质市场设计", "Market Design"],
+      "tagline": ["材质市场终于画出了界面，但你发现 Minecraft 1.8.9 的 GUI 系统用起来像上世纪的工具包。", "The market UI finally exists, and you find Minecraft 1.8.9's GUI toolkit feels like a last-century toolkit."],
+      "goal": ["在旧版 GUI 系统上实现材质市场界面，避免卡顿和崩溃。", "Build the market UI on the old GUI system without lag or crashes."],
+      "steps": [
+        {"prompt": ["GUI 怎么做，你决定——", "How do you build the GUI? You decide —"],
+         "correct": {"text": ["用游戏原生 GuiScreen 和 GuiButton，列表分页渲染，避免一次创建所有按钮", "Use native GuiScreen and GuiButton, paginate the list, and avoid creating all buttons at once"], "why": ["1.8.9 的 GUI 每次渲染都遍历控件，控件太多会严重掉帧。", "1.8.9 GUIs iterate all widgets each render; too many widgets drop FPS."]},
+         "wrong": [{"text": ["一次渲染所有材质包按钮", "Render all pack buttons at once"], "why": ["几百个按钮每帧布局和渲染，打开界面就卡死。", "Hundreds of buttons laid out every frame freeze the UI."]},
+                  {"text": ["自己写 OpenGL 渲染整个界面", "Write the whole UI in raw OpenGL"], "why": ["兼容性和输入处理极其复杂，容易崩溃。", "Compatibility and input handling are complex and crash-prone."]}]},
+        {"prompt": ["打开市场界面会卡顿，你决定——", "Opening the market stutters. You decide —"],
+         "correct": {"text": ["异步加载材质包缩略图和列表数据，界面先显示占位内容", "Load thumbnails and list data asynchronously, showing placeholders first"], "why": ["界面打开时的 IO 和图片解码不能阻塞渲染线程。", "IO and image decoding on open must not block the render thread."]},
+         "wrong": [{"text": ["打开界面时同步读取所有本地材质包", "Synchronously read all local packs on open"], "why": ["磁盘读取和解析阻塞主线程，界面明显卡顿。", "Disk reads and parsing block the main thread and visibly stutter."]},
+                  {"text": ["不显示缩略图，只显示文字列表", "Show a text-only list without thumbnails"], "why": ["材质市场看不到效果图，体验和转化都很差。", "A market without previews has poor UX and conversion."]}]}
+      ],
+      "screens": [
+        {"app": "browser", "lines": [["out", "Texture Market GUI: 3 columns", "Texture Market GUI: 3 columns"], ["dim", "（原生界面）", "(native GUI)"]]},
+        {"app": "log", "lines": [["warn", "opening market: 2.8s freeze", "opening market: 2.8s freeze"], ["dim", "（同步加载）", "(sync loading)"]]},
+        {"app": "vscode", "lines": [["ok", "async load thumbnails; render placeholders", "async load thumbnails; render placeholders"], ["dim", "（异步加载）", "(async load)"]]}
+      ]
+    },
+    {
+      "id": "ch234", "num": "234",
+      "title": ["下载器", "Downloader"],
+      "tagline": ["你用 Rust 写了个下载器，下载材质包时界面卡死，因为回调直接更新了 GUI。", "You write a Rust downloader; the UI freezes during downloads because callbacks update the GUI directly."],
+      "goal": ["实现不阻塞主线程的下载器，并正确同步进度到界面。", "Build a non-blocking downloader with correct progress sync to the UI."],
+      "steps": [
+        {"prompt": ["下载器怎么设计，你决定——", "How do you design the downloader? You decide —"],
+         "correct": {"text": ["Rust 后台线程下载并写入临时文件，进度通过主线程调度更新界面，完成后原子替换", "Download on a Rust background thread to a temp file, update progress via the main thread, and atomically move on completion"], "why": ["后台下载不阻塞渲染，原子替换避免用户看到半截文件。", "Background downloads don't block rendering, and atomic moves prevent partial files."]},
+         "wrong": [{"text": ["在 GUI 线程里同步下载", "Download synchronously on the GUI thread"], "why": ["下载期间整个游戏冻结，玩家以为崩溃。", "The game freezes during downloads and players think it crashed."]},
+                  {"text": ["直接写目标文件，不写临时文件", "Write directly to the final file"], "why": ["下载中断会留下损坏的材质包，游戏读取时出错。", "Interrupted downloads leave corrupt packs that break loading."]}]},
+        {"prompt": ["下载进度显示不对，你决定——", "Progress display is wrong. You decide —"],
+         "correct": {"text": ["进度只通过主线程队列更新，按百分比合并刷新，避免每收到一个包就重绘", "Update progress only via a main-thread queue, coalescing updates by percentage to avoid redraws per packet"], "why": ["跨线程直接改界面状态不安全，频繁重绘也会卡顿。", "Cross-thread UI mutation is unsafe, and frequent redraws stutter."]},
+         "wrong": [{"text": ["每收到 1KB 就更新一次界面", "Update the UI every 1KB received"], "why": ["重绘过于频繁，界面掉帧甚至卡死。", "Redraws are too frequent, causing frame drops or freezes."]},
+                  {"text": ["不显示进度，等下载完", "Hide progress and wait until done"], "why": ["大文件下载时用户不知道是否在动，容易以为卡死。", "Users can't tell if large downloads are progressing and assume a hang."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "UI thread blocked by download", "UI thread blocked by download"], ["dim", "（界面卡死）", "(UI frozen)"]]},
+        {"app": "vscode", "lines": [["ok", "spawn_download(url, tx); main_thread.update_progress(rx)", "spawn_download(url, tx); main_thread.update_progress(rx)"], ["dim", "（后台 + 队列）", "(background + queue)"]]},
+        {"app": "log", "lines": [["ok", "download 4.2MB in 3s, UI 60fps", "download 4.2MB in 3s, UI 60fps"], ["dim", "（不卡）", "(smooth)"]]}
+      ]
+    },
+    {
+      "id": "ch235", "num": "235",
+      "title": ["证书验证", "TLS Certificates"],
+      "tagline": ["为了连自己的市场服务器，你在 Rust 下载器里关掉了证书验证，结果中间人替换了材质包。", "To reach your market server, you disable certificate verification in the Rust downloader, and a MITM swaps the packs."],
+      "goal": ["正确配置 TLS，保证下载内容真实性和完整性。", "Configure TLS correctly so downloads are authentic and intact."],
+      "steps": [
+        {"prompt": ["HTTPS 连接失败，你决定——", "The HTTPS connection fails. You decide —"],
+         "correct": {"text": ["正确配置根证书或打包服务器证书，保留验证并校验下载文件哈希", "Configure root certs or bundle the server certificate, keep verification on, and verify file hashes"], "why": ["关闭证书验证等于让中间人随意篡改下载内容，尤其是可执行资源。", "Disabling verification lets MITMs alter downloads, especially executable assets."]},
+         "wrong": [{"text": ["关闭证书验证，先跑通再说", "Disable verification to get it working"], "why": ["任何网络中间人都能替换材质包内容。", "Any network intermediary can replace the pack."]},
+                  {"text": ["允许所有自签名证书", "Accept all self-signed certificates"], "why": ["和关闭验证差不多，无法识别伪造服务器。", "It's nearly as bad as disabling verification and can't spot fake servers."]}]},
+        {"prompt": ["怎么防止材质包被篡改，你决定——", "How do you prevent pack tampering? You decide —"],
+         "correct": {"text": ["下载后校验 SHA-256 与签名，哈希写死在客户端或从可信 API 获取", "Verify SHA-256 and signatures after download, with hashes pinned in the client or fetched from a trusted API"], "why": ["传输安全加上内容校验，两层防护保证材质包完整。", "Transport security plus content checks give two layers of integrity."]},
+         "wrong": [{"text": ["信任 CDN 不做校验", "Trust the CDN without verification"], "why": ["CDN 配置错误或被攻破时无法发现内容被替换。", "CDN misconfig or compromise goes undetected."]},
+                  {"text": ["只校验文件大小", "Check only file size"], "why": ["大小相同内容可以被完全替换。", "Content can be replaced with the same size."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "certificate verification disabled", "certificate verification disabled"], ["dim", "（危险）", "(dangerous)"]]},
+        {"app": "vscode", "lines": [["ok", "verify_sha256(file, expected_hash)?;", "verify_sha256(file, expected_hash)?;"], ["dim", "（内容校验）", "(content verification)"]]},
+        {"app": "log", "lines": [["ok", "pack verified, signature ok", "pack verified, signature ok"], ["dim", "（安全）", "(safe)"]]}
+      ]
+    },
+    {
+      "id": "ch236", "num": "236",
+      "title": ["Zip 路径穿越", "Zip Slip"],
+      "tagline": ["用户下载的材质包解压时把文件写到了 `.minecraft` 外面，因为 zip 条目里带了 `../../`。", "A downloaded pack writes files outside `.minecraft` because its zip entries contain `../../`."],
+      "goal": ["安全解压 zip，防止路径穿越覆盖系统文件。", "Extract zips safely against path traversal overwriting system files."],
+      "steps": [
+        {"prompt": ["解压 zip 怎么防穿越，你决定——", "How do you secure zip extraction? You decide —"],
+         "correct": {"text": ["解析每个条目的路径并规范化，确认仍在目标目录内，拒绝绝对路径和 `..`", "Normalize each entry path, confirm it stays in the target directory, and reject absolute paths and `..`"], "why": ["恶意 zip 可以用 `../` 写出目标目录，覆盖游戏甚至系统文件。", "Malicious zips use `../` to escape and overwrite game or system files."]},
+         "wrong": [{"text": ["直接按 zip 里的路径解压", "Extract using the paths inside the zip"], "why": ["路径穿越可以让攻击者覆盖任意可写文件。", "Traversal lets attackers overwrite any writable file."]},
+                  {"text": ["只过滤 `../` 字符串", "Only strip the `../` string"], "why": ["`....//` 等变形可以绕过简单过滤。", "Variants like `....//` bypass simple filtering."]}]},
+        {"prompt": ["材质包里可能有超大文件或压缩炸弹，你决定——", "Packs may contain huge files or zip bombs. You decide —"],
+         "correct": {"text": ["限制单个文件大小、总解压大小和文件数量，超限直接拒绝并删除临时文件", "Limit per-file size, total extracted size, and file count, rejecting and cleaning temp files on excess"], "why": ["压缩炸弹解压后可达几十 GB，会瞬间写满磁盘。", "Zip bombs expand to tens of GB and fill the disk instantly."]},
+         "wrong": [{"text": ["只限制 zip 下载大小", "Limit only the zip download size"], "why": ["压缩率极高的炸弹文件很小，解压后却巨大。", "High-ratio bombs are tiny but expand hugely."]},
+                  {"text": ["解压到内存再处理", "Extract into memory first"], "why": ["大文件直接 OOM，游戏崩溃。", "Large files OOM the game and crash it."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "zip entry: ../../.minecraft/options.txt", "zip entry: ../../.minecraft/options.txt"], ["dim", "（路径穿越）", "(path traversal)"]]},
+        {"app": "vscode", "lines": [["ok", "if entry_path.components().any(|c| c == ParentDir) { reject }", "if entry_path.components().any(|c| c == ParentDir) { reject }"], ["dim", "（拒绝 ..）", "(reject ..)"]]},
+        {"app": "log", "lines": [["ok", "pack extracted safely", "pack extracted safely"], ["dim", "（安全解压）", "(safe extraction)"]]}
+      ]
+    },
+    {
+      "id": "ch237", "num": "237",
+      "title": ["材质包格式", "Pack Format"],
+      "tagline": ["你下载的材质包在 1.8.9 里不显示，因为它是为 1.13+ 做的，`pack.mcmeta` 的 `pack_format` 不一样。", "The downloaded pack doesn't show in 1.8.9 because it's for 1.13+ and its `pack.mcmeta` `pack_format` differs."],
+      "goal": ["正确解析和校验材质包格式，给用户清晰提示。", "Parse and validate pack formats and give users clear messages."],
+      "steps": [
+        {"prompt": ["材质包不兼容，你决定——", "The pack is incompatible. You decide —"],
+         "correct": {"text": ["解析 `pack.mcmeta` 校验 `pack_format`，不兼容时明确提示并拒绝安装", "Parse `pack.mcmeta`, validate `pack_format`, and clearly reject incompatible packs"], "why": ["版本不兼容的材质包加载后会缺材质或崩溃，提前校验更安全。", "Incompatible packs cause missing textures or crashes; validating early is safer."]},
+         "wrong": [{"text": ["强制加载，缺材质就让游戏自己找", "Force load and let the game handle missing textures"], "why": ["可能导致紫黑块甚至渲染错误，体验很差。", "It can cause purple-black blocks or render errors, a poor experience."]},
+                  {"text": ["让玩家自己判断，不校验", "Let players judge without validation"], "why": ["普通玩家不知道 pack_format，只会以为 Mod 坏了。", "Players don't know pack_format and will blame the mod."]}]},
+        {"prompt": ["兼容性问题怎么处理，你决定——", "How do you handle compatibility? You decide —"],
+         "correct": {"text": ["提供版本适配层或只收录 1.8.9 兼容材质包，并在市场标注适用版本", "Provide an adaptation layer or list only 1.8.9-compatible packs, labeling versions in the market"], "why": ["清晰标注和筛选能减少用户困惑，避免加载失败。", "Clear labels and filtering reduce confusion and load failures."]},
+         "wrong": [{"text": ["把所有版本的材质包都放上去，不做区分", "List packs from all versions without distinction"], "why": ["用户大量下载后无法使用，差评增加。", "Users download unusable packs and bad reviews pile up."]},
+                  {"text": ["自己转换所有材质包，不管授权", "Convert all packs without checking licenses"], "why": ["转换和分发他人材质可能侵犯版权。", "Converting and distributing others' packs may infringe copyright."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "pack_format 4 requires 1.13+, game is 1.8.9", "pack_format 4 requires 1.13+, game is 1.8.9"], ["dim", "（版本不兼容）", "(incompatible version)"]]},
+        {"app": "vscode", "lines": [["ok", "if pack_format != 1 { show_error(\"need 1.8.9 pack\") }", "if pack_format != 1 { show_error(\"need 1.8.9 pack\") }"], ["dim", "（提前校验）", "(validate early)"]]},
+        {"app": "browser", "lines": [["ok", "market: only 1.8.9 packs shown", "market: only 1.8.9 packs shown"], ["dim", "（标注版本）", "(version labeled)"]]}
+      ]
+    },
+    {
+      "id": "ch238", "num": "238",
+      "title": ["资源包加载", "Resource Reload"],
+      "tagline": ["切换材质包后游戏要重新加载全部资源，卡了 10 秒，PVP 中途直接被踢。", "Switching packs reloads all resources, freezing 10 seconds and getting you kicked mid-fight."],
+      "goal": ["优化材质包切换体验，避免长时间卡顿。", "Optimize pack switching to avoid long freezes."],
+      "steps": [
+        {"prompt": ["切换材质包卡 10 秒，你决定——", "Switching packs freezes for 10s. You decide —"],
+         "correct": {"text": ["在非战斗时提示用户切换，加载过程显示进度，避免在主线程做大量 IO", "Prompt users to switch outside combat, show progress, and avoid heavy main-thread IO"], "why": ["1.8.9 资源重载在主线程执行，无法完全避免卡顿，只能选时机并提示。", "1.8.9 resource reloads run on the main thread; you can't avoid it fully, only time it and warn."]},
+         "wrong": [{"text": ["战斗中直接切换，玩家会等", "Switch mid-fight and let players wait"], "why": ["卡顿期间玩家无法操作，可能直接死亡或被踢。", "Players can't act during the freeze and may die or get kicked."]},
+                  {"text": ["不提示直接重载", "Reload without warning"], "why": ["突然卡死会让玩家以为游戏崩了。", "A sudden freeze makes players think the game crashed."]}]},
+        {"prompt": ["怎么减少重载开销，你决定——", "How do you reduce reload cost? You decide —"],
+         "correct": {"text": ["只重载变化的部分，或引导玩家使用更轻量的资源覆盖，减少全量重载", "Reload only changed parts or guide users toward lightweight overrides instead of full reloads"], "why": ["全量重载所有音效和语言文件开销大，局部替换更快。", "Full reloads re-read sounds and languages; partial overrides are faster."]},
+         "wrong": [{"text": ["把游戏重启当成切换材质包", "Restart the game to switch packs"], "why": ["重启更慢，还会断开服务器连接。", "Restarting is slower and drops server connections."]},
+                  {"text": ["跳过资源重载，材质不会变", "Skip reloading so textures never change"], "why": ["切换功能失效，用户以为坏了。", "Switching stops working and users think it's broken."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "resource reload: 10.2s freeze", "resource reload: 10.2s freeze"], ["dim", "（被服务器踢出）", "(kicked from server)"]]},
+        {"app": "browser", "lines": [["ok", "Apply pack after match? [Later] [Now]", "Apply pack after match? [Later] [Now]"], ["dim", "（非战斗时切换）", "(switch outside combat)"]]},
+        {"app": "log", "lines": [["ok", "reload 1.4s with progress", "reload 1.4s with progress"], ["dim", "（明显缩短）", "(much shorter)"]]}
+      ]
+    },
+    {
+      "id": "ch239", "num": "239",
+      "title": ["恶意材质包", "Malicious Packs"],
+      "tagline": ["你发现市场里有人上传了带脚本的材质包，虽然 1.8.9 不执行脚本，但超大分辨率和损坏模型直接让游戏崩溃。", "Someone uploads a pack with scripts; 1.8.9 doesn't run scripts, but huge textures and broken models crash the game."],
+      "goal": ["审核材质包内容，防止崩溃和恶意资源。", "Review pack contents to prevent crashes and malicious assets."],
+      "steps": [
+        {"prompt": ["怎么审核材质包，你决定——", "How do you review packs? You decide —"],
+         "correct": {"text": ["上传前检查文件类型、纹理尺寸和模型合法性，限制最大分辨率，拒绝异常资源", "Check file types, texture sizes, and model validity on upload, cap resolution, and reject abnormal assets"], "why": ["过大纹理和畸形模型会直接导致显存溢出或渲染崩溃。", "Oversized textures and malformed models cause VRAM exhaustion or render crashes."]},
+         "wrong": [{"text": ["信任作者，直接上架", "Trust authors and publish directly"], "why": ["恶意或粗心的包会伤害所有用户，平台也要负责。", "Malicious or careless packs hurt all users, and the platform is responsible."]},
+                  {"text": ["出问题再下架", "Take packs down after problems"], "why": ["已经造成玩家崩溃和损失，事后补救太晚。", "Players have already crashed; post-hoc fixes are too late."]}]},
+        {"prompt": ["玩家报告某个材质包崩溃，你决定——", "A player reports a crashing pack. You decide —"],
+         "correct": {"text": ["自动检测崩溃日志关联材质包并下架，通知作者修复，保留审核记录", "Correlate crash logs with packs, take it down, notify the author, and keep an audit record"], "why": ["自动关联能快速止损，记录和通知帮助作者修复。", "Correlation stops damage fast, and records plus notices help authors fix it."]},
+         "wrong": [{"text": ["忽略报告，个案不影响", "Ignore reports; it's isolated"], "why": ["如果是普遍问题，会迅速扩散到大量玩家。", "If it's systemic, it spreads quickly to many players."]},
+                  {"text": ["直接删掉整个市场", "Delete the whole market"], "why": ["因个别问题关掉功能，损失太大。", "Shutting down the feature over one issue is too costly."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "texture 16384x16384: out of memory", "texture 16384x16384: out of memory"], ["dim", "（材质过大）", "(texture too large)"]]},
+        {"app": "vscode", "lines": [["ok", "max_texture: 2048x2048", "max_texture: 2048x2048"], ["dim", "（审核限制）", "(review limits)"]]},
+        {"app": "log", "lines": [["ok", "pack rejected: invalid model", "pack rejected: invalid model"], ["dim", "（拦截）", "(blocked)"]]}
+      ]
+    },
+    {
+      "id": "ch240", "num": "240",
+      "title": ["版权", "Copyright"],
+      "tagline": ["市场里下载量最高的材质包是别人付费作品的破解版，原作者找上门了。", "The most downloaded pack in your market is a pirated paid pack, and the original author contacts you."],
+      "goal": ["处理材质包版权问题，建立合规的发布和投诉流程。", "Handle pack copyright issues and build compliant publishing and complaint processes."],
+      "steps": [
+        {"prompt": ["有人上传盗版材质包，你决定——", "Someone uploads a pirated pack. You decide —"],
+         "correct": {"text": ["立即下架并建立投诉和删除机制，要求上传者声明版权和许可证", "Take it down immediately, build complaint and takedown processes, and require uploaders to declare rights and licenses"], "why": ["平台传播盗版要承担责任，快速处理和声明机制能降低风险。", "Platforms distributing pirated works are liable; quick takedowns and declarations reduce risk."]},
+         "wrong": [{"text": ["说是用户上传的，平台不负责", "Say it's user-uploaded and the platform isn't responsible"], "why": ["平台明知或应知仍不处理会承担责任，下架是基本义务。", "Platforms that ignore known infringement are liable; takedown is a basic duty."]},
+                  {"text": ["删掉几个热门的，其他不管", "Remove a few popular ones and ignore the rest"], "why": ["盗版仍大量存在，迟早会被集体维权。", "Piracy remains widespread and will trigger collective claims."]}]},
+        {"prompt": ["材质包来源怎么保证，你决定——", "How do you ensure pack origins? You decide —"],
+         "correct": {"text": ["只允许作者本人或明确授权者上传，记录许可证和来源，提供权利人申诉入口", "Allow only authors or authorized uploaders, record licenses and origins, and provide a rights-holder complaint channel"], "why": ["可追溯的授权链和申诉入口既保护作者也保护平台。", "Traceable licensing and a complaint channel protect authors and the platform."]},
+         "wrong": [{"text": ["从网上随便抓取材质包填充市场", "Scrape packs from the web to fill the market"], "why": ["大规模侵权风险极高，可能直接导致项目被关停。", "Mass infringement is very risky and can shut the project down."]},
+                  {"text": ["让用户自行承担版权责任", "Make users bear copyright liability"], "why": ["平台仍可能被追责，用户也不会接受。", "The platform can still be liable and users won't accept it."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "DMCA takedown: pack 882 is pirated", "DMCA takedown: pack 882 is pirated"], ["dim", "（作者维权）", "(author complaint)"]]},
+        {"app": "browser", "lines": [["ok", "Report infringement", "Report infringement"], ["dim", "（申诉入口）", "(complaint channel)"]]},
+        {"app": "log", "lines": [["ok", "pack removed, uploader warned", "pack removed, uploader warned"], ["dim", "（已处理）", "(handled)"]]}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "chapters": [
+    {
+      "id": "ch201", "num": "201",
+      "title": ["搭建 ForgeGradle", "ForgeGradle Setup"],
+      "tagline": ["你克隆了 Forge 1.8.9 的 MDK，运行 `gradlew setupDecompWorkspace`，Gradle 2.14 在 JDK 17 上直接崩了。", "You clone the Forge 1.8.9 MDK, run `gradlew setupDecompWorkspace`, and Gradle 2.14 crashes on JDK 17."],
+      "goal": ["配好 Forge 1.8.9 构建环境，避免工具链版本冲突。", "Set up the Forge 1.8.9 build environment without toolchain conflicts."],
+      "steps": [
+        {"prompt": ["Gradle 启动就崩溃，你决定——", "Gradle crashes at startup. You decide —"],
+         "correct": {"text": ["给项目单独配置 JDK 8 和 Gradle 2.x，固定 `gradle.properties` 里的版本", "Configure JDK 8 and Gradle 2.x specifically for the project and pin versions in `gradle.properties`"], "why": ["Forge 1.8.9 的工具链只支持 Java 8，新 JDK 的类文件格式和 API 都不兼容。", "Forge 1.8.9 tooling only supports Java 8; new JDK class formats and APIs are incompatible."]},
+         "wrong": [{"text": ["继续用 JDK 17，加几个 `--add-opens` 参数试试", "Keep JDK 17 and try some `--add-opens` flags"], "why": ["Gradle 2.x 的 Groovy 和新 JDK 根本不兼容，参数解决不了。", "Gradle 2.x's Groovy is fundamentally incompatible with new JDKs; flags won't help."]},
+                  {"text": ["换最新版 Forge 和 Gradle，再改 Mod 版本", "Switch to the latest Forge and Gradle, then change the mod version"], "why": ["玩家在 1.8.9，换版本等于换目标平台，前面工作作废。", "Players are on 1.8.9; switching targets wastes prior work."]}]},
+        {"prompt": ["环境配好后构建仍失败，你决定——", "The build still fails after setup. You decide —"],
+         "correct": {"text": ["检查 `JAVA_HOME` 是否指向 JDK 8，确认 `gradlew` 没有用系统默认 Java", "Check that `JAVA_HOME` points to JDK 8 and `gradlew` isn't using the system Java"], "why": ["IDE、命令行和 Gradle 可能读不同环境变量，逐个确认才能定位。", "IDE, shell, and Gradle may read different env vars; checking each finds the issue."]},
+         "wrong": [{"text": ["把系统 PATH 里所有 Java 都删掉", "Remove every Java from system PATH"], "why": ["会影响其他项目，而且不是解决问题的正确方式。", "It breaks other projects and isn't the right fix."]},
+                  {"text": ["在群里问“为什么构建失败”，不给日志", "Ask the group why the build fails without logs"], "why": ["没有日志别人无法判断，浪费时间。", "Without logs nobody can diagnose it, wasting time."]}]}
+      ],
+      "screens": [
+        {"app": "bash", "lines": [["cmd", "D:/MC/mod$ ./gradlew setupDecompWorkspace", "D:/MC/mod$ ./gradlew setupDecompWorkspace"], ["err", "Could not determine java version from '17.0.9'", "Could not determine java version from '17.0.9'"]]},
+        {"app": "bash", "lines": [["cmd", "D:/MC/mod$ echo %JAVA_HOME%", "D:/MC/mod$ echo %JAVA_HOME%"], ["ok", "D:\\zulu java8", "D:\\zulu java8"]]},
+        {"app": "bash", "lines": [["cmd", "D:/MC/mod$ ./gradlew build", "D:/MC/mod$ ./gradlew build"], ["ok", "BUILD SUCCESSFUL", "BUILD SUCCESSFUL"]]}
+      ]
+    },
+    {
+      "id": "ch202", "num": "202",
+      "title": ["第一个 Mod", "First Mod"],
+      "tagline": ["你写好了 `@Mod` 主类，启动游戏却在日志里看到 `Missing or unsupported mandatory dependencies`。", "You write the `@Mod` main class, but the game logs `Missing or unsupported mandatory dependencies`."],
+      "goal": ["正确注册 Forge 1.8.9 Mod，理解 modid 和 mcmod.info 的作用。", "Register a Forge 1.8.9 mod correctly and understand modid and mcmod.info."],
+      "steps": [
+        {"prompt": ["Mod 加载失败，你决定——", "The mod fails to load. You decide —"],
+         "correct": {"text": ["检查 `@Mod` 的 `modid` 与 `mcmod.info` 一致，确认依赖版本和加载阶段正确", "Check that `@Mod`'s `modid` matches `mcmod.info` and that dependency versions and load phases are correct"], "why": ["Forge 按 modid 和元数据识别 Mod，不一致会直接拒绝加载。", "Forge identifies mods by modid and metadata; mismatches cause rejection."]},
+         "wrong": [{"text": ["忽略日志，多启动几次看看", "Ignore the log and restart a few times"], "why": ["配置错误不会自己消失，重启只是浪费时间。", "Config errors don't fix themselves; restarts waste time."]},
+                  {"text": ["把所有 Forge 版本都声明为依赖", "Declare every Forge version as a dependency"], "why": ["版本声明混乱可能导致解析失败或加载顺序错误。", "Messy version declarations can break resolution or load order."]}]},
+        {"prompt": ["怎么验证 Mod 真的在运行，你决定——", "How do you verify the mod is running? You decide —"],
+         "correct": {"text": ["在初始化事件里打日志，并在游戏里注册一个可观察的简单功能", "Log in the init event and register a simple observable feature in game"], "why": ["可观察的功能和日志能确认加载成功，便于后续调试。", "Observable features and logs confirm loading and help later debugging."]},
+         "wrong": [{"text": ["看到游戏没崩溃就认为成功", "Assume success if the game doesn't crash"], "why": ["Mod 可能根本没被加载，游戏当然不会崩。", "The mod may not load at all, so of course it won't crash."]},
+                  {"text": ["直接做复杂功能，不验证基础加载", "Build complex features without verifying loading"], "why": ["基础没通时，复杂功能的问题更难定位。", "Without basic loading, complex bugs are harder to diagnose."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "Missing or unsupported mandatory dependencies", "Missing or unsupported mandatory dependencies"], ["dim", "（modid 不一致）", "(modid mismatch)"]]},
+        {"app": "vscode", "lines": [["ok", "@Mod(modid = \"pvptweaks\", version = \"1.0\")", "@Mod(modid = \"pvptweaks\", version = \"1.0\")"], ["ok", "mcmod.info: modid pvptweaks", "mcmod.info: modid pvptweaks"]]},
+        {"app": "log", "lines": [["ok", "[pvptweaks] loaded, 1 feature registered", "[pvptweaks] loaded, 1 feature registered"], ["dim", "（加载成功）", "(loaded successfully)"]]}
+      ]
+    },
+    {
+      "id": "ch203", "num": "203",
+      "title": ["PVP 手感调研", "PVP Feel Research"],
+      "tagline": ["你想提升“手感”，但队友问：“到底是帧率、延迟、击退还是粒子效果？”你答不上来。", "You want to improve 'feel', but a friend asks: FPS, latency, knockback, or particles? You can't answer."],
+      "goal": ["把“手感”拆成可测量的具体指标。", "Break 'feel' into measurable metrics."],
+      "steps": [
+        {"prompt": ["怎么定义手感问题，你决定——", "How do you define the feel problem? You decide —"],
+         "correct": {"text": ["分别记录帧率、帧时间、网络延迟和点击延迟，找出真正影响操作的因素", "Measure FPS, frame time, network latency, and click latency separately to find what actually hurts"], "why": ["手感是综合感受，分开测量才能知道该优化哪里。", "Feel is composite; separate measurements show what to optimize."]},
+         "wrong": [{"text": ["凭感觉觉得是 Java 太慢", "Assume Java is too slow by feel"], "why": ["直觉经常指向错误原因，优化错方向白费力气。", "Intuition often points to the wrong cause, wasting optimization effort."]},
+                  {"text": ["把所有可能的原因都优化一遍", "Optimize everything that might be a cause"], "why": ["范围太大，时间和收益不成比例。", "Too broad; time and payoff don't match."]}]},
+        {"prompt": ["怎么收集真实数据，你决定——", "How do you collect real data? You decide —"],
+         "correct": {"text": ["在游戏里记录帧时间和关键事件耗时，测试不同场景和设置", "Log frame time and key event timings in game, and test across scenarios and settings"], "why": ["真实场景数据能揭示卡顿峰值，而不是只看平均帧率。", "Real scenario data reveals stutter spikes beyond average FPS."]},
+         "wrong": [{"text": ["只看 F3 界面的平均 FPS", "Only look at average FPS in the F3 screen"], "why": ["平均帧率掩盖卡顿峰值，而卡顿才影响操作。", "Averages hide spikes, and spikes hurt control."]},
+                  {"text": ["只在自己电脑上测一次", "Test once on your own PC"], "why": ["不同硬件表现差异很大，一次测试没有代表性。", "Hardware varies widely; one test isn't representative."]}]}
+      ],
+      "screens": [
+        {"app": "browser", "lines": [["out", "avg FPS 120, 1% low 22", "avg FPS 120, 1% low 22"], ["dim", "（卡顿峰值）", "(stutter spikes)"]]},
+        {"app": "log", "lines": [["warn", "frame time spikes 45ms during particle bursts", "frame time spikes 45ms during particle bursts"], ["dim", "（找到峰值）", "(found spikes)"]]},
+        {"app": "vscode", "lines": [["ok", "metrics: fps, frame_ms, click_ms, ping", "metrics: fps, frame_ms, click_ms, ping"], ["dim", "（可测量）", "(measurable)"]]}
+      ]
+    },
+    {
+      "id": "ch204", "num": "204",
+      "title": ["功能设计：自动画质", "Feature: Auto Quality"],
+      "tagline": ["你设计的自动画质每帧都在调视距，结果画面一直闪，FPS 反而更低。", "Your auto quality adjusts render distance every frame; the view flickers and FPS drops."],
+      "goal": ["设计稳定的自动画质策略，避免频繁调整造成卡顿。", "Design stable auto quality that avoids frequent changes causing stutter."],
+      "steps": [
+        {"prompt": ["自动画质怎么调，你决定——", "How should auto quality adjust? You decide —"],
+         "correct": {"text": ["用一段时间窗口的帧时间做判断，设迟滞和冷却，调整后等待稳定再评估", "Judge by frame time over a time window with hysteresis and cooldown, waiting for stability after changes"], "why": ["频繁调整会触发区块重建和资源重载，反而更卡。", "Frequent changes trigger chunk rebuilds and resource reloads, making lag worse."]},
+         "wrong": [{"text": ["每帧低于 60 就立刻降低视距", "Drop render distance immediately whenever FPS is under 60"], "why": ["帧率波动会触发连续调整，画面和性能都崩。", "FPS jitter triggers constant changes, wrecking visuals and performance."]},
+                  {"text": ["固定最高画质，不管帧率", "Keep max quality regardless of FPS"], "why": ["低配机器直接卡死，自动画质失去意义。", "Low-end machines freeze, defeating auto quality."]}]},
+        {"prompt": ["调低画质能调什么，你决定——", "What can auto quality change? You decide —"],
+         "correct": {"text": ["优先调影响小、可逆的选项：粒子数量、视距、云和阴影，并保存用户手动设置", "Prioritize low-impact reversible options: particles, render distance, clouds, shadows, and preserve manual user settings"], "why": ["这些选项对观感影响小且容易恢复，用户手动设置不能被覆盖。", "These have minor visual impact and are easy to restore; manual settings must not be overwritten."]},
+         "wrong": [{"text": ["直接改用户的设置文件，不提示", "Rewrite the user's settings without telling them"], "why": ["用户发现设置被改会非常反感，还可能覆盖重要配置。", "Users hate silent changes and important config may be overwritten."]},
+                  {"text": ["关闭所有实体渲染来提帧", "Disable all entity rendering for FPS"], "why": ["玩家看不到对手，PVP 根本没法玩。", "Players can't see opponents, making PVP unplayable."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "render distance changed 14 times in 3s", "render distance changed 14 times in 3s"], ["dim", "（画面狂闪）", "(flickering)"]]},
+        {"app": "vscode", "lines": [["ok", "if avg_frame_ms > 20 for 5s { reduce_distance(); cooldown 10s }", "if avg_frame_ms > 20 for 5s { reduce_distance(); cooldown 10s }"], ["dim", "（迟滞 + 冷却）", "(hysteresis + cooldown)"]]},
+        {"app": "log", "lines": [["ok", "auto quality: 1 change in 60s", "auto quality: 1 change in 60s"], ["dim", "（稳定）", "(stable)"]]}
+      ]
+    },
+    {
+      "id": "ch205", "num": "205",
+      "title": ["功能设计：材质市场", "Feature: Texture Market"],
+      "tagline": ["你想在游戏里内置材质包市场，随时下载。第一个问题：下载的 zip 怎么加载？第二个问题：版权怎么办？", "You want an in-game texture pack market with instant downloads. Question one: how do zips load? Question two: copyright?"],
+      "goal": ["设计材质市场的基本流程，识别安全和版权风险。", "Design the market flow and identify security and copyright risks."],
+      "steps": [
+        {"prompt": ["材质市场怎么设计，你决定——", "How do you design the market? You decide —"],
+         "correct": {"text": ["只展示经过审核、有明确许可证的材质包，下载前校验哈希和签名", "Show only reviewed packs with clear licenses, verifying hashes and signatures before download"], "why": ["第三方 zip 可能带恶意内容，版权和来源必须可控。", "Third-party zips may be malicious, and licensing and origin must be controlled."]},
+         "wrong": [{"text": ["允许用户上传任何 zip，自动加载", "Let users upload any zip and auto-load it"], "why": ["恶意材质包可携带脚本或损坏资源，版权也无法保证。", "Malicious packs can carry scripts or corrupt assets, with no license guarantee."]},
+                  {"text": ["直接抓取网上的材质包提供下载", "Scrape packs from the internet"], "why": ["侵犯作者版权，可能收到下架和索赔。", "Infringes authors' copyright and invites takedowns and claims."]}]},
+        {"prompt": ["下载流程怎么保证不卡游戏，你决定——", "How do you keep downloads from stuttering the game? You decide —"],
+         "correct": {"text": ["网络下载在后台线程，完成后在主线程安全地注册并提示用户切换", "Download on a background thread, then register safely on the main thread and prompt the user to switch"], "why": ["Minecraft 主线程卡住会直接掉帧，下载必须异步且结果处理要线程安全。", "Blocking Minecraft's main thread drops frames; downloads must be async with thread-safe completion."]},
+         "wrong": [{"text": ["在主线程同步下载，下载完再继续", "Download synchronously on the main thread"], "why": ["下载期间游戏完全冻结，玩家以为死机。", "The game freezes during downloads and players think it crashed."]},
+                  {"text": ["后台线程直接修改游戏资源", "Modify game resources directly from the background thread"], "why": ["Minecraft 资源状态不是线程安全的，容易崩溃。", "Minecraft resource state isn't thread-safe and crashes easily."]}]}
+      ],
+      "screens": [
+        {"app": "browser", "lines": [["out", "Texture Market: 128 packs", "Texture Market: 128 packs"], ["dim", "（内置市场）", "(in-game market)"]]},
+        {"app": "log", "lines": [["warn", "downloading pack on main thread: 4.2s freeze", "downloading pack on main thread: 4.2s freeze"], ["dim", "（游戏冻结）", "(game frozen)"]]},
+        {"app": "vscode", "lines": [["ok", "thread::spawn(download); main_thread.run(register)", "thread::spawn(download); main_thread.run(register)"], ["dim", "（后台下载）", "(background download)"]]}
+      ]
+    },
+    {
+      "id": "ch206", "num": "206",
+      "title": ["Rust 集成方案", "Rust Integration"],
+      "tagline": ["你查了一圈：Java 8 没有 Panama，没有 JNI 以外的选择。也就是说，Rust 只能通过 JNI 和 Minecraft 通信。", "You research: Java 8 has no Panama, so JNI is the only bridge. Rust must talk to Minecraft through JNI."],
+      "goal": ["评估 JNI 方案的性能、复杂度和风险。", "Assess JNI's performance, complexity, and risks."],
+      "steps": [
+        {"prompt": ["Rust 怎么接入 Mod，你决定——", "How does Rust plug into the mod? You decide —"],
+         "correct": {"text": ["先写最小原型测 JNI 调用开销和跨线程限制，再决定是否值得继续", "Build a minimal prototype to measure JNI call overhead and thread limits before deciding"], "why": ["JNI 每次调用有固定开销，跨线程还受 JVM 限制，必须先用数据验证。", "Each JNI call has overhead and cross-thread use is restricted; data must validate the approach."]},
+         "wrong": [{"text": ["直接把核心逻辑全搬去 Rust，相信会更快", "Move all core logic to Rust assuming it's faster"], "why": ["数据在 JVM 堆里，每次跨边界拷贝可能比原实现更慢。", "Data lives on the JVM heap; copying across the boundary can be slower than Java."]},
+                  {"text": ["用 JNA 动态调用，不用 JNI", "Use JNA dynamic calls instead of JNI"], "why": ["JNA 也是 JNI 封装，额外反射开销更大，性能更差。", "JNA wraps JNI with reflection overhead, performing worse."]}]},
+        {"prompt": ["原型测试后发现 JNI 开销很大，你决定——", "The prototype shows high JNI overhead. You decide —"],
+         "correct": {"text": ["尝试把多次调用合并成一次批量调用，减少跨边界次数，并实测帧时间", "Batch multiple calls into one to reduce boundary crossings, and measure frame time"], "why": ["跨边界次数是主要成本，批量和减少调用是唯一可行的优化方向。", "Boundary crossings dominate cost; batching and reducing calls is the only viable optimization."]},
+         "wrong": [{"text": ["继续优化 Rust 内部算法", "Keep optimizing the Rust algorithm"], "why": ["瓶颈在跨边界开销，算法再快也补不回来。", "The bottleneck is boundary overhead; a faster algorithm won't fix it."]},
+                  {"text": ["加更多线程并行调用", "Call from more threads in parallel"], "why": ["Minecraft 主线程不能并发访问世界状态，反而更慢更危险。", "Minecraft's main thread can't access world state concurrently; it's slower and riskier."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "JNI call: 180ns x 4000/frame = 0.7ms", "JNI call: 180ns x 4000/frame = 0.7ms"], ["dim", "（边界开销）", "(boundary overhead)"]]},
+        {"app": "vscode", "lines": [["ok", "batch: pass float[1024] once instead of 1024 calls", "batch: pass float[1024] once instead of 1024 calls"], ["dim", "（批量调用）", "(batched call)"]]},
+        {"app": "log", "lines": [["ok", "frame time: 18ms -> 19ms (no gain)", "frame time: 18ms -> 19ms (no gain)"], ["dim", "（没有变快）", "(no speedup)"]]}
+      ]
+    },
+    {
+      "id": "ch207", "num": "207",
+      "title": ["第一个 Native 库", "First Native Library"],
+      "tagline": ["你编译出了 `modcore.dll`，Java 加载时报 `UnsatisfiedLinkError: no modcore in java.library.path`。", "You build `modcore.dll`, and Java throws `UnsatisfiedLinkError: no modcore in java.library.path`."],
+      "goal": ["正确加载和调用 JNI 本地库，理解库路径和架构要求。", "Load and call JNI libraries correctly, understanding paths and architecture."],
+      "steps": [
+        {"prompt": ["本地库加载失败，你决定——", "The native library fails to load. You decide —"],
+         "correct": {"text": ["把库放到正确路径并用 `System.load` 绝对路径加载，确认 JVM 和库架构都是 64 位", "Place the library correctly, load with an absolute `System.load` path, and confirm both JVM and library are 64-bit"], "why": ["路径、位数和系统名称不匹配都会导致加载失败。", "Wrong path, bitness, or OS name all cause load failures."]},
+         "wrong": [{"text": ["把库丢到游戏根目录，碰运气", "Drop it in the game root and hope"], "why": ["`java.library.path` 不包含那个目录，加载一定失败。", "`java.library.path` doesn't include that folder, so loading always fails."]},
+                  {"text": ["把异常吞掉，Mod 继续跑", "Swallow the exception and let the mod run"], "why": ["后续调用本地方法会直接崩溃，更难排查。", "Later native calls crash outright and are harder to debug."]}]},
+        {"prompt": ["库怎么分发，你决定——", "How do you distribute the library? You decide —"],
+         "correct": {"text": ["按平台和架构打包不同库，加载时按 `os.name`/`os.arch` 选择并给出清晰错误", "Bundle per platform and architecture, select by `os.name`/`os.arch`, and report clear errors"], "why": ["玩家系统各异，分平台打包和明确错误能减少支持成本。", "Players run different systems; per-platform bundles and clear errors reduce support load."]},
+         "wrong": [{"text": ["只打包 Windows 版本", "Ship only the Windows build"], "why": ["Linux 和 Mac 玩家加载失败，直接差评。", "Linux and Mac players fail to load and leave bad reviews."]},
+                  {"text": ["让用户自己编译", "Make users compile it themselves"], "why": ["普通玩家不会编译，等于没有这个功能。", "Ordinary players can't compile it, so the feature is unusable."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "UnsatisfiedLinkError: no modcore in java.library.path", "UnsatisfiedLinkError: no modcore in java.library.path"], ["dim", "（找不到库）", "(library not found)"]]},
+        {"app": "vscode", "lines": [["ok", "System.load(new File(dir, \"modcore.dll\").getAbsolutePath());", "System.load(new File(dir, \"modcore.dll\").getAbsolutePath());"], ["dim", "（绝对路径）", "(absolute path)"]]},
+        {"app": "log", "lines": [["ok", "modcore loaded (windows-x86_64)", "modcore loaded (windows-x86_64)"], ["dim", "（加载成功）", "(loaded)"]]}
+      ]
+    },
+    {
+      "id": "ch208", "num": "208",
+      "title": ["跨平台编译", "Cross Compiling"],
+      "tagline": ["你在 Windows 上写了 Rust，想给 Linux 服务器也编译一份，结果 `x86_64-unknown-linux-gnu` 链接失败。", "You wrote Rust on Windows and want a Linux build, but `x86_64-unknown-linux-gnu` linking fails."],
+      "goal": ["为 JNI 库准备多平台构建，理解交叉编译的限制。", "Prepare multi-platform JNI builds and understand cross-compilation limits."],
+      "steps": [
+        {"prompt": ["跨平台编译失败，你决定——", "Cross-compilation fails. You decide —"],
+         "correct": {"text": ["用 CI 的对应系统原生编译，或配置交叉工具链和链接器，分别验证每个平台", "Build natively on each OS in CI, or configure cross toolchains and linkers, verifying every platform"], "why": ["JNI 库依赖系统 libc 和链接器，原生编译最可靠。", "JNI libraries depend on system libc and linkers; native builds are most reliable."]},
+         "wrong": [{"text": ["在 Windows 上编一个 Linux 库直接发布", "Cross-compile a Linux lib on Windows and ship it"], "why": ["链接器和依赖经常不一致，运行时才发现加载失败。", "Linkers and deps often mismatch, failing only at runtime."]},
+                  {"text": ["让 Linux 玩家用 Wine 运行 Windows 版", "Tell Linux players to use Wine"], "why": ["体验差且很多玩家不接受，等于不支持。", "Bad experience most won't accept; effectively unsupported."]}]},
+        {"prompt": ["怎么管理多平台产物，你决定——", "How do you manage multi-platform artifacts? You decide —"],
+         "correct": {"text": ["为每个平台生成独立 jar 内的本地库，用 CI 矩阵构建并附带校验和", "Embed native libs in per-platform jars, built by a CI matrix with checksums"], "why": ["自动构建保证每个平台都能编译，校验和防止文件损坏。", "Automated builds keep every platform compiling and checksums catch corruption."]},
+         "wrong": [{"text": ["手动在几台机器上分别编译上传", "Manually build and upload on a few machines"], "why": ["容易遗漏平台或上传错误版本。", "Easy to miss platforms or upload wrong versions."]},
+                  {"text": ["只提供源码，不提供编译好的库", "Provide source only, no prebuilt libs"], "why": ["大多数玩家无法自行编译，功能不可用。", "Most players can't compile it, so the feature is unusable."]}]}
+      ],
+      "screens": [
+        {"app": "bash", "lines": [["cmd", "D:/MC/mod$ cargo build --target x86_64-unknown-linux-gnu", "D:/MC/mod$ cargo build --target x86_64-unknown-linux-gnu"], ["err", "error: linker `cc` not found", "error: linker `cc` not found"]]},
+        {"app": "log", "lines": [["ok", "CI matrix: windows, linux, macos", "CI matrix: windows, linux, macos"], ["dim", "（各平台原生构建）", "(native builds per OS)"]]},
+        {"app": "bash", "lines": [["cmd", "D:/MC/mod$ ls dist/", "D:/MC/mod$ ls dist/"], ["ok", "pvptweaks-win.jar  pvptweaks-linux.jar", "pvptweaks-win.jar  pvptweaks-linux.jar"]]}
+      ]
+    },
+    {
+      "id": "ch209", "num": "209",
+      "title": ["字符串编码", "String Encoding"],
+      "tagline": ["Java 传给 Rust 的字符串在日志里变成了乱码，你才发现 JNI 用的是 Modified UTF-8。", "Strings from Java show up garbled in Rust logs, and you learn JNI uses Modified UTF-8."],
+      "goal": ["正确处理 JNI 字符串编码，避免乱码和崩溃。", "Handle JNI string encoding correctly to avoid garbling and crashes."],
+      "steps": [
+        {"prompt": ["字符串乱码，你决定——", "Strings are garbled. You decide —"],
+         "correct": {"text": ["用 `JNIEnv::get_string` 转成 Rust `String`，传回 Java 时用 `new_string`，不要假设标准 UTF-8 字节", "Use `JNIEnv::get_string` to get a Rust `String` and `new_string` to return, never assuming plain UTF-8 bytes"], "why": ["JNI 的 Modified UTF-8 对空字符和增补字符编码不同，直接按字节处理会出错。", "Modified UTF-8 encodes nulls and supplementary chars differently; raw byte handling breaks."]},
+         "wrong": [{"text": ["直接把 `jstring` 指针转成 `&str`", "Cast the `jstring` pointer directly to `&str`"], "why": ["`jstring` 是不透明句柄，不是字符指针，直接解引用会崩溃。", "`jstring` is an opaque handle, not a char pointer; dereferencing crashes."]},
+                  {"text": ["在 Java 端把字符串转成 base64 再传", "Base64-encode strings on the Java side first"], "why": ["能绕开编码问题但增加开销和复杂度，还容易漏掉路径。", "It sidesteps encoding but adds overhead and complexity, and paths get missed."]}]},
+        {"prompt": ["中文玩家名导致异常，你决定——", "Chinese usernames cause errors. You decide —"],
+         "correct": {"text": ["统一在边界转换编码，内部用 Rust `String`，并测试中文、emoji 和空字符", "Convert at the boundary, use Rust `String` internally, and test Chinese, emoji, and null chars"], "why": ["边界统一转换避免各处重复处理，测试覆盖特殊字符防止崩溃。", "Boundary conversion avoids duplication, and tests cover special characters."]},
+         "wrong": [{"text": ["限制玩家名只能是英文", "Restrict usernames to ASCII"], "why": ["限制用户体验，中文玩家直接流失。", "It degrades UX and drives Chinese players away."]},
+                  {"text": ["遇到异常就跳过这个玩家", "Skip players when exceptions occur"], "why": ["问题被掩盖，用户遇到无响应也不知道原因。", "The bug is hidden and users see no response with no explanation."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "player name garbled: çŽ©å®¶", "player name garbled: mojibake"], ["dim", "（编码错误）", "(encoding error)"]]},
+        {"app": "vscode", "lines": [["ok", "let name: String = env.get_string(&jname)?.into();", "let name: String = env.get_string(&jname)?.into();"], ["dim", "（JNI 转换）", "(JNI conversion)"]]},
+        {"app": "log", "lines": [["ok", "player name: 玩家一", "player name: PlayerOne"], ["dim", "（显示正常）", "(displayed correctly)"]]}
+      ]
+    },
+    {
+      "id": "ch210", "num": "210",
+      "title": ["局部引用溢出", "Local Reference Overflow"],
+      "tagline": ["Rust 每帧创建几千个 JNI 对象，游戏跑一会儿就报 `JNI ERROR: local reference table overflow`。", "Rust creates thousands of JNI objects per frame; the game soon reports `JNI ERROR: local reference table overflow`."],
+      "goal": ["管理 JNI 局部引用，避免表溢出和内存泄漏。", "Manage JNI local references to avoid table overflow and leaks."],
+      "steps": [
+        {"prompt": ["局部引用表溢出，你决定——", "The local reference table overflows. You decide —"],
+         "correct": {"text": ["用 `with_local_frame` 或及时 `delete_local_ref` 释放引用，循环内不要累积", "Use `with_local_frame` or `delete_local_ref` promptly, never accumulating inside loops"], "why": ["JNI 局部引用只在原生方法返回时释放，循环里创建大量对象会撑爆表。", "Local refs only release when the native method returns; creating many in a loop overflows the table."]},
+         "wrong": [{"text": ["把引用表上限调大", "Raise the reference table limit"], "why": ["调大只是推迟崩溃，内存泄漏还在。", "Raising limits only delays the crash; leaks remain."]},
+                  {"text": ["减少每帧对象数量，但不管引用", "Reduce objects per frame but ignore references"], "why": ["长时间运行照样累积溢出。", "They still accumulate and overflow over time."]}]},
+        {"prompt": ["需要跨调用保存 Java 对象，你决定——", "You need to keep a Java object across calls. You decide —"],
+         "correct": {"text": ["使用全局引用并在线程分离前释放，明确所有权避免悬垂指针", "Use a global reference, release it before thread detach, and make ownership explicit to avoid dangling pointers"], "why": ["局部引用在调用结束后失效，跨调用必须用全局引用且负责释放。", "Local refs die after the call; cross-call use needs a global ref that you must release."]},
+         "wrong": [{"text": ["把局部引用存进全局变量继续用", "Store a local ref in a global and keep using it"], "why": ["局部引用已失效，后续使用会崩溃或读到垃圾数据。", "The local ref is invalid; later use crashes or reads garbage."]},
+                  {"text": ["每帧都创建全局引用，不释放", "Create a global ref every frame and never release"], "why": ["全局引用不会自动释放，内存持续泄漏直到崩溃。", "Global refs never auto-release; memory leaks until crash."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "JNI ERROR: local reference table overflow (capacity 512)", "JNI ERROR: local reference table overflow (capacity 512)"], ["dim", "（引用泄漏）", "(reference leak)"]]},
+        {"app": "vscode", "lines": [["ok", "env.with_local_frame(32, || { ... })", "env.with_local_frame(32, || { ... })"], ["dim", "（限制帧内引用）", "(bounded local frame)"]]},
+        {"app": "log", "lines": [["ok", "30 min session: no overflow", "30 min session: no overflow"], ["dim", "（稳定）", "(stable)"]]}
+      ]
+    }
+  ]
+}

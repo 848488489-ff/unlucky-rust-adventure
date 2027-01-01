@@ -1,0 +1,214 @@
+{
+  "chapters": [
+    {
+      "id": "ch161", "num": "161",
+      "title": ["权限过宽", "Broad Permissions"],
+      "tagline": ["你为了省事给 Claude Code 开了全部权限，它为了跑测试直接执行了 `docker system prune -a`。", "You gave Claude Code full permissions for speed; to run tests it executed `docker system prune -a`."],
+      "goal": ["最小权限使用 AI 工具，避免误操作影响本机和服务器。", "Use least privilege with AI tools to avoid destructive local or server actions."],
+      "steps": [
+        {"prompt": ["AI 执行了危险命令，你决定——", "The AI ran a dangerous command. You decide —"],
+         "correct": {"text": ["撤销自动执行权限，使用允许/拒绝列表，危险命令必须人工确认", "Revoke auto-execution, use allow/deny lists, and require human confirmation for dangerous commands"], "why": ["AI 不理解你的环境边界，权限限制是防止灾难的最后一道闸。", "AI doesn't know your environment's boundaries; permission limits are the last guard against disaster."]},
+         "wrong": [{"text": ["继续全权限，只是提醒它小心点", "Keep full permissions and tell it to be careful"], "why": ["提醒无法约束模型行为，下一次它还会尝试类似命令。", "Reminders don't constrain model behavior; it will try similar commands again."]},
+                  {"text": ["把项目移到服务器上跑，眼不见为净", "Move the project to a server and forget about it"], "why": ["服务器上误操作影响更大，权限问题没有解决。", "Mistakes on a server are worse; the permission problem isn't solved."]}]},
+        {"prompt": ["怎么配置权限最合适，你决定——", "How do you configure permissions? You decide —"],
+         "correct": {"text": ["只允许读文件和运行测试，写入限定在项目目录，网络和删除命令默认拒绝", "Allow reading and running tests, restrict writes to the project, and deny network and delete commands by default"], "why": ["最小权限满足日常开发，同时把破坏性操作挡在外面。", "Least privilege covers daily work while blocking destructive actions."]},
+         "wrong": [{"text": ["允许所有 bash 命令，方便", "Allow every bash command for convenience"], "why": ["任意命令意味着它可以删库、改配置或上传数据。", "Any command means it can drop databases, change configs, or upload data."]},
+                  {"text": ["完全不运行命令，只聊天", "Never run commands; only chat"], "why": ["不能跑测试和编译，AI 无法验证自己的改动。", "Without running tests or builds, the AI can't verify its changes."]}]}
+      ],
+      "screens": [
+        {"app": "bash", "lines": [["cmd", "D:/Rust/backend$ docker system prune -a", "D:/Rust/backend$ docker system prune -a"], ["err", "deleted: 14 images, 3 volumes", "deleted: 14 images, 3 volumes"]]},
+        {"app": "vscode", "lines": [["ok", "\"deny\": [\"Bash(docker prune:*)\", \"Bash(rm:*)\"]", "\"deny\": [\"Bash(docker prune:*)\", \"Bash(rm:*)\"]"], ["dim", "（危险命令拒绝）", "(dangerous commands denied)"]]},
+        {"app": "log", "lines": [["ok", "permission mode: ask", "permission mode: ask"], ["dim", "（人工确认）", "(human confirmation)"]]}
+      ]
+    },
+    {
+      "id": "ch162", "num": "162",
+      "title": ["安全审查", "AI Security Review"],
+      "tagline": ["Claude Code 写的文件下载功能，拼路径时直接用了用户输入，路径穿越漏洞上线了。", "Claude Code's file download feature concatenates user input into paths, shipping a path traversal bug."],
+      "goal": ["对 AI 生成的代码做安全审查，不能默认安全。", "Security-review AI-generated code; never assume it's safe."],
+      "steps": [
+        {"prompt": ["AI 代码出现安全漏洞，你决定——", "The AI code has a security flaw. You decide —"],
+         "correct": {"text": ["对 AI 改动跑静态扫描和依赖审计，重点检查输入校验、权限和错误信息泄露", "Run static analysis and dependency audits on AI changes, focusing on validation, auth, and error leaks"], "why": ["AI 容易写出功能正确但不安全的代码，安全审查必须成为流程一部分。", "AI often writes functional but insecure code; security review must be part of the process."]},
+         "wrong": [{"text": ["AI 写的应该比人安全，直接上线", "AI code should be safer than humans; ship it"], "why": ["AI 没有安全上下文，常见的注入和越权问题照样会出现。", "AI lacks security context and still produces injection and auth bugs."]},
+                  {"text": ["只靠人工看一眼，不用工具", "Just eyeball it without tools"], "why": ["人工容易漏掉细节，工具能稳定覆盖已知模式。", "Humans miss details; tools cover known patterns consistently."]}]},
+        {"prompt": ["怎么让 AI 写得更安全，你决定——", "How do you get safer AI code? You decide —"],
+         "correct": {"text": ["在提示中要求安全约束（参数化查询、输入校验、最小权限）并在评审中逐项核对", "Require security constraints in prompts (parameterized queries, validation, least privilege) and check them in review"], "why": ["明确的安全要求能减少低级错误，评审负责最终把关。", "Explicit security requirements cut basic mistakes, and review is the final gate."]},
+         "wrong": [{"text": ["让 AI 自己决定安全策略", "Let the AI decide security policy"], "why": ["安全策略需要业务上下文和威胁模型，AI 无法替你决定。", "Security policy needs business context and a threat model the AI can't supply."]},
+                  {"text": ["上线后再做渗透测试", "Do penetration testing after launch"], "why": ["漏洞可能已经在被利用，事后测试代价太高。", "Vulnerabilities may already be exploited; post-launch testing costs too much."]}]}
+      ],
+      "screens": [
+        {"app": "vscode", "lines": [["err", "let path = root.join(user_input); // traversal", "let path = root.join(user_input); // traversal"], ["dim", "（AI 生成的下载功能）", "(AI-written download)"]]},
+        {"app": "bash", "lines": [["cmd", "D:/Rust/backend$ cargo clippy -- -D warnings", "D:/Rust/backend$ cargo clippy -- -D warnings"], ["warn", "clippy: path traversal risk", "clippy: path traversal risk"]]},
+        {"app": "vscode", "lines": [["ok", "if !path.starts_with(&root) { return Err(Forbidden); }", "if !path.starts_with(&root) { return Err(Forbidden); }"], ["dim", "（修复后）", "(fixed)"]]}
+      ]
+    },
+    {
+      "id": "ch163", "num": "163",
+      "title": ["提交历史", "Commit History"],
+      "tagline": ["AI 生成的 200 个提交全是“update”，`git bisect` 找不到是哪次引入的 bug。", "The AI's 200 commits all say 'update', and `git bisect` can't find which one introduced the bug."],
+      "goal": ["让 AI 生成的提交历史可读、可追溯。", "Keep AI-generated commit history readable and traceable."],
+      "steps": [
+        {"prompt": ["提交信息混乱，你决定——", "Commit messages are a mess. You decide —"],
+         "correct": {"text": ["要求每个提交说明改了什么和为什么，一个逻辑改动一个提交", "Require each commit to say what changed and why, with one logical change per commit"], "why": ["清晰的提交历史让 bisect、回滚和评审都变得可行。", "Clear history makes bisect, rollback, and review workable."]},
+         "wrong": [{"text": ["全部压缩成一个提交，省事", "Squash everything into one commit"], "why": ["出问题时无法定位具体改动，回滚只能全退。", "When issues arise you can't pinpoint the change and can only revert everything."]},
+                  {"text": ["提交信息让 AI 随便写", "Let the AI write whatever messages"], "why": ["模型倾向写空泛的“update”，历史没有信息量。", "Models favor vague 'update' messages that carry no information."]}]},
+        {"prompt": ["AI 改错代码怎么回滚，你决定——", "How do you roll back AI mistakes? You decide —"],
+         "correct": {"text": ["提交前先 `git diff` 审阅，按功能拆分提交，发现问题精确 `revert` 对应提交", "Review `git diff` before committing, split by feature, and `revert` the exact commit when problems appear"], "why": ["细粒度提交让回滚精准，不会把好改动一起退掉。", "Granular commits make reverts precise without losing good changes."]},
+         "wrong": [{"text": ["每次直接 `git reset --hard` 回退所有", "Always `git reset --hard` everything"], "why": ["会丢掉所有未保存和好的改动，风险很大。", "It destroys all good and uncommitted work; very risky."]},
+                  {"text": ["不提交，全部留在工作区", "Don't commit; leave everything in the working tree"], "why": ["没有历史记录，出错时无法回到之前的版本。", "Without history there's no version to return to when things break."]}]}
+      ],
+      "screens": [
+        {"app": "bash", "lines": [["cmd", "D:/Rust/backend$ git log --oneline -5", "D:/Rust/backend$ git log --oneline -5"], ["err", "update  update  update  update  update", "update  update  update  update  update"]]},
+        {"app": "vscode", "lines": [["ok", "fix(api): validate pagination params", "fix(api): validate pagination params"], ["ok", "test(api): add pagination edge cases", "test(api): add pagination edge cases"]]},
+        {"app": "bash", "lines": [["cmd", "D:/Rust/backend$ git bisect good", "D:/Rust/backend$ git bisect good"], ["ok", "first bad commit: a1b2c3", "first bad commit: a1b2c3"]]}
+      ]
+    },
+    {
+      "id": "ch164", "num": "164",
+      "title": ["代码风格", "Code Style"],
+      "tagline": ["AI 写的代码能跑，但变量全是 `data1`、`temp`、`foo`，和项目风格格格不入。", "AI code runs, but variables are `data1`, `temp`, `foo` and clash with project style."],
+      "goal": ["用工具和规范约束 AI 代码风格，保持一致性。", "Enforce style consistency for AI code with tooling and conventions."],
+      "steps": [
+        {"prompt": ["AI 代码风格不统一，你决定——", "AI code style is inconsistent. You decide —"],
+         "correct": {"text": ["用 `rustfmt` 和 `clippy` 强制格式与常见问题，CI 不通过不允许合并", "Enforce formatting with `rustfmt` and lints with `clippy`, blocking merge on CI failure"], "why": ["自动化工具让风格不依赖人的记性，AI 也会按工具反馈自动修正。", "Automation makes style independent of memory, and AI self-corrects from tool feedback."]},
+         "wrong": [{"text": ["发一份代码规范文档，让大家自觉遵守", "Share a style guide and hope people follow it"], "why": ["文档没人细读，AI 更不会主动遵守。", "Nobody reads guides closely, and AI won't follow them unprompted."]},
+                  {"text": ["格式不重要，能跑就行", "Formatting doesn't matter; it runs"], "why": ["风格混乱让评审和搜索变慢，长期维护成本上升。", "Messy style slows review and search, raising maintenance cost."]}]},
+        {"prompt": ["命名风格怎么统一，你决定——", "How do you unify naming? You decide —"],
+         "correct": {"text": ["在项目说明中写清命名约定和禁止事项，评审时检查可读性", "Document naming conventions and prohibitions in project docs, and check readability in review"], "why": ["明确约定让 AI 有依据，评审保证落地。", "Clear conventions give AI guidance and review ensures they're applied."]},
+         "wrong": [{"text": ["让 AI 自己总结项目风格", "Let the AI infer the project style itself"], "why": ["总结可能不准确，尤其是边界情况。", "Inferences can be wrong, especially on edge cases."]},
+                  {"text": ["所有变量都用单字母，简洁", "Use single letters for every variable for brevity"], "why": ["可读性大幅下降，评审和维护都很痛苦。", "Readability collapses, making review and maintenance painful."]}]}
+      ],
+      "screens": [
+        {"app": "vscode", "lines": [["err", "let data1 = foo(); let temp = bar();", "let data1 = foo(); let temp = bar();"], ["dim", "（风格混乱）", "(inconsistent style)"]]},
+        {"app": "cmd", "lines": [["cmd", "D:/Rust/backend>cargo fmt --check", "D:/Rust/backend>cargo fmt --check"], ["err", "Diff in src/users.rs", "Diff in src/users.rs"]]},
+        {"app": "cmd", "lines": [["cmd", "D:/Rust/backend>cargo fmt && cargo clippy -- -D warnings", "D:/Rust/backend>cargo fmt && cargo clippy -- -D warnings"], ["ok", "Finished, 0 warnings", "Finished, 0 warnings"]]}
+      ]
+    },
+    {
+      "id": "ch165", "num": "165",
+      "title": ["评审成本", "Review Burden"],
+      "tagline": ["AI 写代码很快，但你评审它的代码花的时间比你自己写还多。", "AI writes code fast, but reviewing it takes longer than writing it yourself."],
+      "goal": ["优化 AI 协作流程，降低评审成本而不是放弃评审。", "Improve AI collaboration to lower review cost without abandoning review."],
+      "steps": [
+        {"prompt": ["评审 AI 代码太累，你决定——", "Reviewing AI code is exhausting. You decide —"],
+         "correct": {"text": ["要求 AI 提供改动说明、影响范围和测试结果，按清单评审重点而非逐行", "Require a change summary, impact scope, and test results, and review by checklist rather than line by line"], "why": ["有说明和测试后评审更聚焦，清单能保证关键点不被遗漏。", "Summaries and tests focus review, and checklists prevent missed key points."]},
+         "wrong": [{"text": ["不评审了，反正有测试", "Skip review; there are tests"], "why": ["测试只覆盖被想到的情况，架构和可维护性问题测不出来。", "Tests only cover imagined cases and miss architecture and maintainability issues."]},
+                  {"text": ["让 AI 自己评审自己的代码", "Let the AI review its own code"], "why": ["同一模型容易漏掉自己没意识到的假设和错误。", "The same model tends to miss assumptions it didn't notice."]}]},
+        {"prompt": ["哪些任务适合交给 AI，你决定——", "Which tasks suit AI? You decide —"],
+         "correct": {"text": ["样板代码、测试生成和机械重构交给 AI，核心设计和安全敏感逻辑自己把关", "Use AI for boilerplate, tests, and mechanical refactors; own core design and security-sensitive logic yourself"], "why": ["按任务类型分工能把评审精力集中在高风险部分。", "Task-based division concentrates review effort on high-risk areas."]},
+         "wrong": [{"text": ["所有任务都交给 AI，人只看结果", "Give every task to AI and just check outcomes"], "why": ["复杂逻辑和架构决策需要人理解上下文，AI 容易做出短视选择。", "Complex logic and architecture need human context; AI often makes short-sighted choices."]},
+                  {"text": ["只让 AI 写注释，不写代码", "Let AI write only comments"], "why": ["浪费了它在样板和测试上的效率优势。", "That wastes its efficiency advantage on boilerplate and tests."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "review time: 2h for a 40-line AI PR", "review time: 2h for a 40-line AI PR"], ["dim", "（比手写还慢）", "(slower than writing it)"]]},
+        {"app": "vscode", "lines": [["ok", "AI summary: changed 1 file, added 2 tests", "AI summary: changed 1 file, added 2 tests"], ["dim", "（评审聚焦）", "(focused review)"]]},
+        {"app": "log", "lines": [["ok", "review time: 12m", "review time: 12m"], ["dim", "（清单评审）", "(checklist review)"]]}
+      ]
+    },
+    {
+      "id": "ch166", "num": "166",
+      "title": ["额度消耗", "Token Spend"],
+      "tagline": ["月底账单来了：AI 编程额度超了 4 倍，财务问你是不是在挖矿。", "The monthly bill arrives: AI coding quota is 4x over, and finance asks if you're mining crypto."],
+      "goal": ["控制 AI 使用成本，把额度花在高价值任务上。", "Control AI costs and spend quota on high-value tasks."],
+      "steps": [
+        {"prompt": ["额度消耗太快，你决定——", "Quota burns too fast. You decide —"],
+         "correct": {"text": ["查看用量分布，减少超长上下文和重复粘贴，给日常任务设预算", "Inspect usage, cut giant contexts and repeated pastes, and set a budget for routine tasks"], "why": ["费用主要来自长上下文和反复重试，先看数据再优化。", "Costs come mostly from long contexts and retries; measure before optimizing."]},
+         "wrong": [{"text": ["继续用，反正是公司报销", "Keep going; the company pays"], "why": ["成本失控会让团队砍掉工具，或者要求你自证价值。", "Runaway costs get tools cut or force you to justify every use."]},
+                  {"text": ["把额度全部省下来，不用 AI", "Save all quota and stop using AI"], "why": ["工具的价值在于效率，完全不用就失去意义。", "The tool's value is efficiency; not using it defeats the point."]}]},
+        {"prompt": ["怎么降低单次成本，你决定——", "How do you cut per-task cost? You decide —"],
+         "correct": {"text": ["小任务用短提示，避免把整个仓库塞进上下文，优先让工具读取具体文件", "Use short prompts for small tasks, avoid dumping the whole repo, and point the tool at specific files"], "why": ["上下文越短越便宜，精确指向文件也能减少来回试错。", "Shorter context costs less, and pointing at files reduces trial and error."]},
+         "wrong": [{"text": ["每次都把全部代码贴进去", "Paste all code every time"], "why": ["输入 token 暴涨，响应更慢，成本更高。", "Input tokens explode, responses slow down, and costs rise."]},
+                  {"text": ["为了省钱用最小模型写所有代码", "Use the smallest model for all code"], "why": ["小模型容易出错，返工消耗的额度反而更多。", "Small models err more, and rework burns more quota."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "monthly quota: 420% of plan", "monthly quota: 420% of plan"], ["dim", "（账单超了）", "(over budget)"]]},
+        {"app": "vscode", "lines": [["ok", "usage: 60% on 3 huge prompts", "usage: 60% on 3 huge prompts"], ["dim", "（长上下文）", "(long context)"]]},
+        {"app": "log", "lines": [["ok", "usage: within budget", "usage: within budget"], ["dim", "（短提示）", "(short prompts)"]]}
+      ]
+    },
+    {
+      "id": "ch167", "num": "167",
+      "title": ["长会话", "Long Sessions"],
+      "tagline": ["你和 Claude Code 聊了 8 小时，它开始重复问你已经回答过的问题，还越来越慢。", "After eight hours with Claude Code it repeats questions you answered and gets slower."],
+      "goal": ["识别长会话的问题并主动拆分，保持 AI 输出质量。", "Spot long-session degradation and split sessions to keep output quality."],
+      "steps": [
+        {"prompt": ["会话变得又慢又健忘，你决定——", "The session is slow and forgetful. You decide —"],
+         "correct": {"text": ["总结当前进展和未完成事项，开新会话并把总结贴进去继续", "Summarize progress and open items, then start a fresh session with that summary"], "why": ["总结保留关键状态，新会话恢复速度和准确度。", "A summary preserves state while a fresh session restores speed and accuracy."]},
+         "wrong": [{"text": ["继续聊下去，反正它有上下文", "Keep chatting; it has context"], "why": ["上下文越长越容易被截断，错误率上升。", "Longer contexts get truncated more and error rates rise."]},
+                  {"text": ["直接关掉重开，什么都不说", "Close and reopen without telling it anything"], "why": ["之前的决策和进展全丢，只能从头再来。", "All decisions and progress are lost and you start over."]}]},
+        {"prompt": ["怎么组织多轮任务，你决定——", "How do you structure multi-round tasks? You decide —"],
+         "correct": {"text": ["按功能分阶段，每阶段结束提交代码并写简短进展记录", "Split by feature, commit at each stage, and keep a short progress note"], "why": ["阶段提交让每个会话都有干净的起点和可回退的点。", "Stage commits give every session a clean starting point and rollback point."]},
+         "wrong": [{"text": ["一个会话完成整个大项目", "Complete the whole project in one session"], "why": ["长会话质量下降，出错后也很难定位是哪一步引入的。", "Quality drops in long sessions and it's hard to locate when errors entered."]},
+                  {"text": ["每改一行就开新会话", "Start a new session for every line"], "why": ["频繁重述背景浪费时间，效率反而更低。", "Re-explaining context constantly wastes time and lowers efficiency."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "session 8h, context near limit", "session 8h, context near limit"], ["dim", "（开始健忘）", "(getting forgetful)"]]},
+        {"app": "vscode", "lines": [["ok", "handoff.md: done X, next Y, open Z", "handoff.md: done X, next Y, open Z"], ["dim", "（交接总结）", "(handoff summary)"]]},
+        {"app": "bash", "lines": [["cmd", "D:/Rust/backend$ claude --new < handoff.md", "D:/Rust/backend$ claude --new < handoff.md"], ["ok", "fresh session ready", "fresh session ready"]]}
+      ]
+    },
+    {
+      "id": "ch168", "num": "168",
+      "title": ["提示词", "Prompting"],
+      "tagline": ["你发现同样的模型，同事用起来又快又准，你用起来一直在返工。", "The same model works fast and accurately for a colleague, while you keep redoing work."],
+      "goal": ["写出高质量提示词：目标、约束、上下文和验收标准齐全。", "Write strong prompts with goal, constraints, context, and acceptance criteria."],
+      "steps": [
+        {"prompt": ["怎么让 AI 更准确，你决定——", "How do you get accurate results? You decide —"],
+         "correct": {"text": ["给出目标、相关文件、禁止事项和验收方式，要求先确认再修改", "State the goal, relevant files, prohibitions, and acceptance checks, and ask it to confirm before editing"], "why": ["信息完整且可验证的提示词能大幅减少返工。", "Complete, verifiable prompts sharply reduce rework."]},
+         "wrong": [{"text": ["写一句“帮我修一下”就等着看结果", "Write 'fix it' and wait"], "why": ["目标不明确，AI 只能猜你的意图，结果自然不对。", "With no clear goal the AI guesses and results miss."]},
+                  {"text": ["把提示词写得很长很复杂，显得专业", "Write very long, complex prompts to look professional"], "why": ["信息过载会稀释重点，AI 容易抓错目标。", "Information overload dilutes the point and the AI grabs the wrong goal."]}]},
+        {"prompt": ["AI 的输出不符合预期，你决定——", "The output doesn't match expectations. You decide —"],
+         "correct": {"text": ["指出具体不符合的地方和原因，让它修改而不是从头再来", "Point out exactly what's wrong and why, and have it revise rather than restart"], "why": ["精确反馈让 AI 快速修正，避免重复犯同样的错误。", "Precise feedback helps it correct quickly and avoid repeating mistakes."]},
+         "wrong": [{"text": ["骂它没用，关掉重开", "Curse it and start over"], "why": ["没有反馈它不知道错在哪，新会话可能犯同样的错。", "Without feedback it doesn't know what was wrong and may repeat it."]},
+                  {"text": ["自己动手改，不告诉它", "Fix it yourself without telling it"], "why": ["AI 不知道你的偏好，下次还会生成同样风格的问题。", "The AI doesn't learn your preference and repeats the same style next time."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "AI: changed wrong file again", "AI: changed wrong file again"], ["dim", "（提示太模糊）", "(vague prompt)"]]},
+        {"app": "vscode", "lines": [["ok", "Goal: paginate /users. Files: users.rs. Do not touch db.", "Goal: paginate /users. Files: users.rs. Do not touch db."], ["dim", "（清晰提示）", "(clear prompt)"]]},
+        {"app": "bash", "lines": [["cmd", "D:/Rust/backend$ git diff --stat", "D:/Rust/backend$ git diff --stat"], ["ok", "1 file changed, tests pass", "1 file changed, tests pass"]]}
+      ]
+    },
+    {
+      "id": "ch169", "num": "169",
+      "title": ["分任务", "Task Splitting"],
+      "tagline": ["你让 AI “把整个后端优化一下”，它改了 30 个文件，测试挂了 12 个，你完全不知道从哪看起。", "You ask the AI to 'optimize the whole backend'; it changes 30 files, 12 tests fail, and you don't know where to start."],
+      "goal": ["把大任务拆成可验证的小任务，逐步推进。", "Split large tasks into verifiable small ones and make steady progress."],
+      "steps": [
+        {"prompt": ["大任务怎么交给 AI，你决定——", "How do you hand a big task to AI? You decide —"],
+         "correct": {"text": ["拆成独立小任务，每个任务有明确输入输出和测试，完成一个提交一个", "Split into independent small tasks with clear inputs, outputs, and tests; commit after each"], "why": ["小任务容易验证和回滚，失败时影响范围小。", "Small tasks are easy to verify and revert, with limited impact when they fail."]},
+         "wrong": [{"text": ["一次性把整个需求丢给它", "Dump the entire requirement on it at once"], "why": ["范围太大，AI 容易遗漏约束或做出不可预期的改动。", "The scope is too big; the AI misses constraints or makes unpredictable edits."]},
+                  {"text": ["拆成太小的步骤，一行一行来", "Split into one-line steps"], "why": ["过度拆分导致频繁沟通，效率反而降低。", "Over-splitting causes constant back-and-forth and lowers efficiency."]}]},
+        {"prompt": ["一个子任务失败，你决定——", "A subtask fails. You decide —"],
+         "correct": {"text": ["单独回滚这个子任务的提交，分析原因后调整任务描述再重试", "Revert that subtask's commit, analyze the cause, then refine the task description and retry"], "why": ["局部回滚不影响其他进展，原因分析能避免重复失败。", "Local reverts don't disturb other progress, and root-cause analysis prevents repeat failures."]},
+         "wrong": [{"text": ["全部回滚，从头再来", "Revert everything and start over"], "why": ["已经完成的子任务白做了，时间浪费严重。", "Completed subtasks are wasted and time is lost."]},
+                  {"text": ["忽略失败，继续做下一个", "Ignore the failure and move on"], "why": ["失败会累积成更大的问题，最后一起爆发。", "Failures compound and explode later."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "12 tests failed after 'optimize backend'", "12 tests failed after 'optimize backend'"], ["dim", "（不知道从哪看）", "(no idea where to start)"]]},
+        {"app": "vscode", "lines": [["ok", "task 1: add index. task 2: cache hot query.", "task 1: add index. task 2: cache hot query."], ["dim", "（拆小）", "(split small)"]]},
+        {"app": "bash", "lines": [["cmd", "D:/Rust/backend$ git revert a1b2c3", "D:/Rust/backend$ git revert a1b2c3"], ["ok", "subtask reverted, others intact", "subtask reverted, others intact"]]}
+      ]
+    },
+    {
+      "id": "ch170", "num": "170",
+      "title": ["测试先行", "Tests First"],
+      "tagline": ["你让 AI 先写测试再改代码，结果它写了一个永远通过的 `assert!(true)`。", "You ask the AI to write tests first; it writes `assert!(true)` which always passes."],
+      "goal": ["让 AI 写有效测试，覆盖真实行为和边界。", "Get AI to write meaningful tests covering real behavior and edge cases."],
+      "steps": [
+        {"prompt": ["AI 写的测试没有意义，你决定——", "The AI's tests are meaningless. You decide —"],
+         "correct": {"text": ["要求测试覆盖正常、边界和错误路径，断言具体输出，并先确认测试能复现 bug", "Require tests for happy, edge, and error paths with concrete assertions, and confirm tests reproduce the bug first"], "why": ["具体断言和失败复现才能证明测试有效，否则只是形式。", "Concrete assertions and reproduction prove tests work; otherwise they're ceremony."]},
+         "wrong": [{"text": ["测试能跑就行，不检查内容", "As long as tests run, don't inspect them"], "why": ["无意义的断言不会拦住任何 bug。", "Meaningless assertions block no bugs."]},
+                  {"text": ["让 AI 自己判断测试是否充分", "Let the AI judge test adequacy"], "why": ["它容易高估自己的覆盖范围，遗漏边界。", "It overestimates its coverage and misses edges."]}]},
+        {"prompt": ["AI 改了代码导致测试失败，你决定——", "The AI's code breaks tests. You decide —"],
+         "correct": {"text": ["确认是需求变更还是实现错误，前者更新测试并说明原因，后者修代码", "Decide whether it's a requirement change or a bug: update tests with reasons for the former, fix code for the latter"], "why": ["测试失败是信号，区分需求变更和 bug 才能正确处理。", "Failing tests are signals; separating requirement changes from bugs is how to handle them."]},
+         "wrong": [{"text": ["测试失败就删掉测试", "Delete failing tests"], "why": ["删测试会掩盖实现错误，质量持续下滑。", "Deleting tests hides bugs and quality keeps sliding."]},
+                  {"text": ["永远相信代码，改测试迁就实现", "Always trust the code and bend tests to match"], "why": ["实现可能是错的，测试会被改成永远通过。", "The implementation may be wrong, and tests get bent to always pass."]}]}
+      ],
+      "screens": [
+        {"app": "vscode", "lines": [["err", "assert!(true); // always passes", "assert!(true); // always passes"], ["dim", "（AI 的测试）", "(AI's test)"]]},
+        {"app": "cmd", "lines": [["cmd", "D:/Rust/backend>cargo test pagination", "D:/Rust/backend>cargo test pagination"], ["ok", "test pagination::empty_page ... FAILED", "test pagination::empty_page ... FAILED"]]},
+        {"app": "cmd", "lines": [["cmd", "D:/Rust/backend>cargo test", "D:/Rust/backend>cargo test"], ["ok", "test result: ok. 42 passed", "test result: ok. 42 passed"]]}
+      ]
+    }
+  ]
+}

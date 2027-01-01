@@ -1,0 +1,214 @@
+{
+  "chapters": [
+    {
+      "id": "ch181", "num": "181",
+      "title": ["提示词缓存", "Prompt Caching"],
+      "tagline": ["每次新会话都要重新把项目背景讲一遍，额度像漏水一样往下掉。", "Every new session re-explains the project background and quota leaks away."],
+      "goal": ["利用稳定上下文减少重复开销，降低成本并保持一致性。", "Use stable context to cut repeated overhead, lowering cost and keeping consistency."],
+      "steps": [
+        {"prompt": ["每次都要重复背景，你决定——", "You repeat background every time. You decide —"],
+         "correct": {"text": ["把稳定的项目说明放在会话开头保持一致，利用缓存机制复用前缀", "Keep stable project docs at the start of sessions so cached prefixes can be reused"], "why": ["相同前缀更容易命中缓存，减少重复处理和费用。", "Identical prefixes hit caches more often, reducing processing and cost."]},
+         "wrong": [{"text": ["每次随机改一点背景文字，让它更有新鲜感", "Randomly tweak the background each time"], "why": ["前缀一变缓存就失效，成本反而更高。", "Changing the prefix invalidates the cache and costs more."]},
+                  {"text": ["把背景写得很短，省略关键约束", "Keep the background short and omit constraints"], "why": ["省了 token 却让 AI 频繁犯错，返工更贵。", "Saving tokens causes mistakes that cost more to fix."]}]},
+        {"prompt": ["缓存怎么配合任务变化，你决定——", "How does caching fit changing tasks? You decide —"],
+         "correct": {"text": ["稳定说明放前面，每个任务的具体需求放后面，方便复用和更新", "Put stable docs first and task-specific instructions last for easy reuse and updates"], "why": ["前缀稳定、后缀变化的结构最利于缓存，也便于维护。", "Stable prefixes with changing suffixes work best with caching and maintenance."]},
+         "wrong": [{"text": ["把每次任务需求放最前面", "Put each task's requirements first"], "why": ["前缀每次都变，缓存几乎无法命中。", "The prefix changes every time and caching rarely hits."]},
+                  {"text": ["不开缓存，反正公司付钱", "Don't bother with caching; the company pays"], "why": ["浪费额度会影响团队预算，也可能导致工具被限。", "Wasted quota affects the team budget and may lead to tool restrictions."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "cache miss: prefix changed", "cache miss: prefix changed"], ["dim", "（每次重讲背景）", "(background repeated)"]]},
+        {"app": "vscode", "lines": [["ok", "PROJECT.md (stable) + task prompt (variable)", "PROJECT.md (stable) + task prompt (variable)"], ["dim", "（稳定前缀）", "(stable prefix)"]]},
+        {"app": "log", "lines": [["ok", "cache hit 86%, cost down 60%", "cache hit 86%, cost down 60%"], ["dim", "（成本下降）", "(cost down)"]]}
+      ]
+    },
+    {
+      "id": "ch182", "num": "182",
+      "title": ["项目文档", "Project Docs"],
+      "tagline": ["你让 AI 自己读代码理解项目，它花了 20 分钟读了一堆无关文件，还漏掉了关键约束。", "You let the AI read the code to understand the project; it spends 20 minutes on irrelevant files and misses key constraints."],
+      "goal": ["为 AI 准备简洁准确的项目文档，减少探索成本。", "Prepare concise, accurate project docs for AI to reduce exploration cost."],
+      "steps": [
+        {"prompt": ["怎么让 AI 快速理解项目，你决定——", "How do you help AI understand the project fast? You decide —"],
+         "correct": {"text": ["维护一份简短的架构说明，包含目录结构、关键模块、构建和测试命令", "Keep a short architecture doc covering layout, key modules, and build and test commands"], "why": ["准确的地图让 AI 直接找到相关代码，不用盲目搜索。", "An accurate map sends the AI straight to relevant code instead of blind searching."]},
+         "wrong": [{"text": ["让 AI 每次从零读整个仓库", "Have AI read the whole repo from scratch every time"], "why": ["耗时耗 token，还容易被无关内容干扰。", "It wastes time and tokens and gets distracted by irrelevant content."]},
+                  {"text": ["不写文档，靠 AI 猜", "Skip docs and let AI guess"], "why": ["猜错架构会做出和项目风格完全不符的改动。", "Wrong guesses produce changes that clash with the project."]}]},
+        {"prompt": ["文档写多详细，你决定——", "How detailed should docs be? You decide —"],
+         "correct": {"text": ["写清约定和入口，细节放在代码附近注释，避免文档与实现脱节", "Document conventions and entry points, keep details in nearby comments, and avoid drifting from code"], "why": ["入口和约定最需要文档，过细的内容容易过时。", "Entry points and conventions need docs most; fine details go stale."]},
+         "wrong": [{"text": ["把所有函数说明都复制到文档", "Copy every function description into the doc"], "why": ["代码一改文档就过时，维护成本高。", "Docs go stale on every code change and cost a lot to maintain."]},
+                  {"text": ["文档写一次就不更新", "Write docs once and never update"], "why": ["过时文档比没有文档更误导。", "Stale docs mislead more than no docs."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "AI read 240 files, 18 minutes", "AI read 240 files, 18 minutes"], ["dim", "（盲目搜索）", "(blind search)"]]},
+        {"app": "vscode", "lines": [["ok", "ARCHITECTURE.md: crates, commands, conventions", "ARCHITECTURE.md: crates, commands, conventions"], ["dim", "（项目地图）", "(project map)"]]},
+        {"app": "log", "lines": [["ok", "AI read 3 files, 30 seconds", "AI read 3 files, 30 seconds"], ["dim", "（直达重点）", "(straight to the point)"]]}
+      ]
+    },
+    {
+      "id": "ch183", "num": "183",
+      "title": ["隐性知识", "Tacit Knowledge"],
+      "tagline": ["新人问：“为什么不能把 `Order` 改成 `Purchase`？”你说：“历史原因。”AI 也不知道。", "A newcomer asks why `Order` can't be renamed `Purchase`; you say 'historical reasons', and the AI doesn't know either."],
+      "goal": ["把只存在于人脑中的项目知识写下来，供人和 AI 共用。", "Write down project knowledge that lives only in people's heads for humans and AI alike."],
+      "steps": [
+        {"prompt": ["隐性知识怎么传承，你决定——", "How do you pass on tacit knowledge? You decide —"],
+         "correct": {"text": ["把关键决策、命名历史和禁区写进项目说明，让新人和 AI 都能读到", "Document key decisions, naming history, and no-go zones so newcomers and AI can read them"], "why": ["写下来的知识不会随人员离开而消失，AI 也能遵守约定。", "Written knowledge survives departures, and AI can follow the conventions."]},
+         "wrong": [{"text": ["口口相传，老员工知道就行", "Pass it by word of mouth; seniors know"], "why": ["人一走知识就没了，新人只能踩坑重新发现。", "When people leave the knowledge leaves, and newcomers rediscover it the hard way."]},
+                  {"text": ["让 AI 自己从代码推断历史原因", "Let AI infer history from code"], "why": ["代码里没有写决策原因，AI 只能编一个理由。", "Code doesn't record why; AI will invent a reason."]}]},
+        {"prompt": ["怎么保证记录准确，你决定——", "How do you keep records accurate? You decide —"],
+         "correct": {"text": ["在评审和复盘时补充记录，定期检查过时条目", "Add notes during reviews and retros, and review them for staleness regularly"], "why": ["记录融入日常工作才不会积压，定期检查防止误导。", "Recording as part of normal work avoids backlog, and regular checks prevent misleading docs."]},
+         "wrong": [{"text": ["搞一次大文档项目，写完就不管", "Do one big docs project and forget it"], "why": ["一次性文档很快过时，后续没人维护。", "One-off docs go stale quickly with nobody maintaining them."]},
+                  {"text": ["只在出事后再补记录", "Only write notes after incidents"], "why": ["代价已经发生，而且很多知识永远不会引发事故。", "The cost is already paid, and much knowledge never causes incidents."]}]}
+      ],
+      "screens": [
+        {"app": "vscode", "lines": [["out", "// Why 'Order' not 'Purchase': legacy API contract", "// Why 'Order' not 'Purchase': legacy API contract"], ["ok", "// Do not rename: breaks 12 clients", "// Do not rename: breaks 12 clients"]]},
+        {"app": "log", "lines": [["warn", "AI renamed Order to Purchase", "AI renamed Order to Purchase"], ["dim", "（隐性知识没写）", "(tacit knowledge missing)"]]},
+        {"app": "vscode", "lines": [["ok", "docs/decisions.md updated", "docs/decisions.md updated"], ["dim", "（人和 AI 都能看）", "(readable by humans and AI)"]]}
+      ]
+    },
+    {
+      "id": "ch184", "num": "184",
+      "title": ["教程出现", "The Tutorial"],
+      "tagline": ["你刷到一篇文章：《Claude Code 效率翻倍：给项目加一个 AGENTS.md》。", "You find an article: 'Double Your Claude Code Efficiency: Add an AGENTS.md to Your Project'."],
+      "goal": ["判断教程是否可信，理解 AGENTS.md 的核心思路。", "Evaluate the tutorial and understand the core idea of AGENTS.md."],
+      "steps": [
+        {"prompt": ["看到教程后你决定——", "After reading the tutorial. You decide —"],
+         "correct": {"text": ["先在小项目里试用，验证它说的效果，再决定是否推广到主项目", "Try it on a small project, verify the claimed benefits, then decide whether to adopt it in the main project"], "why": ["教程的方法不一定适合你的项目，小范围验证成本低。", "Tutorials don't always fit your project; small trials cost little."]},
+         "wrong": [{"text": ["照着教程全部照搬，一步不改", "Copy the tutorial wholesale without changes"], "why": ["别人的项目结构和约定不同，照搬可能无效甚至有害。", "Other projects differ; copying blindly may not help or may hurt."]},
+                  {"text": ["觉得是营销，直接关掉", "Dismiss it as marketing and close it"], "why": ["拒绝新方法可能错过真正能提升效率的实践。", "Rejecting new methods can miss genuinely useful practices."]}]},
+        {"prompt": ["教程说能省钱省额度，你决定——", "The tutorial claims it saves money and quota. You decide —"],
+         "correct": {"text": ["记录使用前后的返工次数和额度消耗，用数据验证效果", "Track rework and quota before and after, and validate with data"], "why": ["效率提升要用数据说话，避免被宣传误导。", "Efficiency claims need data, not marketing."]},
+         "wrong": [{"text": ["直接相信宣传，不做验证", "Believe the claims without testing"], "why": ["可能投入时间配置却没有任何效果。", "You may invest time configuring with no benefit."]},
+                  {"text": ["只凭感觉判断有没有用", "Judge by gut feeling"], "why": ["感觉容易受一两次体验影响，不可靠。", "Gut feeling swings on a couple of experiences and is unreliable."]}]}
+      ],
+      "screens": [
+        {"app": "browser", "lines": [["out", "How to double Claude Code efficiency with AGENTS.md", "How to double Claude Code efficiency with AGENTS.md"], ["dim", "（文章标题）", "(article title)"]]},
+        {"app": "vscode", "lines": [["ok", "AGENTS.md: build commands, conventions, do-nots", "AGENTS.md: build commands, conventions, do-nots"], ["dim", "（核心思路）", "(core idea)"]]},
+        {"app": "log", "lines": [["ok", "pilot on small repo: fewer retries", "pilot on small repo: fewer retries"], ["dim", "（先验证）", "(validate first)"]]}
+      ]
+    },
+    {
+      "id": "ch185", "num": "185",
+      "title": ["AGENTS.md 是什么", "What Is AGENTS.md"],
+      "tagline": ["AGENTS.md 就是放在仓库根目录的一份说明，让 AI 每次开始工作前先读。", "AGENTS.md is a document at the repo root that the AI reads before starting work."],
+      "goal": ["理解 AGENTS.md 的作用和边界。", "Understand what AGENTS.md does and where its limits are."],
+      "steps": [
+        {"prompt": ["AGENTS.md 的核心作用，你决定——", "What is the core purpose of AGENTS.md? You decide —"],
+         "correct": {"text": ["告诉 AI 项目背景、命令、约定和禁区，减少猜测和返工", "Tell the AI project background, commands, conventions, and prohibitions to reduce guessing and rework"], "why": ["AI 缺少项目上下文，这份文件补齐最常用的信息。", "AI lacks project context, and this file fills in the most-used facts."]},
+         "wrong": [{"text": ["把项目全部源码复制进去", "Copy the whole source code into it"], "why": ["文件巨大且和代码重复，维护困难还浪费上下文。", "It's huge, duplicates code, is hard to maintain, and wastes context."]},
+                  {"text": ["只写一句“请写高质量代码”", "Write one line: 'please write high quality code'"], "why": ["太笼统，没有可执行信息，AI 只能照旧猜测。", "Too vague to act on; the AI keeps guessing."]}]},
+        {"prompt": ["AGENTS.md 的局限，你决定——", "The limits of AGENTS.md. You decide —"],
+         "correct": {"text": ["它是说明文档不是强制规则，仍需配合测试、权限和评审", "It's documentation, not enforcement; it still needs tests, permissions, and review"], "why": ["说明可能被忽略或过期，硬性约束要靠工具和流程。", "Docs can be ignored or go stale; hard constraints need tools and process."]},
+         "wrong": [{"text": ["写了它 AI 就不会犯错", "Writing it means the AI won't make mistakes"], "why": ["任何文档都不能保证零错误，仍需验证。", "No doc guarantees zero errors; verification is still needed."]},
+                  {"text": ["每个任务都重写一份，不复用", "Rewrite one for every task instead of reusing"], "why": ["失去共享和复用的意义，成本更高。", "It loses sharing and reuse, costing more."]}]}
+      ],
+      "screens": [
+        {"app": "vscode", "lines": [["out", "# AGENTS.md", "# AGENTS.md"], ["ok", "Build: cargo build --workspace", "Build: cargo build --workspace"]]},
+        {"app": "log", "lines": [["ok", "AI reads AGENTS.md on session start", "AI reads AGENTS.md on session start"], ["dim", "（先读再动手）", "(read before acting)"]]},
+        {"app": "log", "lines": [["warn", "doc outdated -> AI used old command", "doc outdated -> AI used old command"], ["dim", "（需要维护）", "(needs maintenance)"]]}
+      ]
+    },
+    {
+      "id": "ch186", "num": "186",
+      "title": ["写什么", "What Goes In"],
+      "tagline": ["你在 AGENTS.md 里写了一堆项目愿景和团队文化，AI 看完还是不知道该怎么跑测试。", "You fill AGENTS.md with vision and culture; the AI still doesn't know how to run tests."],
+      "goal": ["写出对 AI 真正有用的 AGENTS.md 内容。", "Write AGENTS.md content that's actually useful to AI."],
+      "steps": [
+        {"prompt": ["AGENTS.md 写什么，你决定——", "What goes into AGENTS.md? You decide —"],
+         "correct": {"text": ["构建、测试、格式化命令，目录结构，关键约定和禁止事项", "Build, test, and format commands, directory layout, key conventions, and prohibitions"], "why": ["这些是 AI 每次都会用到的信息，写清楚能减少大量试错。", "These are needed every session; clear docs prevent lots of trial and error."]},
+         "wrong": [{"text": ["写公司愿景和价值观", "Write company vision and values"], "why": ["和具体编码任务无关，占篇幅还没用。", "Unrelated to coding tasks; it takes space and adds nothing."]},
+                  {"text": ["写完整 API 文档", "Write full API documentation"], "why": ["太长且容易过时，AI 更该看代码和类型定义。", "Too long and stale; AI should read code and type definitions instead."]}]},
+        {"prompt": ["内容怎么保持更新，你决定——", "How do you keep it current? You decide —"],
+         "correct": {"text": ["命令和结构变化时同步更新，并在 CI 中验证文档里的命令可执行", "Update it when commands or structure change and verify doc commands in CI"], "why": ["文档命令能执行，过时内容会立刻被发现。", "Runnable doc commands expose staleness immediately."]},
+         "wrong": [{"text": ["写完放那，靠人记得改", "Write it once and rely on memory"], "why": ["命令变了没人改，AI 会照着错误命令反复失败。", "Nobody updates it when commands change, and AI fails repeatedly."]},
+                  {"text": ["越详细越好，把所有细节都写进去", "Include every detail possible"], "why": ["文档越长越容易过时，AI 也抓不住重点。", "Longer docs go stale faster and bury key points."]}]}
+      ],
+      "screens": [
+        {"app": "vscode", "lines": [["err", "# Vision: be the best team in the world", "# Vision: be the best team in the world"], ["dim", "（没有命令）", "(no commands)"]]},
+        {"app": "vscode", "lines": [["ok", "Test: cargo test --workspace", "Test: cargo test --workspace"], ["ok", "Do not edit migrations/ without approval", "Do not edit migrations/ without approval"]]},
+        {"app": "log", "lines": [["ok", "AI ran correct test command first try", "AI ran correct test command first try"], ["dim", "（一次成功）", "(first try)"]]}
+      ]
+    },
+    {
+      "id": "ch187", "num": "187",
+      "title": ["代码里看不到的信息", "Beyond the Code"],
+      "tagline": ["AI 读了代码，却不知道生产环境禁止连测试库、发布必须走灰度、某些字段不能改。", "The AI reads the code but doesn't know production can't use the test DB, releases must canary, and some fields are immutable."],
+      "goal": ["识别代码里看不出来的信息，并写进 AGENTS.md。", "Identify knowledge not visible in code and write it into AGENTS.md."],
+      "steps": [
+        {"prompt": ["哪些信息必须写进说明，你决定——", "Which information must go in the doc? You decide —"],
+         "correct": {"text": ["环境差异、历史决策、外部依赖、合规要求和操作禁区", "Environment differences, past decisions, external dependencies, compliance rules, and no-go actions"], "why": ["这些信息无法从代码推断，却是正确决策的关键。", "These can't be inferred from code but are critical to correct decisions."]},
+         "wrong": [{"text": ["只写代码里已经有的内容", "Write only what's already in the code"], "why": ["重复代码没有增量价值，还浪费上下文。", "Duplicating code adds no value and wastes context."]},
+                  {"text": ["让 AI 自己从测试里猜业务规则", "Let AI infer business rules from tests"], "why": ["测试覆盖不完整，猜出来的规则可能错误。", "Tests are incomplete and inferred rules may be wrong."]}]},
+        {"prompt": ["敏感信息怎么处理，你决定——", "How do you handle sensitive info? You decide —"],
+         "correct": {"text": ["不写密钥和真实地址，只写环境变量名和获取方式", "Never write secrets or real addresses; list env var names and how to get them"], "why": ["AGENTS.md 会被提交到仓库，写密钥等于泄露。", "AGENTS.md is committed to the repo; secrets in it leak."]},
+         "wrong": [{"text": ["把测试环境的数据库密码写进去方便调试", "Put the test DB password in for debugging"], "why": ["测试密码也可能复用或泄露，同样有风险。", "Test passwords can be reused or leaked; the risk is real."]},
+                  {"text": ["把生产地址也写进去，方便 AI 排查", "Add production URLs for AI debugging"], "why": ["AI 可能直接访问生产系统，风险不可控。", "The AI may touch production directly with uncontrolled risk."]}]}
+      ],
+      "screens": [
+        {"app": "vscode", "lines": [["err", "DATABASE_URL=postgres://admin:secret@prod/db", "DATABASE_URL=postgres://admin:secret@prod/db"], ["dim", "（泄露风险）", "(leak risk)"]]},
+        {"app": "vscode", "lines": [["ok", "DATABASE_URL: ask ops, never commit real value", "DATABASE_URL: ask ops, never commit real value"], ["ok", "Release requires canary + approval", "Release requires canary + approval"]]},
+        {"app": "log", "lines": [["ok", "AI asked for env var instead of assuming", "AI asked for env var instead of assuming"], ["dim", "（不再瞎猜）", "(no more guessing)"]]}
+      ]
+    },
+    {
+      "id": "ch188", "num": "188",
+      "title": ["模板", "Template"],
+      "tagline": ["你照搬教程的 AGENTS.md 模板，里面写着 `npm test`，而你们项目是 Rust。", "You copy the tutorial's AGENTS.md template; it says `npm test` and your project is Rust."],
+      "goal": ["创建适合自己项目的 AGENTS.md 模板并正确落地。", "Create an AGENTS.md template suited to your project and apply it correctly."],
+      "steps": [
+        {"prompt": ["模板怎么用，你决定——", "How do you use the template? You decide —"],
+         "correct": {"text": ["保留结构（项目概览、命令、约定、禁区），内容按自己项目重写", "Keep the structure (overview, commands, conventions, prohibitions) and rewrite content for your project"], "why": ["结构有参考价值，具体内容必须匹配项目实际。", "The structure is useful; the content must match your project."]},
+         "wrong": [{"text": ["原样复制教程模板，只改项目名", "Copy the template and change only the project name"], "why": ["命令和约定都不适用，AI 会照着错误信息干活。", "Commands and conventions don't apply; the AI acts on wrong info."]},
+                  {"text": ["不用模板，从零写起", "Skip the template and start from scratch"], "why": ["容易漏掉重要章节，比如权限和禁区。", "It's easy to miss key sections like permissions and no-go zones."]}]},
+        {"prompt": ["AGENTS.md 放哪，你决定——", "Where does AGENTS.md go? You decide —"],
+         "correct": {"text": ["放在仓库根目录，纳入版本控制，与代码一起评审和更新", "Put it at the repo root, commit it, and review and update it with code"], "why": ["根目录是 AI 默认查找位置，版本控制让团队共享同一份说明。", "The root is where AI looks by default, and version control shares one doc with the team."]},
+         "wrong": [{"text": ["放本地不上传，每个人自己写", "Keep it local and let everyone write their own"], "why": ["团队行为不一致，新人也没有可用的起点。", "Team behavior diverges and newcomers have no starting point."]},
+                  {"text": ["放到子目录里，根目录不需要", "Put it in a subdirectory; the root doesn't need one"], "why": ["AI 在根目录启动时可能找不到，效果打折扣。", "AI starting at the root may not find it, weakening the effect."]}]}
+      ],
+      "screens": [
+        {"app": "vscode", "lines": [["err", "## Test: npm test", "## Test: npm test"], ["dim", "（模板里的命令）", "(template command)"]]},
+        {"app": "vscode", "lines": [["ok", "## Test: cargo test --workspace", "## Test: cargo test --workspace"], ["ok", "## No-go: do not edit migrations/", "## No-go: do not edit migrations/"]]},
+        {"app": "bash", "lines": [["cmd", "D:/Rust/backend$ git add AGENTS.md", "D:/Rust/backend$ git add AGENTS.md"], ["ok", "AGENTS.md committed at repo root", "AGENTS.md committed at repo root"]]}
+      ]
+    },
+    {
+      "id": "ch189", "num": "189",
+      "title": ["落地", "Rollout"],
+      "tagline": ["AGENTS.md 写好了，但 AI 还是会忽略它，因为你的提示词和文件里的约定冲突。", "AGENTS.md is written, but the AI ignores it because your prompt conflicts with the file."],
+      "goal": ["让 AGENTS.md 真正生效，并与提示词和工具配置一致。", "Make AGENTS.md effective and consistent with prompts and tool config."],
+      "steps": [
+        {"prompt": ["AI 忽略 AGENTS.md，你决定——", "The AI ignores AGENTS.md. You decide —"],
+         "correct": {"text": ["让提示词引用 AGENTS.md 并要求先读，把关键约束同时写进测试和权限配置", "Have prompts reference AGENTS.md and require reading it first, and mirror key constraints in tests and permissions"], "why": ["单一来源加硬性约束才能保证执行，光写文档不够。", "One source of truth plus hard constraints ensures compliance; docs alone aren't enough."]},
+         "wrong": [{"text": ["在每次提示里把文件内容再贴一遍", "Paste the file content into every prompt"], "why": ["重复内容浪费额度，还容易和文件版本不一致。", "Duplicated content wastes quota and drifts from the file."]},
+                  {"text": ["觉得没用就放弃", "Give up if it doesn't work right away"], "why": ["可能只是没正确配置，放弃太早错失收益。", "It may just be misconfigured; giving up early loses the benefit."]}]},
+        {"prompt": ["团队怎么统一使用，你决定——", "How does the team adopt it consistently? You decide —"],
+         "correct": {"text": ["在代码评审清单里加入 AGENTS.md 检查，新人上手时先读它", "Add AGENTS.md checks to the review checklist and have newcomers read it first"], "why": ["纳入流程才能长期保持有效，新人也能从中受益。", "Embedding it in process keeps it effective and helps newcomers."]},
+         "wrong": [{"text": ["只自己用，不告诉团队", "Use it only yourself and don't tell the team"], "why": ["团队各自为政，项目约定无法统一。", "The team diverges and project conventions can't unify."]},
+                  {"text": ["强制所有人逐字照做，不许改", "Force everyone to follow it literally"], "why": ["项目在变，文档也需要演进，僵化会适得其反。", "Projects change and docs must evolve; rigidity backfires."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "prompt conflicts with AGENTS.md", "prompt conflicts with AGENTS.md"], ["dim", "（AI 听了提示词）", "(AI followed the prompt)"]]},
+        {"app": "vscode", "lines": [["ok", "Read AGENTS.md first. Follow it.", "Read AGENTS.md first. Follow it."], ["dim", "（提示引用）", "(prompt references it)"]]},
+        {"app": "log", "lines": [["ok", "AI followed project conventions", "AI followed project conventions"], ["dim", "（真正生效）", "(actually effective)"]]}
+      ]
+    },
+    {
+      "id": "ch190", "num": "190",
+      "title": ["效果", "Results"],
+      "tagline": ["加了 AGENTS.md 之后，AI 一次就能跑对测试命令，返工次数明显下降。", "After adding AGENTS.md, the AI runs the right test command first try and rework drops clearly."],
+      "goal": ["验证 AGENTS.md 带来的效果，并持续优化。", "Verify AGENTS.md's impact and keep improving it."],
+      "steps": [
+        {"prompt": ["怎么评估效果，你决定——", "How do you evaluate the results? You decide —"],
+         "correct": {"text": ["对比加入前后的返工次数、平均任务耗时和额度消耗", "Compare rework, average task time, and quota usage before and after"], "why": ["多维数据能看出是真提升还是偶然波动。", "Multiple metrics show whether gains are real or noise."]},
+         "wrong": [{"text": ["凭感觉觉得快了一点", "Feel like it's a bit faster"], "why": ["感觉不可靠，也无法说服团队推广。", "Feelings are unreliable and won't convince the team."]},
+                  {"text": ["只看 AI 回答得更长更详细", "Judge by longer, more detailed answers"], "why": ["回答长不等于效率高，可能只是啰嗦。", "Longer answers aren't more efficient; they may just be verbose."]}]},
+        {"prompt": ["怎么持续改进，你决定——", "How do you keep improving? You decide —"],
+         "correct": {"text": ["每次遇到 AI 犯同样错误，就补充对应说明或加测试防止再犯", "When the AI repeats a mistake, add a note or a test to prevent it next time"], "why": ["把教训沉淀成文档和测试，错误会越来越少。", "Turning lessons into docs and tests reduces repeat mistakes."]},
+         "wrong": [{"text": ["写一次就完事，不再维护", "Write it once and never maintain"], "why": ["项目变化后文档失效，效果逐渐消失。", "Docs go stale as the project changes and benefits fade."]},
+                  {"text": ["所有问题都往文档里堆", "Dump every issue into the doc"], "why": ["文档过长失去重点，AI 反而抓不住关键约束。", "An overlong doc loses focus and the AI misses key constraints."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["ok", "rework: 3.1 -> 0.8 per task", "rework: 3.1 -> 0.8 per task"], ["ok", "quota usage: -45%", "quota usage: -45%"]]},
+        {"app": "vscode", "lines": [["ok", "AGENTS.md: added rule from incident", "AGENTS.md: added rule from incident"], ["dim", "（持续沉淀）", "(keeps improving)"]]},
+        {"app": "browser", "lines": [["ok", "v3.0.1 released with fewer regressions", "v3.0.1 released with fewer regressions"], ["dim", "（效果可见）", "(visible results)"]]}
+      ]
+    }
+  ]
+}
