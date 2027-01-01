@@ -8,13 +8,15 @@ A bilingual, browser-only dialogue game about a brand-new computer, a very small
 
 The first 15 chapters: install Git → install Rust → `cargo new` → configure the editor → fight the borrow checker → survive dependencies → find `link.exe` → tame async → ship it → go live → logs and monitoring → database trouble → login and secrets → the performance wall → release on autopilot. Then 85 more chapters of production pitfalls (Cargo, Rust, HTTP, databases, ops, security), all the way to the v2.0 launch.
 
-No install, no build step, no dependencies. Open `index.html` and play.
+**Play online: <https://848488489-ff.github.io/unlucky-rust-adventure/>**
+
+No install, no build step, no dependencies. Open the link above, or open the local `index.html`, and play.
 
 ---
 
 ## Play
 
-1. Open `index.html` in a modern browser (Chrome, Edge, Firefox, Safari).
+1. Open the online play link <https://848488489-ff.github.io/unlucky-rust-adventure/>, or open the local `index.html`, in a modern browser (Chrome, Edge, Firefox, Safari).
 2. Choose a language or theme if you want — the game starts in **Auto** language mode and the **white** theme.
 3. Pick a chapter on the chapter select screen. Chapter 02 unlocks after you finish Chapter 01, even if you failed it.
 4. Read the dialogue, pick an option, and try to get every choice right.

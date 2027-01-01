@@ -8,13 +8,15 @@
 
 前 15 章：装 Git → 装 Rust → `cargo new` → 配编辑器 → 过借用检查器 → 熬依赖地狱 → 找 `link.exe` → 驯服异步 → 发布 → 上线 → 日志与监控 → 数据库翻车 → 登录与安全 → 性能瓶颈 → 自动化发布。之后还有 85 章生产环境踩坑（Cargo、Rust、HTTP、数据库、运维、安全），一路写到 v2.0 发布。
 
-不用安装、不用构建、没有依赖。直接打开 `index.html` 就能玩。
+**在线游玩：<https://848488489-ff.github.io/unlucky-rust-adventure/>**
+
+不用安装、不用构建、没有依赖。打开上面的在线链接，或者直接打开本地的 `index.html` 就能玩。
 
 ---
 
 ## 怎么玩
 
-1. 用现代浏览器打开 `index.html`（Chrome、Edge、Firefox、Safari 都可以）。
+1. 用现代浏览器打开在线游玩链接 <https://848488489-ff.github.io/unlucky-rust-adventure/>，或打开本地的 `index.html`（Chrome、Edge、Firefox、Safari 都可以）。
 2. 需要的话先选语言或主题——游戏默认是 **Auto（自动）** 语言、**白色**主题。
 3. 在选关界面挑一章开始。打完第一章后第二章就会解锁，就算第一章失败也一样。
 4. 读剧情、做选择，尽量把每个选择都选对。
