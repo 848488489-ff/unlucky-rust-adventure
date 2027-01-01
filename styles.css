@@ -425,15 +425,6 @@ a:focus-visible {
   text-decoration: none;
 }
 
-.brand-mark {
-  display: block;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  box-shadow: var(--drop-sm);
-  flex-shrink: 0;
-}
-
 .brand-text {
   display: flex;
   flex-direction: column;
@@ -472,15 +463,6 @@ a:focus-visible {
   position: absolute;
   top: 28px;
   right: 32px;
-}
-
-.hero-icon {
-  display: block;
-  width: 76px;
-  height: 76px;
-  margin-bottom: 18px;
-  border-radius: 20px;
-  box-shadow: 0 6px 0 var(--shadow);
 }
 
 .hero-title {
@@ -1827,15 +1809,6 @@ a:focus-visible {
   box-shadow: 0 6px 0 var(--red-solid), 0 24px 60px rgba(20, 22, 31, 0.2);
 }
 
-.ending-icon {
-  display: block;
-  width: 64px;
-  height: 64px;
-  margin-bottom: 16px;
-  border-radius: 16px;
-  box-shadow: var(--drop-sm);
-}
-
 .ending-title {
   margin: 0;
   font-size: clamp(1.5rem, 3.2vw, 2.1rem);
@@ -2083,12 +2056,6 @@ a:focus-visible {
 }
 
 @media (max-width: 560px) {
-  .hero-icon {
-    width: 60px;
-    height: 60px;
-    border-radius: 16px;
-  }
-
   .hero-kicker {
     font-size: clamp(2.6rem, 14vw, 4rem);
   }
@@ -2189,11 +2156,6 @@ a:focus-visible {
 
   .lang-option {
     padding: 6px 8px;
-  }
-
-  .brand-mark {
-    width: 38px;
-    height: 38px;
   }
 
   .ending-terminal {
