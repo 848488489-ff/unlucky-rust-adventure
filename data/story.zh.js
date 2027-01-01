@@ -5,7 +5,7 @@ window.UNLUCKY_DATA_ZH = {
   "meta": {
     "title": "倒霉 Rust 历险记",
     "subtitle": "装个 Git，再装个 Rust，然后用 Rust 重写自己的后端。",
-    "version": "0.3.0"
+    "version": "0.4.0"
   },
   "ui": {
     "brandSub": "倒霉 Rust 历险记",
@@ -19,7 +19,7 @@ window.UNLUCKY_DATA_ZH = {
     "clearedBadge": "已通关",
     "selectEyebrow": "选关",
     "selectTitle": "今天先折腾哪一章？",
-    "selectSub": "选错会失败，但失败也会解锁下一章。十章全部通关，游戏才算通关。",
+    "selectSub": "选错会失败，但失败也会解锁下一章。十五章全部通关，游戏才算通关。",
     "progressLabel": "通关进度",
     "overallCleared": "游戏已通关",
     "overallNotCleared": "尚未通关",
@@ -128,7 +128,7 @@ window.UNLUCKY_DATA_ZH = {
       "tagline": "你只是想装个 Git。真的。",
       "goal": "在 Windows 上装好 Git——无论要花多久。",
       "status": "ready",
-      "minutes": 480,
+      "minutes": 505,
       "start": "ch1-001",
       "complete": {
         "title": "Git 装好了，用时八小时。",
@@ -537,6 +537,454 @@ window.UNLUCKY_DATA_ZH = {
             [
               "ok",
               "git version 2.47.1.windows.1"
+            ]
+          ]
+        },
+        "ch1-005a": {
+          "app": "dialog",
+          "badge": "WIN",
+          "title": "你要如何打开这个文件？",
+          "lines": [
+            [
+              "dim",
+              "git（.run 文件）"
+            ],
+            [
+              "out",
+              "在 Microsoft Store 中查找应用"
+            ],
+            [
+              "ok",
+              "始终使用此应用打开 .run 文件"
+            ],
+            [
+              "dim",
+              "（你盯着它看了三秒）"
+            ]
+          ]
+        },
+        "ch1-005c": {
+          "app": "explorer",
+          "badge": "EXPLORER",
+          "title": "C:\\ — 文件资源管理器",
+          "lines": [
+            [
+              "out",
+              "本地磁盘 (C:) > git"
+            ],
+            [
+              "dim",
+              "git（无法打开）"
+            ],
+            [
+              "warn",
+              "右键 → 以管理员身份运行：没有反应"
+            ],
+            [
+              "dim",
+              "Windows 甚至没有报错"
+            ]
+          ]
+        },
+        "ch1-011a": {
+          "app": "powershell",
+          "badge": "PS",
+          "title": "Windows PowerShell",
+          "lines": [
+            [
+              "cmd",
+              "PS C:\\Users\\you> aria2c --version"
+            ],
+            [
+              "ok",
+              "aria2 version 1.37.0"
+            ],
+            [
+              "dim",
+              "PS C:\\Users\\you> ▊"
+            ]
+          ]
+        },
+        "ch1-011b": {
+          "app": "desktop",
+          "badge": "PC",
+          "title": "正在重新启动",
+          "lines": [
+            [
+              "out",
+              "正在重新启动……"
+            ],
+            [
+              "dim",
+              "请不要关闭计算机"
+            ],
+            [
+              "err",
+              "开机用时 4 分钟"
+            ],
+            [
+              "dim",
+              "aria2 依然不存在"
+            ]
+          ]
+        },
+        "ch1-011c": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "下载 win99999.exe",
+          "url": "https://git.com/win99999.exe",
+          "lines": [
+            [
+              "warn",
+              "此文件可能会损害你的设备"
+            ],
+            [
+              "out",
+              "保留 | 丢弃"
+            ],
+            [
+              "ok",
+              "已下载：win99999.exe"
+            ],
+            [
+              "dim",
+              "（你关掉了浏览器）"
+            ]
+          ]
+        },
+        "ch1-015": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "dl 下载器 - 搜索",
+          "url": "https://www.bing.com/search?q=dl+下载器",
+          "lines": [
+            [
+              "out",
+              "搜索结果"
+            ],
+            [
+              "ok",
+              "yt-dlp · GitHub"
+            ],
+            [
+              "dim",
+              "一个 youtube-dl 的分支：命令行视频下载器"
+            ],
+            [
+              "dim",
+              "（不是下载器，是视频下载器）"
+            ]
+          ]
+        },
+        "ch1-016": {
+          "app": "powershell",
+          "badge": "PS",
+          "title": "Windows PowerShell",
+          "lines": [
+            [
+              "cmd",
+              "PS C:\\Users\\you> yt-dlp git.com/win99999.exe"
+            ],
+            [
+              "dim",
+              "yt-dlp: 正在解析……"
+            ]
+          ]
+        },
+        "ch1-020a": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Claude Code 下载 - 搜索",
+          "url": "https://www.bing.com/search?q=Claude+Code+下载",
+          "lines": [
+            [
+              "out",
+              "搜索结果"
+            ],
+            [
+              "ok",
+              "官方下载 · 免费版 v2"
+            ],
+            [
+              "warn",
+              "广告"
+            ],
+            [
+              "dim",
+              "Claude_Code_Setup_Free_v2.exe · 180 MB"
+            ]
+          ]
+        },
+        "ch1-020c": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Claude Code 怎么装 - 搜索",
+          "url": "https://www.bing.com/search?q=Claude+Code+怎么装",
+          "lines": [
+            [
+              "out",
+              "搜索结果"
+            ],
+            [
+              "ok",
+              "官方下载 · 免费版 v2"
+            ],
+            [
+              "warn",
+              "广告"
+            ],
+            [
+              "dim",
+              "Claude_Code_Setup_Free_v2.exe · 180 MB"
+            ]
+          ]
+        },
+        "ch1-028": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Claude Code 下载 - 搜索",
+          "url": "https://www.bing.com/search?q=Claude+Code+下载",
+          "lines": [
+            [
+              "out",
+              "搜索结果"
+            ],
+            [
+              "ok",
+              "Claude Code · 官方文档"
+            ],
+            [
+              "dim",
+              "claude.ai/code · 命令行工具"
+            ],
+            [
+              "warn",
+              "广告 · Claude_Code_Setup_Free_v2.exe"
+            ]
+          ]
+        },
+        "ch1-029a": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Claude Code · 官方文档",
+          "url": "https://claude.ai/code",
+          "lines": [
+            [
+              "out",
+              "Claude Code"
+            ],
+            [
+              "ok",
+              "npm install -g @anthropic-ai/claude-code"
+            ],
+            [
+              "dim",
+              "Download for Windows · 命令行工具"
+            ],
+            [
+              "dim",
+              "（没有螃蟹，也没有工具栏）"
+            ]
+          ]
+        },
+        "ch1-031": {
+          "app": "desktop",
+          "badge": "PC",
+          "title": "开始菜单 — 搜索",
+          "lines": [
+            [
+              "out",
+              "搜索: Claude"
+            ],
+            [
+              "dim",
+              "没有找到应用"
+            ],
+            [
+              "dim",
+              "最近搜索: Claude Code 下载"
+            ],
+            [
+              "dim",
+              "（桌面也没有图标）"
+            ]
+          ]
+        },
+        "ch1-035": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Rust 官方文档",
+          "url": "https://doc.rust-lang.org/",
+          "lines": [
+            [
+              "out",
+              "Rust 程序设计语言"
+            ],
+            [
+              "ok",
+              "Windows 用户请先安装 Git for Windows"
+            ],
+            [
+              "dim",
+              "下一步：安装 rustup"
+            ]
+          ]
+        },
+        "ch1-038": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Claude Code 图标 - Google 搜索",
+          "url": "https://www.google.com/search?q=Claude+Code+图标",
+          "lines": [
+            [
+              "out",
+              "搜索结果"
+            ],
+            [
+              "ok",
+              "Claude Code 是命令行工具，请在终端中输入 claude 启动。"
+            ],
+            [
+              "dim",
+              "（原来它不需要图标）"
+            ]
+          ]
+        },
+        "ch1-039": {
+          "app": "desktop",
+          "badge": "PC",
+          "title": "Windows 桌面 — 右键菜单",
+          "lines": [
+            [
+              "out",
+              "查看"
+            ],
+            [
+              "out",
+              "排序方式"
+            ],
+            [
+              "out",
+              "刷新"
+            ],
+            [
+              "ok",
+              "在终端中打开"
+            ],
+            [
+              "dim",
+              "Win + R  →  cmd  也可以"
+            ]
+          ]
+        },
+        "ch1-040a": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "C:\\Users\\you>claude"
+            ],
+            [
+              "dim",
+              "（窗口一闪而过）"
+            ]
+          ]
+        },
+        "ch1-040b": {
+          "app": "desktop",
+          "badge": "PC",
+          "title": "正在重新启动",
+          "lines": [
+            [
+              "out",
+              "正在重新启动……"
+            ],
+            [
+              "dim",
+              "请不要关闭计算机"
+            ],
+            [
+              "err",
+              "开机用时 4 分钟"
+            ]
+          ]
+        },
+        "ch1-040c": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "C:\\Users\\you>Git"
+            ],
+            [
+              "err",
+              "'Git' 不是内部或外部命令，也不是可运行的程序"
+            ],
+            [
+              "err",
+              "或批处理文件。"
+            ],
+            [
+              "dim",
+              "C:\\Users\\you>claude"
+            ]
+          ]
+        },
+        "ch1-067": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Git 1.8.3 发布日期 - Google 搜索",
+          "url": "https://www.google.com/search?q=git+1.8.3+release+date",
+          "lines": [
+            [
+              "out",
+              "搜索结果"
+            ],
+            [
+              "ok",
+              "Git 1.8.3 — 2013 年 5 月"
+            ],
+            [
+              "dim",
+              "（十二年前）"
+            ]
+          ]
+        },
+        "ch1-068": {
+          "app": "claude",
+          "badge": "CLI",
+          "title": "Claude Code",
+          "lines": [
+            [
+              "cmd",
+              "> 这个版本太老了，帮我更新。"
+            ],
+            [
+              "ok",
+              "好的，我来更新 Git。"
+            ],
+            [
+              "dim",
+              "请稍等，这可能需要一点时间。"
+            ]
+          ]
+        },
+        "ch1-071": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "C:\\Users\\you>git --version"
+            ],
+            [
+              "dim",
+              "▊"
             ]
           ]
         }
@@ -1031,57 +1479,69 @@ window.UNLUCKY_DATA_ZH = {
         },
         "ch1-039": {
           "speaker": "narrator",
-          "text": "你决定用最熟悉的方式打开终端。",
+          "text": "你决定打开终端。Windows 11 的桌面右键菜单里就有“在终端中打开”，按 Win+R 再输入 `cmd` 也一样能打开——两种方法都对。\n终端打开之后，你决定——",
+          "effects": {
+            "time": 10
+          },
           "choices": [
             {
-              "text": "按 Win+R，输入 `claude`",
+              "text": "在终端里输入 `claude`，回车",
               "next": "ch1-040a",
               "correct": true,
               "effects": {
                 "sanity": -4,
-                "time": 5
+                "time": 10
               },
-              "log": "按 Win+R 输入 claude，窗口一闪而过",
-              "why": "Win+R 输入 `claude` 是最直接的启动方式。窗口一闪而过，说明它在报错后立刻退出了。"
+              "log": "在终端输入 claude，窗口一闪而过",
+              "why": "打开终端的方法本身没错，缺的只是启动命令。在终端里输入 `claude` 回车，Claude Code 才会真正启动——虽然这次它一闪就退了。"
             },
             {
-              "text": "在桌面右键，找“在此处打开终端”",
+              "text": "在桌面右键，选择“在终端中打开”，然后输入 `Git`",
               "next": "ch1-040c",
               "correct": false,
               "effects": {
-                "sanity": -4,
-                "time": 5
+                "sanity": -5,
+                "time": 10
               },
-              "log": "在桌面右键找了半天终端",
-              "why": "桌面右键菜单里根本没有“在此处打开终端”，你只是在菜单里浪费了几分钟。"
+              "log": "在终端里输入了 Git",
+              "why": "“在终端中打开”是对的，但你要启动的是 Claude Code，不是 Git。`Git` 不是可执行命令，报错后还得再输入 `claude`。"
             },
             {
-              "text": "先重启电脑，再按 Win+R",
+              "text": "先重启电脑，再打开终端输入 `claude`",
               "next": "ch1-040b",
               "correct": false,
               "effects": {
                 "sanity": -6,
-                "time": 5
+                "time": 10
               },
-              "log": "重启电脑后才按 Win+R，窗口一闪而过",
-              "why": "先重启再试，结果和直接试一模一样——窗口照样一闪而过。"
+              "log": "重启电脑后才输入 claude，窗口一闪而过",
+              "why": "重启不会改变结果。终端打开以后直接输入 `claude` 就行，多出来的四分钟只是又看了一遍开机动画。"
             }
           ]
         },
         "ch1-040a": {
           "speaker": "narrator",
-          "text": "你按下 Win+R，输入 `claude`，回车。\n一个黑色窗口闪了一下，然后消失了。快得像你的错觉。",
-          "next": "ch1-041"
+          "text": "你在终端里输入 `claude`，回车。\n一个黑色窗口闪了一下，然后消失了。快得像你的错觉。",
+          "next": "ch1-041",
+          "effects": {
+            "time": 10
+          }
         },
         "ch1-040b": {
           "speaker": "narrator",
-          "text": "你重启了电脑。开机花了四分钟，因为那个假的 Claude 残留还在。\n你再次按下 Win+R，输入 `claude`，回车。黑窗口闪了一下，消失了。",
-          "next": "ch1-041"
+          "text": "你重启了电脑。开机花了四分钟，因为那个假的 Claude 残留还在。\n你打开终端，输入 `claude`，回车。黑窗口闪了一下，消失了。",
+          "next": "ch1-041",
+          "effects": {
+            "time": 10
+          }
         },
         "ch1-040c": {
           "speaker": "narrator",
-          "text": "你在桌面右键，找了半天“在此处打开终端”。菜单里没有，你只好打开了设置。\n设置里也没有。你最终回到了最原始的方法：Win+R。\n你输入 `claude`，回车。一个黑窗口闪了一下，消失了。",
-          "next": "ch1-041"
+          "text": "你在终端里输入 `Git`，回车。`'Git' 不是内部或外部命令`。\n你改输入 `claude`，回车。一个黑窗口闪了一下，消失了。",
+          "next": "ch1-041",
+          "effects": {
+            "time": 10
+          }
         },
         "ch1-041": {
           "speaker": "you",
@@ -1693,6 +2153,104 @@ window.UNLUCKY_DATA_ZH = {
               "Hello, world!"
             ]
           ]
+        },
+        "ch2-006a": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "C:\\Users\\you>rust"
+            ],
+            [
+              "dim",
+              "▊"
+            ]
+          ]
+        },
+        "ch2-006b": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "C:\\Users\\you>rust"
+            ],
+            [
+              "dim",
+              "▊"
+            ]
+          ]
+        },
+        "ch2-009": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "C:\\Users\\you>"
+            ],
+            [
+              "dim",
+              "（光标在闪，等你输入）"
+            ]
+          ]
+        },
+        "ch2-010b": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "C:\\Users\\you>rustc"
+            ],
+            [
+              "err",
+              "'rustc' 不是内部或外部命令，也不是可运行的程序"
+            ],
+            [
+              "err",
+              "或批处理文件。"
+            ]
+          ]
+        },
+        "ch2-010c": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "C:\\Users\\you>cd D:\\Rust"
+            ],
+            [
+              "cmd",
+              "C:\\Users\\you>"
+            ],
+            [
+              "err",
+              "'rustc' 不是内部或外部命令……"
+            ]
+          ]
+        },
+        "ch2-011": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust>rustc --version"
+            ],
+            [
+              "dim",
+              "▊"
+            ]
+          ]
         }
       },
       "nodes": {
@@ -2142,6 +2700,190 @@ window.UNLUCKY_DATA_ZH = {
             [
               "dim",
               "        .gitignore"
+            ]
+          ]
+        },
+        "ch3-005a": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust>dir"
+            ],
+            [
+              "out",
+              "Cargo.toml    src    .gitignore"
+            ],
+            [
+              "dim",
+              "（项目就在眼前）"
+            ]
+          ]
+        },
+        "ch3-005b": {
+          "app": "explorer",
+          "badge": "EXPLORER",
+          "title": "C:\\ — 搜索: backend",
+          "lines": [
+            [
+              "out",
+              "正在搜索 backend……"
+            ],
+            [
+              "dim",
+              "backend（空文件夹）"
+            ],
+            [
+              "dim",
+              "backend（某个软件的缓存）"
+            ],
+            [
+              "ok",
+              "D:\\Rust\\backend"
+            ]
+          ]
+        },
+        "ch3-006": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Cargo.toml — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "[package]"
+            ],
+            [
+              "out",
+              "name = \"backend\""
+            ],
+            [
+              "out",
+              "version = \"0.1.0\""
+            ],
+            [
+              "out",
+              "edition = \"2021\""
+            ],
+            [
+              "dim",
+              "（刚刚打开）"
+            ]
+          ]
+        },
+        "ch3-009b": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo run"
+            ],
+            [
+              "err",
+              "error: invalid value 'nightly' for 'edition'"
+            ],
+            [
+              "dim",
+              "（改回 2021 后再试）"
+            ]
+          ]
+        },
+        "ch3-009c": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo run"
+            ],
+            [
+              "err",
+              "error: expected one of `!` or `[`"
+            ],
+            [
+              "dim",
+              "（2015 版的规则不认新语法）"
+            ]
+          ]
+        },
+        "ch3-010": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo run"
+            ],
+            [
+              "ok",
+              "Hello, world!"
+            ],
+            [
+              "dim",
+              "（准备加第一个接口）"
+            ]
+          ]
+        },
+        "ch3-012": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "std::env::args - Rust 文档",
+          "url": "https://doc.rust-lang.org/std/env/fn.args.html",
+          "lines": [
+            [
+              "out",
+              "pub fn args() -> Args"
+            ],
+            [
+              "dim",
+              "Returns the arguments this program was started with."
+            ],
+            [
+              "ok",
+              "pub fn args_os() -> ArgsOs"
+            ]
+          ]
+        },
+        "ch3-018b": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo check"
+            ],
+            [
+              "err",
+              "error[E0106]: missing lifetime specifier"
+            ],
+            [
+              "dim",
+              "help: consider introducing a named lifetime parameter"
+            ]
+          ]
+        },
+        "ch3-018c": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo check"
+            ],
+            [
+              "err",
+              "error: expected type, found name"
+            ],
+            [
+              "dim",
+              "help: add a type for `name`"
             ]
           ]
         }
@@ -2712,6 +3454,159 @@ window.UNLUCKY_DATA_ZH = {
               "handlers:: 补全可用"
             ]
           ]
+        },
+        "ch4-005a": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "main.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "fn main() {"
+            ],
+            [
+              "ok",
+              "    println!(\"Hello, world!\");"
+            ],
+            [
+              "out",
+              "}"
+            ],
+            [
+              "dim",
+              "rust-analyzer ✓  ·  fn / String / Vec 已高亮"
+            ]
+          ]
+        },
+        "ch4-005b": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "main.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "Rust Helper Core · Rust Helper Snippets"
+            ],
+            [
+              "warn",
+              "两个补全列表同时弹出"
+            ],
+            [
+              "dim",
+              "（它们互相打架）"
+            ],
+            [
+              "dim",
+              "正在卸载……"
+            ]
+          ]
+        },
+        "ch4-005c": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "main.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "err",
+              "17 problems"
+            ],
+            [
+              "dim",
+              "全是扩展自己看错了"
+            ],
+            [
+              "dim",
+              "正在卸载……"
+            ]
+          ]
+        },
+        "ch4-015": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "handlers.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "EXPLORER"
+            ],
+            [
+              "ok",
+              "backend"
+            ],
+            [
+              "dim",
+              "  src/main.rs"
+            ],
+            [
+              "dim",
+              "  src/handlers.rs  （新文件）"
+            ]
+          ]
+        },
+        "ch4-018b": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo check"
+            ],
+            [
+              "err",
+              "error[E0432]: unresolved import `handlers`"
+            ],
+            [
+              "dim",
+              "（编译器不知道 handlers.rs 的存在）"
+            ]
+          ]
+        },
+        "ch4-018c": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo check"
+            ],
+            [
+              "err",
+              "error: file not found for module `handlers`"
+            ],
+            [
+              "dim",
+              "（它只找 src/handlers.rs 或 src/handlers/mod.rs）"
+            ]
+          ]
+        },
+        "ch4-019": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "api.php — legacy-backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "<?php"
+            ],
+            [
+              "dim",
+              "foreach ($users as $user) {"
+            ],
+            [
+              "dim",
+              "    $users[] = new_user();"
+            ],
+            [
+              "dim",
+              "}"
+            ],
+            [
+              "warn",
+              "（旧后端的经典写法）"
+            ]
+          ]
         }
       },
       "nodes": {
@@ -3268,6 +4163,192 @@ window.UNLUCKY_DATA_ZH = {
               "users: [alice, bob, carol, dave]"
             ]
           ]
+        },
+        "ch5-005b": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo check"
+            ],
+            [
+              "err",
+              "error[E0502]: cannot borrow `users` as mutable because it is also borrowed as immutable"
+            ],
+            [
+              "dim",
+              "help: consider using an index loop"
+            ]
+          ]
+        },
+        "ch5-005c": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo check"
+            ],
+            [
+              "err",
+              "error[E0502]: cannot borrow `users` as mutable..."
+            ],
+            [
+              "dim",
+              "note: borrow checker runs even in unsafe code"
+            ]
+          ]
+        },
+        "ch5-006": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "main.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "fn pick(a: &str, b: &str) -> &str {"
+            ],
+            [
+              "err",
+              "error[E0106]: missing lifetime specifier"
+            ],
+            [
+              "dim",
+              "expected named lifetime parameter"
+            ]
+          ]
+        },
+        "ch5-008b": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo clippy"
+            ],
+            [
+              "warn",
+              "warning: you're allocating a String just to return a slice of it"
+            ],
+            [
+              "dim",
+              "help: consider returning `&str` with a lifetime"
+            ]
+          ]
+        },
+        "ch5-008c": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo check"
+            ],
+            [
+              "err",
+              "error: lifetime may not live long enough"
+            ],
+            [
+              "dim",
+              "`'static` is not satisfied"
+            ]
+          ]
+        },
+        "ch5-011b": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo check"
+            ],
+            [
+              "err",
+              "error[E0499]: cannot borrow `store.users` as mutable more than once at a time"
+            ],
+            [
+              "dim",
+              "（first() 现在也需要 `&mut self`）"
+            ]
+          ]
+        },
+        "ch5-011c": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo run"
+            ],
+            [
+              "err",
+              "error: process didn't exit successfully: ... (0xc0000005)"
+            ],
+            [
+              "dim",
+              "（悬垂引用）"
+            ]
+          ]
+        },
+        "ch5-014b": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo check"
+            ],
+            [
+              "err",
+              "error[E0499]: cannot borrow `users` as mutable more than once at a time"
+            ]
+          ]
+        },
+        "ch5-014c": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo check"
+            ],
+            [
+              "err",
+              "error[E0382]: borrow of moved value: `users`"
+            ],
+            [
+              "dim",
+              "value moved here, in previous function call"
+            ]
+          ]
+        },
+        "ch5-017": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Cargo.toml — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "[dependencies]"
+            ],
+            [
+              "ok",
+              "axum = \"0.7\""
+            ],
+            [
+              "dim",
+              "（第一个真正的依赖）"
+            ]
+          ]
         }
       },
       "nodes": {
@@ -3771,6 +4852,225 @@ window.UNLUCKY_DATA_ZH = {
               "（终端里 cargo run 正在监听）"
             ]
           ]
+        },
+        "ch6-005b": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo build"
+            ],
+            [
+              "err",
+              "error: failed to connect to 127.0.0.1:7890"
+            ],
+            [
+              "dim",
+              "（代理软件根本没开）"
+            ]
+          ]
+        },
+        "ch6-005c": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo build"
+            ],
+            [
+              "warn",
+              "Updating crates.io index"
+            ],
+            [
+              "dim",
+              "（手动塞进 src/ 的 axum 并没有被用到）"
+            ]
+          ]
+        },
+        "ch6-006": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "main.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "use axum::{routing::get, Router};"
+            ],
+            [
+              "ok",
+              "let app = Router::new().route(\"/\", get(|| async { \"Hello, Rust!\" }));"
+            ],
+            [
+              "dim",
+              "0 errors"
+            ]
+          ]
+        },
+        "ch6-008": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Serde — 文档",
+          "url": "https://serde.rs/",
+          "lines": [
+            [
+              "out",
+              "Serde: Serialize / Deserialize"
+            ],
+            [
+              "ok",
+              "serde = { version = \"1\", features = [\"derive\"] }"
+            ],
+            [
+              "dim",
+              "docs.rs/serde"
+            ]
+          ]
+        },
+        "ch6-009": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Cargo.toml — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "[dependencies]"
+            ],
+            [
+              "dim",
+              "axum = \"0.7\""
+            ],
+            [
+              "out",
+              "serde = { version = \"1\" }"
+            ],
+            [
+              "warn",
+              "#[derive(Serialize)] 还没有 derive 特性"
+            ]
+          ]
+        },
+        "ch6-011b": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "main.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "impl Serialize for User {"
+            ],
+            [
+              "dim",
+              "    fn serialize<S>(&self, s: S) -> Result<S::Ok, S::Error> {"
+            ],
+            [
+              "err",
+              "// 第 30 个字段还没写完"
+            ],
+            [
+              "dim",
+              "（手写太长了）"
+            ]
+          ]
+        },
+        "ch6-011c": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo build"
+            ],
+            [
+              "err",
+              "error: failed to select a version for the requirement `serde_derive`"
+            ],
+            [
+              "dim",
+              "（版本和 serde 对不上）"
+            ]
+          ]
+        },
+        "ch6-015": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "handlers.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "async fn list_users(State(pool): State<PgPool>) -> Json<Vec<User>> {"
+            ],
+            [
+              "dim",
+              "    let users = sqlx::query_as!(\"SELECT id, name FROM users\")"
+            ],
+            [
+              "dim",
+              "        .fetch_all(&pool).await.unwrap();"
+            ],
+            [
+              "dim",
+              "    Json(users)"
+            ]
+          ]
+        },
+        "ch6-017": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo run"
+            ],
+            [
+              "dim",
+              "（等待启动服务）"
+            ]
+          ]
+        },
+        "ch6-018b": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "src/main.rs - Google 搜索",
+          "url": "https://www.google.com/search?q=src/main.rs",
+          "lines": [
+            [
+              "out",
+              "搜索结果"
+            ],
+            [
+              "dim",
+              "一堆教程：如何用浏览器打开本地文件"
+            ],
+            [
+              "warn",
+              "（浏览器打不开你的服务）"
+            ]
+          ]
+        },
+        "ch6-018c": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo build"
+            ],
+            [
+              "ok",
+              "Finished `dev` profile [unoptimized + debuginfo] target(s)"
+            ],
+            [
+              "dim",
+              "（只编译，不运行）"
+            ]
+          ]
         }
       },
       "nodes": {
@@ -4054,7 +5354,7 @@ window.UNLUCKY_DATA_ZH = {
         },
         "ch6-018b": {
           "speaker": "narrator",
-          "text": "浏览器里显示了 `main.rs` 的源码，还高亮了关键字。\n你这才意识到需要一个真正在跑的服务，于是 `cargo run`，再访问 `127.0.0.1:3000`。",
+          "text": "你在浏览器地址栏里输入了 `src/main.rs`，浏览器把它当成了搜索词。\n你这才意识到需要一个真正在跑的服务，于是 `cargo run`，再访问 `127.0.0.1:3000`。",
           "next": "ch6-019",
           "effects": {
             "time": 15
@@ -4206,6 +5506,120 @@ window.UNLUCKY_DATA_ZH = {
             [
               "err",
               "error[E0752]: `main` function is not allowed to be `async`"
+            ]
+          ]
+        },
+        "ch7-005b": {
+          "app": "installer",
+          "badge": "EXE",
+          "title": "Visual Studio Installer",
+          "lines": [
+            [
+              "out",
+              "Visual Studio Community"
+            ],
+            [
+              "bar",
+              "100% 安装完成"
+            ],
+            [
+              "dim",
+              "已用空间: 12 GB"
+            ],
+            [
+              "warn",
+              "未勾选: 使用 C++ 的桌面开发"
+            ]
+          ]
+        },
+        "ch7-005c": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo build"
+            ],
+            [
+              "err",
+              "error: linker `gcc` not found"
+            ]
+          ]
+        },
+        "ch7-006": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo build"
+            ],
+            [
+              "dim",
+              "▊"
+            ]
+          ]
+        },
+        "ch7-010b": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo build"
+            ],
+            [
+              "err",
+              "error: linking with `link.exe` failed: exit code: 1181"
+            ],
+            [
+              "dim",
+              "（重装 Rust 没有用）"
+            ]
+          ]
+        },
+        "ch7-010c": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "C:\\>copy link.exe C:\\Windows\\System32\\"
+            ],
+            [
+              "err",
+              "拒绝访问。"
+            ],
+            [
+              "dim",
+              "（就算复制过去，也会缺 mspdbcore.dll）"
+            ]
+          ]
+        },
+        "ch7-012": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "api.php — legacy-backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "async function handleRequest($req) {"
+            ],
+            [
+              "dim",
+              "    await fetchUpstream();"
+            ],
+            [
+              "dim",
+              "    await fetchUpstream();"
+            ],
+            [
+              "dim",
+              "}"
             ]
           ]
         }
@@ -4586,6 +6000,166 @@ window.UNLUCKY_DATA_ZH = {
             [
               "dim",
               "旧后端: 400ms"
+            ]
+          ]
+        },
+        "ch8-004b": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo run"
+            ],
+            [
+              "err",
+              "thread 'main' panicked: there is no reactor running"
+            ],
+            [
+              "dim",
+              "must be called from the context of a Tokio 1.x runtime"
+            ]
+          ]
+        },
+        "ch8-004c": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "main.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "let mut fut = Box::pin(fetch_a());"
+            ],
+            [
+              "warn",
+              "// 手动 poll 第四十行"
+            ],
+            [
+              "err",
+              "Pin<&mut dyn Future> …… 不知道该放哪"
+            ]
+          ]
+        },
+        "ch8-008b": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "server.log",
+          "lines": [
+            [
+              "out",
+              "压测 200 并发"
+            ],
+            [
+              "err",
+              "GET /api/users   200   4000ms"
+            ],
+            [
+              "dim",
+              "线程池已满"
+            ]
+          ]
+        },
+        "ch8-008c": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "server.log",
+          "lines": [
+            [
+              "out",
+              "fetch_a   等待中"
+            ],
+            [
+              "out",
+              "fetch_b   等待中"
+            ],
+            [
+              "err",
+              "CPU 占用 100%"
+            ],
+            [
+              "dim",
+              "（一个请求都没发出去）"
+            ]
+          ]
+        },
+        "ch8-011b": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "server.log",
+          "lines": [
+            [
+              "out",
+              "定时任务: 睡眠 5 秒"
+            ],
+            [
+              "err",
+              "GET /api/users   卡住 5000ms"
+            ],
+            [
+              "dim",
+              "（同一线程上的任务全停了）"
+            ]
+          ]
+        },
+        "ch8-011c": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "server.log",
+          "lines": [
+            [
+              "out",
+              "定时任务: loop { spin_loop(); }"
+            ],
+            [
+              "err",
+              "CPU 占用 100%"
+            ],
+            [
+              "dim",
+              "GET /api/users   超时"
+            ]
+          ]
+        },
+        "ch8-016b": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "server.log",
+          "lines": [
+            [
+              "out",
+              "GET /api/users   200   12ms"
+            ],
+            [
+              "warn",
+              "线程 A: 等待锁"
+            ],
+            [
+              "warn",
+              "线程 B: 等待锁"
+            ],
+            [
+              "err",
+              "deadlock detected"
+            ]
+          ]
+        },
+        "ch8-016c": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "server.log",
+          "lines": [
+            [
+              "out",
+              "GET /api/users   200   12ms"
+            ],
+            [
+              "err",
+              "GET /api/users   无响应"
+            ],
+            [
+              "dim",
+              "（第二个请求就卡住了）"
             ]
           ]
         }
@@ -5051,6 +6625,170 @@ window.UNLUCKY_DATA_ZH = {
               " * [new branch]      main -> main"
             ]
           ]
+        },
+        "ch9-004a": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend\\target\\release>backend.exe"
+            ],
+            [
+              "ok",
+              "listening on 0.0.0.0:3000"
+            ],
+            [
+              "dim",
+              "（窗口一闪而过）"
+            ]
+          ]
+        },
+        "ch9-004b": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>target\\debug\\backend.exe"
+            ],
+            [
+              "warn",
+              "GET /api/users   80ms"
+            ],
+            [
+              "dim",
+              "（debug 版没有优化）"
+            ]
+          ]
+        },
+        "ch9-004c": {
+          "app": "explorer",
+          "badge": "EXPLORER",
+          "title": "target\\release — 文件资源管理器",
+          "lines": [
+            [
+              "out",
+              "target"
+            ],
+            [
+              "dim",
+              "  debug\\backend.exe"
+            ],
+            [
+              "ok",
+              "  release\\backend.exe"
+            ],
+            [
+              "dim",
+              "  release\\backend.pdb"
+            ]
+          ]
+        },
+        "ch9-009b": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "C:\\Users\\friend\\Desktop>backend.exe"
+            ],
+            [
+              "err",
+              "0xc000007b"
+            ],
+            [
+              "dim",
+              "（32 位和 64 位 DLL 混在一起了）"
+            ]
+          ]
+        },
+        "ch9-009c": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "C:\\Users\\friend\\Desktop>backend.exe"
+            ],
+            [
+              "err",
+              "系统错误：找不到 VCRUNTIME140.dll"
+            ],
+            [
+              "dim",
+              "（杀毒软件没拦它）"
+            ]
+          ]
+        },
+        "ch9-010": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>git status"
+            ],
+            [
+              "out",
+              "On branch main"
+            ],
+            [
+              "dim",
+              "nothing to commit, working tree clean"
+            ],
+            [
+              "dim",
+              "（准备推上 GitHub）"
+            ]
+          ]
+        },
+        "ch9-012b": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>git push origin main"
+            ],
+            [
+              "err",
+              "remote: error: File target/debug/backend.exe is 34.00 MB"
+            ],
+            [
+              "err",
+              "remote: error: GH001: Large files detected."
+            ],
+            [
+              "dim",
+              "（推送被拒绝）"
+            ]
+          ]
+        },
+        "ch9-012c": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo build --locked"
+            ],
+            [
+              "err",
+              "error: the lock file Cargo.lock needs to be updated"
+            ],
+            [
+              "dim",
+              "（朋友拉下来后依赖升级了）"
+            ]
+          ]
         }
       },
       "nodes": {
@@ -5483,6 +7221,122 @@ window.UNLUCKY_DATA_ZH = {
               "访问量：1"
             ]
           ]
+        },
+        "ch10-005b": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "ubuntu@server: ~/backend",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~/backend$ cargo build --release"
+            ],
+            [
+              "err",
+              "Killed"
+            ],
+            [
+              "dim",
+              "（第四次）"
+            ]
+          ]
+        },
+        "ch10-005c": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "ubuntu@server: ~/backend",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~/backend$ cargo build --release"
+            ],
+            [
+              "bar",
+              "100% Compiling"
+            ],
+            [
+              "ok",
+              "Finished `release` profile in 10m"
+            ],
+            [
+              "dim",
+              "实例：16 GB 内存"
+            ]
+          ]
+        },
+        "ch10-009b": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "ubuntu@server: ~",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ ls -lh nohup.out"
+            ],
+            [
+              "warn",
+              "-rw-r--r-- 1 root root 4.0G nohup.out"
+            ],
+            [
+              "dim",
+              "（重启后服务没回来）"
+            ]
+          ]
+        },
+        "ch10-009c": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "ubuntu@server: ~",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ ps aux | grep backend"
+            ],
+            [
+              "err",
+              "CPU 100%  while true; do ./backend; done"
+            ],
+            [
+              "dim",
+              "日志里全是重复的启动失败"
+            ]
+          ]
+        },
+        "ch10-014b": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "服务器IP:3000/api/users",
+          "url": "http://服务器IP:3000/api/users",
+          "lines": [
+            [
+              "err",
+              "This site can't be reached"
+            ],
+            [
+              "dim",
+              "服务器IP 拒绝了连接请求。"
+            ],
+            [
+              "dim",
+              "（重写路由之后仍然如此）"
+            ]
+          ]
+        },
+        "ch10-014c": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "localhost:3000",
+          "url": "http://localhost:3000",
+          "lines": [
+            [
+              "out",
+              "朋友的路由器后台"
+            ],
+            [
+              "dim",
+              "（localhost 指的是访问者自己的电脑）"
+            ]
+          ]
         }
       },
       "nodes": {
@@ -5758,7 +7612,7 @@ window.UNLUCKY_DATA_ZH = {
         },
         "ch10-016": {
           "speaker": "narrator",
-          "text": "深夜，关掉电脑前，你又看了一眼访问日志。\n只有你自己。\n但它是你的后端，用 Rust 写的。\n—— 全剧终 ——",
+          "text": "深夜，关掉电脑前，你又看了一眼访问日志。\n只有你自己。\n但它是你的后端，用 Rust 写的。\n—— 上线只是开始 ——",
           "next": "ch10-end",
           "effects": {
             "time": 30
@@ -5771,12 +7625,2236 @@ window.UNLUCKY_DATA_ZH = {
           }
         }
       }
+    },
+    {
+      "id": "ch11",
+      "number": "11",
+      "title": "日志与监控",
+      "tagline": "上线只是开始。出事的时候，你得知道为什么。",
+      "goal": "给后端加上结构化日志和监控，让 500 不再只是一句“我不知道”。",
+      "status": "ready",
+      "minutes": 170,
+      "start": "ch11-001",
+      "complete": {
+        "title": "日志有了，监控有了，锅也看得见了。",
+        "text": "下一次 500 出现时，你终于能在日志里找到它。\n虽然找到之后，还是得修。"
+      },
+      "screens": {
+        "ch11-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "注册 - 500",
+          "url": "http://服务器IP:3000/api/register",
+          "lines": [
+            [
+              "err",
+              "500 Internal Server Error"
+            ],
+            [
+              "dim",
+              "{\"error\":\"internal error\"}"
+            ],
+            [
+              "dim",
+              "（第一个真实用户）"
+            ]
+          ]
+        },
+        "ch11-002": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "ubuntu@server: ~/backend",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ journalctl -u backend -n 50"
+            ],
+            [
+              "out",
+              "Oct 12 09:14:02 ubuntu backend[812]: thread 'main' panicked at src/main.rs:42:30:"
+            ],
+            [
+              "err",
+              "index out of bounds: the len is 0 but the index is 0"
+            ],
+            [
+              "dim",
+              "（没有请求路径，没有用户，没有时间）"
+            ]
+          ]
+        },
+        "ch11-005a": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "main.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "tracing = \"0.1\""
+            ],
+            [
+              "out",
+              "tracing-subscriber = { version = \"0.3\", features = [\"env-filter\"] }"
+            ],
+            [
+              "ok",
+              "tracing_subscriber::fmt().with_env_filter(EnvFilter::from_default_env()).init();"
+            ],
+            [
+              "dim",
+              "RUST_LOG=info"
+            ]
+          ]
+        },
+        "ch11-006": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "server.log",
+          "lines": [
+            [
+              "out",
+              "INFO request{request_id=7f3a method=POST path=/login}: login user_id=42"
+            ],
+            [
+              "warn",
+              "DEBUG request{request_id=7f3a}: password=hunter2"
+            ],
+            [
+              "dim",
+              "（等等，这行是不是不该出现）"
+            ]
+          ]
+        },
+        "ch11-012a": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "ubuntu@server: ~/backend",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ crontab -l"
+            ],
+            [
+              "out",
+              "* * * * * curl -fsS http://127.0.0.1:3000/health || echo \"DOWN\" >> /var/log/backend-alert.log"
+            ],
+            [
+              "cmd",
+              "ubuntu@server:~$ tail -n 1 /var/log/backend-alert.log"
+            ],
+            [
+              "err",
+              "DOWN"
+            ],
+            [
+              "dim",
+              "03:12:40"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch11-001": {
+          "speaker": "narrator",
+          "text": "上线第二天，第一个真实用户注册了。\n然后接口返回了 `500 Internal Server Error`。",
+          "next": "ch11-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch11-002": {
+          "speaker": "narrator",
+          "text": "你 ssh 上服务器，敲下 `journalctl -u backend -n 50`。\n日志里只有一行：`thread 'main' panicked at src/main.rs:42:30: index out of bounds: the len is 0 but the index is 0`。\n没有请求路径，没有用户，没有时间。你甚至不知道是哪个接口炸的。",
+          "next": "ch11-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch11-003": {
+          "speaker": "you",
+          "text": "“这日志……等于什么都没说。”",
+          "next": "ch11-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch11-004": {
+          "speaker": "narrator",
+          "text": "给后端加日志，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "加 `tracing` + `tracing-subscriber`，用 `RUST_LOG=info` 控制级别",
+              "next": "ch11-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "决定引入 tracing",
+              "why": "`tracing` 是 Rust 生态里最常用的结构化日志库，`tracing-subscriber` 的 `EnvFilter` 能按 `RUST_LOG` 控制级别，生产环境只开 info 以上。"
+            },
+            {
+              "text": "在每个函数里塞满 `println!`",
+              "next": "ch11-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "到处加 println!",
+              "why": "`println!` 没有级别、没有时间戳、没有字段，也没法和请求关联。服务一忙，输出全是噪音。"
+            },
+            {
+              "text": "把 `dbg!` 留在生产代码里，方便调试",
+              "next": "ch11-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "把 dbg! 留在了生产代码里",
+              "why": "`dbg!` 会打印到 stderr 并返回表达式的值，适合本地调试；生产环境里它既没法按级别关闭，也可能把敏感值打出来。"
+            }
+          ]
+        },
+        "ch11-005a": {
+          "speaker": "narrator",
+          "text": "你在 `Cargo.toml` 里加了两行：`tracing = \"0.1\"`、`tracing-subscriber = { version = \"0.3\", features = [\"env-filter\"] }`。\n启动时初始化 `tracing_subscriber::fmt().with_env_filter(...).init()`，给请求处理函数套上 `tracing::info_span!(\"request\", method, path)`。\n重启服务，日志里第一次出现了完整的请求行。",
+          "next": "ch11-006",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch11-005b": {
+          "speaker": "narrator",
+          "text": "你加了三十多个 `println!`。服务一跑起来，终端里每秒滚过几百行，没有级别、没有时间戳，你也分不清哪行属于哪个请求。\n你删掉大半，还是换成了 `tracing`。",
+          "next": "ch11-006",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch11-005c": {
+          "speaker": "narrator",
+          "text": "`dbg!` 的输出和 `println!` 一样混在一起，有一次还顺手把数据库连接串打进了日志。\n你赶紧删掉，换成了 `tracing`，并按级别过滤。",
+          "next": "ch11-006",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch11-006": {
+          "speaker": "narrator",
+          "text": "日志有了。你顺手给每个请求加上 `request_id`，然后写下一行 `tracing::info!(user_id, path, \"login\")`。\n这时你发现，登录失败的日志里出现了用户输入的密码。",
+          "next": "ch11-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch11-007": {
+          "speaker": "you",
+          "text": "“等等，这行是不是不该进日志？”",
+          "next": "ch11-008",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch11-008": {
+          "speaker": "narrator",
+          "text": "日志里要不要记密码，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "不记录密码、令牌这类敏感字段，只记录 user_id 和结果",
+              "next": "ch11-009a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "日志里不记敏感字段",
+              "why": "日志会被收集、转发、备份，任何能看日志的人都能看到。密码、会话令牌、密钥都不应该进日志；需要追踪用户时用 user_id 或 request_id。"
+            },
+            {
+              "text": "把密码记下来，出问题方便排查",
+              "next": "ch11-009b",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "把密码写进了日志",
+              "why": "排查问题不需要明文密码。日志一旦泄露，等于把所有用户的密码一起交出去。"
+            },
+            {
+              "text": "只在 `debug` 级别记录密码，生产不开 debug 就行",
+              "next": "ch11-009c",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "把密码放进了 debug 级别",
+              "why": "级别只是开关，不是保险。哪天有人为了排查临时把日志级别调成 debug，或者日志配置写错，密码照样会落盘。"
+            }
+          ]
+        },
+        "ch11-009a": {
+          "speaker": "narrator",
+          "text": "你给日志字段做了白名单：只留 `user_id`、`path`、`status`、`latency_ms`。\n日志干净了，`grep` 一下就能定位到出错的请求。",
+          "next": "ch11-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch11-009b": {
+          "speaker": "narrator",
+          "text": "日志里出现了 `password=hunter2`。你盯着它看了三秒，后背有点凉，立刻删掉字段、清理了旧日志，又轮换了日志文件。\n然后给日志字段做了白名单。",
+          "next": "ch11-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch11-009c": {
+          "speaker": "narrator",
+          "text": "你把密码放进了 `debug` 分支。第二天为了排查超时，你临时把 `RUST_LOG` 调成了 `debug`，密码又写进了 journal。\n你删掉这行，改成白名单字段。",
+          "next": "ch11-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch11-010": {
+          "speaker": "narrator",
+          "text": "日志有了，可你还是不知道服务现在活着没有。\n用户说“打不开”的时候，你只能自己刷新浏览器。\n你决定给 `/health` 加一个定时监控。",
+          "next": "ch11-011",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch11-011": {
+          "speaker": "narrator",
+          "text": "监控 `/health`，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用 cron 每 30 秒 `curl -fsS /health`，失败就报警，并检查 `systemctl is-active backend`",
+              "next": "ch11-012a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "加了外部健康检查和告警",
+              "why": "先有外部探测，才知道服务从外面到底能不能访问。`curl -f` 在非 2xx 时返回非零，配合 cron 和告警就能在用户之前发现问题。"
+            },
+            {
+              "text": "只靠 `systemctl status backend`，看到 active 就放心",
+              "next": "ch11-012b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "只看 systemctl status",
+              "why": "`active (running)` 只说明进程活着，不代表它能响应请求。端口没开、数据库断了，它照样是 active。"
+            },
+            {
+              "text": "每次用户投诉了再上服务器看",
+              "next": "ch11-012c",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "等用户投诉才知道挂了",
+              "why": "等用户投诉才知道挂了，那叫救火，不叫监控。"
+            }
+          ]
+        },
+        "ch11-012a": {
+          "speaker": "narrator",
+          "text": "你加了一条 crontab：`* * * * * curl -fsS http://127.0.0.1:3000/health || echo \"DOWN\" >> /var/log/backend-alert.log`。\n又把 `systemctl is-active backend` 加进检查。\n第二天凌晨三点，日志里多了一行 `DOWN`——服务真的挂过一次，而你是被报警叫醒的。",
+          "next": "ch11-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch11-012b": {
+          "speaker": "narrator",
+          "text": "你盯着 `systemctl status backend` 里的 `active (running)`，觉得很安心。\n然后端口没开，用户访问不了，你看着那句 `active` 发了十分钟呆。\n你老老实实加上了外部 `curl` 探测。",
+          "next": "ch11-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch11-012c": {
+          "speaker": "narrator",
+          "text": "你决定等用户投诉。\n三天后，用户投诉了。你上服务器一看，服务凌晨就挂了。\n你加上了 cron 探测和告警，决定不再等投诉。",
+          "next": "ch11-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch11-013": {
+          "speaker": "narrator",
+          "text": "凌晨那次，是数据库连接断了，`sqlx` 的查询返回错误，而你的 handler 里写了 `unwrap()`。\n日志清清楚楚地记着：`panicked at src/handlers.rs:88:42: called Result::unwrap() on an Err value`。\n至少现在，日志会告诉你它为什么死。",
+          "next": "ch11-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch11-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch12",
+      "number": "12",
+      "title": "数据库翻车",
+      "tagline": "数据一多，数据库就开始教你做人。",
+      "goal": "让数据库连接、查询和事务都别再拖后腿。",
+      "status": "ready",
+      "minutes": 210,
+      "start": "ch12-001",
+      "complete": {
+        "title": "数据库终于不拖后腿了。",
+        "text": "连接池、参数绑定、批量查询、事务，一个都没少。\n用户表终于不再拖垮整个服务。"
+      },
+      "screens": {
+        "ch12-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "server.log",
+          "lines": [
+            [
+              "out",
+              "INFO request{path=/api/register}: user=alice"
+            ],
+            [
+              "err",
+              "ERROR pool timed out while waiting for an open connection"
+            ],
+            [
+              "dim",
+              "（用户数：1000+）"
+            ]
+          ]
+        },
+        "ch12-004a": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "main.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "let pool = PgPoolOptions::new()"
+            ],
+            [
+              "out",
+              "    .max_connections(5)"
+            ],
+            [
+              "out",
+              "    .connect(&db_url).await?;"
+            ],
+            [
+              "ok",
+              "let state = AppState { pool };"
+            ]
+          ]
+        },
+        "ch12-005": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "handlers.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "let sql = format!(\"SELECT * FROM users WHERE name = '{}'\", name);"
+            ],
+            [
+              "dim",
+              "sqlx::query_as::<_, User>(&sql).fetch_all(&pool).await?"
+            ],
+            [
+              "warn",
+              "测试输入: ' OR '1'='1"
+            ]
+          ]
+        },
+        "ch12-008a": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "handlers.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "let users = sqlx::query_as::<_, User>("
+            ],
+            [
+              "dim",
+              "    \"SELECT id, name FROM users WHERE name = $1\""
+            ],
+            [
+              "out",
+              ").bind(name).fetch_all(&pool).await?;"
+            ],
+            [
+              "ok",
+              "参数绑定 ✓"
+            ]
+          ]
+        },
+        "ch12-009": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "server.log",
+          "lines": [
+            [
+              "out",
+              "GET /api/users/with-orders"
+            ],
+            [
+              "dim",
+              "SELECT id, name FROM users LIMIT 100"
+            ],
+            [
+              "warn",
+              "SELECT ... FROM orders WHERE user_id = ? × 100"
+            ],
+            [
+              "err",
+              "101 queries · 1.8s"
+            ]
+          ]
+        },
+        "ch12-012a": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "server.log",
+          "lines": [
+            [
+              "out",
+              "GET /api/users/with-orders"
+            ],
+            [
+              "dim",
+              "SELECT ... FROM orders WHERE user_id = ANY($1)"
+            ],
+            [
+              "ok",
+              "1 query · 40ms"
+            ]
+          ]
+        },
+        "ch12-013": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "server.log",
+          "lines": [
+            [
+              "out",
+              "POST /api/orders"
+            ],
+            [
+              "dim",
+              "INSERT INTO orders ... ✓"
+            ],
+            [
+              "err",
+              "UPDATE stock ... failed: not enough stock"
+            ],
+            [
+              "warn",
+              "（订单已经写进去了）"
+            ]
+          ]
+        },
+        "ch12-016a": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "handlers.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "let mut tx = pool.begin().await?;"
+            ],
+            [
+              "dim",
+              "sqlx::query(\"INSERT INTO orders ...\").execute(&mut *tx).await?;"
+            ],
+            [
+              "dim",
+              "sqlx::query(\"UPDATE stock ...\").execute(&mut *tx).await?;"
+            ],
+            [
+              "ok",
+              "tx.commit().await?;"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch12-001": {
+          "speaker": "narrator",
+          "text": "凌晨那次之后，你把 `unwrap()` 都换成了 `?`，可数据库连接还是每个请求 `PgConnection::connect(&db_url).await` 新建一次。\n用户数涨到一千以后，注册接口开始随机报错：`pool timed out while waiting for an open connection`。",
+          "next": "ch12-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-002": {
+          "speaker": "you",
+          "text": "“我每次请求都新连一次数据库，能有什么问题？”",
+          "next": "ch12-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-003": {
+          "speaker": "narrator",
+          "text": "数据库连接，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "在启动时创建一个 `PgPool`（`PgPoolOptions::new().max_connections(5).connect(&db_url).await?`），全局共享",
+              "next": "ch12-004a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "改用共享连接池",
+              "why": "`PgPool` 会复用连接并限制上限。每个请求都新建连接既慢，又会很快撞上 PostgreSQL 的 `max_connections`。"
+            },
+            {
+              "text": "把 `max_connections` 改成 1000，让数据库自己扛",
+              "next": "ch12-004b",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "把 max_connections 调到了 1000",
+              "why": "PostgreSQL 默认 `max_connections` 通常只有 100 左右，每个连接还要占内存。盲目调大只会让数据库先撑不住。"
+            },
+            {
+              "text": "每次请求 `connect` 完记得 `close().await`，就不会泄露了",
+              "next": "ch12-004c",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "每个请求新建再关闭连接",
+              "why": "你确实关了连接，但每次都重新握手、认证，延迟全花在连接上；并发一高，瞬时连接数还是会爆。"
+            }
+          ]
+        },
+        "ch12-004a": {
+          "speaker": "narrator",
+          "text": "你在 `AppState` 里放了一个 `PgPool`，启动时创建一次：`PgPoolOptions::new().max_connections(5).connect(&db_url).await?`。\n连接超时的报错消失了。",
+          "next": "ch12-005",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-004b": {
+          "speaker": "narrator",
+          "text": "你把数据库的 `max_connections` 调到了 1000。连接数上去了，数据库内存也上去了，最后因为 OOM 被系统杀掉。\n你只好把值调回来，改成在应用里共享连接池。",
+          "next": "ch12-005",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-004c": {
+          "speaker": "narrator",
+          "text": "你每次都 `close().await`，连接数确实没爆，但注册接口的 P99 从 12ms 涨到了 180ms——握手和认证也是要时间的。\n你换成了 `PgPool`。",
+          "next": "ch12-005",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-005": {
+          "speaker": "narrator",
+          "text": "注册接口恢复以后，你写了一个搜索用户的功能：`/api/users?name=...`。\n代码是这样的：\n`let sql = format!(\"SELECT * FROM users WHERE name = '{}'\", name);`\n测试的时候，你随手搜了一个 `' OR '1'='1`。",
+          "next": "ch12-006",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-006": {
+          "speaker": "you",
+          "text": "“为什么……它把所有人都返回了？”",
+          "next": "ch12-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-007": {
+          "speaker": "narrator",
+          "text": "拼接 SQL，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用 `sqlx::query_as::<_, User>(\"SELECT id, name FROM users WHERE name = $1\").bind(name)` 参数绑定",
+              "next": "ch12-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "改用参数绑定",
+              "why": "参数绑定把输入当成数据而不是 SQL 的一部分，`' OR '1'='1` 只会被当成一个普通的字符串去匹配。"
+            },
+            {
+              "text": "手动把输入里的单引号替换成两个单引号，再拼进 SQL",
+              "next": "ch12-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "手写 SQL 转义",
+              "why": "手写转义很容易漏：编码、注释、反斜杠、不同数据库方言都可能出问题。参数绑定才是根本解法。"
+            },
+            {
+              "text": "在 SQL 前面加 `--` 注释掉危险的部分",
+              "next": "ch12-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "在 SQL 前加了注释",
+              "why": "`--` 只是把后面的 SQL 注释掉，攻击者换个输入照样能注入；它不能把拼接变成安全。"
+            }
+          ]
+        },
+        "ch12-008a": {
+          "speaker": "narrator",
+          "text": "你改成 `sqlx::query_as::<_, User>(\"SELECT id, name FROM users WHERE name = $1\").bind(name)`。\n再搜 `' OR '1'='1`，结果是一个空列表。\n你松了一口气，顺手把 `SELECT *` 也改成了只查需要的列。",
+          "next": "ch12-009",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-008b": {
+          "speaker": "narrator",
+          "text": "你写了 `.replace(\"'\", \"''\")`。\n测试里搜 `\\' OR 1=1 --` 又出问题了——转义并不完整。\n你放弃了手写转义，改用 `$1` 参数绑定。",
+          "next": "ch12-009",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-008c": {
+          "speaker": "narrator",
+          "text": "你在 SQL 前加了 `--`，结果所有查询都变成了空语句，接口直接报错。\n你删掉注释，改用 `sqlx` 的参数绑定。",
+          "next": "ch12-009",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-009": {
+          "speaker": "narrator",
+          "text": "搜索好了。接下来是列表页：你要返回每个用户和他最新的一个订单。\n你在循环里对每个用户查了一次数据库——100 个用户，101 条 SQL。",
+          "next": "ch12-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-010": {
+          "speaker": "you",
+          "text": "“数据量一大，这接口怕是要睡过去。”",
+          "next": "ch12-011",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-011": {
+          "speaker": "narrator",
+          "text": "循环里查数据库（N+1），你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用一次 `JOIN` 或 `WHERE user_id = ANY($1)` 批量查询，再在内存里按 `user_id` 分组",
+              "next": "ch12-012a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "改成一次批量查询",
+              "why": "把 N 次查询合成 1 次，网络往返从 101 次降到 1 次。`ANY($1)` 配合 `sqlx::query` 的数组绑定就很合适。"
+            },
+            {
+              "text": "给循环里的查询加一个 `tokio::time::sleep(10ms)`，错开高峰",
+              "next": "ch12-012b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "给循环查询加了 sleep",
+              "why": "加 sleep 只会让接口更慢，查询次数还是 101 次。问题不是并发，是 N+1。"
+            },
+            {
+              "text": "把每个用户的订单都 `unwrap_or_default()`，查不到就返回空",
+              "next": "ch12-012c",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "用 unwrap_or_default 吞掉了错误",
+              "why": "这解决不了 N+1：数据库照样要被查询 101 次，只是错误被吞掉了。"
+            }
+          ]
+        },
+        "ch12-012a": {
+          "speaker": "narrator",
+          "text": "你改成一次查询：`SELECT user_id, id, total FROM orders WHERE user_id = ANY($1)`，然后 `HashMap` 分组。\n接口从 1.8 秒降到了 40 毫秒。",
+          "next": "ch12-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-012b": {
+          "speaker": "narrator",
+          "text": "你加了 sleep，接口从 1.8 秒变成了 2.8 秒。\n你这才意识到问题是查询次数，改成了批量查询，耗时回到 40 毫秒。",
+          "next": "ch12-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-012c": {
+          "speaker": "narrator",
+          "text": "空列表确实不报错了，但日志里依旧是一百多条 SQL。\n你把循环删掉，改成一次批量查询，接口这才快了起来。",
+          "next": "ch12-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-013": {
+          "speaker": "narrator",
+          "text": "最后一个：下单接口要同时写 `orders` 和扣 `stock`。\n你写了两条独立的 `sqlx::query(...).execute(&pool)`，结果第二条失败的时候，第一条已经提交了。\n库存没扣，订单却多了一张。",
+          "next": "ch12-014",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-014": {
+          "speaker": "you",
+          "text": "“这……算谁买了？”",
+          "next": "ch12-015",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-015": {
+          "speaker": "narrator",
+          "text": "两步写入要么都成功、要么都失败，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用 `let mut tx = pool.begin().await?;` 包住两条语句，成功后 `tx.commit().await?`，出错自动回滚",
+              "next": "ch12-016a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "用事务包住了两条写入",
+              "why": "事务保证原子性：两条写入在同一个事务里，任何一步失败都会回滚，不会出现“订单写了、库存没扣”。"
+            },
+            {
+              "text": "先写订单，再写库存，失败了就手动执行一条 `DELETE` 删订单",
+              "next": "ch12-016b",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "写了手动补偿 DELETE",
+              "why": "手动补偿在进程崩溃、网络断开时根本不会执行；并发下也可能删错数据。数据库事务就是为这个场景设计的。"
+            },
+            {
+              "text": "把两条语句放进一个 `for` 循环里，失败就重试到成功",
+              "next": "ch12-016c",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "循环重试两条独立语句",
+              "why": "重试解决不了原子性：第一条已经提交，第二条重试成功之前，数据一直是半成品。"
+            }
+          ]
+        },
+        "ch12-016a": {
+          "speaker": "narrator",
+          "text": "你改成 `let mut tx = pool.begin().await?;`，两条语句都用 `&mut *tx` 执行，最后 `tx.commit().await?`。\n下单失败时，订单和库存一起回滚。\n数据库这门课，你终于勉强及格。",
+          "next": "ch12-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-016b": {
+          "speaker": "narrator",
+          "text": "你在 `Err` 分支里写了 `DELETE FROM orders WHERE id = $1`。\n结果测试时进程正好被重启，补偿语句没跑，数据库里留下了幽灵订单。\n你换成了事务。",
+          "next": "ch12-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-016c": {
+          "speaker": "narrator",
+          "text": "你重试了五次，前四次都因为库存不足失败，但订单已经写进去了五张。\n你终于用上了 `pool.begin()` 和 `commit()`。",
+          "next": "ch12-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch13",
+      "number": "13",
+      "title": "登录与安全",
+      "tagline": "用户要登录了，而安全通常死在最省事的那一行。",
+      "goal": "把密码、密钥和接口响应都收好，别把用户的信息一起交出去。",
+      "status": "ready",
+      "minutes": 200,
+      "start": "ch13-001",
+      "complete": {
+        "title": "密码不再是明文，密钥也不再在代码里。",
+        "text": "注册、登录、令牌、响应模型，你把能想到的坑都填上了。\n安全没有满分，但至少不是零分。"
+      },
+      "screens": {
+        "ch13-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "schema.sql — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "CREATE TABLE users ("
+            ],
+            [
+              "dim",
+              "    id BIGSERIAL PRIMARY KEY,"
+            ],
+            [
+              "dim",
+              "    name TEXT NOT NULL,"
+            ],
+            [
+              "err",
+              "    password TEXT NOT NULL"
+            ],
+            [
+              "dim",
+              ");"
+            ]
+          ]
+        },
+        "ch13-004a": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "auth.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "let salt = SaltString::generate(&mut OsRng);"
+            ],
+            [
+              "out",
+              "let hash = Argon2::default().hash_password(password.as_bytes(), &salt)?;"
+            ],
+            [
+              "dim",
+              "Argon2::default().verify_password(password.as_bytes(), &parsed_hash)"
+            ],
+            [
+              "ok",
+              "$argon2id$v=19$m=19456,t=2,p=1$..."
+            ]
+          ]
+        },
+        "ch13-005": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "auth.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "err",
+              "const JWT_SECRET: &str = \"my-secret-123\";"
+            ],
+            [
+              "dim",
+              "let token = encode(&Header::default(), &claims, &EncodingKey::from_secret(JWT_SECRET.as_bytes()))?;"
+            ],
+            [
+              "warn",
+              "git push origin main"
+            ]
+          ]
+        },
+        "ch13-008a": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "ubuntu@server: /etc",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ systemctl cat backend"
+            ],
+            [
+              "out",
+              "EnvironmentFile=/etc/backend.env"
+            ],
+            [
+              "cmd",
+              "ubuntu@server:~$ sudo chmod 600 /etc/backend.env"
+            ],
+            [
+              "dim",
+              "JWT_SECRET=••••••••"
+            ],
+            [
+              "ok",
+              "旧密钥已轮换"
+            ]
+          ]
+        },
+        "ch13-009": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "服务器IP:3000/api/users",
+          "url": "http://服务器IP:3000/api/users",
+          "lines": [
+            [
+              "out",
+              "[{\"id\":1,\"name\":\"alice\",\"password_hash\":\"$argon2id$v=19$m=19456,t=2,p=1$...\"}]"
+            ],
+            [
+              "warn",
+              "（响应里多了不该出现的东西）"
+            ]
+          ]
+        },
+        "ch13-012a": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "服务器IP:3000/api/users",
+          "url": "http://服务器IP:3000/api/users",
+          "lines": [
+            [
+              "ok",
+              "[{\"id\":1,\"name\":\"alice\"},{\"id\":2,\"name\":\"bob\"}]"
+            ],
+            [
+              "dim",
+              "HTTP 200 OK · 没有多余字段"
+            ]
+          ]
+        },
+        "ch13-015a": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "server.log",
+          "lines": [
+            [
+              "warn",
+              "WARN login failed: user=admin attempts=12"
+            ],
+            [
+              "out",
+              "INFO rate_limit: 10.0.0.7 -> 429 Too Many Requests"
+            ],
+            [
+              "dim",
+              "（撞库的请求排起了队）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch13-001": {
+          "speaker": "narrator",
+          "text": "用户留言：“能不能加个登录？我不想每次刷新都重新输名字。”\n你打开 `users` 表，发现里面赫然有一列 `password`，存的是明文。",
+          "next": "ch13-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-002": {
+          "speaker": "you",
+          "text": "“等等，这列什么时候加的？”",
+          "next": "ch13-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-003": {
+          "speaker": "narrator",
+          "text": "密码怎么存，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用 `argon2` 做加盐慢哈希，只存哈希值，校验时用 `Argon2::verify_password`",
+              "next": "ch13-004a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "改用 argon2 哈希",
+              "why": "`argon2` 是专门给密码设计的慢哈希，自带随机盐，抗彩虹表和暴力破解。数据库泄露了也拿不到原密码。"
+            },
+            {
+              "text": "用 `md5` 算个哈希，反正不可逆",
+              "next": "ch13-004b",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "用 MD5 存密码",
+              "why": "MD5 早已被攻破，速度快得可以每秒试几十亿次，也没有加盐。拿它存密码等于没存。"
+            },
+            {
+              "text": "明文存着，反正数据库有密码保护",
+              "next": "ch13-004c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "明文存了密码",
+              "why": "数据库一旦泄露，明文密码会连累用户在别的网站上的账号。密码永远不应该以明文落库。"
+            }
+          ]
+        },
+        "ch13-004a": {
+          "speaker": "narrator",
+          "text": "你在 `Cargo.toml` 里加了 `argon2`，用 `SaltString::generate(&mut OsRng)` 生成随机盐，`Argon2::default().hash_password(...)` 存哈希。\n登录时只比对 `verify_password`。\n顺便把旧用户的明文密码全部重置，发邮件让他们重新设置。",
+          "next": "ch13-005",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-004b": {
+          "speaker": "narrator",
+          "text": "你存了 MD5。某天数据库被拖走，密码哈希被挂上了彩虹表，半天就还原了一半。\n你连夜换成了 `argon2`，加盐，重算所有哈希。",
+          "next": "ch13-005",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-004c": {
+          "speaker": "narrator",
+          "text": "你保留了明文。一周后数据库备份被人误传到了公开仓库，所有用户的密码一起见光。\n你删掉那列，改成 `argon2` 哈希，并通知用户重置密码。",
+          "next": "ch13-005",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-005": {
+          "speaker": "narrator",
+          "text": "密码搞定了，你开始写登录接口。签发令牌的时候，你在代码里写了一句：\n`const JWT_SECRET: &str = \"my-secret-123\";`\n然后顺手把代码推到了 GitHub。",
+          "next": "ch13-006",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-006": {
+          "speaker": "you",
+          "text": "“等一下，这行是不是不该被看见？”",
+          "next": "ch13-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-007": {
+          "speaker": "narrator",
+          "text": "JWT 密钥怎么放，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "从环境变量读取 `JWT_SECRET`（`std::env::var(\"JWT_SECRET\")`），在服务器上单独配置，不进仓库",
+              "next": "ch13-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "JWT 密钥改从环境变量读取",
+              "why": "密钥一旦进了 Git 历史，就算删掉也还在历史里。放进环境变量或密钥管理服务，仓库里只留 `.env.example`。"
+            },
+            {
+              "text": "把密钥改成 `my-secret-1234567890`，加长一点更安全",
+              "next": "ch13-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "只是把写死的密钥加长了",
+              "why": "更长但仍然写死在代码里，推到 GitHub 上照样所有人可见。问题不在长度，在位置。"
+            },
+            {
+              "text": "把密钥写进 `README.md`，方便自己以后查",
+              "next": "ch13-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "把密钥写进了 README",
+              "why": "README 和代码一样会被公开。把密钥写进文档，等于把它贴在门口。"
+            }
+          ]
+        },
+        "ch13-008a": {
+          "speaker": "narrator",
+          "text": "你删掉了代码里的常量，改成 `std::env::var(\"JWT_SECRET\")`，启动时缺少它就直接 panic。\n又在服务器上写了一个 `EnvironmentFile=/etc/backend.env`，权限 `600`。\nGit 历史里那个旧密钥……你轮换了它。",
+          "next": "ch13-009",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-008b": {
+          "speaker": "narrator",
+          "text": "你把密钥加长到了 20 位，然后继续推到了 GitHub。\n第二天，你收到一封邮件：有人在你的仓库里找到了它。\n你删掉常量，改成从环境变量读取，并轮换了密钥。",
+          "next": "ch13-009",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-008c": {
+          "speaker": "narrator",
+          "text": "你把密钥写进了 README 的“部署说明”里。\n一个陌生人克隆了仓库，用你的密钥签了一个管理员令牌。\n你删掉 README 里的那一行，改成从环境变量读取，并轮换了密钥。",
+          "next": "ch13-009",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-009": {
+          "speaker": "narrator",
+          "text": "登录接口终于能签令牌了。你顺手让 `GET /api/users` 直接返回 `Json<Vec<User>>`。\n刷新页面的那一刻，你看见响应里有一长串 `$argon2id$...`。",
+          "next": "ch13-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-010": {
+          "speaker": "you",
+          "text": "“怎么连哈希也一起返回了……”",
+          "next": "ch13-011",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-011": {
+          "speaker": "narrator",
+          "text": "接口响应要不要过滤字段，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "单独定义一个 `UserResponse { id, name }`，从 `User` 转换后再返回；密码哈希永远不进响应",
+              "next": "ch13-012a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "用单独的响应结构体",
+              "why": "数据库模型和 API 响应不是一回事。用单独的响应结构体，新增字段时也不会不小心把敏感字段带出去。"
+            },
+            {
+              "text": "给 `password_hash` 字段加上 `#[serde(skip_serializing)]`，其他字段照常返回",
+              "next": "ch13-012b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "用 skip_serializing 隐藏哈希",
+              "why": "`skip_serializing` 确实能藏住哈希，但数据库模型里以后多出的邮箱、手机号、内部字段仍会被自动带出去。单独的响应类型更稳。"
+            },
+            {
+              "text": "把哈希字段改名为 `hidden_password_hash`，别人就不会注意了",
+              "next": "ch13-012c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "把哈希字段改了名",
+              "why": "改名字不会改变 JSON 里的事实，攻击者不会因为字段名看起来“隐藏”就放过它。"
+            }
+          ]
+        },
+        "ch13-012a": {
+          "speaker": "narrator",
+          "text": "你加了 `UserResponse { id, name }`，`From<User> for UserResponse` 只拷两个字段。\n响应干净了。你顺手把登录失败提示也统一成了“用户名或密码错误”——不告诉对方到底是哪一个错了。",
+          "next": "ch13-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-012b": {
+          "speaker": "narrator",
+          "text": "哈希藏住了，但下周你给 `User` 加了 `email` 和 `phone`，它们又自动出现在了接口里。\n你只好改成单独的 `UserResponse`。",
+          "next": "ch13-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-012c": {
+          "speaker": "narrator",
+          "text": "字段名改了，值还在。你盯着响应里的 `$argon2id$` 看了一会儿，还是换成了 `UserResponse`。",
+          "next": "ch13-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-013": {
+          "speaker": "narrator",
+          "text": "凌晨两点，登录接口开始每秒收到三百次请求，全是同一个用户名。\n有人在撞库。",
+          "next": "ch13-014",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-014": {
+          "speaker": "narrator",
+          "text": "登录接口被撞库，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "加限流（按 IP / 用户名计数），失败多次后延迟或锁定一段时间，并记录告警日志",
+              "next": "ch13-015a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "给登录加了限流和退避",
+              "why": "限流和退避能大幅提高撞库成本；按 IP 和用户名双向计数，可以避免单一维度被绕过。"
+            },
+            {
+              "text": "在登录接口里加 `sleep(2s)`，让每次尝试都变慢",
+              "next": "ch13-015b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "在登录里加了 sleep(2s)",
+              "why": "全局 sleep 2 秒会让正常用户也卡住，而且 300 个并发请求照样能排着队打进来，还会占满工作线程。"
+            },
+            {
+              "text": "把报错改成“用户不存在”，这样攻击者就知道该换用户名了",
+              "next": "ch13-015c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "把登录报错改成了“用户不存在”",
+              "why": "这反而帮你对手枚举出哪些用户名存在。登录失败应该统一提示，不泄露用户是否存在。"
+            }
+          ]
+        },
+        "ch13-015a": {
+          "speaker": "narrator",
+          "text": "你加了一个基于 `tower_governor` 的限流层，又对失败次数做了指数退避。\n撞库的请求很快变成了清一色的 `429 Too Many Requests`。\n世界安静了。",
+          "next": "ch13-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-015b": {
+          "speaker": "narrator",
+          "text": "你加了 `sleep(2s)`，正常用户登录也卡了两秒，而攻击者用 300 个并发把 tokio 的工作线程全占住了。\n你删掉 sleep，换成了限流和退避。",
+          "next": "ch13-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-015c": {
+          "speaker": "narrator",
+          "text": "你把错误改成了“用户不存在”，第二天攻击者的字典精准了一半。\n你改回统一提示，并加上了限流。",
+          "next": "ch13-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch14",
+      "number": "14",
+      "title": "性能瓶颈",
+      "tagline": "功能都有了，然后你发现它慢得像在思考人生。",
+      "goal": "找到真正的瓶颈：别让阻塞 IO、无谓拷贝和盲目优化浪费时间。",
+      "status": "ready",
+      "minutes": 160,
+      "start": "ch14-001",
+      "complete": {
+        "title": "P99 回到了 20 毫秒以内。",
+        "text": "你没有重写整个后端，只是把阻塞的文件读取和循环里的 `clone` 挪走了。\n性能问题，有时候真的只是几行代码。"
+      },
+      "screens": {
+        "ch14-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "server.log",
+          "lines": [
+            [
+              "out",
+              "INFO request{path=/api/users}: loading config.json"
+            ],
+            [
+              "warn",
+              "GET /api/users   200   812ms"
+            ],
+            [
+              "dim",
+              "CPU 占用: 5%"
+            ]
+          ]
+        },
+        "ch14-004a": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "main.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "let raw = tokio::fs::read_to_string(\"config.json\").await?;"
+            ],
+            [
+              "out",
+              "let config: Config = serde_json::from_str(&raw)?;"
+            ],
+            [
+              "ok",
+              "let state = AppState { pool, config };"
+            ]
+          ]
+        },
+        "ch14-005": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "handlers.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "warn",
+              "for user in users.clone() {"
+            ],
+            [
+              "dim",
+              "    output.push(render(&user));"
+            ],
+            [
+              "dim",
+              "}"
+            ],
+            [
+              "dim",
+              "（users: 10,000 条）"
+            ]
+          ]
+        },
+        "ch14-008a": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "server.log",
+          "lines": [
+            [
+              "out",
+              "GET /api/users   200   30ms"
+            ],
+            [
+              "dim",
+              "P99: 30ms"
+            ]
+          ]
+        },
+        "ch14-009": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "server.log",
+          "lines": [
+            [
+              "out",
+              "GET /api/users   200   30ms"
+            ],
+            [
+              "dim",
+              "P99: 30ms"
+            ],
+            [
+              "warn",
+              "（还能再快吗？先别猜）"
+            ]
+          ]
+        },
+        "ch14-011a": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "ubuntu@server: ~/backend",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~/backend$ oha -z 30s -c 50 http://127.0.0.1:3000/api/users"
+            ],
+            [
+              "out",
+              "Status code distribution: [200] 14982 responses"
+            ],
+            [
+              "warn",
+              "flamegraph: serde_json::to_string  38%"
+            ],
+            [
+              "ok",
+              "P99 18ms"
+            ]
+          ]
+        },
+        "ch14-012": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "server.log",
+          "lines": [
+            [
+              "out",
+              "GET /api/users   200   18ms"
+            ],
+            [
+              "dim",
+              "P99: 18ms"
+            ],
+            [
+              "dim",
+              "（监控面板上的线很平稳）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch14-001": {
+          "speaker": "narrator",
+          "text": "用户涨到一万以后，列表接口的 P99 从 12 毫秒涨到了 800 毫秒。\n奇怪的是，CPU 占用只有 5%。\n你打开日志，发现每个请求都多了一行：`loading config.json`。",
+          "next": "ch14-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch14-002": {
+          "speaker": "you",
+          "text": "“每个请求都读一次配置文件？”",
+          "next": "ch14-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch14-003": {
+          "speaker": "narrator",
+          "text": "配置读取，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "启动时用 `tokio::fs::read_to_string(\"config.json\").await` 读一次，存进 `AppState`，请求里只读内存",
+              "next": "ch14-004a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "启动时读一次配置并缓存",
+              "why": "配置文件在运行期间基本不变，启动时读一次放进共享状态即可，既避免每个请求的磁盘 IO，也避免阻塞运行时线程。"
+            },
+            {
+              "text": "在 async handler 里直接 `std::fs::read_to_string(\"config.json\")`",
+              "next": "ch14-004b",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "在 async handler 里用了阻塞文件 IO",
+              "why": "`std::fs` 是同步阻塞 IO，会卡住整个 tokio 工作线程；并发一高，所有请求都排队。而且每个请求读一次文件本身就是浪费。"
+            },
+            {
+              "text": "把 `config.json` 改成 `include_str!(\"config.json\")`，编进二进制里",
+              "next": "ch14-004c",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "把配置编进了二进制",
+              "why": "`include_str!` 确实不用读磁盘，但配置被编死在二进制里，改配置就得重新编译发布。配置和代码应该分开。"
+            }
+          ]
+        },
+        "ch14-004a": {
+          "speaker": "narrator",
+          "text": "你在启动时读了一次 `config.json`，把解析好的结构体放进 `AppState`。\n日志里那行 `loading config.json` 消失了，P99 从 800 毫秒掉到了 90 毫秒。",
+          "next": "ch14-005",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch14-004b": {
+          "speaker": "narrator",
+          "text": "你用 `std::fs::read_to_string` 在每个 handler 里读文件。\n压测一上来，tokio 的工作线程全被阻塞 IO 卡住，接口比之前还慢。\n你改成启动时读一次放进 `AppState`，P99 降到 90 毫秒。",
+          "next": "ch14-005",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch14-004c": {
+          "speaker": "narrator",
+          "text": "`include_str!` 让读取变快了，但第二天你要改一个超时配置，不得不重新编译、重新部署。\n你把它改回启动时读取 `config.json`，存进 `AppState`。",
+          "next": "ch14-005",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch14-005": {
+          "speaker": "narrator",
+          "text": "90 毫秒还是不够。你盯着 handler 看了一会儿：\n`for user in users.clone() { ... }`\n`users` 里有一万条记录，每个请求都完整拷贝一次。",
+          "next": "ch14-006",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch14-006": {
+          "speaker": "you",
+          "text": "“这个 `clone()`……是不是有点眼熟？”",
+          "next": "ch14-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch14-007": {
+          "speaker": "narrator",
+          "text": "循环里的 `clone()`，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "直接借用 `&users` 或 `for user in &users`，需要所有权的字段单独 `to_owned()`",
+              "next": "ch14-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "改成借用遍历",
+              "why": "只读遍历不需要复制整个 `Vec`。`&users` 借用即可，确实需要独立字符串时再对单个字段 `clone()`。"
+            },
+            {
+              "text": "用 `users.to_vec()` 代替 `users.clone()`，看起来更短",
+              "next": "ch14-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "换成了 to_vec()",
+              "why": "`to_vec()` 和 `clone()` 一样会完整复制一遍 `Vec` 和里面的每个元素，只是写法不同。"
+            },
+            {
+              "text": "在 `users.clone()` 外面再套一层 `async`，让它在后台拷贝",
+              "next": "ch14-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "用 async 包住了拷贝",
+              "why": "套 `async` 不会让拷贝消失，只会多一次任务调度；而且 `users` 的借用还不能跨 `.await` 存活。"
+            }
+          ]
+        },
+        "ch14-008a": {
+          "speaker": "narrator",
+          "text": "你改成 `for user in &users`，输出时只对需要的字段 `clone()`。\nP99 掉到了 30 毫秒。",
+          "next": "ch14-009",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch14-008b": {
+          "speaker": "narrator",
+          "text": "你换成了 `to_vec()`，P99 纹丝不动。\n直到你把整个 `Vec` 的拷贝删掉，改成借用，P99 才降到 30 毫秒。",
+          "next": "ch14-009",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch14-008c": {
+          "speaker": "narrator",
+          "text": "你写了个 `async` 包住拷贝，编译器先给了你一个生命周期错误，改完以后 P99 还是 90 毫秒。\n你删掉拷贝，改成借用遍历，P99 降到 30 毫秒。",
+          "next": "ch14-009",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch14-009": {
+          "speaker": "narrator",
+          "text": "还剩最后 10 毫秒。你想继续优化，但不知道该从哪儿下手。\n你决定先测一测，别凭感觉改。",
+          "next": "ch14-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch14-010": {
+          "speaker": "narrator",
+          "text": "找瓶颈，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用 `oha` 或 `wrk` 压测，再配合 `cargo flamegraph` / `perf` 看火焰图",
+              "next": "ch14-011a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "先压测和看火焰图",
+              "why": "先测量，再优化。压测工具能给出稳定的延迟分布，火焰图能告诉你 CPU 到底花在哪个函数上。"
+            },
+            {
+              "text": "凭直觉把数据库查询、JSON 序列化和路由全部重写一遍",
+              "next": "ch14-011b",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "凭直觉重写了查询和路由",
+              "why": "没有数据的优化是在赌。你可能花了两天改了一个根本不热的路径，真正的瓶颈还在原地。"
+            },
+            {
+              "text": "把 `Cargo.toml` 的 `opt-level` 改成 `\"z\"`，二进制小就快",
+              "next": "ch14-011c",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "把 opt-level 改成了 z",
+              "why": "`opt-level = \"z\"` 优化的是体积，不是速度；它甚至可能让性能变差。性能问题要看 profiling，而不是改优化等级。"
+            }
+          ]
+        },
+        "ch14-011a": {
+          "speaker": "narrator",
+          "text": "你装了 `oha`，跑 `oha -z 30s -c 50 http://127.0.0.1:3000/api/users`。\n火焰图里，最宽的那一块是 `serde_json::to_string`——你在返回前把整个列表又转成了字符串，然后又让 axum 转了一次。\n你删掉多余的那次序列化，P99 掉到了 18 毫秒。",
+          "next": "ch14-012",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch14-011b": {
+          "speaker": "narrator",
+          "text": "你花了两天重写了数据库查询和路由，P99 从 30 毫秒变成了 29 毫秒。\n最后用 `oha` 一测，发现真正的热点是重复的 JSON 序列化。删掉它，P99 到了 18 毫秒。",
+          "next": "ch14-012",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch14-011c": {
+          "speaker": "narrator",
+          "text": "你把 `opt-level` 改成了 `\"z\"`，二进制小了 20%，P99 却涨到了 35 毫秒。\n你改回默认，用 `oha` 压测，才发现热点是重复的 JSON 序列化。",
+          "next": "ch14-012",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch14-012": {
+          "speaker": "narrator",
+          "text": "P99 18 毫秒。你看着监控面板上那条平稳的线，第一次觉得“优化”这两个字没那么玄。\n但每次发布还要手动 ssh、`git pull`、`cargo build --release`、重启服务……\n下一次，你决定把这套流程也自动化。",
+          "next": "ch14-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch14-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch15",
+      "number": "15",
+      "title": "自动化发布",
+      "tagline": "能手动发布一次，就该让它自动发布一百次。",
+      "goal": "用 GitHub Actions、测试和格式化检查，把发布变成一次 `git push`。",
+      "status": "ready",
+      "minutes": 160,
+      "start": "ch15-001",
+      "complete": {
+        "title": "从 `git push` 到上线，全自动。",
+        "text": "CI 跑测试、检查格式、构建产物，部署脚本把新二进制原子替换并重启服务。\n后端 v1.0.0 上线了——这次，你没有手动 ssh。"
+      },
+      "screens": {
+        "ch15-001": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>git push origin main"
+            ],
+            [
+              "out",
+              "To https://github.com/you/backend.git"
+            ],
+            [
+              "dim",
+              "   main -> main"
+            ]
+          ]
+        },
+        "ch15-002": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "ubuntu@server: ~/backend",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~/backend$ git pull"
+            ],
+            [
+              "cmd",
+              "ubuntu@server:~/backend$ cargo build --release"
+            ],
+            [
+              "cmd",
+              "ubuntu@server:~/backend$ sudo systemctl restart backend"
+            ],
+            [
+              "dim",
+              "（每一步都要你记得敲）"
+            ]
+          ]
+        },
+        "ch15-005a": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "GitHub Actions — ci.yml",
+          "lines": [
+            [
+              "out",
+              "Run cargo fmt --check"
+            ],
+            [
+              "err",
+              "Diff in src/handlers.rs at line 42"
+            ],
+            [
+              "dim",
+              "Run cargo clippy --all-targets -- -D warnings"
+            ],
+            [
+              "ok",
+              "Run cargo test  ✓ 2 passed"
+            ]
+          ]
+        },
+        "ch15-008a": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo test"
+            ],
+            [
+              "out",
+              "running 2 tests"
+            ],
+            [
+              "ok",
+              "test health_returns_ok ... ok"
+            ],
+            [
+              "ok",
+              "test users_returns_json ... ok"
+            ],
+            [
+              "dim",
+              "test result: ok. 2 passed; 0 failed"
+            ]
+          ]
+        },
+        "ch15-009": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "ubuntu@server: ~/backend",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ scp backend deploy@server:/tmp/backend.new"
+            ],
+            [
+              "cmd",
+              "ubuntu@server:~$ sudo mv /tmp/backend.new /opt/backend/backend && sudo systemctl restart backend"
+            ],
+            [
+              "ok",
+              "curl -fsS http://127.0.0.1:3000/health -> {\"status\":\"ok\"}"
+            ],
+            [
+              "dim",
+              "失败自动回滚到上一版"
+            ]
+          ]
+        },
+        "ch15-012": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>git log --oneline"
+            ],
+            [
+              "ok",
+              "a1b2c3d release: v1.0.0"
+            ],
+            [
+              "dim",
+              "e4f5a6b ci: fmt, clippy, test, deploy"
+            ],
+            [
+              "dim",
+              "9c8d7e6 feat: logs, pool, argon2"
+            ],
+            [
+              "dim",
+              "0f1e2d3 install, Git"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch15-001": {
+          "speaker": "narrator",
+          "text": "每次改一行代码，你都要：`git push` → ssh 上服务器 → `git pull` → `cargo build --release` → `sudo systemctl restart backend`。\n有一次你改完配置忘了重启，线上跑了三天旧版本。\n你决定用 GitHub Actions 自动化。",
+          "next": "ch15-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch15-002": {
+          "speaker": "narrator",
+          "text": "你打开服务器的 shell 历史，上面整整齐齐躺着：\n`git pull`、`cargo build --release`、`sudo systemctl restart backend`。\n每一步都靠你记得敲。",
+          "next": "ch15-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch15-003": {
+          "speaker": "you",
+          "text": "“要是有个东西能替我记住这些就好了。”",
+          "next": "ch15-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch15-004": {
+          "speaker": "narrator",
+          "text": "自动化部署，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "写一个 GitHub Actions workflow：push 到 `main` 时跑 `cargo fmt --check`、`cargo clippy -- -D warnings`、`cargo test`，通过后构建 release 并部署",
+              "next": "ch15-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "写了带格式、lint、测试的 CI",
+              "why": "CI 在每次 push 时自动跑格式、lint 和测试，坏代码在合并前就会被拦下来；构建和部署也变成可重复的步骤，不再依赖记忆。"
+            },
+            {
+              "text": "在服务器上加一个 cron，每分钟 `git pull` 并重启服务",
+              "next": "ch15-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "让服务器每分钟拉代码并重启",
+              "why": "定时 `git pull` 会把没通过测试的提交直接拉上生产，而且每分钟重启服务会打断正在处理的请求。"
+            },
+            {
+              "text": "写一个脚本，在本地 `scp target/release/backend` 直接覆盖服务器上正在运行的二进制",
+              "next": "ch15-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "想直接 scp 覆盖正在运行的二进制",
+              "why": "覆盖正在运行的可执行文件在 Linux 上会报 `Text file busy`；就算停掉服务再覆盖，也没有测试和回滚，失败了只能手忙脚乱。"
+            }
+          ]
+        },
+        "ch15-005a": {
+          "speaker": "narrator",
+          "text": "你在 `.github/workflows/ci.yml` 里写了三步：`cargo fmt --check`、`cargo clippy --all-targets -- -D warnings`、`cargo test`。\n第一次跑，`fmt` 就红了：有三个文件没格式化。\n你本地执行 `cargo fmt`，再推一次，全绿。",
+          "next": "ch15-006",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch15-005b": {
+          "speaker": "narrator",
+          "text": "cron 每分钟拉一次代码。有一次你推了一个半成品分支，线上服务每分钟重启一次，持续了十分钟。\n你删掉 cron，改成 GitHub Actions，只在 CI 通过后部署。",
+          "next": "ch15-006",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch15-005c": {
+          "speaker": "narrator",
+          "text": "`scp` 覆盖正在运行的二进制，服务器回了你一句 `Text file busy`。\n你停掉服务再覆盖，结果新版本启动失败，线上直接断了五分钟。\n你换成了带测试和原子替换的 CI 部署。",
+          "next": "ch15-006",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch15-006": {
+          "speaker": "narrator",
+          "text": "CI 跑起来了，但你还没有一个真正的自动化测试。\n每次改完路由，你都靠手动打开浏览器刷新。\n你决定给 `/health` 和 `/api/users` 写测试。",
+          "next": "ch15-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch15-007": {
+          "speaker": "narrator",
+          "text": "写接口测试，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用 `tower::ServiceExt::oneshot` 直接调用 `Router`，断言状态码和 JSON 响应",
+              "next": "ch15-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "用 oneshot 写了进程内测试",
+              "why": "`oneshot` 不用真的监听端口，就能把请求送进 `Router` 并拿到响应，测试快、稳定，也适合在 CI 里跑。"
+            },
+            {
+              "text": "在测试里 `std::thread::sleep(1s)` 等服务器启动，再用 `reqwest` 请求 `localhost:3000`",
+              "next": "ch15-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "用 sleep + reqwest 写测试",
+              "why": "依赖端口和 sleep 的测试又慢又容易互相干扰，CI 上端口冲突就会随机失败。`oneshot` 直接在进程内调用路由更可靠。"
+            },
+            {
+              "text": "不写测试，在 CI 里加一步 `curl http://服务器IP:3000/health`",
+              "next": "ch15-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "让 CI 去 curl 线上服务器",
+              "why": "CI 访问公网服务器既需要暴露地址，又测不到分支逻辑；线上挂了 CI 才知道，已经太晚了。"
+            }
+          ]
+        },
+        "ch15-008a": {
+          "speaker": "narrator",
+          "text": "你写了 `#[tokio::test] async fn health_returns_ok()`：`let response = app().oneshot(Request::get(\"/health\").body(Body::empty()).unwrap()).await.unwrap();`\n`assert_eq!(response.status(), StatusCode::OK);`\n`cargo test` 两秒跑完，全绿。",
+          "next": "ch15-009",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch15-008b": {
+          "speaker": "narrator",
+          "text": "你写了 sleep + reqwest 的测试。CI 上跑了两次，一次端口被占用，一次服务还没起来。\n你改成了 `tower::ServiceExt::oneshot`，两秒跑完。",
+          "next": "ch15-009",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch15-008c": {
+          "speaker": "narrator",
+          "text": "CI 里 `curl` 线上服务器，测的是三天前的旧版本，还因为安全组拦了 GitHub 的 IP 直接失败。\n你老老实实用 `oneshot` 写了进程内测试。",
+          "next": "ch15-009",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch15-009": {
+          "speaker": "narrator",
+          "text": "测试有了，部署还需要一步：把构建出的 `backend` 放到服务器上，并且别把正在运行的服务搞挂。\n你写部署脚本：先 `scp` 到临时路径，再 `mv` 原子替换，最后 `systemctl restart backend`。\n重启完成后，脚本会 `curl -fsS /health`，失败就回滚到上一版。",
+          "next": "ch15-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch15-010": {
+          "speaker": "narrator",
+          "text": "最后一次发布前，你决定给版本号一个交代——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "把 `Cargo.toml` 的版本改成 `1.0.0`，打 tag `v1.0.0`，在 README 里写清部署方式",
+              "next": "ch15-011a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "发布 1.0.0 并补全文档",
+              "why": "正式版本应该有明确的版本号和 tag，别人（包括半年后的你）才知道线上跑的是哪一版。README 写清部署方式，下次发布才不用重新摸索。"
+            },
+            {
+              "text": "版本号继续用 `0.1.0`，反正能跑就行",
+              "next": "ch15-011b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "版本号继续留在 0.1.0",
+              "why": "版本号是给人和工具看的约定。一直停在 `0.1.0`，出了问题你都不知道线上是哪次构建。"
+            },
+            {
+              "text": "把 `Cargo.toml` 的 `version` 改成 `nightly`，听起来更新",
+              "next": "ch15-011c",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "把 version 改成了 nightly",
+              "why": "`version` 必须是 SemVer 格式（`主版本.次版本.修订号`），`nightly` 会让 `cargo` 直接报错。"
+            }
+          ]
+        },
+        "ch15-011a": {
+          "speaker": "narrator",
+          "text": "你把版本改成 `1.0.0`，提交、打 tag、推送。\nGitHub Actions 自动跑完测试、构建、部署。\n你在浏览器里刷新 `http://服务器IP:3000/health`，返回 `{\"status\":\"ok\"}`。\n从装 Git 到现在，你终于把那个后端重写完了。",
+          "next": "ch15-012",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch15-011b": {
+          "speaker": "narrator",
+          "text": "你继续用 `0.1.0` 发布。三天后线上出问题，你翻遍 CI 记录也分不清那台服务器跑的是哪一次构建。\n你老老实实改成 `1.0.0`，打了 tag，并补上 README。",
+          "next": "ch15-012",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch15-011c": {
+          "speaker": "narrator",
+          "text": "`cargo` 直接报错：`expected a version requirement`，因为 `nightly` 不是合法的版本号。\n你改回 `1.0.0`，打 tag，推送。",
+          "next": "ch15-012",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch15-012": {
+          "speaker": "narrator",
+          "text": "你打开 `git log --oneline`，第一行写着 `install, Git`。\n那是很久以前的事了。\n现在，`git push` 之后，测试会跑，二进制会换，服务会重启，健康检查会亮绿灯。\n你关掉电脑，决定明天再写文档。",
+          "next": "ch15-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch15-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
     }
   ],
   "endings": {
     "good": {
       "title": "通关：后端上线了！",
-      "body": "十章全部通关。从装 Git 到用 Rust 重写自己的 Web 后端，它真的上线了。\n总耗时：{hours}。你决定明天再写文档。"
+      "body": "十五章全部通关。从装 Git 到用 Rust 重写自己的 Web 后端，它真的上线了。\n总耗时：{hours}。你决定明天再写文档。"
     },
     "bad": {
       "title": "坏结局：未通关",

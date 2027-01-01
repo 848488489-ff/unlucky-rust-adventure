@@ -5,7 +5,7 @@ window.UNLUCKY_DATA_EN = {
   "meta": {
     "title": "The Unlucky Rust Adventure",
     "subtitle": "Install Git. Then install Rust. Then rewrite your backend in Rust.",
-    "version": "0.3.0"
+    "version": "0.4.0"
   },
   "ui": {
     "brandSub": "The Unlucky Rust Adventure",
@@ -19,7 +19,7 @@ window.UNLUCKY_DATA_EN = {
     "clearedBadge": "CLEARED",
     "selectEyebrow": "Chapter Select",
     "selectTitle": "Which chapter today?",
-    "selectSub": "A wrong choice fails the chapter, but a failed chapter still unlocks the next one. Clear all ten chapters to clear the game.",
+    "selectSub": "A wrong choice fails the chapter, but a failed chapter still unlocks the next one. Clear all fifteen chapters to clear the game.",
     "progressLabel": "Progress",
     "overallCleared": "GAME CLEARED",
     "overallNotCleared": "NOT CLEARED",
@@ -128,7 +128,7 @@ window.UNLUCKY_DATA_EN = {
       "tagline": "You just wanted to install Git. Really.",
       "goal": "Install Git on Windows — no matter how long it takes.",
       "status": "ready",
-      "minutes": 480,
+      "minutes": 505,
       "start": "ch1-001",
       "complete": {
         "title": "Git installed. Eight hours later.",
@@ -537,6 +537,454 @@ window.UNLUCKY_DATA_EN = {
             [
               "ok",
               "git version 2.47.1.windows.1"
+            ]
+          ]
+        },
+        "ch1-005a": {
+          "app": "dialog",
+          "badge": "WIN",
+          "title": "How do you want to open this file?",
+          "lines": [
+            [
+              "dim",
+              "git (.run file)"
+            ],
+            [
+              "out",
+              "Look for an app in the Microsoft Store"
+            ],
+            [
+              "ok",
+              "Always use this app to open .run files"
+            ],
+            [
+              "dim",
+              "(You stare at it for three seconds)"
+            ]
+          ]
+        },
+        "ch1-005c": {
+          "app": "explorer",
+          "badge": "EXPLORER",
+          "title": "C:\\ — File Explorer",
+          "lines": [
+            [
+              "out",
+              "Local Disk (C:) > git"
+            ],
+            [
+              "dim",
+              "git (cannot open)"
+            ],
+            [
+              "warn",
+              "Right-click → Run as administrator: nothing happens"
+            ],
+            [
+              "dim",
+              "Windows doesn't even bother with an error"
+            ]
+          ]
+        },
+        "ch1-011a": {
+          "app": "powershell",
+          "badge": "PS",
+          "title": "Windows PowerShell",
+          "lines": [
+            [
+              "cmd",
+              "PS C:\\Users\\you> aria2c --version"
+            ],
+            [
+              "ok",
+              "aria2 version 1.37.0"
+            ],
+            [
+              "dim",
+              "PS C:\\Users\\you> ▊"
+            ]
+          ]
+        },
+        "ch1-011b": {
+          "app": "desktop",
+          "badge": "PC",
+          "title": "Restarting",
+          "lines": [
+            [
+              "out",
+              "Restarting..."
+            ],
+            [
+              "dim",
+              "Please do not turn off your computer"
+            ],
+            [
+              "err",
+              "Boot time: 4 minutes"
+            ],
+            [
+              "dim",
+              "aria2 still doesn't exist"
+            ]
+          ]
+        },
+        "ch1-011c": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Download win99999.exe",
+          "url": "https://git.com/win99999.exe",
+          "lines": [
+            [
+              "warn",
+              "This file may harm your device"
+            ],
+            [
+              "out",
+              "Keep | Discard"
+            ],
+            [
+              "ok",
+              "Downloaded: win99999.exe"
+            ],
+            [
+              "dim",
+              "(You closed the browser)"
+            ]
+          ]
+        },
+        "ch1-015": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "dl downloader - Search",
+          "url": "https://www.bing.com/search?q=dl+downloader",
+          "lines": [
+            [
+              "out",
+              "Search results"
+            ],
+            [
+              "ok",
+              "yt-dlp · GitHub"
+            ],
+            [
+              "dim",
+              "A youtube-dl fork: command-line video downloader"
+            ],
+            [
+              "dim",
+              "(Not a downloader — a video downloader)"
+            ]
+          ]
+        },
+        "ch1-016": {
+          "app": "powershell",
+          "badge": "PS",
+          "title": "Windows PowerShell",
+          "lines": [
+            [
+              "cmd",
+              "PS C:\\Users\\you> yt-dlp git.com/win99999.exe"
+            ],
+            [
+              "dim",
+              "yt-dlp: resolving..."
+            ]
+          ]
+        },
+        "ch1-020a": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Claude Code download - Search",
+          "url": "https://www.bing.com/search?q=Claude+Code+download",
+          "lines": [
+            [
+              "out",
+              "Search results"
+            ],
+            [
+              "ok",
+              "Official Download · Free v2"
+            ],
+            [
+              "warn",
+              "Ad"
+            ],
+            [
+              "dim",
+              "Claude_Code_Setup_Free_v2.exe · 180 MB"
+            ]
+          ]
+        },
+        "ch1-020c": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "How to install Claude Code - Search",
+          "url": "https://www.bing.com/search?q=how+to+install+Claude+Code",
+          "lines": [
+            [
+              "out",
+              "Search results"
+            ],
+            [
+              "ok",
+              "Official Download · Free v2"
+            ],
+            [
+              "warn",
+              "Ad"
+            ],
+            [
+              "dim",
+              "Claude_Code_Setup_Free_v2.exe · 180 MB"
+            ]
+          ]
+        },
+        "ch1-028": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Claude Code download - Search",
+          "url": "https://www.bing.com/search?q=Claude+Code+download",
+          "lines": [
+            [
+              "out",
+              "Search results"
+            ],
+            [
+              "ok",
+              "Claude Code · Official Docs"
+            ],
+            [
+              "dim",
+              "claude.ai/code · command-line tool"
+            ],
+            [
+              "warn",
+              "Ad · Claude_Code_Setup_Free_v2.exe"
+            ]
+          ]
+        },
+        "ch1-029a": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Claude Code · Official Docs",
+          "url": "https://claude.ai/code",
+          "lines": [
+            [
+              "out",
+              "Claude Code"
+            ],
+            [
+              "ok",
+              "npm install -g @anthropic-ai/claude-code"
+            ],
+            [
+              "dim",
+              "Download for Windows · CLI tool"
+            ],
+            [
+              "dim",
+              "(No crab, no toolbars)"
+            ]
+          ]
+        },
+        "ch1-031": {
+          "app": "desktop",
+          "badge": "PC",
+          "title": "Start Menu — Search",
+          "lines": [
+            [
+              "out",
+              "Search: Claude"
+            ],
+            [
+              "dim",
+              "No apps found"
+            ],
+            [
+              "dim",
+              "Recent: Claude Code download"
+            ],
+            [
+              "dim",
+              "(No icon on the desktop either)"
+            ]
+          ]
+        },
+        "ch1-035": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "The Rust Programming Language",
+          "url": "https://doc.rust-lang.org/",
+          "lines": [
+            [
+              "out",
+              "The Rust Programming Language"
+            ],
+            [
+              "ok",
+              "Windows users: install Git for Windows first"
+            ],
+            [
+              "dim",
+              "Next: install rustup"
+            ]
+          ]
+        },
+        "ch1-038": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Claude Code icon - Google Search",
+          "url": "https://www.google.com/search?q=Claude+Code+icon",
+          "lines": [
+            [
+              "out",
+              "Search results"
+            ],
+            [
+              "ok",
+              "Claude Code is a CLI tool. Start it by typing claude in a terminal."
+            ],
+            [
+              "dim",
+              "(It doesn't need an icon)"
+            ]
+          ]
+        },
+        "ch1-039": {
+          "app": "desktop",
+          "badge": "PC",
+          "title": "Windows Desktop — Context Menu",
+          "lines": [
+            [
+              "out",
+              "View"
+            ],
+            [
+              "out",
+              "Sort by"
+            ],
+            [
+              "out",
+              "Refresh"
+            ],
+            [
+              "ok",
+              "Open in Terminal"
+            ],
+            [
+              "dim",
+              "Win + R  →  cmd  works too"
+            ]
+          ]
+        },
+        "ch1-040a": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "C:\\Users\\you>claude"
+            ],
+            [
+              "dim",
+              "(The window flashes and closes)"
+            ]
+          ]
+        },
+        "ch1-040b": {
+          "app": "desktop",
+          "badge": "PC",
+          "title": "Restarting",
+          "lines": [
+            [
+              "out",
+              "Restarting..."
+            ],
+            [
+              "dim",
+              "Please do not turn off your computer"
+            ],
+            [
+              "err",
+              "Boot time: 4 minutes"
+            ]
+          ]
+        },
+        "ch1-040c": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "C:\\Users\\you>Git"
+            ],
+            [
+              "err",
+              "'Git' is not recognized as an internal or external command,"
+            ],
+            [
+              "err",
+              "operable program or batch file."
+            ],
+            [
+              "dim",
+              "C:\\Users\\you>claude"
+            ]
+          ]
+        },
+        "ch1-067": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Git 1.8.3 release date - Google Search",
+          "url": "https://www.google.com/search?q=git+1.8.3+release+date",
+          "lines": [
+            [
+              "out",
+              "Search results"
+            ],
+            [
+              "ok",
+              "Git 1.8.3 — May 2013"
+            ],
+            [
+              "dim",
+              "(Twelve years ago)"
+            ]
+          ]
+        },
+        "ch1-068": {
+          "app": "claude",
+          "badge": "CLI",
+          "title": "Claude Code",
+          "lines": [
+            [
+              "cmd",
+              "> This version is too old, update it."
+            ],
+            [
+              "ok",
+              "Sure, updating Git."
+            ],
+            [
+              "dim",
+              "Please wait, this may take a while."
+            ]
+          ]
+        },
+        "ch1-071": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "C:\\Users\\you>git --version"
+            ],
+            [
+              "dim",
+              "▊"
             ]
           ]
         }
@@ -1031,57 +1479,69 @@ window.UNLUCKY_DATA_EN = {
         },
         "ch1-039": {
           "speaker": "narrator",
-          "text": "You decide to open a terminal the way you know best.",
+          "text": "You decide to open a terminal. Windows 11's desktop right-click menu has \"Open in Terminal\", and Win+R then `cmd` opens one too — both work.\nNow that the terminal is open, you decide —",
+          "effects": {
+            "time": 10
+          },
           "choices": [
             {
-              "text": "Press Win+R and type `claude`",
+              "text": "Type `claude` in the terminal and press Enter",
               "next": "ch1-040a",
               "correct": true,
               "effects": {
                 "sanity": -4,
-                "time": 5
+                "time": 10
               },
-              "log": "Pressed Win+R, typed claude, watched the window flash",
-              "why": "Win+R, then `claude`, is the most direct way to start it. The window flashing means it errored and exited at once."
+              "log": "Typed claude in the terminal; the window flashed and closed",
+              "why": "Opening the terminal was right; the missing piece is the command. Type `claude` and press Enter to start Claude Code — though this time it exits in a flash."
             },
             {
-              "text": "Right-click the desktop and look for 'Open Terminal Here'",
+              "text": "Right-click the desktop, choose \"Open in Terminal\", then type `Git`",
               "next": "ch1-040c",
               "correct": false,
               "effects": {
-                "sanity": -4,
-                "time": 5
+                "sanity": -5,
+                "time": 10
               },
-              "log": "Hunted for a terminal in the desktop context menu",
-              "why": "The desktop context menu has no \"open terminal here\". You just wasted minutes in a menu."
+              "log": "Typed Git in the terminal",
+              "why": "\"Open in Terminal\" is right, but the command to start Claude Code is `claude`, not `Git`. `Git` isn't an executable command, so you still have to type `claude` after the error."
             },
             {
-              "text": "Reboot first, then press Win+R",
+              "text": "Reboot first, then open a terminal and type `claude`",
               "next": "ch1-040b",
               "correct": false,
               "effects": {
                 "sanity": -6,
-                "time": 5
+                "time": 10
               },
-              "log": "Rebooted before pressing Win+R. The window flashed anyway",
-              "why": "Rebooting first gives the same result as trying directly — the window still flashes and vanishes."
+              "log": "Rebooted before typing claude; the window flashed anyway",
+              "why": "Rebooting changes nothing. Once the terminal is open, just type `claude`; the extra four minutes only buy you another boot animation."
             }
           ]
         },
         "ch1-040a": {
           "speaker": "narrator",
-          "text": "You press Win+R, type `claude`, and hit Enter.\nA black window flashes and disappears. So fast you almost think you imagined it.",
-          "next": "ch1-041"
+          "text": "You type `claude` in the terminal and press Enter.\nA black window flashes and disappears. So fast you almost think you imagined it.",
+          "next": "ch1-041",
+          "effects": {
+            "time": 10
+          }
         },
         "ch1-040b": {
           "speaker": "narrator",
-          "text": "You reboot. Boot time is four minutes because traces of the fake Claude are still there.\nYou press Win+R, type `claude`, and hit Enter. A black window flashes and vanishes.",
-          "next": "ch1-041"
+          "text": "You reboot. Boot time is four minutes because traces of the fake Claude are still there.\nYou open a terminal, type `claude`, and press Enter. A black window flashes and vanishes.",
+          "next": "ch1-041",
+          "effects": {
+            "time": 10
+          }
         },
         "ch1-040c": {
           "speaker": "narrator",
-          "text": "You right-click the desktop and hunt for 'Open Terminal Here.' It isn't in the menu, so you open Settings.\nIt isn't there either. You return to the most primitive method: Win+R.\nYou type `claude`, hit Enter, and a black window flashes and vanishes.",
-          "next": "ch1-041"
+          "text": "You type `Git` in the terminal and press Enter: `'Git' is not recognized as an internal or external command`.\nYou type `claude` instead. A black window flashes and vanishes.",
+          "next": "ch1-041",
+          "effects": {
+            "time": 10
+          }
         },
         "ch1-041": {
           "speaker": "you",
@@ -1693,6 +2153,104 @@ window.UNLUCKY_DATA_EN = {
               "Hello, world!"
             ]
           ]
+        },
+        "ch2-006a": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "C:\\Users\\you>rust"
+            ],
+            [
+              "dim",
+              "▊"
+            ]
+          ]
+        },
+        "ch2-006b": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "C:\\Users\\you>rust"
+            ],
+            [
+              "dim",
+              "▊"
+            ]
+          ]
+        },
+        "ch2-009": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "C:\\Users\\you>"
+            ],
+            [
+              "dim",
+              "(The cursor blinks, waiting)"
+            ]
+          ]
+        },
+        "ch2-010b": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "C:\\Users\\you>rustc"
+            ],
+            [
+              "err",
+              "'rustc' is not recognized as an internal or external command,"
+            ],
+            [
+              "err",
+              "operable program or batch file."
+            ]
+          ]
+        },
+        "ch2-010c": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "C:\\Users\\you>cd D:\\Rust"
+            ],
+            [
+              "cmd",
+              "C:\\Users\\you>"
+            ],
+            [
+              "err",
+              "'rustc' is not recognized..."
+            ]
+          ]
+        },
+        "ch2-011": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust>rustc --version"
+            ],
+            [
+              "dim",
+              "▊"
+            ]
+          ]
         }
       },
       "nodes": {
@@ -2142,6 +2700,190 @@ window.UNLUCKY_DATA_EN = {
             [
               "dim",
               "        .gitignore"
+            ]
+          ]
+        },
+        "ch3-005a": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust>dir"
+            ],
+            [
+              "out",
+              "Cargo.toml    src    .gitignore"
+            ],
+            [
+              "dim",
+              "(The project is right there)"
+            ]
+          ]
+        },
+        "ch3-005b": {
+          "app": "explorer",
+          "badge": "EXPLORER",
+          "title": "C:\\ — Search: backend",
+          "lines": [
+            [
+              "out",
+              "Searching backend..."
+            ],
+            [
+              "dim",
+              "backend (empty folder)"
+            ],
+            [
+              "dim",
+              "backend (some app cache)"
+            ],
+            [
+              "ok",
+              "D:\\Rust\\backend"
+            ]
+          ]
+        },
+        "ch3-006": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Cargo.toml — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "[package]"
+            ],
+            [
+              "out",
+              "name = \"backend\""
+            ],
+            [
+              "out",
+              "version = \"0.1.0\""
+            ],
+            [
+              "out",
+              "edition = \"2021\""
+            ],
+            [
+              "dim",
+              "(Just opened)"
+            ]
+          ]
+        },
+        "ch3-009b": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo run"
+            ],
+            [
+              "err",
+              "error: invalid value 'nightly' for 'edition'"
+            ],
+            [
+              "dim",
+              "(Change it back to 2021 and retry)"
+            ]
+          ]
+        },
+        "ch3-009c": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo run"
+            ],
+            [
+              "err",
+              "error: expected one of `!` or `[`"
+            ],
+            [
+              "dim",
+              "(The 2015 rules reject modern syntax)"
+            ]
+          ]
+        },
+        "ch3-010": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo run"
+            ],
+            [
+              "ok",
+              "Hello, world!"
+            ],
+            [
+              "dim",
+              "(Ready for the first endpoint)"
+            ]
+          ]
+        },
+        "ch3-012": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "std::env::args - Rust Docs",
+          "url": "https://doc.rust-lang.org/std/env/fn.args.html",
+          "lines": [
+            [
+              "out",
+              "pub fn args() -> Args"
+            ],
+            [
+              "dim",
+              "Returns the arguments this program was started with."
+            ],
+            [
+              "ok",
+              "pub fn args_os() -> ArgsOs"
+            ]
+          ]
+        },
+        "ch3-018b": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo check"
+            ],
+            [
+              "err",
+              "error[E0106]: missing lifetime specifier"
+            ],
+            [
+              "dim",
+              "help: consider introducing a named lifetime parameter"
+            ]
+          ]
+        },
+        "ch3-018c": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo check"
+            ],
+            [
+              "err",
+              "error: expected type, found name"
+            ],
+            [
+              "dim",
+              "help: add a type for `name`"
             ]
           ]
         }
@@ -2712,6 +3454,159 @@ window.UNLUCKY_DATA_EN = {
               "handlers:: completion ready"
             ]
           ]
+        },
+        "ch4-005a": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "main.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "fn main() {"
+            ],
+            [
+              "ok",
+              "    println!(\"Hello, world!\");"
+            ],
+            [
+              "out",
+              "}"
+            ],
+            [
+              "dim",
+              "rust-analyzer ✓  ·  fn / String / Vec highlighted"
+            ]
+          ]
+        },
+        "ch4-005b": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "main.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "Rust Helper Core · Rust Helper Snippets"
+            ],
+            [
+              "warn",
+              "Two completion popups at once"
+            ],
+            [
+              "dim",
+              "(They fight each other)"
+            ],
+            [
+              "dim",
+              "(Uninstalling...)"
+            ]
+          ]
+        },
+        "ch4-005c": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "main.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "err",
+              "17 problems"
+            ],
+            [
+              "dim",
+              "(All of them are the extension misreading code)"
+            ],
+            [
+              "dim",
+              "(Uninstalling...)"
+            ]
+          ]
+        },
+        "ch4-015": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "handlers.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "EXPLORER"
+            ],
+            [
+              "ok",
+              "backend"
+            ],
+            [
+              "dim",
+              "  src/main.rs"
+            ],
+            [
+              "dim",
+              "  src/handlers.rs  (new file)"
+            ]
+          ]
+        },
+        "ch4-018b": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo check"
+            ],
+            [
+              "err",
+              "error[E0432]: unresolved import `handlers`"
+            ],
+            [
+              "dim",
+              "(The compiler doesn't know handlers.rs exists)"
+            ]
+          ]
+        },
+        "ch4-018c": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo check"
+            ],
+            [
+              "err",
+              "error: file not found for module `handlers`"
+            ],
+            [
+              "dim",
+              "(It looks for src/handlers.rs or src/handlers/mod.rs)"
+            ]
+          ]
+        },
+        "ch4-019": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "api.php — legacy-backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "<?php"
+            ],
+            [
+              "dim",
+              "foreach ($users as $user) {"
+            ],
+            [
+              "dim",
+              "    $users[] = new_user();"
+            ],
+            [
+              "dim",
+              "}"
+            ],
+            [
+              "warn",
+              "(The classic legacy-backend pattern)"
+            ]
+          ]
         }
       },
       "nodes": {
@@ -3268,6 +4163,192 @@ window.UNLUCKY_DATA_EN = {
               "users: [alice, bob, carol, dave]"
             ]
           ]
+        },
+        "ch5-005b": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo check"
+            ],
+            [
+              "err",
+              "error[E0502]: cannot borrow `users` as mutable because it is also borrowed as immutable"
+            ],
+            [
+              "dim",
+              "help: consider using an index loop"
+            ]
+          ]
+        },
+        "ch5-005c": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo check"
+            ],
+            [
+              "err",
+              "error[E0502]: cannot borrow `users` as mutable..."
+            ],
+            [
+              "dim",
+              "note: borrow checker runs even in unsafe code"
+            ]
+          ]
+        },
+        "ch5-006": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "main.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "fn pick(a: &str, b: &str) -> &str {"
+            ],
+            [
+              "err",
+              "error[E0106]: missing lifetime specifier"
+            ],
+            [
+              "dim",
+              "expected named lifetime parameter"
+            ]
+          ]
+        },
+        "ch5-008b": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo clippy"
+            ],
+            [
+              "warn",
+              "warning: you're allocating a String just to return a slice of it"
+            ],
+            [
+              "dim",
+              "help: consider returning `&str` with a lifetime"
+            ]
+          ]
+        },
+        "ch5-008c": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo check"
+            ],
+            [
+              "err",
+              "error: lifetime may not live long enough"
+            ],
+            [
+              "dim",
+              "`'static` is not satisfied"
+            ]
+          ]
+        },
+        "ch5-011b": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo check"
+            ],
+            [
+              "err",
+              "error[E0499]: cannot borrow `store.users` as mutable more than once at a time"
+            ],
+            [
+              "dim",
+              "(first() now needs `&mut self` too)"
+            ]
+          ]
+        },
+        "ch5-011c": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo run"
+            ],
+            [
+              "err",
+              "error: process didn't exit successfully: ... (0xc0000005)"
+            ],
+            [
+              "dim",
+              "(Dangling reference)"
+            ]
+          ]
+        },
+        "ch5-014b": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo check"
+            ],
+            [
+              "err",
+              "error[E0499]: cannot borrow `users` as mutable more than once at a time"
+            ]
+          ]
+        },
+        "ch5-014c": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo check"
+            ],
+            [
+              "err",
+              "error[E0382]: borrow of moved value: `users`"
+            ],
+            [
+              "dim",
+              "value moved here, in previous function call"
+            ]
+          ]
+        },
+        "ch5-017": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Cargo.toml — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "[dependencies]"
+            ],
+            [
+              "ok",
+              "axum = \"0.7\""
+            ],
+            [
+              "dim",
+              "(The first real dependency)"
+            ]
+          ]
         }
       },
       "nodes": {
@@ -3771,6 +4852,225 @@ window.UNLUCKY_DATA_EN = {
               "(cargo run is listening in the terminal)"
             ]
           ]
+        },
+        "ch6-005b": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo build"
+            ],
+            [
+              "err",
+              "error: failed to connect to 127.0.0.1:7890"
+            ],
+            [
+              "dim",
+              "(The proxy app isn't even running)"
+            ]
+          ]
+        },
+        "ch6-005c": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo build"
+            ],
+            [
+              "warn",
+              "Updating crates.io index"
+            ],
+            [
+              "dim",
+              "(The axum manually dropped into src/ is ignored)"
+            ]
+          ]
+        },
+        "ch6-006": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "main.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "use axum::{routing::get, Router};"
+            ],
+            [
+              "ok",
+              "let app = Router::new().route(\"/\", get(|| async { \"Hello, Rust!\" }));"
+            ],
+            [
+              "dim",
+              "0 errors"
+            ]
+          ]
+        },
+        "ch6-008": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Serde — Docs",
+          "url": "https://serde.rs/",
+          "lines": [
+            [
+              "out",
+              "Serde: Serialize / Deserialize"
+            ],
+            [
+              "ok",
+              "serde = { version = \"1\", features = [\"derive\"] }"
+            ],
+            [
+              "dim",
+              "docs.rs/serde"
+            ]
+          ]
+        },
+        "ch6-009": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Cargo.toml — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "[dependencies]"
+            ],
+            [
+              "dim",
+              "axum = \"0.7\""
+            ],
+            [
+              "out",
+              "serde = { version = \"1\" }"
+            ],
+            [
+              "warn",
+              "#[derive(Serialize)] has no derive feature yet"
+            ]
+          ]
+        },
+        "ch6-011b": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "main.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "impl Serialize for User {"
+            ],
+            [
+              "dim",
+              "    fn serialize<S>(&self, s: S) -> Result<S::Ok, S::Error> {"
+            ],
+            [
+              "err",
+              "// field 30 still unfinished"
+            ],
+            [
+              "dim",
+              "(Way too long to hand-write)"
+            ]
+          ]
+        },
+        "ch6-011c": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo build"
+            ],
+            [
+              "err",
+              "error: failed to select a version for the requirement `serde_derive`"
+            ],
+            [
+              "dim",
+              "(Version mismatch with serde)"
+            ]
+          ]
+        },
+        "ch6-015": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "handlers.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "async fn list_users(State(pool): State<PgPool>) -> Json<Vec<User>> {"
+            ],
+            [
+              "dim",
+              "    let users = sqlx::query_as!(\"SELECT id, name FROM users\")"
+            ],
+            [
+              "dim",
+              "        .fetch_all(&pool).await.unwrap();"
+            ],
+            [
+              "dim",
+              "    Json(users)"
+            ]
+          ]
+        },
+        "ch6-017": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo run"
+            ],
+            [
+              "dim",
+              "(Waiting for the server to start)"
+            ]
+          ]
+        },
+        "ch6-018b": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "src/main.rs - Google Search",
+          "url": "https://www.google.com/search?q=src/main.rs",
+          "lines": [
+            [
+              "out",
+              "Search results"
+            ],
+            [
+              "dim",
+              "A pile of tutorials about opening local files in a browser"
+            ],
+            [
+              "warn",
+              "(The browser can't reach your server)"
+            ]
+          ]
+        },
+        "ch6-018c": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo build"
+            ],
+            [
+              "ok",
+              "Finished `dev` profile [unoptimized + debuginfo] target(s)"
+            ],
+            [
+              "dim",
+              "(Compiles only, doesn't run)"
+            ]
+          ]
         }
       },
       "nodes": {
@@ -4054,7 +5354,7 @@ window.UNLUCKY_DATA_EN = {
         },
         "ch6-018b": {
           "speaker": "narrator",
-          "text": "The browser shows `main.rs` with syntax highlighting.\nYou realize you need a running server, so you `cargo run` and visit `127.0.0.1:3000`.",
+          "text": "You type `src/main.rs` into the browser's address bar, and the browser treats it as a search query.\nNow you realize you need a service that is actually running, so you `cargo run` and visit `127.0.0.1:3000`.",
           "next": "ch6-019",
           "effects": {
             "time": 15
@@ -4206,6 +5506,120 @@ window.UNLUCKY_DATA_EN = {
             [
               "err",
               "error[E0752]: `main` function is not allowed to be `async`"
+            ]
+          ]
+        },
+        "ch7-005b": {
+          "app": "installer",
+          "badge": "EXE",
+          "title": "Visual Studio Installer",
+          "lines": [
+            [
+              "out",
+              "Visual Studio Community"
+            ],
+            [
+              "bar",
+              "100% Installed"
+            ],
+            [
+              "dim",
+              "Disk used: 12 GB"
+            ],
+            [
+              "warn",
+              "Not selected: Desktop development with C++"
+            ]
+          ]
+        },
+        "ch7-005c": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo build"
+            ],
+            [
+              "err",
+              "error: linker `gcc` not found"
+            ]
+          ]
+        },
+        "ch7-006": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo build"
+            ],
+            [
+              "dim",
+              "▊"
+            ]
+          ]
+        },
+        "ch7-010b": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo build"
+            ],
+            [
+              "err",
+              "error: linking with `link.exe` failed: exit code: 1181"
+            ],
+            [
+              "dim",
+              "(Reinstalling Rust didn't help)"
+            ]
+          ]
+        },
+        "ch7-010c": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "C:\\>copy link.exe C:\\Windows\\System32\\"
+            ],
+            [
+              "err",
+              "Access is denied."
+            ],
+            [
+              "dim",
+              "(Even then, mspdbcore.dll would be missing)"
+            ]
+          ]
+        },
+        "ch7-012": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "api.php — legacy-backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "async function handleRequest($req) {"
+            ],
+            [
+              "dim",
+              "    await fetchUpstream();"
+            ],
+            [
+              "dim",
+              "    await fetchUpstream();"
+            ],
+            [
+              "dim",
+              "}"
             ]
           ]
         }
@@ -4586,6 +6000,166 @@ window.UNLUCKY_DATA_EN = {
             [
               "dim",
               "Old backend: 400ms"
+            ]
+          ]
+        },
+        "ch8-004b": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo run"
+            ],
+            [
+              "err",
+              "thread 'main' panicked: there is no reactor running"
+            ],
+            [
+              "dim",
+              "must be called from the context of a Tokio 1.x runtime"
+            ]
+          ]
+        },
+        "ch8-004c": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "main.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "let mut fut = Box::pin(fetch_a());"
+            ],
+            [
+              "warn",
+              "// manual poll, line forty"
+            ],
+            [
+              "err",
+              "Pin<&mut dyn Future> ... where does this go"
+            ]
+          ]
+        },
+        "ch8-008b": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "server.log",
+          "lines": [
+            [
+              "out",
+              "Load test: 200 concurrent"
+            ],
+            [
+              "err",
+              "GET /api/users   200   4000ms"
+            ],
+            [
+              "dim",
+              "Thread pool exhausted"
+            ]
+          ]
+        },
+        "ch8-008c": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "server.log",
+          "lines": [
+            [
+              "out",
+              "fetch_a   waiting"
+            ],
+            [
+              "out",
+              "fetch_b   waiting"
+            ],
+            [
+              "err",
+              "CPU usage 100%"
+            ],
+            [
+              "dim",
+              "(Not a single request was sent)"
+            ]
+          ]
+        },
+        "ch8-011b": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "server.log",
+          "lines": [
+            [
+              "out",
+              "Scheduled task: sleeping 5s"
+            ],
+            [
+              "err",
+              "GET /api/users   blocked 5000ms"
+            ],
+            [
+              "dim",
+              "(Every task on that worker is stuck)"
+            ]
+          ]
+        },
+        "ch8-011c": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "server.log",
+          "lines": [
+            [
+              "out",
+              "Scheduled task: loop { spin_loop(); }"
+            ],
+            [
+              "err",
+              "CPU usage 100%"
+            ],
+            [
+              "dim",
+              "GET /api/users   timeout"
+            ]
+          ]
+        },
+        "ch8-016b": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "server.log",
+          "lines": [
+            [
+              "out",
+              "GET /api/users   200   12ms"
+            ],
+            [
+              "warn",
+              "Thread A: waiting for lock"
+            ],
+            [
+              "warn",
+              "Thread B: waiting for lock"
+            ],
+            [
+              "err",
+              "deadlock detected"
+            ]
+          ]
+        },
+        "ch8-016c": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "server.log",
+          "lines": [
+            [
+              "out",
+              "GET /api/users   200   12ms"
+            ],
+            [
+              "err",
+              "GET /api/users   no response"
+            ],
+            [
+              "dim",
+              "(The second request hangs)"
             ]
           ]
         }
@@ -5051,6 +6625,170 @@ window.UNLUCKY_DATA_EN = {
               " * [new branch]      main -> main"
             ]
           ]
+        },
+        "ch9-004a": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend\\target\\release>backend.exe"
+            ],
+            [
+              "ok",
+              "listening on 0.0.0.0:3000"
+            ],
+            [
+              "dim",
+              "(The window flashes and closes)"
+            ]
+          ]
+        },
+        "ch9-004b": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>target\\debug\\backend.exe"
+            ],
+            [
+              "warn",
+              "GET /api/users   80ms"
+            ],
+            [
+              "dim",
+              "(Debug build, no optimizations)"
+            ]
+          ]
+        },
+        "ch9-004c": {
+          "app": "explorer",
+          "badge": "EXPLORER",
+          "title": "target\\release — File Explorer",
+          "lines": [
+            [
+              "out",
+              "target"
+            ],
+            [
+              "dim",
+              "  debug\\backend.exe"
+            ],
+            [
+              "ok",
+              "  release\\backend.exe"
+            ],
+            [
+              "dim",
+              "  release\\backend.pdb"
+            ]
+          ]
+        },
+        "ch9-009b": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "C:\\Users\\friend\\Desktop>backend.exe"
+            ],
+            [
+              "err",
+              "0xc000007b"
+            ],
+            [
+              "dim",
+              "(32-bit and 64-bit DLLs mixed together)"
+            ]
+          ]
+        },
+        "ch9-009c": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "C:\\Users\\friend\\Desktop>backend.exe"
+            ],
+            [
+              "err",
+              "System error: VCRUNTIME140.dll not found"
+            ],
+            [
+              "dim",
+              "(The antivirus didn't block it)"
+            ]
+          ]
+        },
+        "ch9-010": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>git status"
+            ],
+            [
+              "out",
+              "On branch main"
+            ],
+            [
+              "dim",
+              "nothing to commit, working tree clean"
+            ],
+            [
+              "dim",
+              "(Ready to push to GitHub)"
+            ]
+          ]
+        },
+        "ch9-012b": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>git push origin main"
+            ],
+            [
+              "err",
+              "remote: error: File target/debug/backend.exe is 34.00 MB"
+            ],
+            [
+              "err",
+              "remote: error: GH001: Large files detected."
+            ],
+            [
+              "dim",
+              "(Push rejected)"
+            ]
+          ]
+        },
+        "ch9-012c": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo build --locked"
+            ],
+            [
+              "err",
+              "error: the lock file Cargo.lock needs to be updated"
+            ],
+            [
+              "dim",
+              "(After a friend pulled it, dependencies upgraded)"
+            ]
+          ]
         }
       },
       "nodes": {
@@ -5483,6 +7221,122 @@ window.UNLUCKY_DATA_EN = {
               "Visits: 1"
             ]
           ]
+        },
+        "ch10-005b": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "ubuntu@server: ~/backend",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~/backend$ cargo build --release"
+            ],
+            [
+              "err",
+              "Killed"
+            ],
+            [
+              "dim",
+              "(Attempt four)"
+            ]
+          ]
+        },
+        "ch10-005c": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "ubuntu@server: ~/backend",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~/backend$ cargo build --release"
+            ],
+            [
+              "bar",
+              "100% Compiling"
+            ],
+            [
+              "ok",
+              "Finished `release` profile in 10m"
+            ],
+            [
+              "dim",
+              "Instance: 16 GB RAM"
+            ]
+          ]
+        },
+        "ch10-009b": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "ubuntu@server: ~",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ ls -lh nohup.out"
+            ],
+            [
+              "warn",
+              "-rw-r--r-- 1 root root 4.0G nohup.out"
+            ],
+            [
+              "dim",
+              "(After reboot, the service didn't come back)"
+            ]
+          ]
+        },
+        "ch10-009c": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "ubuntu@server: ~",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ ps aux | grep backend"
+            ],
+            [
+              "err",
+              "CPU 100%  while true; do ./backend; done"
+            ],
+            [
+              "dim",
+              "The log is full of repeated startup failures"
+            ]
+          ]
+        },
+        "ch10-014b": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "SERVER_IP:3000/api/users",
+          "url": "http://SERVER_IP:3000/api/users",
+          "lines": [
+            [
+              "err",
+              "This site can't be reached"
+            ],
+            [
+              "dim",
+              "SERVER_IP refused to connect."
+            ],
+            [
+              "dim",
+              "(Still the same after rewriting routes)"
+            ]
+          ]
+        },
+        "ch10-014c": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "localhost:3000",
+          "url": "http://localhost:3000",
+          "lines": [
+            [
+              "out",
+              "Friend's router admin page"
+            ],
+            [
+              "dim",
+              "(localhost means the visitor's own machine)"
+            ]
+          ]
         }
       },
       "nodes": {
@@ -5758,7 +7612,7 @@ window.UNLUCKY_DATA_EN = {
         },
         "ch10-016": {
           "speaker": "narrator",
-          "text": "Late at night, you check the access log once more before shutting down.\nJust you.\nBut it's your backend, written in Rust.\n— THE END —",
+          "text": "Late at night, you check the access log once more before shutting down.\nJust you.\nBut it's your backend, written in Rust.\n— GOING LIVE IS ONLY THE BEGINNING —",
           "next": "ch10-end",
           "effects": {
             "time": 30
@@ -5771,12 +7625,2236 @@ window.UNLUCKY_DATA_EN = {
           }
         }
       }
+    },
+    {
+      "id": "ch11",
+      "number": "11",
+      "title": "Logs & Monitoring",
+      "tagline": "Going live is only the start. When it breaks, you need to know why.",
+      "goal": "Add structured logs and monitoring so a 500 is no longer just \"I don't know\".",
+      "status": "ready",
+      "minutes": 170,
+      "start": "ch11-001",
+      "complete": {
+        "title": "Logs, monitoring, and a clear view of what broke.",
+        "text": "The next time a 500 shows up, you can finally find it in the logs.\nFixing it is still on you."
+      },
+      "screens": {
+        "ch11-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Sign up - 500",
+          "url": "http://SERVER_IP:3000/api/register",
+          "lines": [
+            [
+              "err",
+              "500 Internal Server Error"
+            ],
+            [
+              "dim",
+              "{\"error\":\"internal error\"}"
+            ],
+            [
+              "dim",
+              "(The first real user)"
+            ]
+          ]
+        },
+        "ch11-002": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "ubuntu@server: ~/backend",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ journalctl -u backend -n 50"
+            ],
+            [
+              "out",
+              "Oct 12 09:14:02 ubuntu backend[812]: thread 'main' panicked at src/main.rs:42:30:"
+            ],
+            [
+              "err",
+              "index out of bounds: the len is 0 but the index is 0"
+            ],
+            [
+              "dim",
+              "(No path, no user, no time)"
+            ]
+          ]
+        },
+        "ch11-005a": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "main.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "tracing = \"0.1\""
+            ],
+            [
+              "out",
+              "tracing-subscriber = { version = \"0.3\", features = [\"env-filter\"] }"
+            ],
+            [
+              "ok",
+              "tracing_subscriber::fmt().with_env_filter(EnvFilter::from_default_env()).init();"
+            ],
+            [
+              "dim",
+              "RUST_LOG=info"
+            ]
+          ]
+        },
+        "ch11-006": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "server.log",
+          "lines": [
+            [
+              "out",
+              "INFO request{request_id=7f3a method=POST path=/login}: login user_id=42"
+            ],
+            [
+              "warn",
+              "DEBUG request{request_id=7f3a}: password=hunter2"
+            ],
+            [
+              "dim",
+              "(Wait, should this line be here?)"
+            ]
+          ]
+        },
+        "ch11-012a": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "ubuntu@server: ~/backend",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ crontab -l"
+            ],
+            [
+              "out",
+              "* * * * * curl -fsS http://127.0.0.1:3000/health || echo \"DOWN\" >> /var/log/backend-alert.log"
+            ],
+            [
+              "cmd",
+              "ubuntu@server:~$ tail -n 1 /var/log/backend-alert.log"
+            ],
+            [
+              "err",
+              "DOWN"
+            ],
+            [
+              "dim",
+              "03:12:40"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch11-001": {
+          "speaker": "narrator",
+          "text": "The day after launch, the first real user signs up.\nThen the API returns `500 Internal Server Error`.",
+          "next": "ch11-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch11-002": {
+          "speaker": "narrator",
+          "text": "You ssh into the server and run `journalctl -u backend -n 50`.\nThe log has one line: `thread 'main' panicked at src/main.rs:42:30: index out of bounds: the len is 0 but the index is 0`.\nNo request path, no user, no timestamp. You don't even know which endpoint blew up.",
+          "next": "ch11-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch11-003": {
+          "speaker": "you",
+          "text": "\"This log... tells me absolutely nothing.\"",
+          "next": "ch11-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch11-004": {
+          "speaker": "narrator",
+          "text": "To add logging to the backend, you decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Add `tracing` + `tracing-subscriber` and control levels with `RUST_LOG=info`",
+              "next": "ch11-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "Chose tracing",
+              "why": "`tracing` is the standard structured logging library in Rust. `tracing-subscriber`'s `EnvFilter` reads `RUST_LOG` to set levels, so production can keep only info and above."
+            },
+            {
+              "text": "Fill every function with `println!`",
+              "next": "ch11-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "Sprinkled println! everywhere",
+              "why": "`println!` has no levels, timestamps, or fields, and can't be tied to a request. Under load it's pure noise."
+            },
+            {
+              "text": "Leave `dbg!` in production code for easy debugging",
+              "next": "ch11-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "Left dbg! in production code",
+              "why": "`dbg!` prints to stderr and returns the value, which is fine locally. In production it can't be turned off by level and may print sensitive values."
+            }
+          ]
+        },
+        "ch11-005a": {
+          "speaker": "narrator",
+          "text": "You add two lines to `Cargo.toml`: `tracing = \"0.1\"` and `tracing-subscriber = { version = \"0.3\", features = [\"env-filter\"] }`.\nAt startup you call `tracing_subscriber::fmt().with_env_filter(...).init()`, and wrap handlers in `tracing::info_span!(\"request\", method, path)`.\nAfter a restart, the logs finally show complete request lines.",
+          "next": "ch11-006",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch11-005b": {
+          "speaker": "narrator",
+          "text": "You add thirty-odd `println!` calls. Once the service runs, hundreds of lines scroll past every second with no level or timestamp, and you can't tell which line belongs to which request.\nYou delete most of them and switch to `tracing` anyway.",
+          "next": "ch11-006",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch11-005c": {
+          "speaker": "narrator",
+          "text": "`dbg!` output mixes in just like `println!`, and once it even printed the database connection string into the log.\nYou delete it, switch to `tracing`, and filter by level.",
+          "next": "ch11-006",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch11-006": {
+          "speaker": "narrator",
+          "text": "Now there are logs. You add a `request_id` to each request and write `tracing::info!(user_id, path, \"login\")`.\nThen you notice the failed-login log contains the password the user typed.",
+          "next": "ch11-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch11-007": {
+          "speaker": "you",
+          "text": "\"Wait, should this line really be in the log?\"",
+          "next": "ch11-008",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch11-008": {
+          "speaker": "narrator",
+          "text": "Should the log record passwords? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Never log passwords or tokens; log only user_id and the result",
+              "next": "ch11-009a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "Kept secrets out of the logs",
+              "why": "Logs get collected, forwarded, and backed up, and anyone with log access can read them. Passwords, session tokens, and keys must stay out; track users with user_id or request_id instead."
+            },
+            {
+              "text": "Log the password so it's easier to debug",
+              "next": "ch11-009b",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "Logged passwords",
+              "why": "Debugging never needs the plaintext password. If the log leaks, you hand over every user's password."
+            },
+            {
+              "text": "Log the password only at `debug` level; production won't enable debug",
+              "next": "ch11-009c",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "Put passwords behind the debug level",
+              "why": "A level is a switch, not a guarantee. The day someone sets the log level to debug to investigate, or the config is wrong, the password lands on disk anyway."
+            }
+          ]
+        },
+        "ch11-009a": {
+          "speaker": "narrator",
+          "text": "You whitelist the log fields: only `user_id`, `path`, `status`, `latency_ms`.\nThe logs are clean now, and a single `grep` finds the failing request.",
+          "next": "ch11-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch11-009b": {
+          "speaker": "narrator",
+          "text": "`password=hunter2` shows up in the log. You stare at it for three seconds, feel a chill, and immediately remove the field, purge the old logs, and rotate the log file.\nThen you whitelist the log fields.",
+          "next": "ch11-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch11-009c": {
+          "speaker": "narrator",
+          "text": "You put the password behind `debug`. The next day you temporarily set `RUST_LOG=debug` to chase a timeout, and the password is in journald again.\nYou delete that line and switch to a field whitelist.",
+          "next": "ch11-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch11-010": {
+          "speaker": "narrator",
+          "text": "You have logs, but you still don't know whether the service is alive right now.\nWhen users say \"it won't load\", all you can do is refresh the browser yourself.\nYou decide to add scheduled monitoring for `/health`.",
+          "next": "ch11-011",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch11-011": {
+          "speaker": "narrator",
+          "text": "To monitor `/health`, you decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Run `curl -fsS /health` every 30 seconds from cron, alert on failure, and check `systemctl is-active backend`",
+              "next": "ch11-012a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "Added external health checks and alerts",
+              "why": "You need an external probe to know whether the service is actually reachable. `curl -f` returns non-zero on non-2xx responses, so cron plus an alert catches outages before users do."
+            },
+            {
+              "text": "Trust `systemctl status backend` as long as it says active",
+              "next": "ch11-012b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "Only checked systemctl status",
+              "why": "`active (running)` only means the process exists, not that it can answer requests. The port can be closed or the database down and it still says active."
+            },
+            {
+              "text": "Wait for user complaints, then check the server",
+              "next": "ch11-012c",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "Waited for user complaints",
+              "why": "Finding out from user complaints is firefighting, not monitoring."
+            }
+          ]
+        },
+        "ch11-012a": {
+          "speaker": "narrator",
+          "text": "You add a crontab entry: `* * * * * curl -fsS http://127.0.0.1:3000/health || echo \"DOWN\" >> /var/log/backend-alert.log`.\nYou add a `systemctl is-active backend` check too.\nAt 3 a.m. the next day the log gets a `DOWN` line — the service really did go down, and the alert woke you.",
+          "next": "ch11-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch11-012b": {
+          "speaker": "narrator",
+          "text": "You stare at `active (running)` in `systemctl status backend` and feel reassured.\nThen the port is closed, users can't connect, and you stare at that `active` for ten minutes.\nYou finally add an external `curl` probe.",
+          "next": "ch11-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch11-012c": {
+          "speaker": "narrator",
+          "text": "You decide to wait for complaints.\nThree days later, a user complains. You check the server: it died at dawn.\nYou add a cron probe and alerts, and decide not to wait for complaints again.",
+          "next": "ch11-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch11-013": {
+          "speaker": "narrator",
+          "text": "That 3 a.m. crash was a dropped database connection: `sqlx` returned an error and your handler called `unwrap()`.\nThe log records it clearly: `panicked at src/handlers.rs:88:42: called Result::unwrap() on an Err value`.\nAt least now the log tells you why it died.",
+          "next": "ch11-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch11-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch12",
+      "number": "12",
+      "title": "Database Trouble",
+      "tagline": "Once the data grows, the database starts teaching you manners.",
+      "goal": "Make connections, queries, and transactions stop holding you back.",
+      "status": "ready",
+      "minutes": 210,
+      "start": "ch12-001",
+      "complete": {
+        "title": "The database finally stopped holding you back.",
+        "text": "Pool, bind parameters, batch queries, transactions — all in place.\nThe users table no longer takes the whole service down."
+      },
+      "screens": {
+        "ch12-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "server.log",
+          "lines": [
+            [
+              "out",
+              "INFO request{path=/api/register}: user=alice"
+            ],
+            [
+              "err",
+              "ERROR pool timed out while waiting for an open connection"
+            ],
+            [
+              "dim",
+              "(Users: 1000+)"
+            ]
+          ]
+        },
+        "ch12-004a": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "main.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "let pool = PgPoolOptions::new()"
+            ],
+            [
+              "out",
+              "    .max_connections(5)"
+            ],
+            [
+              "out",
+              "    .connect(&db_url).await?;"
+            ],
+            [
+              "ok",
+              "let state = AppState { pool };"
+            ]
+          ]
+        },
+        "ch12-005": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "handlers.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "let sql = format!(\"SELECT * FROM users WHERE name = '{}'\", name);"
+            ],
+            [
+              "dim",
+              "sqlx::query_as::<_, User>(&sql).fetch_all(&pool).await?"
+            ],
+            [
+              "warn",
+              "Test input: ' OR '1'='1"
+            ]
+          ]
+        },
+        "ch12-008a": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "handlers.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "let users = sqlx::query_as::<_, User>("
+            ],
+            [
+              "dim",
+              "    \"SELECT id, name FROM users WHERE name = $1\""
+            ],
+            [
+              "out",
+              ").bind(name).fetch_all(&pool).await?;"
+            ],
+            [
+              "ok",
+              "Bind parameters ✓"
+            ]
+          ]
+        },
+        "ch12-009": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "server.log",
+          "lines": [
+            [
+              "out",
+              "GET /api/users/with-orders"
+            ],
+            [
+              "dim",
+              "SELECT id, name FROM users LIMIT 100"
+            ],
+            [
+              "warn",
+              "SELECT ... FROM orders WHERE user_id = ? × 100"
+            ],
+            [
+              "err",
+              "101 queries · 1.8s"
+            ]
+          ]
+        },
+        "ch12-012a": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "server.log",
+          "lines": [
+            [
+              "out",
+              "GET /api/users/with-orders"
+            ],
+            [
+              "dim",
+              "SELECT ... FROM orders WHERE user_id = ANY($1)"
+            ],
+            [
+              "ok",
+              "1 query · 40ms"
+            ]
+          ]
+        },
+        "ch12-013": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "server.log",
+          "lines": [
+            [
+              "out",
+              "POST /api/orders"
+            ],
+            [
+              "dim",
+              "INSERT INTO orders ... ✓"
+            ],
+            [
+              "err",
+              "UPDATE stock ... failed: not enough stock"
+            ],
+            [
+              "warn",
+              "(The order is already in the table)"
+            ]
+          ]
+        },
+        "ch12-016a": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "handlers.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "let mut tx = pool.begin().await?;"
+            ],
+            [
+              "dim",
+              "sqlx::query(\"INSERT INTO orders ...\").execute(&mut *tx).await?;"
+            ],
+            [
+              "dim",
+              "sqlx::query(\"UPDATE stock ...\").execute(&mut *tx).await?;"
+            ],
+            [
+              "ok",
+              "tx.commit().await?;"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch12-001": {
+          "speaker": "narrator",
+          "text": "After that 3 a.m. crash you replaced the `unwrap()` calls with `?`, but each request still opens its own `PgConnection::connect(&db_url).await`.\nOnce the user count passes a thousand, sign-up starts failing randomly: `pool timed out while waiting for an open connection`.",
+          "next": "ch12-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-002": {
+          "speaker": "you",
+          "text": "\"I open a fresh connection per request — what could go wrong?\"",
+          "next": "ch12-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-003": {
+          "speaker": "narrator",
+          "text": "Database connections: you decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Create one shared `PgPool` at startup (`PgPoolOptions::new().max_connections(5).connect(&db_url).await?`)",
+              "next": "ch12-004a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "Switched to a shared connection pool",
+              "why": "`PgPool` reuses connections and caps the total. Opening one per request is slow and quickly exhausts PostgreSQL's `max_connections`."
+            },
+            {
+              "text": "Raise `max_connections` to 1000 and let the database cope",
+              "next": "ch12-004b",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "Raised max_connections to 1000",
+              "why": "PostgreSQL's default `max_connections` is around 100, and each connection costs memory. Cranking it up just makes the database fall over first."
+            },
+            {
+              "text": "Open a connection per request and remember to `close().await`",
+              "next": "ch12-004c",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "Opened and closed a connection per request",
+              "why": "You do close it, but every request pays for a fresh handshake and auth; under concurrency the instantaneous connection count still spikes."
+            }
+          ]
+        },
+        "ch12-004a": {
+          "speaker": "narrator",
+          "text": "You put a `PgPool` in `AppState`, created once at startup: `PgPoolOptions::new().max_connections(5).connect(&db_url).await?`.\nThe connection timeout errors disappear.",
+          "next": "ch12-005",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-004b": {
+          "speaker": "narrator",
+          "text": "You raise the database's `max_connections` to 1000. Connections go up, database memory goes up, and the OS kills it for OOM.\nYou set it back and switch the app to a shared connection pool.",
+          "next": "ch12-005",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-004c": {
+          "speaker": "narrator",
+          "text": "You do call `close().await`, and the connection count stays in check, but sign-up P99 goes from 12ms to 180ms — handshakes and auth take time.\nYou switch to a `PgPool`.",
+          "next": "ch12-005",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-005": {
+          "speaker": "narrator",
+          "text": "With sign-up fixed, you add a user search endpoint: `/api/users?name=...`.\nThe code looks like this:\n`let sql = format!(\"SELECT * FROM users WHERE name = '{}'\", name);`\nWhile testing, you casually search for `' OR '1'='1`.",
+          "next": "ch12-006",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-006": {
+          "speaker": "you",
+          "text": "\"Why... did it return everyone?\"",
+          "next": "ch12-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-007": {
+          "speaker": "narrator",
+          "text": "String-built SQL: you decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Use `sqlx::query_as::<_, User>(\"SELECT id, name FROM users WHERE name = $1\").bind(name)` parameter binding",
+              "next": "ch12-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "Switched to parameter binding",
+              "why": "Parameter binding treats input as data, not SQL. `' OR '1'='1` is just matched as an ordinary string."
+            },
+            {
+              "text": "Escape single quotes by doubling them, then splice into the SQL",
+              "next": "ch12-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "Hand-escaped SQL",
+              "why": "Hand-escaping is easy to get wrong: encodings, comments, backslashes, and dialects all bite. Parameter binding is the real fix."
+            },
+            {
+              "text": "Prefix the SQL with `--` to comment out the dangerous part",
+              "next": "ch12-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "Commented out the SQL",
+              "why": "`--` just comments out the rest of the statement; a different input still injects. It doesn't make concatenation safe."
+            }
+          ]
+        },
+        "ch12-008a": {
+          "speaker": "narrator",
+          "text": "You switch to `sqlx::query_as::<_, User>(\"SELECT id, name FROM users WHERE name = $1\").bind(name)`.\nSearching for `' OR '1'='1` now returns an empty list.\nYou breathe out and replace `SELECT *` with just the columns you need.",
+          "next": "ch12-009",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-008b": {
+          "speaker": "narrator",
+          "text": "You add `.replace(\"'\", \"''\")`.\nThen searching `\\' OR 1=1 --` breaks it again — the escaping is incomplete.\nYou give up on hand-escaping and use `$1` parameter binding.",
+          "next": "ch12-009",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-008c": {
+          "speaker": "narrator",
+          "text": "You prefix the SQL with `--`, and now every query is an empty statement and the endpoint errors out.\nYou delete the comment and switch to `sqlx` parameter binding.",
+          "next": "ch12-009",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-009": {
+          "speaker": "narrator",
+          "text": "Search works. Next is the list page: every user with their latest order.\nYou query the database once per user inside the loop — 100 users, 101 SQL statements.",
+          "next": "ch12-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-010": {
+          "speaker": "you",
+          "text": "\"At this rate, this endpoint is going to take a nap.\"",
+          "next": "ch12-011",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-011": {
+          "speaker": "narrator",
+          "text": "Querying in a loop (N+1): you decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Use one `JOIN` or `WHERE user_id = ANY($1)` batch query, then group by `user_id` in memory",
+              "next": "ch12-012a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "Replaced N+1 with one batch query",
+              "why": "Merging N queries into one cuts round trips from 101 to 1. `ANY($1)` with an array bind in `sqlx::query` is the clean way."
+            },
+            {
+              "text": "Add `tokio::time::sleep(10ms)` in the loop to spread the load",
+              "next": "ch12-012b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "Added sleep inside the loop",
+              "why": "Sleeping makes it slower while the query count stays at 101. The problem is N+1, not concurrency."
+            },
+            {
+              "text": "Use `unwrap_or_default()` for each user's orders and return empty on error",
+              "next": "ch12-012c",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "Swallowed errors with unwrap_or_default",
+              "why": "This doesn't fix N+1: the database still gets 101 queries, just with the errors swallowed."
+            }
+          ]
+        },
+        "ch12-012a": {
+          "speaker": "narrator",
+          "text": "You switch to one query: `SELECT user_id, id, total FROM orders WHERE user_id = ANY($1)`, then group with a `HashMap`.\nThe endpoint drops from 1.8 seconds to 40 milliseconds.",
+          "next": "ch12-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-012b": {
+          "speaker": "narrator",
+          "text": "With the sleep, the endpoint goes from 1.8 seconds to 2.8 seconds.\nYou realize the query count is the problem, switch to a batch query, and it drops to 40 milliseconds.",
+          "next": "ch12-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-012c": {
+          "speaker": "narrator",
+          "text": "Empty lists stop the errors, but the log still shows over a hundred SQL statements.\nYou delete the loop, switch to one batch query, and the endpoint finally gets fast.",
+          "next": "ch12-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-013": {
+          "speaker": "narrator",
+          "text": "Last one: placing an order writes to `orders` and decrements `stock`.\nYou run two separate `sqlx::query(...).execute(&pool)` calls. When the second fails, the first is already committed.\nStock wasn't reduced, but there's an extra order.",
+          "next": "ch12-014",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-014": {
+          "speaker": "you",
+          "text": "\"So... who bought this?\"",
+          "next": "ch12-015",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-015": {
+          "speaker": "narrator",
+          "text": "Two writes must both succeed or both fail. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Wrap both statements in `let mut tx = pool.begin().await?;`, call `tx.commit().await?` on success, roll back on error",
+              "next": "ch12-016a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "Wrapped both writes in a transaction",
+              "why": "A transaction gives atomicity: both writes share one transaction, and any failure rolls back. No more \"order written, stock untouched\"."
+            },
+            {
+              "text": "Write the order, write the stock, and run a manual `DELETE` if it fails",
+              "next": "ch12-016b",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "Wrote a manual compensating DELETE",
+              "why": "Manual compensation never runs if the process crashes or the network drops, and under concurrency it can delete the wrong row. Transactions exist for this."
+            },
+            {
+              "text": "Put both statements in a `for` loop and retry until they succeed",
+              "next": "ch12-016c",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "Retried two independent statements in a loop",
+              "why": "Retries don't give atomicity: the first statement is already committed, so the data stays half-done until the second succeeds."
+            }
+          ]
+        },
+        "ch12-016a": {
+          "speaker": "narrator",
+          "text": "You use `let mut tx = pool.begin().await?;`, execute both statements through `&mut *tx`, and finish with `tx.commit().await?`.\nWhen an order fails, the order and the stock roll back together.\nYou barely pass the database course.",
+          "next": "ch12-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-016b": {
+          "speaker": "narrator",
+          "text": "You add `DELETE FROM orders WHERE id = $1` in the `Err` branch.\nDuring testing the process restarts before the compensation runs, leaving a ghost order in the database.\nYou switch to a transaction.",
+          "next": "ch12-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-016c": {
+          "speaker": "narrator",
+          "text": "You retry five times. The first four fail for lack of stock, but five orders are already in the table.\nYou finally use `pool.begin()` and `commit()`.",
+          "next": "ch12-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch12-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch13",
+      "number": "13",
+      "title": "Login & Secrets",
+      "tagline": "Users want to log in, and security usually dies in the laziest line of code.",
+      "goal": "Store passwords, secrets, and responses safely — don't hand out user data by accident.",
+      "status": "ready",
+      "minutes": 200,
+      "start": "ch13-001",
+      "complete": {
+        "title": "Passwords are hashed, secrets are out of the code.",
+        "text": "Register, login, tokens, response models — you filled in the obvious holes.\nSecurity isn't perfect, but it's no longer zero."
+      },
+      "screens": {
+        "ch13-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "schema.sql — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "CREATE TABLE users ("
+            ],
+            [
+              "dim",
+              "    id BIGSERIAL PRIMARY KEY,"
+            ],
+            [
+              "dim",
+              "    name TEXT NOT NULL,"
+            ],
+            [
+              "err",
+              "    password TEXT NOT NULL"
+            ],
+            [
+              "dim",
+              ");"
+            ]
+          ]
+        },
+        "ch13-004a": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "auth.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "let salt = SaltString::generate(&mut OsRng);"
+            ],
+            [
+              "out",
+              "let hash = Argon2::default().hash_password(password.as_bytes(), &salt)?;"
+            ],
+            [
+              "dim",
+              "Argon2::default().verify_password(password.as_bytes(), &parsed_hash)"
+            ],
+            [
+              "ok",
+              "$argon2id$v=19$m=19456,t=2,p=1$..."
+            ]
+          ]
+        },
+        "ch13-005": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "auth.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "err",
+              "const JWT_SECRET: &str = \"my-secret-123\";"
+            ],
+            [
+              "dim",
+              "let token = encode(&Header::default(), &claims, &EncodingKey::from_secret(JWT_SECRET.as_bytes()))?;"
+            ],
+            [
+              "warn",
+              "git push origin main"
+            ]
+          ]
+        },
+        "ch13-008a": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "ubuntu@server: /etc",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ systemctl cat backend"
+            ],
+            [
+              "out",
+              "EnvironmentFile=/etc/backend.env"
+            ],
+            [
+              "cmd",
+              "ubuntu@server:~$ sudo chmod 600 /etc/backend.env"
+            ],
+            [
+              "dim",
+              "JWT_SECRET=••••••••"
+            ],
+            [
+              "ok",
+              "Old secret rotated"
+            ]
+          ]
+        },
+        "ch13-009": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "SERVER_IP:3000/api/users",
+          "url": "http://SERVER_IP:3000/api/users",
+          "lines": [
+            [
+              "out",
+              "[{\"id\":1,\"name\":\"alice\",\"password_hash\":\"$argon2id$v=19$m=19456,t=2,p=1$...\"}]"
+            ],
+            [
+              "warn",
+              "(Something that shouldn't be here is in the response)"
+            ]
+          ]
+        },
+        "ch13-012a": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "SERVER_IP:3000/api/users",
+          "url": "http://SERVER_IP:3000/api/users",
+          "lines": [
+            [
+              "ok",
+              "[{\"id\":1,\"name\":\"alice\"},{\"id\":2,\"name\":\"bob\"}]"
+            ],
+            [
+              "dim",
+              "HTTP 200 OK · no extra fields"
+            ]
+          ]
+        },
+        "ch13-015a": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "server.log",
+          "lines": [
+            [
+              "warn",
+              "WARN login failed: user=admin attempts=12"
+            ],
+            [
+              "out",
+              "INFO rate_limit: 10.0.0.7 -> 429 Too Many Requests"
+            ],
+            [
+              "dim",
+              "(The credential-stuffing requests queue up)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch13-001": {
+          "speaker": "narrator",
+          "text": "A user writes: \"Can we get login? I'm tired of retyping my name after every refresh.\"\nYou open the `users` table and find a `password` column — storing plaintext.",
+          "next": "ch13-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-002": {
+          "speaker": "you",
+          "text": "\"Wait, when did this column get here?\"",
+          "next": "ch13-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-003": {
+          "speaker": "narrator",
+          "text": "How to store passwords: you decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Use `argon2` with a salted slow hash, store only the hash, verify with `Argon2::verify_password`",
+              "next": "ch13-004a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "Switched to argon2 hashing",
+              "why": "`argon2` is a slow hash built for passwords, with a random salt, resistant to rainbow tables and brute force. Even a leaked database doesn't reveal the passwords."
+            },
+            {
+              "text": "Use `md5`; it's one-way anyway",
+              "next": "ch13-004b",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "Stored passwords with MD5",
+              "why": "MD5 is long broken, fast enough to try billions of guesses per second, and unsalted. Using it for passwords is as good as storing nothing."
+            },
+            {
+              "text": "Store plaintext; the database has a password anyway",
+              "next": "ch13-004c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "Stored plaintext passwords",
+              "why": "If the database leaks, plaintext passwords compromise users' accounts on other sites too. Passwords must never be stored in plaintext."
+            }
+          ]
+        },
+        "ch13-004a": {
+          "speaker": "narrator",
+          "text": "You add `argon2` to `Cargo.toml`, generate a random salt with `SaltString::generate(&mut OsRng)`, and store hashes from `Argon2::default().hash_password(...)`.\nLogin only checks `verify_password`.\nYou also reset every existing plaintext password and email users to set a new one.",
+          "next": "ch13-005",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-004b": {
+          "speaker": "narrator",
+          "text": "You store MD5. One day the database is stolen and the hashes hit a rainbow table; half are recovered in an afternoon.\nYou switch to `argon2` overnight, add salts, and rehash everything.",
+          "next": "ch13-005",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-004c": {
+          "speaker": "narrator",
+          "text": "You keep plaintext. A week later a database backup is accidentally pushed to a public repo and every password is exposed.\nYou drop the column, switch to `argon2` hashes, and ask users to reset their passwords.",
+          "next": "ch13-005",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-005": {
+          "speaker": "narrator",
+          "text": "Passwords are done, so you write the login endpoint. When signing tokens you add this line:\n`const JWT_SECRET: &str = \"my-secret-123\";`\nThen you push the code to GitHub.",
+          "next": "ch13-006",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-006": {
+          "speaker": "you",
+          "text": "\"Wait, should this line be visible to anyone?\"",
+          "next": "ch13-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-007": {
+          "speaker": "narrator",
+          "text": "Where to keep the JWT secret: you decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Read `JWT_SECRET` from the environment (`std::env::var(\"JWT_SECRET\")`), configured on the server and never committed",
+              "next": "ch13-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "Read the JWT secret from the environment",
+              "why": "Once a secret is in Git history, deleting it doesn't remove it from history. Put it in an environment variable or secret manager; keep only `.env.example` in the repo."
+            },
+            {
+              "text": "Change the secret to `my-secret-1234567890`; longer is safer",
+              "next": "ch13-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "Only made the hardcoded secret longer",
+              "why": "Longer but still hardcoded and pushed to GitHub means everyone can see it. The problem is location, not length."
+            },
+            {
+              "text": "Put the secret in `README.md` so it's easy to find later",
+              "next": "ch13-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "Put the secret in the README",
+              "why": "The README is public just like the code. Putting a secret in the docs is posting it on the front door."
+            }
+          ]
+        },
+        "ch13-008a": {
+          "speaker": "narrator",
+          "text": "You delete the constant and read `std::env::var(\"JWT_SECRET\")`, panicking at startup if it's missing.\nOn the server you add `EnvironmentFile=/etc/backend.env` with mode `600`.\nAs for the old secret in Git history... you rotate it.",
+          "next": "ch13-009",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-008b": {
+          "speaker": "narrator",
+          "text": "You lengthen the secret to 20 characters and push it to GitHub anyway.\nThe next day you get an email: someone found it in your repo.\nYou delete the constant, read it from the environment, and rotate it.",
+          "next": "ch13-009",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-008c": {
+          "speaker": "narrator",
+          "text": "You put the secret in the README's deployment section.\nA stranger clones the repo and signs an admin token with it.\nYou remove that line from the README, read the secret from the environment, and rotate it.",
+          "next": "ch13-009",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-009": {
+          "speaker": "narrator",
+          "text": "Login finally issues tokens. You also let `GET /api/users` return `Json<Vec<User>>` directly.\nThe moment you refresh, the response contains a long `$argon2id$...` string.",
+          "next": "ch13-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-010": {
+          "speaker": "you",
+          "text": "\"Why is the hash in the response too...\"",
+          "next": "ch13-011",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-011": {
+          "speaker": "narrator",
+          "text": "Should the API response filter fields? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Define a separate `UserResponse { id, name }`, convert from `User`, and never put password hashes in responses",
+              "next": "ch13-012a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "Added a dedicated response type",
+              "why": "The database model and the API response aren't the same thing. A dedicated response struct keeps new sensitive fields from leaking by accident."
+            },
+            {
+              "text": "Add `#[serde(skip_serializing)]` to `password_hash` and return everything else",
+              "next": "ch13-012b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "Hid the hash with skip_serializing",
+              "why": "`skip_serializing` hides the hash, but future email, phone, or internal fields on the model still leak automatically. A dedicated response type is safer."
+            },
+            {
+              "text": "Rename the hash field to `hidden_password_hash` so nobody notices",
+              "next": "ch13-012c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "Renamed the hash field",
+              "why": "Renaming doesn't change what's in the JSON. Attackers won't ignore a field because its name says hidden."
+            }
+          ]
+        },
+        "ch13-012a": {
+          "speaker": "narrator",
+          "text": "You add `UserResponse { id, name }`, and `From<User> for UserResponse` copies only those two fields.\nThe response is clean. You also unify the login failure message to \"invalid username or password\" so it never says which one was wrong.",
+          "next": "ch13-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-012b": {
+          "speaker": "narrator",
+          "text": "The hash is hidden, but next week you add `email` and `phone` to `User` and they show up in the API automatically.\nYou switch to a dedicated `UserResponse`.",
+          "next": "ch13-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-012c": {
+          "speaker": "narrator",
+          "text": "The field name changed; the value didn't. You stare at the `$argon2id$` in the response and switch to `UserResponse` anyway.",
+          "next": "ch13-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-013": {
+          "speaker": "narrator",
+          "text": "At 2 a.m., the login endpoint starts getting three hundred requests per second, all for the same username.\nSomeone is credential stuffing.",
+          "next": "ch13-014",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-014": {
+          "speaker": "narrator",
+          "text": "The login endpoint is under attack. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Add rate limiting (per IP and per username), back off or lock after repeated failures, and log alerts",
+              "next": "ch13-015a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "Added rate limiting and backoff to login",
+              "why": "Rate limiting and backoff make credential stuffing expensive. Counting by both IP and username stops either dimension from being bypassed."
+            },
+            {
+              "text": "Add `sleep(2s)` to login so every attempt is slower",
+              "next": "ch13-015b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "Added sleep(2s) to login",
+              "why": "A global 2-second sleep stalls real users too, and 300 concurrent requests still queue up while tying up worker threads."
+            },
+            {
+              "text": "Change the error to \"user not found\" so attackers know to switch usernames",
+              "next": "ch13-015c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "Changed the login error to \"user not found\"",
+              "why": "That helps attackers enumerate which usernames exist. Login failures should use one message that doesn't reveal whether the user exists."
+            }
+          ]
+        },
+        "ch13-015a": {
+          "speaker": "narrator",
+          "text": "You add a rate-limiting layer with `tower_governor` and exponential backoff on failures.\nThe credential-stuffing requests turn into a wall of `429 Too Many Requests`.\nThe world goes quiet.",
+          "next": "ch13-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-015b": {
+          "speaker": "narrator",
+          "text": "You add `sleep(2s)`. Real users now wait two seconds, while 300 concurrent requests pin every tokio worker thread.\nYou remove the sleep and switch to rate limiting and backoff.",
+          "next": "ch13-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-015c": {
+          "speaker": "narrator",
+          "text": "You change the error to \"user not found\". The next day the attackers' wordlist is twice as precise.\nYou restore the unified message and add rate limiting.",
+          "next": "ch13-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch13-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch14",
+      "number": "14",
+      "title": "The Performance Wall",
+      "tagline": "Everything works, and then you notice it's slow as if it were deep in thought.",
+      "goal": "Find the real bottleneck: avoid blocking IO, needless clones, and blind optimization.",
+      "status": "ready",
+      "minutes": 160,
+      "start": "ch14-001",
+      "complete": {
+        "title": "P99 is back under 20 ms.",
+        "text": "You didn't rewrite the backend — you just moved the blocking file read and the clone in the loop.\nSometimes performance really is a few lines of code."
+      },
+      "screens": {
+        "ch14-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "server.log",
+          "lines": [
+            [
+              "out",
+              "INFO request{path=/api/users}: loading config.json"
+            ],
+            [
+              "warn",
+              "GET /api/users   200   812ms"
+            ],
+            [
+              "dim",
+              "CPU usage: 5%"
+            ]
+          ]
+        },
+        "ch14-004a": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "main.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "let raw = tokio::fs::read_to_string(\"config.json\").await?;"
+            ],
+            [
+              "out",
+              "let config: Config = serde_json::from_str(&raw)?;"
+            ],
+            [
+              "ok",
+              "let state = AppState { pool, config };"
+            ]
+          ]
+        },
+        "ch14-005": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "handlers.rs — backend — Visual Studio Code",
+          "lines": [
+            [
+              "warn",
+              "for user in users.clone() {"
+            ],
+            [
+              "dim",
+              "    output.push(render(&user));"
+            ],
+            [
+              "dim",
+              "}"
+            ],
+            [
+              "dim",
+              "(users: 10,000 rows)"
+            ]
+          ]
+        },
+        "ch14-008a": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "server.log",
+          "lines": [
+            [
+              "out",
+              "GET /api/users   200   30ms"
+            ],
+            [
+              "dim",
+              "P99: 30ms"
+            ]
+          ]
+        },
+        "ch14-009": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "server.log",
+          "lines": [
+            [
+              "out",
+              "GET /api/users   200   30ms"
+            ],
+            [
+              "dim",
+              "P99: 30ms"
+            ],
+            [
+              "warn",
+              "(Can it go faster? Don't guess)"
+            ]
+          ]
+        },
+        "ch14-011a": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "ubuntu@server: ~/backend",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~/backend$ oha -z 30s -c 50 http://127.0.0.1:3000/api/users"
+            ],
+            [
+              "out",
+              "Status code distribution: [200] 14982 responses"
+            ],
+            [
+              "warn",
+              "flamegraph: serde_json::to_string  38%"
+            ],
+            [
+              "ok",
+              "P99 18ms"
+            ]
+          ]
+        },
+        "ch14-012": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "server.log",
+          "lines": [
+            [
+              "out",
+              "GET /api/users   200   18ms"
+            ],
+            [
+              "dim",
+              "P99: 18ms"
+            ],
+            [
+              "dim",
+              "(The line on the dashboard is flat)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch14-001": {
+          "speaker": "narrator",
+          "text": "Once users reach ten thousand, the list endpoint's P99 climbs from 12ms to 800ms.\nStrangely, CPU usage is only 5%.\nYou open the logs and find an extra line on every request: `loading config.json`.",
+          "next": "ch14-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch14-002": {
+          "speaker": "you",
+          "text": "\"It reads the config file on every request?\"",
+          "next": "ch14-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch14-003": {
+          "speaker": "narrator",
+          "text": "Reading the config: you decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Read `config.json` once at startup with `tokio::fs::read_to_string(\"config.json\").await`, store it in `AppState`, and read memory per request",
+              "next": "ch14-004a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "Loaded the config once at startup",
+              "why": "Config rarely changes while running. Reading it once at startup into shared state avoids disk IO per request and avoids blocking runtime threads."
+            },
+            {
+              "text": "Call `std::fs::read_to_string(\"config.json\")` directly inside the async handler",
+              "next": "ch14-004b",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "Used blocking file IO inside an async handler",
+              "why": "`std::fs` is blocking IO and stalls the whole tokio worker thread; under load every request queues. Reading the file per request is wasteful anyway."
+            },
+            {
+              "text": "Switch to `include_str!(\"config.json\")` so it's compiled into the binary",
+              "next": "ch14-004c",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "Compiled the config into the binary",
+              "why": "`include_str!` avoids disk reads, but the config is baked into the binary — changing it means rebuilding and redeploying. Config and code should stay separate."
+            }
+          ]
+        },
+        "ch14-004a": {
+          "speaker": "narrator",
+          "text": "You read `config.json` once at startup and put the parsed struct in `AppState`.\nThe `loading config.json` line disappears from the logs, and P99 drops from 800ms to 90ms.",
+          "next": "ch14-005",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch14-004b": {
+          "speaker": "narrator",
+          "text": "You call `std::fs::read_to_string` in every handler.\nUnder load, blocking IO pins every tokio worker thread and the endpoint is slower than before.\nYou read it once at startup into `AppState`, and P99 drops to 90ms.",
+          "next": "ch14-005",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch14-004c": {
+          "speaker": "narrator",
+          "text": "`include_str!` makes reads fast, but the next day a timeout needs changing and you have to rebuild and redeploy.\nYou go back to reading `config.json` at startup and storing it in `AppState`.",
+          "next": "ch14-005",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch14-005": {
+          "speaker": "narrator",
+          "text": "90ms still isn't enough. You stare at the handler for a while:\n`for user in users.clone() { ... }`\n`users` has ten thousand rows, and every request copies the whole thing.",
+          "next": "ch14-006",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch14-006": {
+          "speaker": "you",
+          "text": "\"This `clone()`... look familiar?\"",
+          "next": "ch14-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch14-007": {
+          "speaker": "narrator",
+          "text": "The `clone()` in the loop: you decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Borrow `&users` or iterate `for user in &users`, and call `to_owned()` only on fields that need ownership",
+              "next": "ch14-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "Switched to borrowing iteration",
+              "why": "Read-only iteration doesn't need to copy the whole `Vec`. Borrow with `&users` and `clone()` only the individual fields that truly need ownership."
+            },
+            {
+              "text": "Use `users.to_vec()` instead of `users.clone()`; it looks shorter",
+              "next": "ch14-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "Switched to to_vec()",
+              "why": "`to_vec()` copies the whole `Vec` and every element just like `clone()`; only the spelling differs."
+            },
+            {
+              "text": "Wrap `users.clone()` in `async` so it copies in the background",
+              "next": "ch14-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "Wrapped the clone in async",
+              "why": "Wrapping in `async` doesn't remove the copy, it just adds a task hop; and a borrow of `users` can't live across `.await` anyway."
+            }
+          ]
+        },
+        "ch14-008a": {
+          "speaker": "narrator",
+          "text": "You change it to `for user in &users` and `clone()` only the fields you need for output.\nP99 drops to 30ms.",
+          "next": "ch14-009",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch14-008b": {
+          "speaker": "narrator",
+          "text": "You switch to `to_vec()` and P99 doesn't budge.\nOnly when you remove the full `Vec` copy and borrow instead does P99 fall to 30ms.",
+          "next": "ch14-009",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch14-008c": {
+          "speaker": "narrator",
+          "text": "You wrap the copy in `async`. The compiler hands you a lifetime error; after fixing it, P99 is still 90ms.\nYou remove the copy and borrow in the loop, and P99 drops to 30ms.",
+          "next": "ch14-009",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch14-009": {
+          "speaker": "narrator",
+          "text": "Ten milliseconds left. You want to optimize further but don't know where to start.\nYou decide to measure first instead of guessing.",
+          "next": "ch14-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch14-010": {
+          "speaker": "narrator",
+          "text": "Finding the bottleneck: you decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Load test with `oha` or `wrk`, then inspect the flame graph with `cargo flamegraph` / `perf`",
+              "next": "ch14-011a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "Measured with a load test and flame graph first",
+              "why": "Measure before optimizing. A load test gives a stable latency distribution, and a flame graph shows where the CPU actually goes."
+            },
+            {
+              "text": "Rewrite the database queries, JSON serialization, and routing on a hunch",
+              "next": "ch14-011b",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "Rewrote queries and routing on a hunch",
+              "why": "Optimizing without data is a gamble. You might spend two days on a cold path while the real bottleneck stays put."
+            },
+            {
+              "text": "Set `opt-level = \"z\"` in `Cargo.toml`; smaller binaries are faster",
+              "next": "ch14-011c",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "Set opt-level to z",
+              "why": "`opt-level = \"z\"` optimizes for size, not speed, and can make performance worse. Performance work needs profiling, not a different optimization level."
+            }
+          ]
+        },
+        "ch14-011a": {
+          "speaker": "narrator",
+          "text": "You install `oha` and run `oha -z 30s -c 50 http://127.0.0.1:3000/api/users`.\nIn the flame graph, the widest block is `serde_json::to_string` — you were converting the whole list to a string before returning, then axum converted it again.\nYou remove the redundant serialization and P99 drops to 18ms.",
+          "next": "ch14-012",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch14-011b": {
+          "speaker": "narrator",
+          "text": "You spend two days rewriting queries and routing. P99 goes from 30ms to 29ms.\nThen `oha` reveals the real hotspot is redundant JSON serialization. Remove it and P99 hits 18ms.",
+          "next": "ch14-012",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch14-011c": {
+          "speaker": "narrator",
+          "text": "You set `opt-level = \"z\"`. The binary shrinks 20% and P99 climbs to 35ms.\nYou revert it, run `oha`, and discover the hotspot is redundant JSON serialization.",
+          "next": "ch14-012",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch14-012": {
+          "speaker": "narrator",
+          "text": "P99 is 18ms. Watching the flat line on the dashboard, you finally feel that \"optimization\" isn't magic.\nBut every release still means manual ssh, `git pull`, `cargo build --release`, and a restart...\nNext time, you'll automate that too.",
+          "next": "ch14-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch14-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch15",
+      "number": "15",
+      "title": "Release on Autopilot",
+      "tagline": "If you can ship it by hand once, let a machine do it a hundred times.",
+      "goal": "Use GitHub Actions, tests, and format checks to turn shipping into a single `git push`.",
+      "status": "ready",
+      "minutes": 160,
+      "start": "ch15-001",
+      "complete": {
+        "title": "From `git push` to live, all automatic.",
+        "text": "CI runs tests, checks formatting, builds the artifact, and the deploy script swaps the binary atomically and restarts the service.\nBackend v1.0.0 is live — and this time you didn't ssh in by hand."
+      },
+      "screens": {
+        "ch15-001": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>git push origin main"
+            ],
+            [
+              "out",
+              "To https://github.com/you/backend.git"
+            ],
+            [
+              "dim",
+              "   main -> main"
+            ]
+          ]
+        },
+        "ch15-002": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "ubuntu@server: ~/backend",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~/backend$ git pull"
+            ],
+            [
+              "cmd",
+              "ubuntu@server:~/backend$ cargo build --release"
+            ],
+            [
+              "cmd",
+              "ubuntu@server:~/backend$ sudo systemctl restart backend"
+            ],
+            [
+              "dim",
+              "(Every step depends on you remembering)"
+            ]
+          ]
+        },
+        "ch15-005a": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "GitHub Actions — ci.yml",
+          "lines": [
+            [
+              "out",
+              "Run cargo fmt --check"
+            ],
+            [
+              "err",
+              "Diff in src/handlers.rs at line 42"
+            ],
+            [
+              "dim",
+              "Run cargo clippy --all-targets -- -D warnings"
+            ],
+            [
+              "ok",
+              "Run cargo test  ✓ 2 passed"
+            ]
+          ]
+        },
+        "ch15-008a": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo test"
+            ],
+            [
+              "out",
+              "running 2 tests"
+            ],
+            [
+              "ok",
+              "test health_returns_ok ... ok"
+            ],
+            [
+              "ok",
+              "test users_returns_json ... ok"
+            ],
+            [
+              "dim",
+              "test result: ok. 2 passed; 0 failed"
+            ]
+          ]
+        },
+        "ch15-009": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "ubuntu@server: ~/backend",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ scp backend deploy@server:/tmp/backend.new"
+            ],
+            [
+              "cmd",
+              "ubuntu@server:~$ sudo mv /tmp/backend.new /opt/backend/backend && sudo systemctl restart backend"
+            ],
+            [
+              "ok",
+              "curl -fsS http://127.0.0.1:3000/health -> {\"status\":\"ok\"}"
+            ],
+            [
+              "dim",
+              "Auto-rollback to the previous version on failure"
+            ]
+          ]
+        },
+        "ch15-012": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>git log --oneline"
+            ],
+            [
+              "ok",
+              "a1b2c3d release: v1.0.0"
+            ],
+            [
+              "dim",
+              "e4f5a6b ci: fmt, clippy, test, deploy"
+            ],
+            [
+              "dim",
+              "9c8d7e6 feat: logs, pool, argon2"
+            ],
+            [
+              "dim",
+              "0f1e2d3 install, Git"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch15-001": {
+          "speaker": "narrator",
+          "text": "For every one-line change you have to: `git push` → ssh to the server → `git pull` → `cargo build --release` → `sudo systemctl restart backend`.\nOnce you changed the config and forgot to restart, so production ran the old version for three days.\nYou decide to automate it with GitHub Actions.",
+          "next": "ch15-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch15-002": {
+          "speaker": "narrator",
+          "text": "You open the server's shell history. It's all there:\n`git pull`, `cargo build --release`, `sudo systemctl restart backend`.\nEvery step depends on you remembering to type it.",
+          "next": "ch15-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch15-003": {
+          "speaker": "you",
+          "text": "\"If only something could remember these steps for me.\"",
+          "next": "ch15-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch15-004": {
+          "speaker": "narrator",
+          "text": "Automated deployment: you decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Write a GitHub Actions workflow: on push to `main`, run `cargo fmt --check`, `cargo clippy -- -D warnings`, and `cargo test`, then build release and deploy if all pass",
+              "next": "ch15-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "Wrote CI with fmt, clippy, and tests",
+              "why": "CI runs formatting, lint, and tests on every push, so broken code is caught before merge; build and deploy become repeatable steps instead of a memory test."
+            },
+            {
+              "text": "Add a server cron that runs `git pull` and restarts the service every minute",
+              "next": "ch15-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "Made the server pull and restart every minute",
+              "why": "A timed `git pull` ships untested commits straight to production, and restarting every minute interrupts requests in flight."
+            },
+            {
+              "text": "Write a local script that `scp`s `target/release/backend` over the running binary on the server",
+              "next": "ch15-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "Tried to scp over the running binary",
+              "why": "Overwriting a running executable on Linux fails with `Text file busy`; even after stopping the service there's no testing or rollback, and failures leave you scrambling."
+            }
+          ]
+        },
+        "ch15-005a": {
+          "speaker": "narrator",
+          "text": "You write three steps in `.github/workflows/ci.yml`: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, and `cargo test`.\nThe first run fails at `fmt`: three files aren't formatted.\nYou run `cargo fmt` locally and push again. All green.",
+          "next": "ch15-006",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch15-005b": {
+          "speaker": "narrator",
+          "text": "The cron pulls every minute. Once you push a half-finished branch and production restarts every minute for ten minutes.\nYou delete the cron and switch to GitHub Actions, deploying only after CI passes.",
+          "next": "ch15-006",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch15-005c": {
+          "speaker": "narrator",
+          "text": "`scp` over the running binary and the server replies `Text file busy`.\nYou stop the service, overwrite it, and the new version fails to start — five minutes of downtime.\nYou switch to CI deployment with tests and atomic replacement.",
+          "next": "ch15-006",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch15-006": {
+          "speaker": "narrator",
+          "text": "CI runs, but you still don't have a real automated test.\nEvery time you change a route, you refresh the browser by hand.\nYou decide to write tests for `/health` and `/api/users`.",
+          "next": "ch15-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch15-007": {
+          "speaker": "narrator",
+          "text": "Writing endpoint tests: you decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Call the `Router` directly with `tower::ServiceExt::oneshot` and assert the status code and JSON body",
+              "next": "ch15-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "Wrote in-process tests with oneshot",
+              "why": "`oneshot` sends a request through the `Router` and returns the response without binding a port. Tests are fast, stable, and CI-friendly."
+            },
+            {
+              "text": "Sleep 1s for the server to start, then hit `localhost:3000` with `reqwest`",
+              "next": "ch15-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "Wrote tests with sleep + reqwest",
+              "why": "Tests that depend on a port and sleep are slow and flaky; port conflicts on CI cause random failures. `oneshot` calling the router in-process is far more reliable."
+            },
+            {
+              "text": "Skip tests and add a `curl http://SERVER_IP:3000/health` step to CI",
+              "next": "ch15-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "Made CI curl the production server",
+              "why": "CI calling the public server exposes its address and never tests branch logic; by the time CI notices production is down, it's too late."
+            }
+          ]
+        },
+        "ch15-008a": {
+          "speaker": "narrator",
+          "text": "You write `#[tokio::test] async fn health_returns_ok()`: `let response = app().oneshot(Request::get(\"/health\").body(Body::empty()).unwrap()).await.unwrap();`\n`assert_eq!(response.status(), StatusCode::OK);`\n`cargo test` finishes in two seconds, all green.",
+          "next": "ch15-009",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch15-008b": {
+          "speaker": "narrator",
+          "text": "You write sleep + reqwest tests. On CI they fail twice: once from a port conflict, once because the server wasn't up yet.\nYou switch to `tower::ServiceExt::oneshot` and they finish in two seconds.",
+          "next": "ch15-009",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch15-008c": {
+          "speaker": "narrator",
+          "text": "CI curls the production server, testing a version that's three days old, and fails because the security group blocks GitHub's IP.\nYou sit down and write in-process tests with `oneshot`.",
+          "next": "ch15-009",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch15-009": {
+          "speaker": "narrator",
+          "text": "Tests are in. Deployment still needs one more step: get the built `backend` onto the server without killing the running service.\nYou write a deploy script: `scp` to a temporary path, atomically replace with `mv`, then `systemctl restart backend`.\nAfter the restart the script runs `curl -fsS /health` and rolls back to the previous version on failure.",
+          "next": "ch15-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch15-010": {
+          "speaker": "narrator",
+          "text": "Before the final release, you decide to give the version a proper name —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Set the version in `Cargo.toml` to `1.0.0`, tag `v1.0.0`, and document deployment in the README",
+              "next": "ch15-011a",
+              "correct": true,
+              "effects": {
+                "sanity": 3,
+                "time": 10
+              },
+              "log": "Released 1.0.0 and documented it",
+              "why": "A real release needs a clear version and tag so others (including you in six months) know what's running. Documenting deployment in the README saves you from relearning it next time."
+            },
+            {
+              "text": "Keep the version at `0.1.0`; it runs, doesn't it",
+              "next": "ch15-011b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "Left the version at 0.1.0",
+              "why": "Version numbers are a contract for people and tools. Staying at `0.1.0` means you can't tell which build is in production when something breaks."
+            },
+            {
+              "text": "Set `version` in `Cargo.toml` to `nightly`; it sounds newer",
+              "next": "ch15-011c",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "Set version to nightly",
+              "why": "`version` must be SemVer (`major.minor.patch`); `nightly` makes `cargo` fail immediately."
+            }
+          ]
+        },
+        "ch15-011a": {
+          "speaker": "narrator",
+          "text": "You set the version to `1.0.0`, commit, tag, and push.\nGitHub Actions runs tests, builds, and deploys automatically.\nYou refresh `http://SERVER_IP:3000/health` in the browser: `{\"status\":\"ok\"}`.\nFrom installing Git to now, you finally finished rewriting that backend.",
+          "next": "ch15-012",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch15-011b": {
+          "speaker": "narrator",
+          "text": "You ship as `0.1.0` again. Three days later production breaks, and even digging through CI logs you can't tell which build the server is running.\nYou change it to `1.0.0`, tag it, and add the README section.",
+          "next": "ch15-012",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch15-011c": {
+          "speaker": "narrator",
+          "text": "`cargo` errors out: `expected a version requirement`, because `nightly` isn't a valid version.\nYou set it back to `1.0.0`, tag it, and push.",
+          "next": "ch15-012",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch15-012": {
+          "speaker": "narrator",
+          "text": "You open `git log --oneline`. At the very bottom it says `install, Git`.\nThat was a long time ago.\nNow, after `git push`, tests run, the binary is swapped, the service restarts, and the health check turns green.\nYou shut down the computer and decide to write the docs tomorrow.",
+          "next": "ch15-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch15-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
     }
   ],
   "endings": {
     "good": {
       "title": "CLEARED: The Backend Is Live!",
-      "body": "All ten chapters cleared. From installing Git to rewriting your web backend in Rust, it's actually live.\nTotal time: {hours}. You decide to write the docs tomorrow."
+      "body": "All fifteen chapters cleared. From installing Git to rewriting your web backend in Rust, it's actually live.\nTotal time: {hours}. You decide to write the docs tomorrow."
     },
     "bad": {
       "title": "BAD ENDING: Not Cleared",

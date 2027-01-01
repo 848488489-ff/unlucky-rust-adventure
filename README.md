@@ -4,7 +4,7 @@
 
 A bilingual, browser-only dialogue game about a brand-new computer, a very small task ("install Git"), and the unreasonable amount of time it takes to get from there to rewriting your own web backend in Rust.
 
-Ten chapters: install Git → install Rust → `cargo new` → configure the editor → fight the borrow checker → survive dependencies → find `link.exe` → tame async → ship it → go live.
+Fifteen chapters: install Git → install Rust → `cargo new` → configure the editor → fight the borrow checker → survive dependencies → find `link.exe` → tame async → ship it → go live → logs and monitoring → database trouble → login and secrets → the performance wall → release on autopilot.
 
 No install, no build step, no dependencies. Open `index.html` and play.
 
@@ -63,11 +63,11 @@ The game opens in the **pure white** theme. Click the moon / sun button next to 
 
 ## Game rules
 
-- There are **10 chapters**:
+- There are **15 chapters**:
 
   | # | Chapter | About | Canonical time |
   |---|---------|-------|----------------|
-  | 01 | `install, Git` | install Git on Windows | 8h 00m |
+  | 01 | `install, Git` | install Git on Windows | 8h 25m |
   | 02 | `Hello Rust!` | install Rust and run `cargo run` | 10h 00m |
   | 03 | `cargo new` | start the backend rewrite | 4h 10m |
   | 04 | `VS Code's 32 Extensions` | editor, completion, modules | 4h 20m |
@@ -77,15 +77,20 @@ The game opens in the **pure white** theme. Click the moon / sun button next to 
   | 08 | `The Async Abyss` | Tokio, concurrency, deadlocks | 11h 00m |
   | 09 | `Shipping It` | release build, DLLs, git | 8h 30m |
   | 10 | `Going Live` | server, systemd, firewall | 10h 00m |
+  | 11 | `Logs & Monitoring` | tracing, redaction, health checks | 2h 50m |
+  | 12 | `Database Trouble` | pool, bind, N+1, transactions | 3h 30m |
+  | 13 | `Login & Secrets` | argon2, JWT secret, DTOs, rate limits | 3h 20m |
+  | 14 | `The Performance Wall` | blocking IO, clones, profiling | 2h 40m |
+  | 15 | `Release on Autopilot` | GitHub Actions, tests, atomic deploy | 2h 40m |
 
-  Total: **5095 minutes ≈ 85 hours**.
+  Total: **6020 minutes ≈ 100 hours**.
 - **Chapter Select** lets you start any unlocked chapter at any time. Each chapter unlocks as soon as you reach the end of the previous one, even if you failed it.
 - Choice points have exactly **one correct option** and one or more wrong options.
 - **One wrong choice fails the chapter.** A failed chapter can never clear in that run.
   - A failed chapter still **unlocks the next chapter**, so you can keep reading and finish the story.
   - The run ends in the **Bad Ending**, and the clear status is `NOT CLEARED`.
-- A chapter is **cleared** only when every choice in it was correct. The **Good Ending** (`CLEARED`) requires **all ten chapters cleared**.
-- The start screen shows a `CLEARED` badge once all ten chapters are cleared.
+- A chapter is **cleared** only when every choice in it was correct. The **Good Ending** (`CLEARED`) requires **all fifteen chapters cleared**.
+- The start screen shows a `CLEARED` badge once all fifteen chapters are cleared.
 - Wrong choices add small detours and change your **Sanity**; they do not block the story.
 - Progress is stored in your browser's `localStorage`: the current run (`unlucky-rust-save-v1`), per-chapter results and unlocks (`unlucky-rust-progress-v1`), the language preference (`unlucky-rust-lang-v2`), and the theme (`unlucky-rust-theme-v1`). Use **Start Over** to reset the run, or **Settings → Reset All Progress** to clear unlocks, clear records and the current save (language and theme are kept).
 
@@ -194,7 +199,7 @@ Useful details:
 - `effects.sanity` is clamped to `0–100`.
 - Inline formatting in text: `` `code` `` and `**bold**`; new lines use `\n`.
 - Every choice node must have exactly one `correct: true` option. Every option (correct or wrong) must have a bilingual `why`; it is shown in the chapter result and at the ending. The validator below checks both.
-- Every chapter is tuned so that every path takes the same total time (see its `minutes`). The ten chapters add up to `5095` minutes (≈ 85 hours).
+- Every chapter is tuned so that every path takes the same total time (see its `minutes`). The fifteen chapters add up to `6020` minutes (≈ 100 hours).
 - Endings are in `endings.good` and `endings.bad`. The good ending body supports `{hours}` (total cleared time); the bad ending body supports `{reason}`, which is filled with the mistakes made in the run and/or the chapters not cleared yet.
 
 A quick structural check (Node.js, optional):
