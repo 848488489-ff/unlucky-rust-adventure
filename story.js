@@ -108,6 +108,8 @@ window.UNLUCKY_STORY = {
     badReasonMissing: L("还没有通关的章节：**{chapters}**。", "Chapters not cleared yet: **{chapters}**."),
     chapterPassedNotCleared: L("本章全对，但还有别的章节没有通关，所以还是无法通关。", "This chapter is perfect, but other chapters aren't cleared yet, so the run cannot be cleared."),
     mistakeWhyLabel: L("错在哪", "What went wrong"),
+    themeToDark: L("切换到深色模式", "Switch to dark mode"),
+    themeToLight: L("切换到白色模式", "Switch to light mode"),
     chapterMistakesLabel: L("本章的失误", "Mistakes in this chapter"),
     endingMistakesLabel: L("错在哪里", "Where it went wrong"),
     endingNoMistakes: L("本次冒险没有选错，但还有章节没有通关。", "No wrong choices in this run, but some chapters are still not cleared."),

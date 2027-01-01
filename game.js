@@ -14,6 +14,7 @@
   const SAVE_KEY = "unlucky-rust-save-v1";
   const PROGRESS_KEY = "unlucky-rust-progress-v1";
   const LANG_KEY = "unlucky-rust-lang-v2";
+  const THEME_KEY = "unlucky-rust-theme-v1";
   const ui = STORY.ui;
 
   const $ = (selector) => document.querySelector(selector);
@@ -73,6 +74,7 @@
 
   let langPref = loadLangPref(); // "auto" | "zh" | "en"
   let lang = resolveLang(langPref); // "zh" | "en"
+  let theme = loadTheme(); // "light" (pure white, default) | "dark"
   let screen = "start"; // "start" | "select" | "game" | "ending"
   let state = null; // { chapterIndex, nodeId, sanity, time, log, mistakes }
   let overlay = null; // { type: "chapterIntro" | "chapterEnd", chapterIndex }
@@ -99,6 +101,38 @@
       : [navigator.language || "en"]);
     const first = String(languages[0] || "en").toLowerCase();
     return first.indexOf("zh") === 0 ? "zh" : "en";
+  }
+
+  function loadTheme() {
+    try {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === "light" || saved === "dark") return saved;
+    } catch (error) {
+      /* Ignore. */
+    }
+    return "light";
+  }
+
+  function applyTheme() {
+    document.documentElement.dataset.theme = theme;
+    const label = t(theme === "light" ? ui.themeToDark : ui.themeToLight);
+    document.querySelectorAll(".js-theme-toggle").forEach((button) => {
+      button.setAttribute("aria-label", label);
+      button.setAttribute("title", label);
+      button.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+    });
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#0f1124" : "#ffffff");
+  }
+
+  function toggleTheme() {
+    theme = theme === "light" ? "dark" : "light";
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch (error) {
+      /* Ignore. */
+    }
+    applyTheme();
   }
 
   function defaultProgress() {
@@ -474,10 +508,10 @@
     const chapterPassed = mistakeCount(currentIndex) === 0;
     const progress = loadProgress();
 
-    // Chapter 1: go on to chapter 2 in the same run, unless both chapters are
-    // already cleared and this chapter was perfect — then the good ending is ready.
+    // Every chapter cleared and this run is still perfect: the good ending is ready.
+    // Otherwise keep going through the remaining chapters of this run.
     if (currentIndex + 1 < STORY.chapters.length) {
-      if (chapterPassed && progress.cleared) {
+      if (chapterPassed && progress.cleared && mistakeCount() === 0) {
         overlay = null;
         screen = "ending";
         clearSave();
@@ -534,6 +568,8 @@
       button.classList.toggle("is-active", active);
       button.setAttribute("aria-pressed", active ? "true" : "false");
     });
+
+    applyTheme();
   }
 
   function renderStart() {
@@ -746,7 +782,7 @@
       } else if (!chapterPassed) {
         note = `<p class="result-note result-note-fail">${escapeHTML(t(ui.unlockedNext))}</p>`;
         nextLabel = t(ui.unlockNext);
-      } else if (progress.cleared) {
+      } else if (progress.cleared && runPerfect) {
         note = `<p class="result-note result-note-pass">${escapeHTML(t(ui.perfectChapter))}</p>`;
         nextLabel = t(ui.viewGoodEnding);
       } else {
@@ -793,7 +829,7 @@
       }
     }
 
-    const primary = els.overlay.querySelector("button");
+    const primary = els.overlay.querySelector(".btn-primary") || els.overlay.querySelector("button");
     if (primary) {
       requestAnimationFrame(() => {
         if (document.body.contains(primary)) primary.focus({ preventScroll: true });
@@ -938,6 +974,10 @@
 
   document.querySelectorAll(".js-lang-option").forEach((button) => {
     button.addEventListener("click", () => setLangPref(button.dataset.langOption));
+  });
+
+  document.querySelectorAll(".js-theme-toggle").forEach((button) => {
+    button.addEventListener("click", toggleTheme);
   });
 
   window.addEventListener("languagechange", () => {

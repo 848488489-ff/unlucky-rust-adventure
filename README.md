@@ -13,7 +13,7 @@ No install, no build step, no dependencies. Open `index.html` and play.
 ## Play
 
 1. Open `index.html` in a modern browser (Chrome, Edge, Firefox, Safari).
-2. Choose a language if you want — the game starts in **AUTO** mode.
+2. Choose a language or theme if you want — the game starts in **Auto** language mode and the **white** theme.
 3. Pick a chapter on the chapter select screen. Chapter 02 unlocks after you finish Chapter 01, even if you failed it.
 4. Read the dialogue, pick an option, and try to get every choice right.
 
@@ -21,25 +21,33 @@ The whole game is just these files:
 
 ```text
 index.html      page shell
-styles.css      visual design
+styles.css      visual design (white theme + dark theme)
 story.js        all dialogue, choices, correct answers, endings
 game.js         the small engine that runs story.js
+icon.svg        the SVG app icon (favicon, brand mark)
 README.md       this file
 README.zh.md    Chinese README
+LICENSE         The Unlicense
 ```
 
 ---
 
-## Language: AUTO by default
+## Language: Auto by default
 
-The default language setting is **AUTO**. It follows your browser / system language:
+The default language setting is **Auto**. It follows your browser / system language:
 
 - browser language starts with `zh` → Chinese
 - anything else → English
 
-At any time, use the `AUTO · 中 · EN` buttons (on the start screen, in the game top bar, and on the ending screen) to switch to Chinese or English immediately. Your choice is remembered in `localStorage`. Choosing `AUTO` again returns control to the browser language.
+At any time, use the `Auto · Chinese · EN` buttons (on the start screen, on the chapter select screen, in the game top bar, and on the ending screen) to switch to Chinese or English immediately. Your choice is remembered in `localStorage`. Choosing `Auto` again returns control to the browser language.
 
 Every piece of UI and story text exists in both Chinese and English.
+
+---
+
+## Theme: white by default
+
+The game opens in the **pure white** theme. Click the moon / sun button next to the language switch (on every screen) to toggle the **dark** theme; the choice is remembered in `localStorage` (`unlucky-rust-theme-v1`). Both themes share one stylesheet: the colours are CSS variables in `:root` (light) and `[data-theme="dark"]` (dark).
 
 ---
 
@@ -69,7 +77,7 @@ Every piece of UI and story text exists in both Chinese and English.
 - A chapter is **cleared** only when every choice in it was correct. The **Good Ending** (`CLEARED`) requires **all ten chapters cleared**.
 - The start screen shows a `CLEARED` badge once all ten chapters are cleared.
 - Wrong choices add small detours and change your **Sanity**; they do not block the story.
-- Progress is stored in your browser's `localStorage`: the current run (`unlucky-rust-save-v1`), per-chapter results and unlocks (`unlucky-rust-progress-v1`), and the language preference (`unlucky-rust-lang-v2`). Use **Start Over** (or the menu) to reset the run.
+- Progress is stored in your browser's `localStorage`: the current run (`unlucky-rust-save-v1`), per-chapter results and unlocks (`unlucky-rust-progress-v1`), the language preference (`unlucky-rust-lang-v2`), and the theme (`unlucky-rust-theme-v1`). Use **Start Over** (or the menu) to reset the run.
 
 ---
 
@@ -164,7 +172,7 @@ node -e "const fs=require('fs'),vm=require('vm');const c={window:{}};vm.createCo
 - Runs directly from `file://`; no server is required. If your browser restricts `localStorage` for local files, the game still runs, but progress will not persist. Clearing your browser's site data also resets progress.
 - The game is intentionally offline: no external fonts, images, analytics, or network calls.
 - The story is a comedy; the "correct" choices are the ones that keep the canonical, very unlucky path on track. Wrong choices are tempting detours that still unlock the next chapter but prevent a clear — and each one explains itself.
-- The background art is inline SVG in `index.html` (no image files, no network).
+- All artwork is SVG: the background is inline SVG in `index.html` (recoloured by CSS variables), and the app icon is `icon.svg` (also used as the favicon and brand mark). No raster images, no network.
 - Chinese README: [README.zh.md](README.zh.md)
 
 ## License

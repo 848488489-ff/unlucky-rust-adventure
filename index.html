@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <meta name="description" content="UNLUCKY RUST — a bilingual dialogue game about absurd Rust problems.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="UNLUCKY RUST — a bilingual dialogue game about rewriting your web backend in Rust.">
   <title>倒霉 Rust 历险记 · UNLUCKY RUST</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -15,45 +17,45 @@
     <svg class="bg-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <pattern id="bg-dots" width="46" height="46" patternUnits="userSpaceOnUse">
-          <circle cx="3" cy="3" r="1.5" fill="#ffffff" opacity="0.09"></circle>
+          <circle cx="3" cy="3" r="1.5" class="bg-dot"></circle>
         </pattern>
       </defs>
       <rect width="1440" height="900" fill="url(#bg-dots)"></rect>
 
-      <g transform="translate(1180 190)" opacity="0.55">
-        <circle r="176" fill="none" stroke="#2c3466" stroke-width="46" stroke-dasharray="30 36"></circle>
-        <circle r="138" fill="none" stroke="#f74c00" stroke-width="18" opacity="0.5"></circle>
-        <circle r="96" fill="none" stroke="#2c3466" stroke-width="14"></circle>
-        <circle r="40" fill="#2c3466"></circle>
+      <g transform="translate(1180 190)" opacity="0.75">
+        <circle r="176" class="bg-ring-a" stroke-width="46" stroke-dasharray="30 36"></circle>
+        <circle r="138" class="bg-ring-b" stroke-width="18"></circle>
+        <circle r="96" class="bg-ring-a" stroke-width="14"></circle>
+        <circle r="40" class="bg-ring-fill"></circle>
       </g>
 
-      <g fill="none" stroke="#3d4788" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.8">
+      <g class="bg-trace" transform="translate(0 120)" opacity="0.8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
         <path d="M-20 780 H240 L320 700 H520"></path>
         <path d="M-20 840 H160 L240 760 H420 L470 710"></path>
         <path d="M320 700 V620 H470"></path>
       </g>
-      <g fill="#ffc53d" opacity="0.85">
+      <g class="bg-node" transform="translate(0 120)" opacity="0.8">
         <circle cx="520" cy="700" r="7"></circle>
         <circle cx="470" cy="710" r="7"></circle>
         <circle cx="470" cy="620" r="7"></circle>
       </g>
 
-      <g transform="translate(980 610)" opacity="0.5">
-        <rect x="0" y="0" width="330" height="200" rx="18" fill="#212751" stroke="#3d4788" stroke-width="5"></rect>
-        <path d="M18 0 H312 A18 18 0 0 1 330 18 V40 H0 V18 A18 18 0 0 1 18 0 Z" fill="#2c3466"></path>
+      <g transform="translate(980 610)">
+        <rect x="0" y="0" width="330" height="200" rx="18" class="bg-win-body" stroke-width="5"></rect>
+        <path d="M18 0 H312 A18 18 0 0 1 330 18 V40 H0 V18 A18 18 0 0 1 18 0 Z" class="bg-win-bar"></path>
         <circle cx="30" cy="20" r="7" fill="#ff5d6c"></circle>
         <circle cx="54" cy="20" r="7" fill="#ffc53d"></circle>
         <circle cx="78" cy="20" r="7" fill="#58e08b"></circle>
-        <rect x="28" y="66" width="180" height="12" rx="6" fill="#3d4788"></rect>
-        <rect x="28" y="96" width="240" height="12" rx="6" fill="#3d4788"></rect>
-        <rect x="28" y="126" width="120" height="12" rx="6" fill="#f74c00" opacity="0.8"></rect>
-        <rect x="28" y="156" width="60" height="12" rx="6" fill="#17b3ad" opacity="0.8"></rect>
+        <rect x="28" y="66" width="180" height="12" rx="6" class="bg-win-line"></rect>
+        <rect x="28" y="96" width="240" height="12" rx="6" class="bg-win-line"></rect>
+        <rect x="28" y="126" width="120" height="12" rx="6" class="bg-win-accent"></rect>
+        <rect x="28" y="156" width="60" height="12" rx="6" class="bg-win-sea"></rect>
       </g>
 
-      <g transform="translate(120 150)" opacity="0.4">
-        <path d="M70 0 L140 122 H0 Z" fill="none" stroke="#ffc53d" stroke-width="10" stroke-linejoin="round"></path>
-        <rect x="64" y="42" width="12" height="44" rx="6" fill="#ffc53d"></rect>
-        <circle cx="70" cy="102" r="7" fill="#ffc53d"></circle>
+      <g transform="translate(700 30)" opacity="0.7">
+        <path d="M70 0 L140 122 H0 Z" class="bg-warn" stroke-width="10" stroke-linejoin="round"></path>
+        <rect x="64" y="42" width="12" height="44" rx="6" class="bg-warn-fill"></rect>
+        <circle cx="70" cy="102" r="7" class="bg-warn-fill"></circle>
       </g>
     </svg>
   </div>
@@ -61,13 +63,20 @@
   <div id="app" class="app">
     <!-- ============================== START ============================== -->
     <section id="screen-start" class="screen start-screen" aria-labelledby="start-title">
-      <div class="lang-switch start-lang" role="group" aria-label="Language / 语言">
-        <button type="button" class="lang-option js-lang-option" data-lang-option="auto" aria-pressed="true">AUTO</button>
-        <button type="button" class="lang-option js-lang-option" data-lang-option="zh" aria-pressed="false">中</button>
-        <button type="button" class="lang-option js-lang-option" data-lang-option="en" aria-pressed="false">EN</button>
+      <div class="screen-tools start-lang">
+        <div class="lang-switch" role="group" aria-label="Language / 语言">
+          <button type="button" class="lang-option js-lang-option" data-lang-option="auto" aria-pressed="true">Auto</button>
+          <button type="button" class="lang-option js-lang-option" data-lang-option="zh" aria-pressed="false">Chinese</button>
+          <button type="button" class="lang-option js-lang-option" data-lang-option="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="theme-toggle js-theme-toggle" aria-label="深色模式" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"></circle><path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M18.9 5.1l-1.7 1.7M6.8 17.2l-1.7 1.7"></path></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8Z"></path></svg>
+        </button>
       </div>
 
       <div class="start-copy">
+        <img class="hero-icon" src="icon.svg" width="76" height="76" alt="">
         <p class="eyebrow" data-i18n="startEyebrow"></p>
         <h1 id="start-title" class="hero-title">
           <span class="hero-kicker">UNLUCKY</span>
@@ -114,16 +123,22 @@
     <section id="screen-select" class="screen select-screen" aria-labelledby="select-title" hidden>
       <header class="select-top">
         <div class="brand">
-          <span class="brand-mark" aria-hidden="true">&gt;_</span>
+          <img class="brand-mark" src="icon.svg" width="44" height="44" alt="">
           <span class="brand-text">
             <strong>UNLUCKY RUST</strong>
             <small data-i18n="brandSub"></small>
           </span>
         </div>
-        <div class="lang-switch" role="group" aria-label="Language / 语言">
-          <button type="button" class="lang-option js-lang-option" data-lang-option="auto" aria-pressed="true">AUTO</button>
-          <button type="button" class="lang-option js-lang-option" data-lang-option="zh" aria-pressed="false">中</button>
-          <button type="button" class="lang-option js-lang-option" data-lang-option="en" aria-pressed="false">EN</button>
+        <div class="screen-tools">
+          <div class="lang-switch" role="group" aria-label="Language / 语言">
+            <button type="button" class="lang-option js-lang-option" data-lang-option="auto" aria-pressed="true">Auto</button>
+            <button type="button" class="lang-option js-lang-option" data-lang-option="zh" aria-pressed="false">Chinese</button>
+            <button type="button" class="lang-option js-lang-option" data-lang-option="en" aria-pressed="false">EN</button>
+          </div>
+          <button type="button" class="theme-toggle js-theme-toggle" aria-label="深色模式" aria-pressed="false">
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"></circle><path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M18.9 5.1l-1.7 1.7M6.8 17.2l-1.7 1.7"></path></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8Z"></path></svg>
+          </button>
         </div>
       </header>
 
@@ -136,7 +151,7 @@
           </div>
           <div class="select-progress-card">
             <span class="select-progress-label" data-i18n="progressLabel"></span>
-            <strong id="select-progress-text">0 / 2</strong>
+            <strong id="select-progress-text">0 / 10</strong>
             <div class="select-progress-track" aria-hidden="true"><i id="select-progress-fill"></i></div>
             <span id="select-status" class="select-status is-open"></span>
           </div>
@@ -155,7 +170,7 @@
     <section id="screen-game" class="screen game-screen" hidden>
       <header class="topbar">
         <a class="brand" id="brand-home" href="#" aria-label="Back to title">
-          <span class="brand-mark" aria-hidden="true">&gt;_</span>
+          <img class="brand-mark" src="icon.svg" width="44" height="44" alt="">
           <span class="brand-text">
             <strong>UNLUCKY RUST</strong>
             <small data-i18n="brandSub"></small>
@@ -177,10 +192,15 @@
           </div>
 
           <div class="lang-switch" role="group" aria-label="Language / 语言">
-            <button type="button" class="lang-option js-lang-option" data-lang-option="auto" aria-pressed="true">AUTO</button>
-            <button type="button" class="lang-option js-lang-option" data-lang-option="zh" aria-pressed="false">中</button>
+            <button type="button" class="lang-option js-lang-option" data-lang-option="auto" aria-pressed="true">Auto</button>
+            <button type="button" class="lang-option js-lang-option" data-lang-option="zh" aria-pressed="false">Chinese</button>
             <button type="button" class="lang-option js-lang-option" data-lang-option="en" aria-pressed="false">EN</button>
           </div>
+
+          <button type="button" class="theme-toggle js-theme-toggle" aria-label="深色模式" aria-pressed="false">
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"></circle><path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M18.9 5.1l-1.7 1.7M6.8 17.2l-1.7 1.7"></path></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8Z"></path></svg>
+          </button>
 
           <button id="menu-toggle" class="icon-btn" type="button" aria-label="Menu" aria-expanded="false">☰</button>
         </div>
@@ -247,13 +267,20 @@
 
     <!-- ============================== ENDING ============================== -->
     <section id="screen-ending" class="screen ending-screen" hidden>
-      <div class="lang-switch ending-lang" role="group" aria-label="Language / 语言">
-        <button type="button" class="lang-option js-lang-option" data-lang-option="auto" aria-pressed="true">AUTO</button>
-        <button type="button" class="lang-option js-lang-option" data-lang-option="zh" aria-pressed="false">中</button>
-        <button type="button" class="lang-option js-lang-option" data-lang-option="en" aria-pressed="false">EN</button>
+      <div class="screen-tools ending-lang">
+        <div class="lang-switch" role="group" aria-label="Language / 语言">
+          <button type="button" class="lang-option js-lang-option" data-lang-option="auto" aria-pressed="true">Auto</button>
+          <button type="button" class="lang-option js-lang-option" data-lang-option="zh" aria-pressed="false">Chinese</button>
+          <button type="button" class="lang-option js-lang-option" data-lang-option="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="theme-toggle js-theme-toggle" aria-label="深色模式" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"></circle><path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M18.9 5.1l-1.7 1.7M6.8 17.2l-1.7 1.7"></path></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8Z"></path></svg>
+        </button>
       </div>
 
       <div class="ending-card">
+        <img class="ending-icon" src="icon.svg" width="64" height="64" alt="">
         <p class="eyebrow" data-i18n="endingEyebrow"></p>
         <h2 id="ending-title" class="ending-title"></h2>
         <p id="ending-body" class="ending-body"></p>
