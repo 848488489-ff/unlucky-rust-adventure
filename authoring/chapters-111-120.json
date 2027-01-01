@@ -1,0 +1,214 @@
+{
+  "chapters": [
+    {
+      "id": "ch111", "num": "111",
+      "title": ["API 契约", "API Contract"],
+      "tagline": ["新接口把 `user_name` 改成了 `name`，第三方集成商连夜打电话过来。", "The new API renamed `user_name` to `name` and third-party integrators called all night."],
+      "goal": ["守住 API 契约，兼容已有调用方。", "Honor the API contract and keep existing callers working."],
+      "steps": [
+        {"prompt": ["字段名要统一，你决定——", "You want consistent field names. You decide —"],
+         "correct": {"text": ["新字段用新名字，同时保留旧字段一段时间的兼容输出", "Use the new name and also emit the old field for a compatibility period"], "why": ["调用方按字段名解析，突然改名等于让所有集成同时坏掉。", "Callers parse by field name; renaming breaks every integration at once."]},
+         "wrong": [{"text": ["直接改名，让调用方跟着改", "Rename it and tell callers to update"], "why": ["外部调用方不受你控制，改完接口就是大面积 500。", "External callers aren't under your control; the change causes widespread errors."]},
+                  {"text": ["只留旧字段，新代码内部用新名字", "Keep only the old field and use the new name internally"], "why": ["新接入方看到旧名字会困惑，文档和代码越来越乱。", "New integrators are confused by old names, and docs and code drift."]}]},
+        {"prompt": ["接口返回结构怎么稳定，你决定——", "How do you keep the response stable? You decide —"],
+         "correct": {"text": ["用序列化快照测试锁定响应结构，改字段前先改测试并评审", "Lock response shapes with serialization snapshot tests and review test changes before code changes"], "why": ["快照测试能挡住无意中的破坏性改动，评审让每次变更都有意识。", "Snapshot tests catch accidental breaking changes, and review makes each change intentional."]},
+         "wrong": [{"text": ["靠文档说明字段含义，不做测试", "Document fields but add no tests"], "why": ["文档不会在字段被删时报警，接口悄悄变了也没人发现。", "Docs don't alert when a field is removed; the API changes silently."]},
+                  {"text": ["每次发布前人工比对 JSON 输出", "Manually diff JSON output before each release"], "why": ["人工比对容易漏，字段多时根本看不过来。", "Manual diffs miss things and can't scale to many fields."]}]}
+      ],
+      "screens": [
+        {"app": "browser", "lines": [["err", "{\"error\":\"missing field user_name\"}", "{\"error\":\"missing field user_name\"}"], ["dim", "（调用方报错）", "(caller error)"]]},
+        {"app": "vscode", "lines": [["ok", "\"user_name\": \"alice\", \"name\": \"alice\"", "\"user_name\": \"alice\", \"name\": \"alice\""], ["dim", "（新旧字段并存）", "(both fields present)"]]},
+        {"app": "log", "lines": [["ok", "snapshot test passed", "snapshot test passed"], ["dim", "（契约被锁定）", "(contract locked)"]]}
+      ]
+    },
+    {
+      "id": "ch112", "num": "112",
+      "title": ["契约测试", "Contract Tests"],
+      "tagline": ["前端测试全绿，后端也全绿，一联调接口 400，两边对“必填”的理解不一样。", "Frontend tests are green and backend tests are green, but integration returns 400 because each side defines required differently."],
+      "goal": ["用契约测试统一前后端对接口的预期。", "Use contract tests to align frontend and backend expectations."],
+      "steps": [
+        {"prompt": ["前后端接口对不上，你决定——", "Frontend and backend disagree on the API. You decide —"],
+         "correct": {"text": ["把请求和响应结构写成共享测试用例，两边 CI 都跑同一份", "Write request and response shapes as shared test cases run in both CI pipelines"], "why": ["同一份契约测试让两边不可能各自通过却互相不兼容。", "One shared contract test makes it impossible for both to pass while being incompatible."]},
+         "wrong": [{"text": ["拉个群让两边对齐一下", "Start a group chat to align both sides"], "why": ["口头对齐没有落到代码，过两天就忘，回归时照样炸。", "Verbal alignment isn't code and gets forgotten, breaking again later."]},
+                  {"text": ["联调时再发现，现场改", "Discover mismatches during integration and fix live"], "why": ["联调环境往往接近发布日，现场改接口风险最大。", "Integration happens near release, the riskiest time to change APIs."]}]},
+        {"prompt": ["契约变更流程怎么定，你决定——", "How do you handle contract changes? You decide —"],
+         "correct": {"text": ["先改契约测试并评审，再改实现，破坏性变更需要版本升级", "Change and review the contract test first, then the implementation; breaking changes need a version bump"], "why": ["契约先行让两边都按同一目标改，评审能拦住不兼容变更。", "Contract-first aligns both sides, and review blocks incompatible changes."]},
+         "wrong": [{"text": ["谁先写完谁说了算", "Whoever writes first decides"], "why": ["后写的一方被迫适配，容易产生隐蔽的兼容 bug。", "The second writer adapts under pressure, breeding hidden bugs."]},
+                  {"text": ["只维护文档里的接口说明", "Maintain only the API doc"], "why": ["文档和实现会分叉，测试不会替你验证。", "Docs and code diverge, and tests won't verify the docs."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "400: age is required", "400: age is required"], ["dim", "（前端发的是 birthday）", "(frontend sends birthday)"]]},
+        {"app": "vscode", "lines": [["ok", "// contracts/user.json", "// contracts/user.json"], ["ok", "both frontend and backend tests run it", "both frontend and backend tests run it"]]},
+        {"app": "cmd", "lines": [["cmd", "D:/Rust/backend>cargo test --workspace", "D:/Rust/backend>cargo test --workspace"], ["ok", "contract tests: 12 passed", "contract tests: 12 passed"]]}
+      ]
+    },
+    {
+      "id": "ch113", "num": "113",
+      "title": ["影子流量", "Shadow Traffic"],
+      "tagline": ["新后端跑通了，但你不敢直接切流量，怕线上数据一压就露馅。", "The new backend works, but you're afraid to shift traffic in case real data breaks it."],
+      "goal": ["用影子流量验证新系统，不影响真实用户。", "Validate the new system with shadow traffic without affecting real users."],
+      "steps": [
+        {"prompt": ["新系统怎么验证，你决定——", "How do you validate the new system? You decide —"],
+         "correct": {"text": ["复制线上请求发给新系统，丢弃其响应，只比较结果和延迟", "Mirror production requests to the new system, discard its responses, and compare results and latency"], "why": ["影子流量用真实数据压测新系统，又不让用户看到任何风险。", "Shadow traffic tests the new system with real data while users see no risk."]},
+         "wrong": [{"text": ["让 1% 真实用户直接用新系统", "Let 1% of real users use the new system directly"], "why": ["新系统没验证过就接真实用户，出问题直接影响业务。", "Sending real users to an unproven system directly affects the business when it breaks."]},
+                  {"text": ["继续只用测试环境造数据", "Keep using synthetic data in staging"], "why": ["测试数据覆盖不到线上真实的长尾情况，上线照样出事。", "Synthetic data misses production's long tail; it still breaks at launch."]}]},
+        {"prompt": ["影子流量的副作用怎么处理，你决定——", "What about shadow traffic side effects? You decide —"],
+         "correct": {"text": ["影子请求走只读路径，或对写操作使用独立影子库，绝不触发真实扣款和通知", "Send shadow requests through read-only paths or a separate shadow database, never real charges or notifications"], "why": ["复制请求包括写操作，如果真写库会重复扣款和发通知。", "Mirrored requests include writes; hitting the real database would double-charge and send notifications."]},
+         "wrong": [{"text": ["影子请求照常写生产库，反正响应丢弃", "Let shadow requests write the production database; responses are discarded"], "why": ["响应丢弃了，副作用还在：重复订单、重复邮件、数据被改。", "Responses are discarded but side effects remain: duplicate orders, emails, changed data."]},
+                  {"text": ["只影子 GET 请求，写请求不测", "Only shadow GET requests and skip writes"], "why": ["写路径往往最容易出问题，不测等于漏掉最关键的部分。", "Write paths are usually the riskiest; skipping them misses the core."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "shadow: POST /api/orders (dry-run)", "shadow: POST /api/orders (dry-run)"], ["dim", "（不写生产库）", "(no production writes)"]]},
+        {"app": "vscode", "lines": [["ok", "compare(old_resp, new_resp)", "compare(old_resp, new_resp)"], ["ok", "diff=0 over 1M requests", "diff=0 over 1M requests"]]},
+        {"app": "log", "lines": [["ok", "shadow latency p95: 32ms", "shadow latency p95: 32ms"], ["dim", "（与旧系统一致）", "(matches old system)"]]}
+      ]
+    },
+    {
+      "id": "ch114", "num": "114",
+      "title": ["双写比对", "Dual-Write Diff"],
+      "tagline": ["双写期间新库和旧库偶尔对不上，你翻日志发现是新库没写事务。", "During dual writes the new and old databases sometimes disagree, and logs show the new one isn't transactional."],
+      "goal": ["保证双写一致性，发现差异能定位和补偿。", "Keep dual writes consistent and make differences locatable and repairable."],
+      "steps": [
+        {"prompt": ["双写偶尔不一致，你决定——", "Dual writes occasionally disagree. You decide —"],
+         "correct": {"text": ["记录每次双写的请求 ID 和结果，定时比对差异并告警，差异项进入补偿队列", "Record each dual-write's request ID and result, compare periodically, alert on differences, and queue compensations"], "why": ["有请求 ID 才能把两边的写入对上，补偿队列让偶发失败可以修复。", "Request IDs let you match writes across both sides, and a compensation queue repairs occasional failures."]},
+         "wrong": [{"text": ["发现不一致就人工查日志", "Investigate mismatches by hand in the logs"], "why": ["量一大根本查不过来，差异会越积越多。", "At scale manual investigation can't keep up and differences pile up."]},
+                  {"text": ["忽略偶发差异，反正概率很低", "Ignore rare mismatches; they're unlikely"], "why": ["概率低不代表不会发生，订单对不上就是真实损失。", "Low probability isn't never; mismatched orders are real losses."]}]},
+        {"prompt": ["补偿逻辑怎么写，你决定——", "How do you write compensation? You decide —"],
+         "correct": {"text": ["补偿操作必须幂等，重复执行不会造成二次写入", "Compensations must be idempotent so reruns never write twice"], "why": ["补偿任务可能被重试多次，幂等才能安全重放。", "Compensation jobs retry, so idempotency makes replays safe."]},
+         "wrong": [{"text": ["补偿就是再插一条记录", "Compensation just inserts another row"], "why": ["重试时插入多条重复记录，问题更大。", "Retries insert duplicate rows and make things worse."]},
+                  {"text": ["补偿直接改库，不留记录", "Fix the database directly with no record"], "why": ["没人知道改了什么，事后审计对不上。", "Nobody knows what changed and audits fail later."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "dual-write diff order=8821", "dual-write diff order=8821"], ["dim", "（新库缺一条）", "(row missing in new db)"]]},
+        {"app": "vscode", "lines": [["ok", "INSERT ... ON CONFLICT DO NOTHING", "INSERT ... ON CONFLICT DO NOTHING"], ["dim", "（补偿幂等）", "(idempotent repair)"]]},
+        {"app": "log", "lines": [["ok", "diff queue: 0 remaining", "diff queue: 0 remaining"], ["dim", "（已追平）", "(caught up)"]]}
+      ]
+    },
+    {
+      "id": "ch115", "num": "115",
+      "title": ["流量切换", "Traffic Cutover"],
+      "tagline": ["切流量那天，你一口气把 DNS 全改了，五分钟内所有请求打到新系统，然后它挂了。", "On cutover day you switch all DNS at once; all traffic hits the new system and it collapses within five minutes."],
+      "goal": ["安全切换流量：分批、可观测、可快速回退。", "Cut over traffic safely: gradual, observable, and quick to revert."],
+      "steps": [
+        {"prompt": ["怎么把流量切到新系统，你决定——", "How do you move traffic to the new system? You decide —"],
+         "correct": {"text": ["按比例逐步切换，每步观察错误率、延迟和业务指标，异常立即回退", "Shift traffic in percentage steps, watching error rate, latency, and business metrics; revert immediately on anomalies"], "why": ["逐步切换让问题在小范围内暴露，指标是继续或回退的唯一依据。", "Gradual shifts expose problems at small scale, and metrics decide whether to continue or revert."]},
+         "wrong": [{"text": ["DNS 一次全改，长痛不如短痛", "Switch all DNS at once; get it over with"], "why": ["全量切换出问题时所有用户同时受影响，回退也要等 DNS 缓存过期。", "A full switch hits everyone at once, and reverting waits for DNS caches to expire."]},
+                  {"text": ["看监控没红就继续切，不用等", "Keep switching as long as the dashboard isn't red"], "why": ["监控面板有延迟，错误率上升往往在几分钟后才显示。", "Dashboards lag; error spikes often show up minutes later."]}]},
+        {"prompt": ["回退时发现 DNS 缓存还在指向新系统，你决定——", "Rollback is stuck because DNS caches still point to the new system. You decide —"],
+         "correct": {"text": ["在负载均衡或代理层切回，并提前把 DNS TTL 调低", "Switch back at the load balancer or proxy and lower DNS TTL in advance"], "why": ["代理层切换是即时的，DNS 缓存不受你控制，提前降 TTL 才能快速回退。", "Proxy switches are instant; DNS caches aren't yours, so lower TTL beforehand."]},
+         "wrong": [{"text": ["改 DNS 然后祈祷缓存快点过期", "Change DNS and pray caches expire soon"], "why": ["有些运营商缓存 DNS 很久，用户会长时间打到旧地址。", "Some ISPs cache DNS for a long time, sending users to the old address."]},
+                  {"text": ["让用户手动刷新 DNS 或改 hosts", "Ask users to flush DNS or edit hosts"], "why": ["普通用户根本不会，也不会愿意。", "Ordinary users can't and won't do that."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "cutover 100%: error_rate 18%", "cutover 100%: error_rate 18%"], ["dim", "（新系统扛不住）", "(new system overwhelmed)"]]},
+        {"app": "vscode", "lines": [["ok", "upstream weights: 90 / 10", "upstream weights: 90 / 10"], ["dim", "（逐步切）", "(gradual switch)"]]},
+        {"app": "log", "lines": [["ok", "rollback: 100% old in 2s", "rollback: 100% old in 2s"], ["dim", "（代理层切换）", "(proxy-level switch)"]]}
+      ]
+    },
+    {
+      "id": "ch116", "num": "116",
+      "title": ["回滚预案", "Rollback Plan"],
+      "tagline": ["新系统上线后用户登录不了，你想切回旧系统，发现旧系统已经被你“清理”掉了。", "Users can't log in after launch; you try to switch back and find you already 'cleaned up' the old system."],
+      "goal": ["重写期间保留可回滚的旧系统，直到新系统稳定。", "Keep the old system rollback-ready until the new one is stable."],
+      "steps": [
+        {"prompt": ["旧系统什么时候下线，你决定——", "When do you retire the old system? You decide —"],
+         "correct": {"text": ["新系统稳定运行至少一个完整业务周期后，再按步骤下线旧系统", "Retire the old system in steps only after the new one has run stably through a full business cycle"], "why": ["月末结算、季度报表这些场景只有在特定时间才会暴露问题。", "Month-end closing and quarterly reports expose problems only at specific times."]},
+         "wrong": [{"text": ["新系统一上线就把旧系统删了", "Delete the old system the moment the new one launches"], "why": ["没有回退路径，新系统一有问题就只能硬修。", "With no fallback, any new-system bug must be fixed live."]},
+                  {"text": ["保留旧系统但把数据库也一起迁移掉", "Keep the old system but migrate its database away too"], "why": ["旧代码连不上旧库，等于旧系统也废了。", "Old code can't reach its database, so the fallback is useless."]}]},
+        {"prompt": ["回滚步骤怎么准备，你决定——", "How do you prepare rollback steps? You decide —"],
+         "correct": {"text": ["把回滚写成脚本并定期演练，确保数据兼容和配置切换都能一键完成", "Write rollback as a script, rehearse it regularly, and make data and config switching one command"], "why": ["演练过的回滚才是真回滚，没演练过的脚本关键时刻一定出问题。", "A rehearsed rollback is a real rollback; untested scripts fail at the worst moment."]},
+         "wrong": [{"text": ["回滚流程写在文档里，需要时照着做", "Document rollback steps and follow them when needed"], "why": ["紧急时没人看得进文档，步骤还可能已经过期。", "In an incident nobody reads docs, and the steps may be stale."]},
+                  {"text": ["相信新系统不会出问题，不准备回滚", "Trust the new system and skip rollback prep"], "why": ["所有上线都会出问题，区别只是大小。", "Every launch has issues; only their size differs."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "new system: login 500", "new system: login 500"], ["dim", "（旧系统已删）", "(old system deleted)"]]},
+        {"app": "vscode", "lines": [["ok", "rollback.sh: switch upstream to v2", "rollback.sh: switch upstream to v2"], ["dim", "（一键回滚）", "(one-command rollback)"]]},
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ ./rollback.sh --to v2", "ubuntu@server:~$ ./rollback.sh --to v2"], ["ok", "rollback done in 3s", "rollback done in 3s"]]}
+      ]
+    },
+    {
+      "id": "ch117", "num": "117",
+      "title": ["删旧代码", "Delete Old Code"],
+      "tagline": ["新系统稳定三个月，你准备删掉旧代码，发现还有两个定时任务在跑旧脚本。", "Three months stable and you're ready to delete the old code, only to find two cron jobs still run old scripts."],
+      "goal": ["安全删除旧代码：先确认无调用，再清理关联资产。", "Delete old code safely: confirm no callers first, then clean up related assets."],
+      "steps": [
+        {"prompt": ["删旧代码前怎么做，你决定——", "Before deleting old code. You decide —"],
+         "correct": {"text": ["先查访问日志、定时任务、依赖方和数据库账号，确认无调用后打标签归档再删", "Check access logs, cron jobs, dependents, and database accounts; tag and archive before deleting"], "why": ["旧代码的调用方常常藏在定时任务和脚本里，日志是唯一可靠的清单。", "Callers hide in cron jobs and scripts; logs are the only reliable inventory."]},
+         "wrong": [{"text": ["直接 `rm -rf`，需要时从 Git 历史里翻", "Just `rm -rf`; recover from Git history if needed"], "why": ["删掉的是仓库里的代码，但还在跑的定时任务和配置不会跟着消失。", "Deleting repo code doesn't stop cron jobs and configs still referencing it."]},
+                  {"text": ["保留旧代码在一个分支里，永不删除", "Keep old code on a branch forever"], "why": ["分支会逐渐腐烂，没人维护，依赖升级也跟不上。", "The branch rots, nobody maintains it, and dependencies fall behind."]}]},
+        {"prompt": ["旧系统的数据库和存储怎么处理，你决定——", "What about the old database and storage? You decide —"],
+         "correct": {"text": ["先备份并保留一个保留期，再回收数据库和对象存储，清理相关密钥和域名", "Back up with a retention period, then reclaim databases and object storage, and clean up related keys and domains"], "why": ["备份给最后一道保险，密钥和域名不清理会留下安全隐患。", "A backup is the last safety net, and leftover keys and domains are security risks."]},
+         "wrong": [{"text": ["数据库留着不关，反正也不占多少钱", "Leave the database running; it's cheap"], "why": ["没人维护的数据库是定时炸弹，过期版本漏洞和未轮换密钥都是风险。", "An unmaintained database is a time bomb of outdated versions and unrotated keys."]},
+                  {"text": ["把旧数据库账号和密钥一起删掉，先删再说", "Delete old database accounts and keys first"], "why": ["备份和归档可能还需要这些账号，删早了就恢复不了。", "Backups and archives may still need those accounts; deleting early blocks recovery."]}]}
+      ],
+      "screens": [
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ crontab -l | grep old", "ubuntu@server:~$ crontab -l | grep old"], ["warn", "0 2 * * * /opt/old/sync.sh", "0 2 * * * /opt/old/sync.sh"]]},
+        {"app": "vscode", "lines": [["ok", "git tag archive/v2.0", "git tag archive/v2.0"], ["ok", "git rm -r backend-legacy", "git rm -r backend-legacy"]]},
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ ./cleanup-old-resources.sh", "ubuntu@server:~$ ./cleanup-old-resources.sh"], ["ok", "backup kept 30d, resources released", "backup kept 30d, resources released"]]}
+      ]
+    },
+    {
+      "id": "ch118", "num": "118",
+      "title": ["编译时间", "Compile Time"],
+      "tagline": ["重写后 `cargo build` 从 40 秒变成 6 分钟，你开始怀疑人生。", "After the rewrite `cargo build` went from 40 seconds to six minutes, and you question everything."],
+      "goal": ["分析并缩短编译时间，保持开发效率。", "Profile and cut compile time to keep development fast."],
+      "steps": [
+        {"prompt": ["编译太慢，你决定——", "Compiling is too slow. You decide —"],
+         "correct": {"text": ["用 `cargo build --timings` 找出最慢的 crate，检查依赖特性和重复依赖", "Use `cargo build --timings` to find the slowest crates and check features and duplicate deps"], "why": ["先测量再优化，编译时间往往集中在少数大依赖或特性上。", "Measure before optimizing; compile time usually concentrates in a few big deps or features."]},
+         "wrong": [{"text": ["把优化等级全关掉，速度优先", "Turn off all optimization levels for speed"], "why": ["debug 构建本来就不优化，关无可关，还拖慢运行时。", "Debug builds are already unoptimized; there's nothing to turn off and runtime slows down."]},
+                  {"text": ["把所有代码塞进一个文件，减少模块", "Stuff everything into one file to reduce modules"], "why": ["模块数量不是编译慢的主因，大依赖才是。", "Module count isn't the main cause; big dependencies are."]}]},
+        {"prompt": ["团队每个人都在重编依赖，你决定——", "Everyone recompiles dependencies. You decide —"],
+         "correct": {"text": ["用 `sccache` 或共享 target 缓存，CI 里缓存 `~/.cargo` 和 `target`", "Use `sccache` or a shared target cache, and cache `~/.cargo` and `target` in CI"], "why": ["依赖编译结果可以复用，缓存让换分支和 CI 构建都显著变快。", "Dependency artifacts can be reused, so caching speeds up branch switches and CI."]},
+         "wrong": [{"text": ["让每个人自己等，反正一天也编不了几次", "Let everyone wait; builds are rare"], "why": ["每次改一行都等几分钟，开发节奏被彻底打断。", "Waiting minutes for a one-line change breaks flow every time."]},
+                  {"text": ["把依赖都改成 `path` 引用本地源码", "Point all dependencies at local `path` sources"], "why": ["这样每次都要重新编译整个依赖，缓存全失效。", "That recompiles the entire dependency tree every time and kills caching."]}]}
+      ],
+      "screens": [
+        {"app": "cmd", "lines": [["cmd", "D:/Rust/backend>cargo build --timings", "D:/Rust/backend>cargo build --timings"], ["warn", "tokio 48s, sqlx 61s, axum 22s", "tokio 48s, sqlx 61s, axum 22s"]]},
+        {"app": "cmd", "lines": [["cmd", "D:/Rust/backend>cargo build", "D:/Rust/backend>cargo build"], ["ok", "Finished dev profile in 14s (cached)", "Finished dev profile in 14s (cached)"]]},
+        {"app": "log", "lines": [["ok", "sccache hit rate 91%", "sccache hit rate 91%"], ["dim", "（依赖复用）", "(deps reused)"]]}
+      ]
+    },
+    {
+      "id": "ch119", "num": "119",
+      "title": ["增量编译失效", "Incremental Builds"],
+      "tagline": ["你改了一个常量，重新编译又花了五分钟，`target` 目录显示全量重编。", "You change one constant and the build takes five minutes; `target` shows a full rebuild."],
+      "goal": ["排查增量编译失效原因，别让每次改动都全量重编。", "Diagnose why incremental compilation is failing so every edit doesn't rebuild everything."],
+      "steps": [
+        {"prompt": ["增量编译不生效，你决定——", "Incremental builds aren't working. You decide —"],
+         "correct": {"text": ["检查 `build.rs` 是否 `cargo:rerun-if-changed` 缺失导致每次重跑，以及 CI 缓存是否把整个 target 覆盖", "Check whether `build.rs` lacks `cargo:rerun-if-changed` and reruns every time, and whether CI cache overwrites the whole target"], "why": ["`build.rs` 没声明依赖时 cargo 会保守地每次重跑，进而触发大量重编。", "Without `rerun-if-changed`, cargo conservatively reruns `build.rs` and triggers big rebuilds."]},
+         "wrong": [{"text": ["每次改代码前手动 `cargo clean`", "Run `cargo clean` before every edit"], "why": ["这等于主动放弃增量编译，编译时间只会更长。", "That throws away incremental compilation and makes builds even slower."]},
+                  {"text": ["把 `incremental = false` 关掉，稳定优先", "Set `incremental = false` for stability"], "why": ["关闭增量后每次都是全量编译，正是你遇到的问题。", "Disabling incremental forces full builds, exactly the problem you have."]}]},
+        {"prompt": ["CI 缓存总让构建变慢，你决定——", "CI caching makes builds slower. You decide —"],
+         "correct": {"text": ["缓存只保存依赖层，不保存整个 target，用按锁文件哈希的缓存键", "Cache only the dependency layer, not the whole target, keyed by a hash of the lockfile"], "why": ["整个 target 缓存巨大且容易冲突，恢复比重新编译还慢。", "Whole-target caches are huge and conflict-prone, restoring slower than rebuilding."]},
+         "wrong": [{"text": ["缓存整个 target 目录，越大越好", "Cache the entire target directory; bigger is better"], "why": ["上传下载几 GB 的缓存，比直接编译还费时间。", "Uploading and downloading gigabytes of cache takes longer than compiling."]},
+                  {"text": ["每次 CI 都从空缓存开始，最稳定", "Start CI with an empty cache every time for stability"], "why": ["稳定但慢，每次都要重新编译所有依赖。", "Stable but slow, recompiling all dependencies every run."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "build.rs rerun (no rerun-if-changed)", "build.rs rerun (no rerun-if-changed)"], ["err", "compiling 312 crates", "compiling 312 crates"]]},
+        {"app": "vscode", "lines": [["ok", "println!(\"cargo:rerun-if-changed=proto/\");", "println!(\"cargo:rerun-if-changed=proto/\");"], ["dim", "（只在 proto 变化时重跑）", "(only rerun when proto changes)"]]},
+        {"app": "cmd", "lines": [["cmd", "D:/Rust/backend>cargo build", "D:/Rust/backend>cargo build"], ["ok", "Finished in 2.1s", "Finished in 2.1s"]]}
+      ]
+    },
+    {
+      "id": "ch120", "num": "120",
+      "title": ["依赖膨胀", "Dependency Bloat"],
+      "tagline": ["重写后的后端每个 crate 都依赖 tokio，连只算哈希的 `types` 也拖进了整个运行时。", "After the rewrite every crate depends on tokio, even the pure-hash `types` crate pulls in the whole runtime."],
+      "goal": ["控制依赖树和特性，别让共享 crate 变成依赖黑洞。", "Control the dependency tree and features so shared crates don't become dependency sinks."],
+      "steps": [
+        {"prompt": ["`types` crate 被拖进 tokio，你决定——", "The `types` crate pulls in tokio. You decide —"],
+         "correct": {"text": ["`types` 只保留纯数据和 `serde`，不依赖任何运行时，用 `cargo tree -p types` 检查", "Keep `types` pure data plus `serde` with no runtime, and check with `cargo tree -p types`"], "why": ["底层类型 crate 越干净，前端 WASM 和其他服务复用时越轻。", "The cleaner the base types crate, the lighter it is for WASM and other services."]},
+         "wrong": [{"text": ["为了方便，在 `types` 里加几个异步辅助函数", "Add a few async helpers to `types` for convenience"], "why": ["异步函数会引入运行时依赖，整个依赖树瞬间膨胀。", "Async helpers pull in a runtime and bloat the whole tree."]},
+                  {"text": ["接受现状，反正编译能过", "Accept it; it compiles"], "why": ["前端 WASM 体积和编译时间都会因此明显变差。", "Frontend WASM size and compile time both get noticeably worse."]}]},
+        {"prompt": ["依赖树里有重复版本，你决定——", "There are duplicate versions in the tree. You decide —"],
+         "correct": {"text": ["用 `cargo tree -d` 找出重复，统一版本或调整特性，让依赖尽量合并", "Use `cargo tree -d` to find duplicates and unify versions or features so they merge"], "why": ["同一 crate 多个版本会重复编译、增大体积，还可能行为不一致。", "Multiple versions of one crate compile twice, bloat binaries, and can behave differently."]},
+         "wrong": [{"text": ["把重复的依赖都 pin 到旧版本", "Pin all duplicates to an old version"], "why": ["旧版本可能有已知漏洞，而且和其他依赖要求冲突。", "Old versions may have known vulnerabilities and conflict with other requirements."]},
+                  {"text": ["不管重复，能用就行", "Ignore duplicates; it works"], "why": ["重复依赖会让编译变慢、二进制变大，问题越积越多。", "Duplicates slow builds, grow binaries, and accumulate over time."]}]}
+      ],
+      "screens": [
+        {"app": "cmd", "lines": [["cmd", "D:/Rust/backend>cargo tree -p types", "D:/Rust/backend>cargo tree -p types"], ["err", "types -> tokio -> mio -> ...", "types -> tokio -> mio -> ..."]]},
+        {"app": "cmd", "lines": [["cmd", "D:/Rust/backend>cargo tree -d", "D:/Rust/backend>cargo tree -d"], ["warn", "time v0.3.20 / v0.3.36", "time v0.3.20 / v0.3.36"]]},
+        {"app": "cmd", "lines": [["cmd", "D:/Rust/backend>cargo tree -p types", "D:/Rust/backend>cargo tree -p types"], ["ok", "types -> serde only", "types -> serde only"]]}
+      ]
+    }
+  ]
+}

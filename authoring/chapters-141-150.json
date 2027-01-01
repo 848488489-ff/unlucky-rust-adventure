@@ -1,0 +1,214 @@
+{
+  "chapters": [
+    {
+      "id": "ch141", "num": "141",
+      "title": ["前端性能", "Frontend Performance"],
+      "tagline": ["WASM 前端能用了，但首屏 2.6 秒，用户说“比旧版还慢”。", "The WASM frontend works, but first paint takes 2.6 seconds and users say it's slower than the old version."],
+      "goal": ["优化 WASM 前端加载和渲染性能。", "Optimize WASM frontend loading and rendering performance."],
+      "steps": [
+        {"prompt": ["首屏太慢，你决定——", "First paint is slow. You decide —"],
+         "correct": {"text": ["拆分路由按需加载，首屏只加载当前页代码，并预加载关键数据", "Code-split routes so the first paint loads only the current page, and prefetch critical data"], "why": ["首屏体积是加载时间的主因，按需加载能显著减少初始下载。", "Initial bundle size dominates load time; lazy loading cuts the initial download sharply."]},
+         "wrong": [{"text": ["把整个应用预加载完再显示页面", "Preload the whole app before showing anything"], "why": ["用户要等全部资源下载完才能看到内容，感知更慢。", "Users wait for everything before seeing anything, which feels slower."]},
+                  {"text": ["让用户升级网络或换电脑", "Tell users to get better internet or computers"], "why": ["性能是开发者的责任，不能推给用户。", "Performance is the developer's job, not the user's."]}]},
+        {"prompt": ["列表渲染很卡，你决定——", "List rendering stutters. You decide —"],
+         "correct": {"text": ["用虚拟列表只渲染可见行，避免一次创建上万个 DOM 节点", "Use a virtual list that renders only visible rows instead of creating tens of thousands of DOM nodes"], "why": ["DOM 节点数量是渲染卡顿的主因，虚拟列表让长列表保持流畅。", "DOM node count drives jank; virtual lists keep long lists smooth."]},
+         "wrong": [{"text": ["把列表分页改成每页 5 条", "Cut pagination to 5 items per page"], "why": ["用户翻页翻到手软，体验问题没解决只是换了形式。", "Users page endlessly; the problem just changes shape."]},
+                  {"text": ["在 WASM 里加一个 loading 动画", "Add a loading animation in WASM"], "why": ["动画不能减少渲染耗时，只是掩盖卡顿。", "Animation doesn't reduce render time; it hides the jank."]}]}
+      ],
+      "screens": [
+        {"app": "browser", "lines": [["warn", "First Contentful Paint 2.6s", "First Contentful Paint 2.6s"], ["dim", "（整包 1.1MB）", "(full 1.1MB bundle)"]]},
+        {"app": "vscode", "lines": [["ok", "lazy(|| import(\"./routes/users\"))", "lazy(|| import(\"./routes/users\"))"], ["dim", "（按路由拆分）", "(split by route)"]]},
+        {"app": "browser", "lines": [["ok", "First Contentful Paint 0.9s", "First Contentful Paint 0.9s"], ["ok", "list: 60fps with 100k rows", "list: 60fps with 100k rows"]]}
+      ]
+    },
+    {
+      "id": "ch142", "num": "142",
+      "title": ["后端基准", "Backend Benchmarks"],
+      "tagline": ["你说新后端“更快”，但没人知道快多少，压测脚本还是三年前写的。", "You say the new backend is 'faster', but nobody knows by how much and the load script is three years old."],
+      "goal": ["建立可重复的基准测试，用数据证明性能变化。", "Build repeatable benchmarks that prove performance changes with data."],
+      "steps": [
+        {"prompt": ["怎么做性能对比，你决定——", "How do you compare performance? You decide —"],
+         "correct": {"text": ["固定环境、数据量和请求分布，对关键接口跑基准并记录 p50/p95/p99", "Fix environment, data size, and request mix; benchmark key endpoints and record p50/p95/p99"], "why": ["可重复的基准才能对比不同版本，p99 能暴露偶发卡顿。", "Repeatable benchmarks compare versions, and p99 reveals tail latency."]},
+         "wrong": [{"text": ["用 `wrk` 随便压一下，看最高 QPS", "Run `wrk` once and look at peak QPS"], "why": ["单次峰值受机器状态影响大，不能说明真实性能。", "A single peak depends on machine state and says little about real performance."]},
+                  {"text": ["只看平均响应时间", "Look only at average latency"], "why": ["平均值掩盖长尾，少数慢请求才是用户抱怨的来源。", "Averages hide tail latency, which is what users complain about."]}]},
+        {"prompt": ["基准结果怎么用，你决定——", "How do you use benchmark results? You decide —"],
+         "correct": {"text": ["把基准纳入 CI 做趋势对比，性能回退超过阈值时告警", "Track benchmarks in CI for trends and alert when regression exceeds a threshold"], "why": ["性能是慢慢退化的，持续对比才能及时发现回退。", "Performance degrades gradually; continuous comparison catches regressions early."]},
+         "wrong": [{"text": ["跑一次记在文档里，以后不再测", "Run once, record it in docs, and never measure again"], "why": ["代码变化后数据就过时了，文档里的数字反而误导人。", "Numbers go stale as code changes, misleading readers."]},
+                  {"text": ["CI 机器负载不稳，直接跳过基准", "Skip benchmarks because CI machines are noisy"], "why": ["可以隔离基准环境，完全跳过等于放弃性能监控。", "Use isolated benchmark runners; skipping entirely abandons performance monitoring."]}]}
+      ],
+      "screens": [
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ ./bench.sh --endpoint /api/orders", "ubuntu@server:~$ ./bench.sh --endpoint /api/orders"], ["ok", "p50=4ms p95=18ms p99=41ms", "p50=4ms p95=18ms p99=41ms"]]},
+        {"app": "log", "lines": [["warn", "regression: p99 41ms -> 120ms", "regression: p99 41ms -> 120ms"], ["dim", "（CI 告警）", "(CI alert)"]]},
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ git bisect run ./bench.sh", "ubuntu@server:~$ git bisect run ./bench.sh"], ["ok", "culprit: commit 9f3a2c", "culprit: commit 9f3a2c"]]}
+      ]
+    },
+    {
+      "id": "ch143", "num": "143",
+      "title": ["内存占用", "Memory Usage"],
+      "tagline": ["新后端内存从 200MB 涨到 1.8GB，运维以为你在跑机器学习。", "New backend memory grew from 200MB to 1.8GB; ops thinks you're running machine learning."],
+      "goal": ["定位内存增长原因并修复泄漏或缓存膨胀。", "Find the cause of memory growth and fix leaks or cache bloat."],
+      "steps": [
+        {"prompt": ["内存持续上涨，你决定——", "Memory keeps climbing. You decide —"],
+         "correct": {"text": ["抓取堆快照或启用分配分析，检查缓存是否有上限和过期策略", "Capture heap snapshots or allocation profiling and check caches for limits and expiry"], "why": ["内存涨通常是缓存无上限或对象被意外持有，数据能直接指出位置。", "Memory growth usually means unbounded caches or accidental retention; data points to the spot."]},
+         "wrong": [{"text": ["加定时重启，内存涨了就重启", "Add a cron restart whenever memory grows"], "why": ["重启只是清空症状，泄漏速度会越来越快，还影响可用性。", "Restarting hides symptoms; leaks accelerate and availability suffers."]},
+                  {"text": ["把缓存全部关掉，内存肯定降", "Disable all caches; memory will drop"], "why": ["缓存关掉后数据库压力暴增，延迟直线上升。", "Disabling caches spikes database load and latency."]}]},
+        {"prompt": ["缓存需要保留，你决定——", "You need caching. You decide —"],
+         "correct": {"text": ["用带容量上限的 LRU 缓存并设置 TTL，监控缓存条目数", "Use a bounded LRU cache with TTL and monitor entry counts"], "why": ["有上限的缓存内存可控，TTL 保证数据不会无限陈旧。", "Bounded caches cap memory and TTL keeps data from going stale forever."]},
+         "wrong": [{"text": ["继续用无上限的 `HashMap` 存所有请求结果", "Keep an unbounded `HashMap` of every response"], "why": ["不同参数组合无限增长，迟早把内存吃满。", "Distinct parameter combinations grow without bound until memory is exhausted."]},
+                  {"text": ["把缓存时间设成永久", "Cache entries forever"], "why": ["数据不更新且内存持续增长，两个问题都更严重。", "Data never updates and memory keeps growing; both problems worsen."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "rss 1.8GB (was 200MB)", "rss 1.8GB (was 200MB)"], ["dim", "（缓存无上限）", "(unbounded cache)"]]},
+        {"app": "vscode", "lines": [["ok", "lru::LruCache::new(NonZeroUsize::new(10_000).unwrap())", "lru::LruCache::new(NonZeroUsize::new(10_000).unwrap())"], ["dim", "（有上限）", "(bounded)"]]},
+        {"app": "log", "lines": [["ok", "rss 240MB steady", "rss 240MB steady"], ["dim", "（稳定）", "(stable)"]]}
+      ]
+    },
+    {
+      "id": "ch144", "num": "144",
+      "title": ["二进制大小", "Binary Size"],
+      "tagline": ["release 二进制 92MB，运维问你是不是把数据库也编译进去了。", "The release binary is 92MB and ops asks if you compiled the database into it."],
+      "goal": ["分析和减小二进制体积，理解各优化选项的取舍。", "Analyze and shrink binary size while understanding optimization trade-offs."],
+      "steps": [
+        {"prompt": ["二进制太大，你决定——", "The binary is too big. You decide —"],
+         "correct": {"text": ["用 `cargo bloat` 找出占体积的依赖，开启 LTO、strip 和 `panic=abort`", "Use `cargo bloat` to find heavy dependencies, then enable LTO, strip, and `panic=abort`"], "why": ["先看体积构成再优化，LTO 和 strip 通常能减掉一半以上。", "Measure composition first; LTO and strip usually cut more than half."]},
+         "wrong": [{"text": ["把依赖全删掉，只留标准库", "Delete all dependencies and keep only std"], "why": ["功能会缺失，重写成本远超收益。", "Features disappear and rewriting costs far more than it saves."]},
+                  {"text": ["压缩二进制，运行时解压", "Compress the binary and decompress at runtime"], "why": ["启动解压慢且增加复杂度，只是把问题换了个地方。", "Decompression slows startup and adds complexity, just moving the problem."]}]},
+        {"prompt": ["`panic=abort` 和错误处理冲突，你决定——", "`panic=abort` conflicts with error handling. You decide —"],
+         "correct": {"text": ["保留错误传播，只对确定不恢复的 panic 用 abort，并确认依赖行为", "Keep error propagation, use abort only for unrecoverable panics, and verify dependency behavior"], "why": ["`panic=abort` 会改变 catch_unwind 和部分库的行为，需要评估兼容性。", "`panic=abort` changes catch_unwind and some libraries, so compatibility must be checked."]},
+         "wrong": [{"text": ["开了 `panic=abort` 不管其他", "Enable `panic=abort` and ignore the rest"], "why": ["某些依赖依赖 unwind 做清理，行为可能出错。", "Some dependencies rely on unwinding for cleanup and may misbehave."]},
+                  {"text": ["为了省体积把所有错误处理改成 panic", "Replace error handling with panics to save size"], "why": ["服务遇到错误会直接崩溃，可用性彻底没了。", "Errors crash the service outright, destroying availability."]}]}
+      ],
+      "screens": [
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ cargo bloat --release -n 10", "ubuntu@server:~$ cargo bloat --release -n 10"], ["warn", "92MB: 41% regex, 22% sqlx", "92MB: 41% regex, 22% sqlx"]]},
+        {"app": "vscode", "lines": [["ok", "[profile.release] lto = true strip = true panic = \"abort\"", "[profile.release] lto = true strip = true panic = \"abort\""], ["dim", "（体积优化）", "(size optimizations)"]]},
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ ls -lh target/release/backend", "ubuntu@server:~$ ls -lh target/release/backend"], ["ok", "28MB", "28MB"]]}
+      ]
+    },
+    {
+      "id": "ch145", "num": "145",
+      "title": ["打包发布", "Packaging"],
+      "tagline": ["发布包解压后少了一个配置文件，服务启动直接报 `config not found`。", "The release tarball is missing a config file, so the service fails at startup with `config not found`."],
+      "goal": ["构建完整、可复现、校验过的发布包。", "Produce complete, reproducible, verified release artifacts."],
+      "steps": [
+        {"prompt": ["发布包里放什么，你决定——", "What goes in the release artifact? You decide —"],
+         "correct": {"text": ["二进制、默认配置模板、迁移文件、许可证声明和校验和清单一起打包，版本号写进文件名", "Bundle the binary, config template, migrations, license notices, and a checksum manifest, with the version in the filename"], "why": ["一次发布需要的所有东西都在包里，部署不用到处找，校验和能验证完整性。", "Everything a release needs is in one artifact, and checksums verify integrity."]},
+         "wrong": [{"text": ["只打包二进制，配置从旧版本复制", "Ship only the binary and copy config from the old version"], "why": ["旧配置可能缺少新字段，启动就失败。", "Old config may lack new fields and fail at startup."]},
+                  {"text": ["直接打包整个 `target/` 目录", "Tar the entire `target/` directory"], "why": ["包里塞满中间产物和调试文件，体积巨大还带源码路径。", "The tarball is full of intermediates and debug files, huge and leaking paths."]}]},
+        {"prompt": ["怎么保证发布包可复现，你决定——", "How do you make the artifact reproducible? You decide —"],
+         "correct": {"text": ["固定工具链和构建容器，生成 SHA-256 校验和并在发布时验证", "Pin the toolchain and build container, generate SHA-256 checksums, and verify at release"], "why": ["可复现构建让任何人都能验证二进制来源，校验和防篡改。", "Reproducible builds let anyone verify the binary's origin, and checksums prevent tampering."]},
+         "wrong": [{"text": ["在开发机上手动编译后上传", "Build on a dev laptop and upload"], "why": ["开发机环境污染多，产物不可复现也无法追溯。", "Dev laptops are polluted; artifacts aren't reproducible or traceable."]},
+                  {"text": ["不生成校验和，方便用户直接下载", "Skip checksums for easier downloads"], "why": ["用户无法验证下载文件是否被篡改。", "Users can't verify downloads weren't tampered with."]}]}
+      ],
+      "screens": [
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ tar tzf backend-v3.0.0.tar.gz | head", "ubuntu@server:~$ tar tzf backend-v3.0.0.tar.gz | head"], ["ok", "backend  config.example.toml  migrations/  LICENSE", "backend  config.example.toml  migrations/  LICENSE"]]},
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ sha256sum -c SHA256SUMS", "ubuntu@server:~$ sha256sum -c SHA256SUMS"], ["ok", "backend: OK", "backend: OK"]]},
+        {"app": "log", "lines": [["ok", "release artifact verified", "release artifact verified"], ["dim", "（可复现）", "(reproducible)"]]}
+      ]
+    },
+    {
+      "id": "ch146", "num": "146",
+      "title": ["自研部署工具", "Custom Deploy Tool"],
+      "tagline": ["你觉得 bash 部署脚本太土，决定用 Rust 写一个自己的部署工具 `deployr`。", "You find bash deploy scripts uncool and decide to write your own deploy tool `deployr` in Rust."],
+      "goal": ["评估自研运维工具的成本和风险。", "Weigh the cost and risk of building your own ops tooling."],
+      "steps": [
+        {"prompt": ["部署工具自己写还是用现成的，你决定——", "Write the deploy tool yourself or use an existing one? You decide —"],
+         "correct": {"text": ["先用现成工具解决部署需求，只把真正独特的部分写成小脚本", "Use existing tools for deployment and script only the genuinely unique parts"], "why": ["部署工具涉及权限、回滚、并发和审计，现成工具已经踩过这些坑。", "Deploy tools involve permissions, rollback, concurrency, and audits; existing ones already solved those."]},
+         "wrong": [{"text": ["全用 Rust 写一个功能完整的部署平台", "Write a full deploy platform in Rust"], "why": ["工作量巨大，而且你们的核心业务不是做部署工具。", "It's a huge effort, and your core business isn't deploy tooling."]},
+                  {"text": ["写个脚本能上传文件就行", "Just write a script that uploads files"], "why": ["没有回滚、健康检查和原子切换，出事时手忙脚乱。", "Without rollback, health checks, or atomic switching, incidents are chaos."]}]},
+        {"prompt": ["自研工具的第一个版本出 bug 了，你决定——", "The first version of your tool has a bug. You decide —"],
+         "correct": {"text": ["部署工具本身先做 dry-run 和逐步确认，重要操作前保留人工兜底流程", "Give the tool dry-run and step confirmation, and keep a manual fallback for critical operations"], "why": ["部署工具出错影响面是全部服务器，必须比业务代码更保守。", "A deploy tool bug hits every server, so it must be more conservative than app code."]},
+         "wrong": [{"text": ["直接自动全量部署，效率第一", "Auto-deploy everywhere for speed"], "why": ["工具 bug 会把错误同时推到所有机器，事故放大。", "A tool bug pushes errors to every machine at once, amplifying the incident."]},
+                  {"text": ["出问题就手动修，工具不管", "Fix manually when it breaks; the tool can stay as is"], "why": ["每次部署都可能需要手动介入，工具反而增加负担。", "Every deploy may need manual fixes, making the tool a burden."]}]}
+      ],
+      "screens": [
+        {"app": "vscode", "lines": [["out", "fn deploy(host: &str, artifact: &Path) -> Result<()>", "fn deploy(host: &str, artifact: &Path) -> Result<()>"], ["dim", "（自研 deployr）", "(custom deployr)"]]},
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ deployr deploy --dry-run", "ubuntu@server:~$ deployr deploy --dry-run"], ["warn", "dry-run: would stop 3 services", "dry-run: would stop 3 services"]]},
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ deployr deploy --confirm", "ubuntu@server:~$ deployr deploy --confirm"], ["ok", "deployed v3.0.0 to 2 hosts", "deployed v3.0.0 to 2 hosts"]]}
+      ]
+    },
+    {
+      "id": "ch147", "num": "147",
+      "title": ["部署工具 bug", "Deploy Tool Bug"],
+      "tagline": ["`deployr` 回滚时把配置也回滚了，新版本刚改的数据库地址被改回旧地址。", "`deployr` rollback also rolled back config, reverting the new database URL to the old one."],
+      "goal": ["设计部署工具的回滚边界和配置管理。", "Design rollback boundaries and config handling for the deploy tool."],
+      "steps": [
+        {"prompt": ["回滚时配置怎么处理，你决定——", "How does rollback treat config? You decide —"],
+         "correct": {"text": ["代码回滚和配置回滚分开管理，配置变更需要显式标记是否随版本回滚", "Manage code and config rollbacks separately, and mark explicitly whether a config change rolls back with the version"], "why": ["配置常和基础设施、数据兼容性绑定，盲目跟着代码回滚会破坏数据库连接。", "Config is tied to infrastructure and data compatibility; blind rollback breaks database connections."]},
+         "wrong": [{"text": ["回滚就是恢复整个目录快照", "Rollback restores the whole directory snapshot"], "why": ["配置、密钥和运行时文件一起被回退，可能连数据连接都变了。", "Config, secrets, and runtime files revert together, possibly changing data connections."]},
+                  {"text": ["回滚只换二进制，配置永远不回滚", "Rollback swaps binaries and never reverts config"], "why": ["配置写错需要回退时没有办法，只能手工改。", "If config was wrong, there's no way back but manual edits."]}]},
+        {"prompt": ["回滚工具怎么验证，你决定——", "How do you verify rollback? You decide —"],
+         "correct": {"text": ["在预发环境演练回滚，检查服务启动、配置生效和数据库连接都正常", "Rehearse rollback in staging, checking startup, effective config, and database connectivity"], "why": ["回滚路径平时不用，不演练就不知道哪一步会坏。", "Rollback paths are rarely used; without rehearsal you won't know what breaks."]},
+         "wrong": [{"text": ["相信回滚脚本，生产出问题再说", "Trust the rollback script and wait for production"], "why": ["生产回滚失败是最糟糕的时刻，没有第二次机会。", "A failed production rollback is the worst moment with no second chance."]},
+                  {"text": ["只测成功路径，失败分支不管", "Test only the happy path"], "why": ["回滚本身就是失败分支，失败分支的失败分支更没人测过。", "Rollback is the failure path; its failure path is tested by nobody."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "db connection refused after rollback", "db connection refused after rollback"], ["dim", "（配置被回滚）", "(config rolled back)"]]},
+        {"app": "vscode", "lines": [["ok", "rollback: binary only  # config pinned", "rollback: binary only  # config pinned"], ["dim", "（配置单独管理）", "(config managed separately)"]]},
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ ./rollback.sh --to v2.9 --keep-config", "ubuntu@server:~$ ./rollback.sh --to v2.9 --keep-config"], ["ok", "service healthy after rollback", "service healthy after rollback"]]}
+      ]
+    },
+    {
+      "id": "ch148", "num": "148",
+      "title": ["覆盖率", "Test Coverage"],
+      "tagline": ["重写后测试覆盖率显示 12%，你震惊：“我们不是一直写测试吗？”", "Coverage after the rewrite shows 12% and you're shocked: \"Don't we always write tests?\""],
+      "goal": ["正确理解和使用覆盖率，补齐关键路径测试。", "Understand coverage properly and fill in critical-path tests."],
+      "steps": [
+        {"prompt": ["覆盖率很低，你决定——", "Coverage is low. You decide —"],
+         "correct": {"text": ["先给核心业务和边界条件补测试，覆盖率作为趋势指标而非唯一目标", "Add tests for core business logic and edge cases first; treat coverage as a trend metric, not the only goal"], "why": ["100% 覆盖率不代表没 bug，关键路径有测试才有意义。", "100% coverage doesn't mean bug-free; tests on critical paths are what matter."]},
+         "wrong": [{"text": ["为了数字，把所有 getter 都写测试刷到 90%", "Write tests for every getter to hit 90%"], "why": ["覆盖率高但没有断言价值，bug 照样漏过去。", "High coverage with meaningless assertions still misses bugs."]},
+                  {"text": ["覆盖率低就降低要求，不用管", "Ignore coverage since it's low"], "why": ["核心逻辑没有测试保护，重构和重写风险极高。", "Core logic without test protection makes refactoring risky."]}]},
+        {"prompt": ["覆盖率工具怎么用，你决定——", "How do you use coverage tooling? You decide —"],
+         "correct": {"text": ["用 `cargo llvm-cov` 生成报告，CI 只对变更代码检查覆盖率不下降", "Use `cargo llvm-cov` for reports and have CI check that changed code doesn't lower coverage"], "why": ["增量覆盖率比整体数字更能推动新代码写测试。", "Incremental coverage drives tests for new code better than an overall number."]},
+         "wrong": [{"text": ["只看整体覆盖率一个数字", "Watch only the overall coverage number"], "why": ["老代码覆盖率高会掩盖新代码没测试的事实。", "High legacy coverage hides untested new code."]},
+                  {"text": ["本地跑覆盖率，CI 不跑", "Run coverage locally, not in CI"], "why": ["没人会主动跑，覆盖率会悄悄下滑。", "Nobody runs it voluntarily and coverage quietly drops."]}]}
+      ],
+      "screens": [
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ cargo llvm-cov --summary-only", "ubuntu@server:~$ cargo llvm-cov --summary-only"], ["warn", "TOTAL 12.4%", "TOTAL 12.4%"]]},
+        {"app": "cmd", "lines": [["cmd", "D:/Rust/backend>cargo test --workspace", "D:/Rust/backend>cargo test --workspace"], ["ok", "tests: 86 passed", "tests: 86 passed"]]},
+        {"app": "log", "lines": [["ok", "changed lines coverage 78%", "changed lines coverage 78%"], ["dim", "（新代码有测试）", "(new code tested)"]]}
+      ]
+    },
+    {
+      "id": "ch149", "num": "149",
+      "title": ["全链路测试", "End-to-End Tests"],
+      "tagline": ["单元测试全绿，上线后用户连登录都登不上，因为前端请求路径少了 `/api` 前缀。", "Unit tests are green, but after launch nobody can log in because the frontend URL is missing the `/api` prefix."],
+      "goal": ["补充端到端测试，覆盖前后端集成和真实用户路径。", "Add end-to-end tests covering frontend-backend integration and real user paths."],
+      "steps": [
+        {"prompt": ["怎么补集成测试，你决定——", "How do you add integration tests? You decide —"],
+         "correct": {"text": ["用真实浏览器跑关键用户流程：登录、下单、登出，对接测试后端", "Run key user flows in a real browser against a test backend: login, order, logout"], "why": ["端到端测试覆盖前后端连接处的问题，这类 bug 单元测试发现不了。", "End-to-end tests catch integration bugs that unit tests can't see."]},
+         "wrong": [{"text": ["只给每个函数写单元测试", "Only write unit tests per function"], "why": ["函数都对，拼起来不一定对，路径前缀就是典型例子。", "Correct functions don't guarantee a correct assembly; URL prefixes are a classic example."]},
+                  {"text": ["手工点一遍就算测过", "Click through manually once"], "why": ["手工测试不可重复，每次发版都靠人点容易漏。", "Manual testing isn't repeatable and misses things under release pressure."]}]},
+        {"prompt": ["端到端测试不稳定，你决定——", "End-to-end tests are flaky. You decide —"],
+         "correct": {"text": ["用等待条件代替固定 sleep，测试隔离数据，失败时保存截图和日志", "Wait on conditions instead of fixed sleeps, isolate test data, and save screenshots and logs on failure"], "why": ["固定 sleep 在慢机器上会偶发失败，条件等待和现场保存能快速定位。", "Fixed sleeps flake on slow machines; condition waits and artifacts speed diagnosis."]},
+         "wrong": [{"text": ["失败就自动重试三次，不管原因", "Auto-retry failures three times without investigation"], "why": ["不稳定测试会让人习惯性忽略失败，真正的回归被掩盖。", "Flaky tests teach people to ignore failures, hiding real regressions."]},
+                  {"text": ["不稳定就删掉这个测试", "Delete the test when it's flaky"], "why": ["问题路径没人再验证，下次上线还会坏。", "That path goes unverified and breaks again next release."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "POST /login 404 (frontend called /login)", "POST /login 404 (frontend called /login)"], ["dim", "（少了 /api 前缀）", "(missing /api prefix)"]]},
+        {"app": "vscode", "lines": [["ok", "await page.click(\"text=Sign in\")", "await page.click(\"text=Sign in\")"], ["ok", "await expect(page).toHaveURL(\"/dashboard\")", "await expect(page).toHaveURL(\"/dashboard\")"]]},
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ npx playwright test", "ubuntu@server:~$ npx playwright test"], ["ok", "6 passed (12s)", "6 passed (12s)"]]}
+      ]
+    },
+    {
+      "id": "ch150", "num": "150",
+      "title": ["手写地狱", "Hand-Writing Hell"],
+      "tagline": ["重写完成后，每个功能都要你自己手写。凌晨两点，你盯着第 400 个样板函数，突然想起别人提过的 Claude Code。", "After the rewrite every feature is hand-written. At 2 a.m., staring at boilerplate function number 400, you remember someone mentioning Claude Code."],
+      "goal": ["认清手写所有代码的局限，决定是否引入 AI 编程工具。", "Recognize the limits of hand-writing everything and decide whether to bring in an AI coding tool."],
+      "steps": [
+        {"prompt": ["手写效率越来越低，你决定——", "Hand-writing gets slower and slower. You decide —"],
+         "correct": {"text": ["把重复的样板代码交给工具生成，自己专注设计、边界和评审", "Let tools generate repetitive boilerplate while you focus on design, edge cases, and review"], "why": ["人的精力有限，把时间花在机器擅长的重复劳动上只会拖慢项目。", "Human attention is finite; spending it on repetitive work only slows the project."]},
+         "wrong": [{"text": ["咬牙硬写，觉得工具生成的代码不可靠", "Grind through it; generated code feels unreliable"], "why": ["工具生成的代码经过评审一样可靠，拒绝工具只是让自己更累。", "Reviewed generated code is reliable; refusing tools just exhausts you."]},
+                  {"text": ["把所有代码都交给工具，自己不看", "Hand all code to the tool and never review it"], "why": ["不评审的代码质量完全失控，问题会在生产爆发。", "Unreviewed code quality is uncontrolled and breaks in production."]}]},
+        {"prompt": ["决定试试 Claude Code，你决定——", "You decide to try Claude Code. You decide —"],
+         "correct": {"text": ["先用小任务试水，保留 Git 回滚和测试，观察它的实际表现", "Start with small tasks, keep Git rollback and tests, and observe its real behavior"], "why": ["小范围试用能看清工具的能力边界，也能控制风险。", "Small trials reveal the tool's limits while keeping risk contained."]},
+         "wrong": [{"text": ["直接让它重写整个核心模块", "Have it rewrite the whole core module immediately"], "why": ["第一次就放权太大，出问题难以排查和回滚。", "Giving it too much authority at first makes problems hard to trace and revert."]},
+                  {"text": ["先给它开最高权限和自动执行", "Give it full permissions and auto-execution first"], "why": ["工具可能执行危险命令或改错文件，权限过大风险不可控。", "The tool may run dangerous commands or edit the wrong files; broad permissions are risky."]}]}
+      ],
+      "screens": [
+        {"app": "vscode", "lines": [["warn", "// TODO: 412 boilerplate functions", "// TODO: 412 boilerplate functions"], ["dim", "（凌晨 2:14）", "(2:14 a.m.)"]]},
+        {"app": "log", "lines": [["warn", "hand-writing velocity: -60%", "hand-writing velocity: -60%"], ["dim", "（越写越慢）", "(slowing down)"]]},
+        {"app": "browser", "lines": [["out", "Claude Code: AI coding in your terminal", "Claude Code: AI coding in your terminal"], ["dim", "（先试试）", "(try it first)"]]}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "chapters": [
+    {
+      "id": "ch131", "num": "131",
+      "title": ["许可证文件", "License Files"],
+      "tagline": ["你把 `LICENSE` 改成了 MIT，却忘了项目里还有一份抄来的 Apache-2.0 代码。", "You switch `LICENSE` to MIT but forget the copied Apache-2.0 code still in the repo."],
+      "goal": ["整理项目许可证和第三方声明，确保分发合规。", "Organize the project license and third-party notices so distribution is compliant."],
+      "steps": [
+        {"prompt": ["项目许可证怎么定，你决定——", "How do you set the project license? You decide —"],
+         "correct": {"text": ["明确选择一种主许可证，保留所有第三方许可证和 NOTICE 文件，并在 README 说明", "Pick one main license, keep all third-party licenses and NOTICE files, and explain it in the README"], "why": ["主许可证决定别人怎么用你的代码，第三方声明是法律义务，两者都不能少。", "The main license tells others how to use your code, and third-party notices are legal duties."]},
+         "wrong": [{"text": ["不写许可证，保留所有权利", "No license; all rights reserved"], "why": ["没有许可证别人不敢用，开源协作和用户信任都受影响。", "Without a license others can't safely use it, hurting collaboration and trust."]},
+                  {"text": ["直接复制别的项目的 LICENSE 文件，名字不改", "Copy another project's LICENSE without changing the name"], "why": ["版权声明写着别人，法律上等于没授权给你自己的代码。", "The copyright line names someone else, so your code isn't actually licensed."]}]},
+        {"prompt": ["依赖的许可证声明放哪，你决定——", "Where do dependency notices go? You decide —"],
+         "correct": {"text": ["生成 `THIRD_PARTY_LICENSES.md` 并在发布包中包含，CI 校验它是最新的", "Generate `THIRD_PARTY_LICENSES.md`, include it in release artifacts, and have CI verify it's current"], "why": ["发布包自带声明才满足分发要求，CI 校验防止依赖变化后清单过期。", "Shipping notices with artifacts meets distribution terms, and CI keeps the list current."]},
+         "wrong": [{"text": ["只在 GitHub 仓库里放一份，发布包不带", "Keep one in the GitHub repo but not in release artifacts"], "why": ["下载二进制的人看不到仓库里的声明，分发时不满足义务。", "People downloading binaries don't see repo notices; distribution terms aren't met."]},
+                  {"text": ["把第三方声明都删掉，只留自己的 LICENSE", "Delete third-party notices and keep only your LICENSE"], "why": ["MIT 等许可证明确要求保留版权和许可声明。", "Licenses like MIT explicitly require preserving copyright and permission notices."]}]}
+      ],
+      "screens": [
+        {"app": "vscode", "lines": [["out", "LICENSE  THIRD_PARTY_LICENSES.md  NOTICE", "LICENSE  THIRD_PARTY_LICENSES.md  NOTICE"], ["ok", "MIT (c) 2026", "MIT (c) 2026"]]},
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ cargo about generate about.hbs > THIRD_PARTY_LICENSES.md", "ubuntu@server:~$ cargo about generate about.hbs > THIRD_PARTY_LICENSES.md"], ["ok", "generated 214 entries", "generated 214 entries"]]},
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ ./scripts/check-notices.sh", "ubuntu@server:~$ ./scripts/check-notices.sh"], ["ok", "notices up to date", "notices up to date"]]}
+      ]
+    },
+    {
+      "id": "ch132", "num": "132",
+      "title": ["CI 门禁", "CI Gate"],
+      "tagline": ["有人加了个新依赖，PR 一路绿灯，合并后才发现它是 AGPL。", "Someone adds a new dependency, the PR goes green, and only after merge do you find it's AGPL."],
+      "goal": ["把许可证和依赖审计加入 CI，问题在合并前暴露。", "Add license and dependency audits to CI so issues surface before merge."],
+      "steps": [
+        {"prompt": ["怎么防止再引入问题依赖，你决定——", "How do you prevent bad dependencies from entering? You decide —"],
+         "correct": {"text": ["在 PR 流水线里跑 `cargo deny check`，许可证不合规直接阻止合并", "Run `cargo deny check` in the PR pipeline and block merge on license violations"], "why": ["门禁在合并前拦住，修复成本最低，也避免事后追溯。", "A gate blocks before merge at the lowest fix cost and avoids after-the-fact cleanup."]},
+         "wrong": [{"text": ["只在发版流水线里检查", "Check only in the release pipeline"], "why": ["问题代码已经合并，发版时才发现，回滚和重做成本更高。", "The bad code is already merged; finding it at release means costly rollback and rework."]},
+                  {"text": ["让代码评审的人自己注意许可证", "Ask reviewers to watch for licenses themselves"], "why": ["人眼看不全传递依赖，也容易在赶进度时忽略。", "Humans can't see transitive deps and skip them under deadline."]}]},
+        {"prompt": ["CI 检查太慢或误报，你决定——", "CI checks are slow or noisy. You decide —"],
+         "correct": {"text": ["缓存依赖索引，只对变更的锁文件跑全量检查，并保留清晰的失败说明", "Cache the advisory database, run full checks only when the lockfile changes, and keep clear failure messages"], "why": ["减少重复扫描让检查更快，清晰的说明让人知道怎么修而不是直接绕过。", "Caching speeds scans, and clear messages tell people how to fix rather than bypass."]},
+         "wrong": [{"text": ["检查太麻烦就加 `continue-on-error`", "Add `continue-on-error` because checks are annoying"], "why": ["门禁变成摆设，问题照样进主干。", "The gate becomes decoration and issues still land on main."]},
+                  {"text": ["把失败信息藏起来，只显示红叉", "Hide failure details and just show a red X"], "why": ["开发者不知道怎么修，最后只能找人绕过检查。", "Developers can't fix it and end up bypassing the check."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["err", "PR #482: cargo deny check failed", "PR #482: cargo deny check failed"], ["warn", "dependency `fast-img` is AGPL-3.0", "dependency `fast-img` is AGPL-3.0"]]},
+        {"app": "vscode", "lines": [["ok", "deny.toml: licenses allow = [MIT, Apache-2.0]", "deny.toml: licenses allow = [MIT, Apache-2.0]"], ["ok", "bans: multiple-versions = deny", "bans: multiple-versions = deny"]]},
+        {"app": "log", "lines": [["ok", "PR #482: checks passed", "PR #482: checks passed"], ["dim", "（依赖合规）", "(dependencies compliant)"]]}
+      ]
+    },
+    {
+      "id": "ch133", "num": "133",
+      "title": ["发布前检查", "Pre-Release Checklist"],
+      "tagline": ["发布前夜，你对着 40 项检查清单，发现有三项从来没人执行过。", "The night before release you face a 40-item checklist and find three items nobody has ever run."],
+      "goal": ["让发布检查可执行、可验证，不流于形式。", "Make the release checklist executable and verifiable, not ceremonial."],
+      "steps": [
+        {"prompt": ["检查清单怎么落地，你决定——", "How do you make the checklist real? You decide —"],
+         "correct": {"text": ["把能自动化的检查写成脚本，人工项明确负责人并留记录", "Automate every check you can and assign owners with records for manual items"], "why": ["自动化项不会漏，人工项有名字才有人真正去做。", "Automated checks can't be skipped, and named owners actually do manual ones."]},
+         "wrong": [{"text": ["清单写在 wiki 上，发版时靠自觉", "Keep the list on a wiki and rely on good faith"], "why": ["赶时间时最先被跳过的就是自觉，清单变成摆设。", "Under deadline, good faith is skipped first and the list becomes theater."]},
+                  {"text": ["清单太长，砍到只剩编译通过", "Cut the list down to just 'it compiles'"], "why": ["安全、回滚、许可证这些风险项都被砍掉，出事概率大增。", "Security, rollback, and license risks get cut, making incidents far more likely."]}]},
+        {"prompt": ["发现有一项检查失败，但发布窗口已经定好，你决定——", "A check fails but the release window is set. You decide —"],
+         "correct": {"text": ["按失败项的风险决定延期或修复，把决定和理由写进发布记录", "Decide to delay or fix based on the risk, and record the decision and rationale"], "why": ["发布窗口不是不可动的，有记录的决定才能在事后复盘。", "Release windows can move; recorded decisions make later reviews honest."]},
+         "wrong": [{"text": ["跳过失败项，先发再说", "Skip the failing item and ship"], "why": ["失败项往往就是风险点，跳过等于把风险留给用户。", "Failing items are usually the risk; skipping hands it to users."]},
+                  {"text": ["把清单里这一项删掉，就不算失败了", "Delete the item from the list so it's not a failure"], "why": ["这是自欺欺人，风险还在，只是没人再检查。", "Wishful thinking; the risk remains and nobody checks it again."]}]}
+      ],
+      "screens": [
+        {"app": "vscode", "lines": [["out", "[x] tests  [x] license scan  [ ] rollback drill", "[x] tests  [x] license scan  [ ] rollback drill"], ["warn", "rollback drill never executed", "rollback drill never executed"]]},
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ ./scripts/release-check.sh", "ubuntu@server:~$ ./scripts/release-check.sh"], ["ok", "37 automated checks passed", "37 automated checks passed"]]},
+        {"app": "log", "lines": [["ok", "release v3.0.0: checklist complete", "release v3.0.0: checklist complete"], ["dim", "（有记录可查）", "(recorded)"]]}
+      ]
+    },
+    {
+      "id": "ch134", "num": "134",
+      "title": ["版本号", "Version Numbers"],
+      "tagline": ["重写完成，你在 `Cargo.toml` 里写了个 `version = \"1.0.0\"`，旧客户端以为你退版本了。", "The rewrite is done and you set `version = \"1.0.0\"` in `Cargo.toml`; old clients think you went backwards."],
+      "goal": ["正确使用语义化版本，让版本号反映兼容性变化。", "Use semantic versioning correctly so version numbers reflect compatibility."],
+      "steps": [
+        {"prompt": ["重写后的版本号怎么定，你决定——", "What version does the rewrite get? You decide —"],
+         "correct": {"text": ["重写属于不兼容的大变化，发布 3.0.0 并在变更日志中说明不兼容点", "The rewrite is a breaking change, so release 3.0.0 and list the breaking points in the changelog"], "why": ["主版本号表示不兼容变更，用户和依赖方据此决定是否升级。", "A major bump signals incompatibility so users and integrators know whether to upgrade."]},
+         "wrong": [{"text": ["从 1.0.0 重新开始，听起来清爽", "Start over at 1.0.0 for a clean slate"], "why": ["版本倒退会让包管理器和用户困惑，可能无法正确升级。", "Going backwards confuses package managers and users and can break upgrades."]},
+                  {"text": ["改成 2.1.0，表示是普通升级", "Use 2.1.0 to make it look like a regular upgrade"], "why": ["隐藏不兼容变更，客户端升级后直接报错。", "Hiding breaking changes makes clients fail right after upgrading."]}]},
+        {"prompt": ["内部 crate 版本怎么管，你决定——", "How do you version internal crates? You decide —"],
+         "correct": {"text": ["workspace 内用 `version.workspace = true` 统一管理，发布时一起更新", "Use `version.workspace = true` for unified versioning and bump them together on release"], "why": ["统一版本减少互相依赖时的版本错配，发布也简单。", "Unified versions avoid mismatch when crates depend on each other and simplify releases."]},
+         "wrong": [{"text": ["每个 crate 版本随意改，互不关心", "Let each crate bump versions independently"], "why": ["发布时版本组合爆炸，测试和回滚都很难对应。", "Release combinations explode and testing or rollback becomes hard to map."]},
+                  {"text": ["内部 crate 全部 0.1.0 永不变", "Keep internal crates at 0.1.0 forever"], "why": ["0.x 版本被视为不稳定，外部使用时没有兼容性保证。", "0.x versions are treated as unstable with no compatibility guarantees."]}]}
+      ],
+      "screens": [
+        {"app": "vscode", "lines": [["out", "version = \"3.0.0\"", "version = \"3.0.0\""], ["ok", "version.workspace = true", "version.workspace = true"]]},
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ git tag v3.0.0", "ubuntu@server:~$ git tag v3.0.0"], ["ok", "tag v3.0.0 created", "tag v3.0.0 created"]]},
+        {"app": "log", "lines": [["ok", "release v3.0.0 published", "release v3.0.0 published"], ["dim", "（主版本升级）", "(major version bump)"]]}
+      ]
+    },
+    {
+      "id": "ch135", "num": "135",
+      "title": ["变更日志", "Changelog"],
+      "tagline": ["用户问：“3.0 到底改了什么？”你翻了半天提交记录，全是“fix”和“update”。", "A user asks what changed in 3.0; you scroll through commits that all say 'fix' and 'update'."],
+      "goal": ["维护清晰的变更日志，让用户和团队知道每次发布的变化。", "Maintain a clear changelog so users and the team know what each release changes."],
+      "steps": [
+        {"prompt": ["变更日志怎么写，你决定——", "How do you write the changelog? You decide —"],
+         "correct": {"text": ["按版本记录新增、变更、修复、移除和破坏性变更，写用户能懂的影响", "Record additions, changes, fixes, removals, and breaking changes per version, written as user impact"], "why": ["用户关心的是升级会带来什么影响，而不是内部重构细节。", "Users care about upgrade impact, not internal refactors."]},
+         "wrong": [{"text": ["直接把 git log 贴进 CHANGELOG", "Paste `git log` into CHANGELOG"], "why": ["提交记录杂乱且面向开发者，用户看不懂也不知道要不要升级。", "Commit logs are noisy and developer-facing; users can't tell if they should upgrade."]},
+                  {"text": ["不发版就不写，想起来再补", "Write it only when you remember"], "why": ["事后回忆容易漏掉关键变更，发布时也拿不出像样的说明。", "Recalling later misses key changes and releases lack proper notes."]}]},
+        {"prompt": ["怎么保证每次发布都有记录，你决定——", "How do you ensure every release has notes? You decide —"],
+         "correct": {"text": ["用 PR 模板要求填写变更类型，发布脚本自动生成草稿再人工润色", "Use a PR template to tag change types, let the release script draft notes, and polish manually"], "why": ["结构化信息自动汇总，人工润色保证用户可读，流程不依赖记忆。", "Structured tags aggregate automatically, human polish keeps it readable, and nothing relies on memory."]},
+         "wrong": [{"text": ["发布后让用户自己看 diff", "Tell users to read the diff after release"], "why": ["没人会看几千行 diff，等于没有说明。", "Nobody reads thousands of diff lines; it's as good as no notes."]},
+                  {"text": ["只写“性能优化和 bug 修复”", "Just write 'performance and bug fixes'"], "why": ["太笼统，用户无法判断和自己有没有关系。", "Too vague for users to judge whether it affects them."]}]}
+      ],
+      "screens": [
+        {"app": "vscode", "lines": [["out", "## [3.0.0] - 2026-01-01", "## [3.0.0] - 2026-01-01"], ["out", "### Breaking: API paths changed, old paths deprecated", "### Breaking: API paths changed, old paths deprecated"]]},
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ git cliff -o CHANGELOG.md", "ubuntu@server:~$ git cliff -o CHANGELOG.md"], ["ok", "generated changelog", "generated changelog"]]},
+        {"app": "browser", "lines": [["ok", "Release notes v3.0.0", "Release notes v3.0.0"], ["dim", "（用户可读）", "(readable by users)"]]}
+      ]
+    },
+    {
+      "id": "ch136", "num": "136",
+      "title": ["发布说明", "Release Notes"],
+      "tagline": ["发布说明里写着“全新架构”，但没提需要手动执行迁移脚本，用户升级后全挂了。", "The notes say 'new architecture' but never mention running the migration script; everyone breaks after upgrading."],
+      "goal": ["写清升级步骤、注意事项和回退方式，避免用户踩坑。", "Document upgrade steps, caveats, and rollback so users don't get burned."],
+      "steps": [
+        {"prompt": ["发布说明要包含什么，你决定——", "What goes into release notes? You decide —"],
+         "correct": {"text": ["写清升级前置条件、迁移步骤、配置变化和回退方法，给出具体命令", "Include prerequisites, migration steps, config changes, and rollback instructions with exact commands"], "why": ["升级者照着做就能成功，回退方法给足安全感。", "Upgraders can follow along, and rollback instructions give confidence."]},
+         "wrong": [{"text": ["只写新功能亮点，升级细节在文档里", "Highlight new features and leave upgrade details to the docs"], "why": ["升级者最先看发布说明，细节藏太深没人找得到。", "Upgraders read the notes first; hidden details go unfound."]},
+                  {"text": ["不写回退方法，升级是单向的", "Skip rollback; upgrades are one-way"], "why": ["新版本有问题时用户只能干等，信任受损。", "If the new version breaks, users can only wait and lose trust."]}]},
+        {"prompt": ["发布说明怎么发布，你决定——", "How do you publish the notes? You decide —"],
+         "correct": {"text": ["在 GitHub Release 和官网同时发布，重要变更邮件通知受影响的用户", "Publish on GitHub Releases and the website, and email affected users about important changes"], "why": ["不同用户看不同渠道，重要变更需要主动触达而不是等他们发现。", "Users read different channels; important changes need proactive notice."]},
+         "wrong": [{"text": ["只在内部群里发一下", "Post only in the internal chat"], "why": ["用户不在你的内部群，根本看不到。", "Users aren't in your internal chat and never see it."]},
+                  {"text": ["发布说明放草稿，等有空再公开", "Leave the notes as a draft until you have time"], "why": ["用户升级前看不到关键信息，问题照样发生。", "Users upgrade without key info and the same problems occur."]}]}
+      ],
+      "screens": [
+        {"app": "browser", "lines": [["err", "upgrade failed: run migrate first", "upgrade failed: run migrate first"], ["dim", "（发布说明没写）", "(not in the notes)"]]},
+        {"app": "vscode", "lines": [["ok", "## Upgrade: run ./migrate --from 2.x", "## Upgrade: run ./migrate --from 2.x"], ["ok", "## Rollback: ./rollback.sh --to 2.9", "## Rollback: ./rollback.sh --to 2.9"]]},
+        {"app": "browser", "lines": [["ok", "GitHub Release v3.0.0 published", "GitHub Release v3.0.0 published"], ["dim", "（含升级步骤）", "(with upgrade steps)"]]}
+      ]
+    },
+    {
+      "id": "ch137", "num": "137",
+      "title": ["旧版本支持", "Legacy Support"],
+      "tagline": ["3.0 上线后，仍有 30% 的客户端在调旧接口，你的兼容层要一直养着吗？", "After 3.0, 30% of clients still call old endpoints. Do you keep the compatibility layer forever?"],
+      "goal": ["制定旧版本支持策略，有计划地下线旧接口。", "Define a legacy support policy and retire old endpoints on a schedule."],
+      "steps": [
+        {"prompt": ["旧接口还要养多久，你决定——", "How long do you keep old endpoints? You decide —"],
+         "correct": {"text": ["设定支持窗口和下线日期，持续统计调用量并联系大客户，到期按计划下线", "Set a support window and retirement date, keep measuring traffic, contact big clients, and retire on schedule"], "why": ["有明确窗口和沟通，用户能提前迁移，下线时不会突然断掉。", "A clear window and communication lets users migrate before a sudden cut."]},
+         "wrong": [{"text": ["永久支持旧接口，反正兼容层已经写了", "Support old endpoints forever since the layer exists"], "why": ["兼容层会随新功能不断膨胀，最终变成第二个维护负担。", "The compat layer grows with every feature until it's a second maintenance burden."]},
+                  {"text": ["明天直接下线，逼用户升级", "Retire tomorrow and force upgrades"], "why": ["还在用旧接口的用户立刻中断，投诉和损失都会来。", "Users on old endpoints break instantly, bringing complaints and losses."]}]},
+        {"prompt": ["怎么确认可以安全下线，你决定——", "How do you confirm it's safe to retire? You decide —"],
+         "correct": {"text": ["连续观察调用日志确认只有内部任务还在调用，先迁移内部任务再关闭", "Confirm via logs that only internal jobs still call it, migrate them first, then shut it down"], "why": ["内部定时任务最容易漏掉，日志能确认最后的调用来源。", "Internal cron jobs are easiest to miss; logs reveal the last callers."]},
+         "wrong": [{"text": ["把兼容层代码删掉，接口自然就没了", "Delete the compat layer and the endpoints vanish"], "why": ["删除后旧客户端直接收到 404，问题立刻爆发。", "Old clients get 404s and the problem explodes immediately."]},
+                  {"text": ["发个公告说下个月关，然后不管了", "Announce it closes next month and forget about it"], "why": ["没有迁移支持和数据确认，到期仍会有人断掉。", "Without migration support and traffic checks, some users still break on the date."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "/api/v1/users: 12000 calls/day", "/api/v1/users: 12000 calls/day"], ["dim", "（仍有调用）", "(still in use)"]]},
+        {"app": "log", "lines": [["ok", "/api/v1/users: 0 external calls", "/api/v1/users: 0 external calls"], ["dim", "（只剩内部任务）", "(only internal jobs remain)"]]},
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ ./retire-api v1", "ubuntu@server:~$ ./retire-api v1"], ["ok", "v1 retired, v2 serving", "v1 retired, v2 serving"]]}
+      ]
+    },
+    {
+      "id": "ch138", "num": "138",
+      "title": ["文档重写", "Docs Rewrite"],
+      "tagline": ["重写后的代码结构全新，旧文档还写着“运行 `npm install`”，新人照着做第一步就卡住。", "The rewrite changed everything and old docs still say 'run npm install', so newcomers stall at step one."],
+      "goal": ["重写文档和注释，让新人能照着跑起来。", "Rewrite docs and comments so newcomers can get started."],
+      "steps": [
+        {"prompt": ["文档怎么更新，你决定——", "How do you update the docs? You decide —"],
+         "correct": {"text": ["按新结构重写 README 和快速开始，把文档示例代码纳入 CI 测试", "Rewrite README and quickstart for the new structure, and test doc examples in CI"], "why": ["文档示例能自动验证，才不会随代码变化而腐烂。", "Testing doc examples keeps them from rotting as code changes."]},
+         "wrong": [{"text": ["在旧文档前面加一句“部分内容已过时”", "Add a 'partially outdated' note to the old docs"], "why": ["新人不知道哪部分可信，还是要一个个试错。", "Newcomers can't tell what's trustworthy and trial-and-error everything."]},
+                  {"text": ["让新人自己看代码理解", "Let newcomers read the code to figure it out"], "why": ["代码能说明怎么做，说明不了为什么和有什么坑。", "Code shows how, not why or what pitfalls exist."]}]},
+        {"prompt": ["代码注释怎么处理，你决定——", "How do you handle code comments? You decide —"],
+         "correct": {"text": ["解释为什么和约束，公开 API 写 rustdoc 示例，过时注释直接删掉", "Explain why and constraints, add rustdoc examples for public APIs, and delete stale comments"], "why": ["注释的价值在解释意图，过时注释比没有注释更有害。", "Comments earn their place by explaining intent; stale ones are worse than none."]},
+         "wrong": [{"text": ["每行代码都写注释，越多越好", "Comment every line; more is better"], "why": ["复述代码的注释是噪音，反而让真正的意图被淹没。", "Comments restating code are noise that drowns out real intent."]},
+                  {"text": ["不写注释，代码自解释", "No comments; code speaks for itself"], "why": ["业务约束和历史决策无法从代码里看出来，后人只能猜。", "Business constraints and past decisions aren't visible in code; successors guess."]}]}
+      ],
+      "screens": [
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ npm install", "ubuntu@server:~$ npm install"], ["err", "npm: command not found (new project is Rust)", "npm: command not found (new project is Rust)"]]},
+        {"app": "vscode", "lines": [["ok", "```rust", "```rust"], ["ok", "cargo run -p api", "cargo run -p api"]]},
+        {"app": "cmd", "lines": [["cmd", "D:/Rust/backend>cargo test --doc", "D:/Rust/backend>cargo test --doc"], ["ok", "doc tests: 14 passed", "doc tests: 14 passed"]]}
+      ]
+    },
+    {
+      "id": "ch139", "num": "139",
+      "title": ["新人上手", "Newcomer Onboarding"],
+      "tagline": ["新同事克隆仓库，按 README 跑了一天，卡在三个未写进文档的环境变量上。", "A new colleague clones the repo, follows the README all day, and gets stuck on three undocumented env vars."],
+      "goal": ["让新人能在本地完整跑起项目，减少上手摩擦。", "Get newcomers running the project locally with minimal friction."],
+      "steps": [
+        {"prompt": ["新人跑不起来，你决定——", "The newcomer can't get it running. You decide —"],
+         "correct": {"text": ["维护一份脚本化的本地启动流程，包括依赖安装、数据库初始化和示例配置", "Provide a scripted local setup covering dependencies, database init, and example config"], "why": ["脚本把环境配置变成可重复步骤，新人不用猜也不用问人。", "Scripts turn setup into repeatable steps so newcomers don't guess or ask around."]},
+         "wrong": [{"text": ["让新人找老同事问", "Tell the newcomer to ask senior colleagues"], "why": ["老同事每次都要重复讲一遍，新人也不好意思一直问。", "Seniors repeat themselves and newcomers hesitate to keep asking."]},
+                  {"text": ["把本机的环境变量截图发给他", "Send screenshots of your local env vars"], "why": ["截图不可复制粘贴，还可能带着你的密钥。", "Screenshots can't be copied, can't be scripted, and may leak your secrets."]}]},
+        {"prompt": ["怎么验证新人上手流程有效，你决定——", "How do you verify onboarding works? You decide —"],
+         "correct": {"text": ["定期让没参与过的成员在干净机器上按文档跑一遍，记录卡住的地方并修正", "Periodically have someone uninvolved follow the docs on a clean machine and fix where they get stuck"], "why": ["只有没经验的人按文档跑，才能发现文档默认你知道但实际没写的步骤。", "Only a fresh person following the docs reveals steps assumed but never written."]},
+         "wrong": [{"text": ["自己机器上能跑就行", "It works on my machine, so it's fine"], "why": ["你的机器有一堆历史配置，别人环境完全不同。", "Your machine has years of local config that others don't."]},
+                  {"text": ["新人能跑起来是因为他们问对了人", "It works because they asked the right people"], "why": ["靠问人说明流程有缺陷，团队扩大后成本更高。", "Relying on asking people means the process is broken and scales badly."]}]}
+      ],
+      "screens": [
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ ./scripts/setup-dev.sh", "ubuntu@server:~$ ./scripts/setup-dev.sh"], ["ok", "deps, db, .env ready", "deps, db, .env ready"]]},
+        {"app": "cmd", "lines": [["cmd", "D:/Rust/backend>cargo run -p api", "D:/Rust/backend>cargo run -p api"], ["ok", "listening on 127.0.0.1:3000", "listening on 127.0.0.1:3000"]]},
+        {"app": "log", "lines": [["ok", "onboarding: clean machine OK in 9m", "onboarding: clean machine OK in 9m"], ["dim", "（流程可复现）", "(reproducible setup)"]]}
+      ]
+    },
+    {
+      "id": "ch140", "num": "140",
+      "title": ["重写复盘", "Rewrite Retrospective"],
+      "tagline": ["全量重写花了三个月，功能没多几个，bug 倒是多了不少。老板问你：“值吗？”", "The full rewrite took three months, added few features, and brought plenty of bugs. Your boss asks: \"Was it worth it?\""],
+      "goal": ["客观评估重写成果，总结经验教训。", "Evaluate the rewrite objectively and capture lessons."],
+      "steps": [
+        {"prompt": ["怎么回答“值不值”，你决定——", "How do you answer 'was it worth it'? You decide —"],
+         "correct": {"text": ["用数据对比：缺陷率、性能、交付速度、维护成本，并如实列出代价和遗留问题", "Compare with data: defect rate, performance, delivery speed, maintenance cost, and honestly list costs and debt"], "why": ["重写有利有弊，用数据说话比“代码更优雅”有说服力。", "Rewrites have trade-offs; data persuades better than 'cleaner code'."]},
+         "wrong": [{"text": ["强调新代码更优雅，回避成本问题", "Stress that the new code is cleaner and dodge the costs"], "why": ["老板和团队关心的是业务结果，回避代价只会失去信任。", "Leadership cares about outcomes; dodging costs erodes trust."]},
+                  {"text": ["把问题都归咎于旧代码太烂", "Blame everything on the old code"], "why": ["旧代码是团队自己写的，归咎过去解决不了现在的问题。", "The old code was the team's own work; blaming it fixes nothing now."]}]},
+        {"prompt": ["复盘要留下什么，你决定——", "What should the retrospective leave behind? You decide —"],
+         "correct": {"text": ["记录重写的触发条件、踩过的坑和判断标准，供以后决定是否重写时参考", "Record the triggers, pitfalls, and decision criteria for future rewrite decisions"], "why": ["下次有人想重写时，这份记录能帮他判断是真的需要还是只想逃避。", "Next time someone wants a rewrite, this record helps tell need from avoidance."]},
+         "wrong": [{"text": ["复盘写一句“以后再也不重写了”", "Write 'never rewrite again' and move on"], "why": ["一刀切的结论没有指导意义，该重写时还是会犹豫。", "A blanket rule gives no guidance when a rewrite is genuinely needed."]},
+                  {"text": ["不写复盘，赶紧补功能", "Skip the retro and rush to features"], "why": ["同样的错误会在下一次重写里重演。", "The same mistakes repeat in the next rewrite."]}]}
+      ],
+      "screens": [
+        {"app": "vscode", "lines": [["out", "## Rewrite retro", "## Rewrite retro"], ["out", "- bugs: +40% first month, -20% by month 3", "- bugs: +40% first month, -20% by month 3"], ["ok", "- decision rule: rewrite only with measurable pain", "- decision rule: rewrite only with measurable pain"]]},
+        {"app": "log", "lines": [["ok", "retro doc shared with team", "retro doc shared with team"], ["dim", "（经验沉淀）", "(lessons captured)"]]},
+        {"app": "browser", "lines": [["ok", "v3.0.0 stable, p95 32ms", "v3.0.0 stable, p95 32ms"], ["dim", "（数据说话）", "(data speaks)"]]}
+      ]
+    }
+  ]
+}

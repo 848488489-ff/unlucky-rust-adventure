@@ -1,0 +1,214 @@
+{
+  "chapters": [
+    {
+      "id": "ch121", "num": "121",
+      "title": ["特性统一", "Feature Unification"],
+      "tagline": ["workspace 里一个 crate 开了 `tokio/full`，结果所有 crate 都编译了全部特性，连不用多线程的前端也是。", "One crate enables `tokio/full`, so every crate builds all features, even the frontend that doesn't need threads."],
+      "goal": ["理解 workspace 特性统一，避免一个 crate 打开全局特性。", "Understand workspace feature unification so one crate can't open features for all."],
+      "steps": [
+        {"prompt": ["workspace 特性被统一，你决定——", "Workspace features get unified. You decide —"],
+         "correct": {"text": ["每个 crate 只声明自己需要的特性，公共运行时依赖集中到一处统一管理", "Let each crate declare only the features it needs and centralize the shared runtime dependency in one place"], "why": ["特性统一是 workspace 的正常行为，控制声明源头才能避免全局膨胀。", "Feature unification is normal workspace behavior; controlling declarations is how you prevent global bloat."]},
+         "wrong": [{"text": ["在根 Cargo.toml 里给所有依赖开 `full`", "Enable `full` for all dependencies in the root Cargo.toml"], "why": ["这样每个 crate 都编译全部功能，体积和编译时间一起暴涨。", "Every crate compiles everything, blowing up size and build time."]},
+                  {"text": ["给每个 crate 单独建一个 workspace，互不干扰", "Give every crate its own workspace to isolate them"], "why": ["依赖无法共享编译缓存，版本也难统一，失去 workspace 的意义。", "Dependencies lose shared build caching and versions diverge, defeating the workspace."]}]},
+        {"prompt": ["前端 WASM 也被编译了多线程特性，你决定——", "The WASM frontend also compiles multithreaded features. You decide —"],
+         "correct": {"text": ["前端依赖的运行时单独声明单线程特性，避免 `full` 带来的线程相关代码", "Declare single-threaded features for the frontend's runtime instead of `full`"], "why": ["WASM 默认没有多线程支持，相关特性只会增加体积和编译错误。", "WASM lacks threads by default; thread features only add size and build errors."]},
+         "wrong": [{"text": ["给 WASM 也打开多线程特性，试试看", "Turn on multithreaded features for WASM too"], "why": ["浏览器环境没有 SharedArrayBuffer 等前提，编译或运行都会失败。", "Browsers lack the required SharedArrayBuffer setup, so it fails to build or run."]},
+                  {"text": ["不管特性，能编过就行", "Ignore features as long as it compiles"], "why": ["编过只是开始，体积和运行时兼容问题会在用户那边爆发。", "Compiling is only the start; size and runtime issues explode for users."]}]}
+      ],
+      "screens": [
+        {"app": "cmd", "lines": [["cmd", "D:/Rust/backend>cargo tree -e features -p web", "D:/Rust/backend>cargo tree -e features -p web"], ["err", "tokio feature \"full\" enabled", "tokio feature \"full\" enabled"]]},
+        {"app": "vscode", "lines": [["ok", "tokio = { version = \"1\", features = [\"rt\"] }", "tokio = { version = \"1\", features = [\"rt\"] }"], ["dim", "（只开需要的）", "(only what's needed)"]]},
+        {"app": "cmd", "lines": [["cmd", "D:/Rust/backend>cargo build -p web --release", "D:/Rust/backend>cargo build -p web --release"], ["ok", "Finished in 18s", "Finished in 18s"]]}
+      ]
+    },
+    {
+      "id": "ch122", "num": "122",
+      "title": ["条件编译", "Conditional Compilation"],
+      "tagline": ["你给 WASM 写了 `#[cfg(target_arch = \"wasm32\")]` 分支，但 `native` 构建时把两套代码都编了进去，重复定义报错。", "You add a `#[cfg(target_arch = \"wasm32\")]` branch, but the native build compiles both and hits duplicate definitions."],
+      "goal": ["正确使用 `cfg` 区分平台代码，避免条件编译错误。", "Use `cfg` correctly to separate platform code and avoid conditional compilation errors."],
+      "steps": [
+        {"prompt": ["平台相关代码怎么组织，你决定——", "How do you organize platform-specific code? You decide —"],
+         "correct": {"text": ["用 `#[cfg]` 明确互斥条件，公共逻辑抽成不依赖平台的函数", "Use explicit mutually exclusive `#[cfg]` conditions and extract shared logic into platform-independent functions"], "why": ["互斥条件保证每个平台只编译一份实现，公共逻辑不用重复。", "Mutually exclusive conditions ensure one implementation per platform without duplicating shared logic."]},
+         "wrong": [{"text": ["用 `cfg!` 宏在运行时判断平台", "Use the `cfg!` macro to check the platform at runtime"], "why": ["`cfg!` 返回布尔值，两个分支都会被编译，WASM 编不过原生代码。", "`cfg!` returns a bool and compiles both branches, so WASM pulls in native code."]},
+                  {"text": ["为每个平台复制整个模块", "Duplicate the whole module per platform"], "why": ["修 bug 要改三份，迟早漏掉一个平台。", "Every bug must be fixed three times and one platform will be missed."]}]},
+        {"prompt": ["本地检查只编了本机平台，CI 才发现 WASM 编不过，你决定——", "Local checks only build the host target; CI finds WASM broken. You decide —"],
+         "correct": {"text": ["在 CI 里同时检查原生和 wasm32 两个 target，`cargo check --target` 很快", "Check both native and wasm32 targets in CI; `cargo check --target` is fast"], "why": ["`cargo check` 不生成机器码，几秒就能发现平台相关的编译错误。", "`cargo check` skips codegen and catches platform errors in seconds."]},
+         "wrong": [{"text": ["只在本地测，CI 只跑测试", "Test locally and let CI run tests only"], "why": ["WASM 编译失败直到发布前端时才暴露。", "WASM build failures surface only at frontend release."]},
+                  {"text": ["发布前手动编一次 WASM 检查", "Manually build WASM once before release"], "why": ["手动步骤总会忘，自动化才是可靠保障。", "Manual steps get forgotten; automation is the reliable guard."]}]}
+      ],
+      "screens": [
+        {"app": "cmd", "lines": [["cmd", "D:/Rust/backend>cargo check --target wasm32-unknown-unknown", "D:/Rust/backend>cargo check --target wasm32-unknown-unknown"], ["err", "error: duplicate definitions with name `now`", "error: duplicate definitions with name `now`"]]},
+        {"app": "vscode", "lines": [["ok", "#[cfg(not(target_arch = \"wasm32\"))] fn now()", "#[cfg(not(target_arch = \"wasm32\"))] fn now()"], ["dim", "（互斥条件）", "(mutually exclusive)"]]},
+        {"app": "cmd", "lines": [["cmd", "D:/Rust/backend>cargo check --workspace --all-targets", "D:/Rust/backend>cargo check --workspace --all-targets"], ["ok", "Finished in 4s", "Finished in 4s"]]}
+      ]
+    },
+    {
+      "id": "ch123", "num": "123",
+      "title": ["依赖审计", "Dependency Audit"],
+      "tagline": ["重写完成，你准备发版，安全扫描报告里一堆依赖有已知漏洞。", "The rewrite is done and ready to release, and the security scan shows a pile of dependencies with known vulnerabilities."],
+      "goal": ["建立依赖漏洞审计流程，修复和跟踪已知漏洞。", "Set up dependency vulnerability auditing to fix and track known issues."],
+      "steps": [
+        {"prompt": ["扫描出一堆漏洞，你决定——", "The scan finds a pile of vulnerabilities. You decide —"],
+         "correct": {"text": ["用 `cargo audit` 看漏洞等级和可利用性，优先升级直接依赖并更新锁文件", "Use `cargo audit` to check severity and exploitability, upgrade direct dependencies first, and refresh the lockfile"], "why": ["不是所有漏洞都能被利用，先看等级和路径，升级直接依赖通常能解决大部分。", "Not every advisory is exploitable; check severity and paths, and upgrading direct deps fixes most."]},
+         "wrong": [{"text": ["把扫描报告关掉，影响发布进度", "Disable the scan report to keep the release on schedule"], "why": ["漏洞留在线上，被利用时损失远比延期大。", "Shipping the vulnerabilities costs far more than a delay when exploited."]},
+                  {"text": ["忽略所有警告，反正没人会攻击我们", "Ignore all warnings; nobody will attack us"], "why": ["自动化扫描会找到你，攻击者不需要认识你。", "Automated scanners find you; attackers don't need to know you."]}]},
+        {"prompt": ["漏洞依赖没有修复版本，你决定——", "A vulnerable dependency has no fixed version. You decide —"],
+         "correct": {"text": ["评估是否真的走到有漏洞的代码路径，必要时替换依赖或向维护者提交补丁", "Assess whether you actually reach the vulnerable code path, and replace the dep or submit a patch if needed"], "why": ["确认影响面才能决定优先级，替换或补丁是最后的可控方案。", "Confirming impact sets priority; replacing or patching is the controllable fallback."]},
+         "wrong": [{"text": ["在 CI 里加 `--ignore` 忽略这条漏洞", "Add `--ignore` in CI for that advisory"], "why": ["忽略只是让报告变干净，漏洞还在线上。", "Ignoring only cleans the report; the vulnerability stays in production."]},
+                  {"text": ["把有漏洞的 crate 锁死在旧版本", "Pin the vulnerable crate to an old version"], "why": ["旧版本可能还有更多问题，而且永远拿不到安全更新。", "Old versions may have more issues and never receive security updates."]}]}
+      ],
+      "screens": [
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ cargo audit", "ubuntu@server:~$ cargo audit"], ["err", "RUSTSEC-2026-0001: high severity in `zip`", "RUSTSEC-2026-0001: high severity in `zip`"]]},
+        {"app": "vscode", "lines": [["ok", "zip = \"0.6.6\"  # was 0.5.0", "zip = \"0.6.6\"  # was 0.5.0"], ["dim", "（升级到修复版）", "(upgraded to fixed version)"]]},
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ cargo audit", "ubuntu@server:~$ cargo audit"], ["ok", "0 vulnerabilities found", "0 vulnerabilities found"]]}
+      ]
+    },
+    {
+      "id": "ch124", "num": "124",
+      "title": ["许可证扫描", "License Scan"],
+      "tagline": ["发版前法务问：“你们的依赖里有没有 GPL？”你愣住了，因为你从来没看过许可证。", "Before release legal asks: \"Any GPL in your dependencies?\" You freeze, because you never checked licenses."],
+      "goal": ["用工具扫描全部依赖许可证，理解常见许可证义务。", "Scan all dependency licenses with tooling and understand common license obligations."],
+      "steps": [
+        {"prompt": ["依赖许可证怎么查，你决定——", "How do you check dependency licenses? You decide —"],
+         "correct": {"text": ["用 `cargo deny check licenses` 或 `cargo-about` 生成完整依赖许可证清单并纳入 CI", "Run `cargo deny check licenses` or `cargo-about` to generate a full license inventory and add it to CI"], "why": ["人工看 `Cargo.toml` 看不到传递依赖，工具才能覆盖完整依赖树。", "Reading `Cargo.toml` by hand misses transitive deps; tooling covers the whole tree."]},
+         "wrong": [{"text": ["只看直接依赖的 `Cargo.toml` 里的 license 字段", "Only read the `license` field of direct dependencies"], "why": ["传递依赖同样受许可证约束，只看直接依赖会漏掉关键风险。", "Transitive deps carry licenses too; checking direct ones misses the real risk."]},
+                  {"text": ["觉得开源的东西随便用，不用查", "Assume open source is free to use and skip checks"], "why": ["开源不等于无版权，GPL 等许可证有明确的传染和分发义务。", "Open source isn't copyright-free; licenses like GPL impose real distribution duties."]}]},
+        {"prompt": ["CI 里怎么防住许可证风险，你决定——", "How do you guard against license risk in CI? You decide —"],
+         "correct": {"text": ["配置允许列表（MIT/Apache-2.0/BSD 等），出现未知或禁止的许可证直接失败", "Configure an allowlist (MIT/Apache-2.0/BSD etc.) and fail CI on unknown or forbidden licenses"], "why": ["门禁把合规检查自动化，新加依赖时立刻能发现许可证问题。", "A CI gate automates compliance and catches license issues the moment a dependency is added."]},
+         "wrong": [{"text": ["只在发版前人工检查一次", "Manually check once before release"], "why": ["发版前事情多，人工检查最容易漏，而且改依赖后不会重新查。", "Release time is busy, manual checks get skipped, and changes aren't rechecked."]},
+                  {"text": ["把所有许可证都加进允许列表", "Allow every license in the list"], "why": ["这样门禁形同虚设，真正的 GPL 依赖也会被放行。", "That makes the gate useless and lets real GPL deps through."]}]}
+      ],
+      "screens": [
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ cargo deny check licenses", "ubuntu@server:~$ cargo deny check licenses"], ["warn", "license scan: 214 crates", "license scan: 214 crates"]]},
+        {"app": "vscode", "lines": [["ok", "allow = [\"MIT\", \"Apache-2.0\", \"BSD-3-Clause\"]", "allow = [\"MIT\", \"Apache-2.0\", \"BSD-3-Clause\"]"], ["dim", "（白名单）", "(allowlist)"]]},
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ cargo deny check", "ubuntu@server:~$ cargo deny check"], ["ok", "licenses ok", "licenses ok"]]}
+      ]
+    },
+    {
+      "id": "ch125", "num": "125",
+      "title": ["GPL 出现", "GPL Shows Up"],
+      "tagline": ["扫描报告标红一行：`png-turbo v0.4.2` 的许可证是 **GPL-3.0**。你想起它还被打包进了前端 WASM。", "The scan highlights one line in red: `png-turbo v0.4.2` is licensed **GPL-3.0**. And you remember it's bundled into the frontend WASM."],
+      "goal": ["理解 GPL-3.0 对分发二进制的影响，决定如何处置。", "Understand how GPL-3.0 affects distributed binaries and decide what to do."],
+      "steps": [
+        {"prompt": ["发现依赖是 GPL-3.0，你决定——", "You discover a GPL-3.0 dependency. You decide —"],
+         "correct": {"text": ["先暂停发布，确认该依赖是否被分发，咨询法务后再决定替换或开源", "Pause the release, confirm whether the dependency is distributed, consult legal, then replace or open-source"], "why": ["GPL-3.0 对分发有传染性，闭源产品打包它会带来法律风险，必须先搞清楚。", "GPL-3.0 has copyleft duties on distribution; bundling it in a closed product creates legal risk that must be understood first."]},
+         "wrong": [{"text": ["把许可证文件删掉，假装没看见", "Delete the license file and pretend not to see it"], "why": ["许可证义务不因删文件消失，故意规避只会加重责任。", "Deleting files doesn't remove license duties and deliberate evasion worsens liability."]},
+                  {"text": ["继续发布，反正没人会发现", "Ship anyway; nobody will notice"], "why": ["合规扫描和用户都可能发现，届时下架和赔偿的代价更高。", "Compliance scans and users can find out; takedowns and damages cost far more."]}]},
+        {"prompt": ["这个依赖只是用来解 PNG，你决定——", "The dependency only decodes PNGs. You decide —"],
+         "correct": {"text": ["换成 MIT/Apache 的替代库，或只保留需要的解码逻辑自己实现", "Replace it with an MIT/Apache library or implement just the decoding you need"], "why": ["需要的功能很小，替换成本低，比改变整个产品的许可证现实得多。", "The needed feature is small; replacing it is far more practical than relicensing the whole product."]},
+         "wrong": [{"text": ["把整个产品改成 GPL-3.0 开源", "Relicense the whole product as GPL-3.0"], "why": ["闭源商业产品不可能说开源就开源，影响客户和收入。", "A closed commercial product can't just open-source; customers and revenue are affected."]},
+                  {"text": ["只在开发环境用，生产不用", "Use it only in dev, not production"], "why": ["它被打进了发布的前端包，生产环境一样在分发。", "It's bundled in the shipped frontend, so production distributes it too."]}]}
+      ],
+      "screens": [
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ cargo deny check licenses", "ubuntu@server:~$ cargo deny check licenses"], ["err", "rejected: png-turbo v0.4.2 (GPL-3.0)", "rejected: png-turbo v0.4.2 (GPL-3.0)"]]},
+        {"app": "vscode", "lines": [["err", "license = \"GPL-3.0-only\"", "license = \"GPL-3.0-only\""], ["dim", "（打包进了 WASM）", "(bundled into WASM)"]]},
+        {"app": "log", "lines": [["warn", "release paused: license review", "release paused: license review"], ["dim", "（暂停发布）", "(release on hold)"]]}
+      ]
+    },
+    {
+      "id": "ch126", "num": "126",
+      "title": ["传染范围", "Copyleft Scope"],
+      "tagline": ["同事说：“GPL 只是要求你开源那个库，跟我们没关系吧？”你不太确定。", "A teammate says: \"GPL just requires open-sourcing that library, not our code, right?\" You're not sure."],
+      "goal": ["弄清 GPL-3.0 对链接、打包和分发的影响边界。", "Clarify how GPL-3.0 applies to linking, bundling, and distribution."],
+      "steps": [
+        {"prompt": ["怎么判断影响范围，你决定——", "How do you assess the scope? You decide —"],
+         "correct": {"text": ["按“是否分发包含该代码的二进制”来判断，查看官方 FAQ 和法务意见，不凭感觉解释", "Judge by whether you distribute a binary containing that code, check the official FAQ and legal advice, not gut feeling"], "why": ["GPL 义务由分发行为触发，官方 FAQ 和法务能给出可依据的判断。", "GPL duties trigger on distribution; the official FAQ and legal counsel give defensible answers."]},
+         "wrong": [{"text": ["把 GPL 库动态链接就没事了", "Dynamically linking the GPL library makes it fine"], "why": ["动态链接是否构成衍生作品在社区有争议，不能当成安全结论。", "Whether dynamic linking creates a derivative is disputed; it's not a safe conclusion."]},
+                  {"text": ["问一个网友说“没事”就放心", "Trust a random forum post saying it's fine"], "why": ["网友不承担你的法律风险，出了事找不到人负责。", "A stranger doesn't bear your legal risk and won't be there when it matters."]}]},
+        {"prompt": ["许可证文件怎么写才合规，你决定——", "How do you stay compliant with license files? You decide —"],
+         "correct": {"text": ["保留所有依赖的许可证和版权声明，生成第三方许可清单随产品分发", "Keep every dependency's license and copyright notice, and ship a third-party license list with the product"], "why": ["即使是 MIT 也要求保留版权声明，完整清单是最基本的合规义务。", "Even MIT requires keeping notices; a complete list is the basic compliance duty."]},
+         "wrong": [{"text": ["只放自己项目的 LICENSE，依赖的不管", "Ship only your own LICENSE and ignore dependencies"], "why": ["MIT 和 Apache 都要求保留原声明，缺失就是违规。", "MIT and Apache require preserving notices; omitting them violates the terms."]},
+                  {"text": ["把所有依赖的许可证都改成自己项目的", "Relabel all dependency licenses as your project's"], "why": ["篡改他人许可证声明是明确的侵权行为。", "Rewriting others' license notices is clear infringement."]}]}
+      ],
+      "screens": [
+        {"app": "vscode", "lines": [["out", "THIRD_PARTY_LICENSES.md", "THIRD_PARTY_LICENSES.md"], ["ok", "png-turbo GPL-3.0 listed", "png-turbo GPL-3.0 listed"]]},
+        {"app": "browser", "lines": [["warn", "release blocked pending legal review", "release blocked pending legal review"], ["dim", "（等法务确认）", "(waiting for legal)"]]},
+        {"app": "log", "lines": [["ok", "legal: replace png-turbo before shipping", "legal: replace png-turbo before shipping"], ["dim", "（先替换）", "(replace first)"]]}
+      ]
+    },
+    {
+      "id": "ch127", "num": "127",
+      "title": ["法务确认", "Legal Review"],
+      "tagline": ["法务回复了邮件：“如果分发二进制，GPL-3.0 要求提供对应源码。你们打算怎么处理？”", "Legal replies: \"If you distribute the binary, GPL-3.0 requires corresponding source. How do you plan to handle it?\""],
+      "goal": ["和法务协作给出合规方案，明确时间线和责任人。", "Work with legal on a compliant plan with clear timeline and owners."],
+      "steps": [
+        {"prompt": ["法务要求给方案，你决定——", "Legal asks for a plan. You decide —"],
+         "correct": {"text": ["整理依赖清单、分发方式和替换计划，明确在发布前完成替换并复扫", "Prepare the dependency list, distribution method, and replacement plan, committing to replace and re-scan before release"], "why": ["法务需要事实和计划才能签字，明确时间点让风险可控。", "Legal needs facts and a plan to sign off; a clear date keeps risk controlled."]},
+         "wrong": [{"text": ["告诉法务这是技术问题，不用管", "Tell legal it's a technical issue and not their concern"], "why": ["许可证是法律问题，绕开法务只会让风险留在公司身上。", "Licensing is legal; bypassing legal leaves the risk with the company."]},
+                  {"text": ["先发布，替换以后再补", "Ship first and replace later"], "why": ["一旦分发就触发义务，事后补救可能已经构成侵权。", "Distribution triggers obligations; fixing later may already be infringement."]}]},
+        {"prompt": ["替换需要时间，发布窗口临近，你决定——", "Replacement takes time and the release window is close. You decide —"],
+         "correct": {"text": ["推迟发布，先完成替换和测试；把许可证检查加入发布门禁", "Delay the release, finish the replacement and tests, and add the license check to the release gate"], "why": ["延期几天远比侵权风险便宜，门禁能防止同样问题再次出现。", "A few days' delay is far cheaper than infringement risk, and the gate prevents repeats."]},
+         "wrong": [{"text": ["把有问题的功能砍掉但继续发布", "Cut the feature that used it and ship anyway"], "why": ["如果依赖还在二进制里，砍功能不等于移除依赖。", "If the dependency is still in the binary, cutting the feature doesn't remove it."]},
+                  {"text": ["在发布说明里写一句“使用了 GPL 库”", "Add a line to the release notes saying it uses a GPL library"], "why": ["声明不等于合规，GPL 要求的是提供对应源码等实质义务。", "A note isn't compliance; GPL requires providing corresponding source and more."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "release v3.0.0 blocked: GPL-3.0 dependency", "release v3.0.0 blocked: GPL-3.0 dependency"], ["dim", "（法务要求先替换）", "(legal requires replacement)"]]},
+        {"app": "vscode", "lines": [["ok", "release checklist: license scan green", "release checklist: license scan green"], ["ok", "owner: you  due: before v3.0.0", "owner: you  due: before v3.0.0"]]},
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ cargo deny check", "ubuntu@server:~$ cargo deny check"], ["ok", "all checks passed", "all checks passed"]]}
+      ]
+    },
+    {
+      "id": "ch128", "num": "128",
+      "title": ["替换方案", "Replacement Plan"],
+      "tagline": ["你在找 `png-turbo` 的替代品：一个 MIT 库功能几乎一样，但 API 完全不同，而且三年没更新。", "You look for a `png-turbo` replacement: an MIT library with nearly the same features, a completely different API, and no updates in three years."],
+      "goal": ["评估替代依赖，平衡许可证、维护状态和迁移成本。", "Evaluate replacement dependencies across license, maintenance, and migration cost."],
+      "steps": [
+        {"prompt": ["选哪个替代库，你决定——", "Which replacement do you pick? You decide —"],
+         "correct": {"text": ["优先活跃维护、许可证宽松的库，其次评估自己实现所需的小功能", "Prefer actively maintained permissively licensed libraries, and consider implementing the small needed feature yourself"], "why": ["活跃维护的库能持续修漏洞，功能小的话自实现也可控。", "Maintained libraries keep getting fixes, and a small feature is controllable to implement."]},
+         "wrong": [{"text": ["选下载量最高的那个，不管维护状态", "Pick the most downloaded one regardless of maintenance"], "why": ["下载量高但停更的库可能带着旧漏洞和过时依赖。", "Popular but abandoned libraries carry old vulnerabilities and stale deps."]},
+                  {"text": ["继续用 `png-turbo`，只是不发源码", "Keep `png-turbo` and just don't publish source"], "why": ["不提供源码违反 GPL，风险没有解决。", "Withholding source violates GPL; the risk remains."]}]},
+        {"prompt": ["新库 API 和旧的不一样，你决定——", "The new library's API differs from the old one. You decide —"],
+         "correct": {"text": ["写一层薄适配层封装新库，业务代码只依赖自己的接口", "Write a thin adapter over the new library so business code depends only on your own interface"], "why": ["适配层把第三方 API 变化隔离在外，以后再换库成本很低。", "An adapter isolates third-party API changes, making future swaps cheap."]},
+         "wrong": [{"text": ["把新库 API 直接铺满整个业务代码", "Spread the new library's API across all business code"], "why": ["以后任何库变动都要改遍全项目，耦合太深。", "Any future library change touches the whole project; coupling is too deep."]},
+                  {"text": ["为了兼容旧 API，自己复刻一个同名同接口的库", "Recreate a library with the same name and API for compatibility"], "why": ["复刻工作量大，还容易在细节上和原库产生差异。", "Recreating it is a lot of work and subtle differences will creep in."]}]}
+      ],
+      "screens": [
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ cargo search png", "ubuntu@server:~$ cargo search png"], ["out", "png 0.17.16  (MIT/Apache-2.0)", "png 0.17.16  (MIT/Apache-2.0)"], ["dim", "（活跃维护）", "(actively maintained)"]]},
+        {"app": "vscode", "lines": [["ok", "pub trait ImageDecoder { fn decode(&self, data: &[u8]) -> Result<Image>; }", "pub trait ImageDecoder { fn decode(&self, data: &[u8]) -> Result<Image>; }"], ["dim", "（适配层）", "(adapter layer)"]]},
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ cargo deny check licenses", "ubuntu@server:~$ cargo deny check licenses"], ["ok", "licenses ok: 0 rejected", "licenses ok: 0 rejected"]]}
+      ]
+    },
+    {
+      "id": "ch129", "num": "129",
+      "title": ["重写那个库", "Rewrite the Library"],
+      "tagline": ["替代库解不了你们需要的动画 PNG，你决定：“那就自己写一个解码器！”三天后你面对的是 DEFLATE 和 CRC 校验。", "The alternative can't decode animated PNGs, so you decide: \"I'll write a decoder!\" Three days later you face DEFLATE and CRC checks."],
+      "goal": ["评估自研核心组件的成本，别低估格式和算法细节。", "Weigh the cost of in-house core components without underestimating format and algorithm details."],
+      "steps": [
+        {"prompt": ["自研解码器怎么做，你决定——", "How do you build the in-house decoder? You decide —"],
+         "correct": {"text": ["先确认是否真的需要动画 PNG，若需要则复用标准压缩库并只实现 PNG 容器解析", "First confirm animated PNG is truly needed; if so, reuse standard compression crates and implement only PNG container parsing"], "why": ["压缩算法复用成熟库能避免最大风险，自研范围控制在格式解析层。", "Reusing a mature compression crate avoids the biggest risk, keeping in-house work to the format layer."]},
+         "wrong": [{"text": ["连 DEFLATE 一起自己写，彻底不依赖别人", "Write DEFLATE yourself too for zero dependencies"], "why": ["压缩算法细节极多，性能和正确性都很难达到成熟库水平。", "Compression has many details; matching mature libraries in correctness and speed is hard."]},
+                  {"text": ["从网上复制一段解码代码直接用", "Copy a decoder snippet from the internet"], "why": ["来源和许可证不明，可能又引入新的许可证问题。", "Origin and license are unclear, risking new license problems."]}]},
+        {"prompt": ["自研解码器测试怎么做，你决定——", "How do you test the in-house decoder? You decide —"],
+         "correct": {"text": ["用标准测试样本和模糊测试覆盖畸形输入，并与参考实现对比像素结果", "Test with standard samples and fuzzing for malformed input, comparing pixels against a reference implementation"], "why": ["格式解析器最怕畸形输入，模糊测试和对比能发现崩溃和结果错误。", "Parsers fear malformed input most; fuzzing and comparison catch crashes and wrong pixels."]},
+         "wrong": [{"text": ["只测自己生成的几张图", "Test only a few images you generated"], "why": ["真实世界的 PNG 有各种调色板、隔行、透明通道，测不到就崩。", "Real-world PNGs use palettes, interlacing, and alpha; untested cases crash."]},
+                  {"text": ["能解出一张图就算通过", "If one image decodes, it passes"], "why": ["一张图通过不代表边界情况安全，线上一定会遇到别的图。", "One image doesn't cover edge cases that production will hit."]}]}
+      ],
+      "screens": [
+        {"app": "vscode", "lines": [["out", "fn decode_png(bytes: &[u8]) -> Result<Image>", "fn decode_png(bytes: &[u8]) -> Result<Image>"], ["warn", "// inflate: deflate::Decompress", "// inflate: deflate::Decompress"]]},
+        {"app": "cmd", "lines": [["cmd", "D:/Rust/backend>cargo test -p png-lite", "D:/Rust/backend>cargo test -p png-lite"], ["ok", "fuzz: 100000 cases, 0 crashes", "fuzz: 100000 cases, 0 crashes"]]},
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ cargo deny check licenses", "ubuntu@server:~$ cargo deny check licenses"], ["ok", "licenses ok", "licenses ok"]]}
+      ]
+    },
+    {
+      "id": "ch130", "num": "130",
+      "title": ["行为差异", "Behavioral Drift"],
+      "tagline": ["替换解码器后图片能显示了，但某些透明 PNG 的颜色和以前不一样，用户一眼就看出来了。", "Images show after replacing the decoder, but some transparent PNGs look different and users notice immediately."],
+      "goal": ["验证替换后的行为一致性，覆盖边界情况。", "Verify behavioral equivalence after replacement, including edge cases."],
+      "steps": [
+        {"prompt": ["新旧实现结果不同，你决定——", "Old and new implementations differ. You decide —"],
+         "correct": {"text": ["用真实图片样本做逐像素对比，记录差异原因，确认是修 bug 还是回归", "Compare real image samples pixel by pixel, document causes, and decide whether it's a fix or a regression"], "why": ["行为差异可能是旧库的 bug 被修好了，也可能是新库理解错了，必须逐项确认。", "Differences may be bug fixes or new misunderstandings; each must be checked."]},
+         "wrong": [{"text": ["看起来差不多，直接上线", "Looks close enough; ship it"], "why": ["颜色偏差用户能感知，尤其是设计相关功能。", "Users perceive color shifts, especially in design-related features."]},
+                  {"text": ["把差异全部当成旧库的 bug，直接接受", "Treat every difference as an old bug and accept it"], "why": ["新库也可能实现错误，盲目接受会把回归带进生产。", "The new library can be wrong too; blind acceptance ships regressions."]}]},
+        {"prompt": ["颜色差异原因是色彩空间处理不同，你决定——", "The color difference comes from color space handling. You decide —"],
+         "correct": {"text": ["明确约定使用 sRGB，统一解码后的颜色转换步骤并补充测试", "Standardize on sRGB, unify the color conversion step after decoding, and add tests"], "why": ["色彩空间是隐式约定，写清楚并测试才能保证所有实现一致。", "Color space is an implicit contract; documenting and testing it keeps implementations consistent."]},
+         "wrong": [{"text": ["加个滤镜把颜色调回去，凭肉眼", "Add a filter to shift colors back by eye"], "why": ["肉眼调色不可复现，换张图又会不对。", "Eyeballed tuning isn't reproducible and breaks on other images."]},
+                  {"text": ["让用户自己调亮度", "Tell users to adjust brightness themselves"], "why": ["这是实现问题，不该转嫁给用户。", "This is an implementation bug, not a user problem."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "pixel diff: expected #3366cc got #3366dd", "pixel diff: expected #3366cc got #3366dd"], ["dim", "（颜色空间不同）", "(color space differs)"]]},
+        {"app": "vscode", "lines": [["ok", "let rgb = srgb::from_linear(pixel);", "let rgb = srgb::from_linear(pixel);"], ["dim", "（统一到 sRGB）", "(standardized to sRGB)"]]},
+        {"app": "cmd", "lines": [["cmd", "D:/Rust/backend>cargo test image_diff", "D:/Rust/backend>cargo test image_diff"], ["ok", "0 pixel differences on 240 samples", "0 pixel differences on 240 samples"]]}
+      ]
+    }
+  ]
+}

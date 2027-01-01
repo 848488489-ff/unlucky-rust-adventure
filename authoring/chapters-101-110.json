@@ -1,0 +1,214 @@
+{
+  "chapters": [
+    {
+      "id": "ch101", "num": "101",
+      "title": ["重写宣言", "Rewrite Manifesto"],
+      "tagline": ["v2.0 刚上线，你说：“旧代码太丑了，我要用 Rust 把整个项目从头重写一遍。”", "v2.0 just shipped, and you say: \"The old code is ugly. I'll rewrite the whole project in Rust from scratch.\""],
+      "goal": ["评估全量重写的成本，别把重写当成逃避维护的借口。", "Weigh the cost of a full rewrite instead of using it as an escape from maintenance."],
+      "steps": [
+        {"prompt": ["全量重写的决定摆在面前，你决定——", "A full rewrite is on the table. You decide —"],
+         "correct": {"text": ["先明确重写要解决的具体问题，保留旧系统可运行直到新系统验证通过", "State the concrete problems the rewrite must solve and keep the old system running until the new one is proven"], "why": ["重写只有解决真实痛点才有价值；旧系统能随时回退，重写才不会变成灾难。", "A rewrite is only worth it if it fixes real pain; keeping the old system as a fallback stops it becoming a disaster."]},
+         "wrong": [{"text": ["旧代码一行都不看，直接从零开始", "Don't read a line of the old code; start from zero"], "why": ["旧代码里的边界条件都是线上踩出来的，丢掉它们等于重新踩一遍。", "The old code's edge cases were learned in production; dropping them means hitting them all again."]},
+                  {"text": ["边重写边加新功能，一次到位", "Rewrite and add new features at the same time"], "why": ["两个变量一起动，出问题时根本分不清是重写引入的还是新功能引入的。", "Changing two things at once makes it impossible to tell whether the rewrite or the feature broke it."]}]},
+        {"prompt": ["重写期间旧系统怎么办，你决定——", "What happens to the old system during the rewrite? You decide —"],
+         "correct": {"text": ["旧系统继续维护线上问题，新系统在旁路开发和验证", "Keep fixing production on the old system while the new one is built and verified alongside"], "why": ["用户不会因为你重写就停止使用服务，双轨并行才能两边都不耽误。", "Users won't stop using the service because of your rewrite; running both tracks keeps everyone served."]},
+         "wrong": [{"text": ["冻结旧系统，所有问题等新系统上线再说", "Freeze the old system and defer all bugs to the new one"], "why": ["重写可能拖几个月，期间线上问题没人修，用户会先跑光。", "A rewrite can take months; unfixed production bugs will drive users away first."]},
+                  {"text": ["直接下线旧系统，逼自己快点写完", "Take the old system offline to force yourself to finish faster"], "why": ["重写进度不由决心决定，下线旧系统等于让业务停摆。", "Rewrite speed isn't set by willpower; taking the old system down halts the business."]}]}
+      ],
+      "screens": [
+        {"app": "vscode", "lines": [["out", "// v3.0: rewrite everything in Rust", "// v3.0: rewrite everything in Rust"], ["dim", "（旧代码先留着）", "(keep the old code for now)"]]},
+        {"app": "cmd", "lines": [["cmd", "D:/Rust/backend>cargo new backend-v3", "D:/Rust/backend>cargo new backend-v3"], ["ok", "Created binary (application) `backend-v3`", "Created binary (application) `backend-v3`"]]},
+        {"app": "log", "lines": [["ok", "old system: serving traffic", "old system: serving traffic"], ["dim", "（双轨并行）", "(both tracks running)"]]}
+      ]
+    },
+    {
+      "id": "ch102", "num": "102",
+      "title": ["工作区结构", "Workspace Layout"],
+      "tagline": ["你把所有代码塞进一个 crate，编译一次要五分钟，改一行前端也要重编后端。", "You put everything in one crate; builds take five minutes and a one-line frontend change recompiles the backend."],
+      "goal": ["用 Cargo workspace 合理拆分 crate，控制编译影响范围。", "Split crates sensibly with a Cargo workspace to contain compile impact."],
+      "steps": [
+        {"prompt": ["workspace 怎么拆，你决定——", "How do you split the workspace? You decide —"],
+         "correct": {"text": ["按领域和依赖边界拆：`api`、`domain`、`infra`、`web` 分开，共享类型放公共 crate", "Split by domain and dependency boundaries: `api`, `domain`, `infra`, `web`, with shared types in a common crate"], "why": ["边界清晰的 crate 让改动能局部编译，也强制依赖方向正确。", "Clear crate boundaries localize rebuilds and enforce correct dependency direction."]},
+         "wrong": [{"text": ["每个函数拆一个 crate，越细越好", "One crate per function; finer is better"], "why": ["crate 太多导致跨 crate 调用都要经过公开 API，改起来处处受限。", "Too many crates force every cross-crate call through public APIs, making changes painful."]},
+                  {"text": ["保持单个 crate，用模块分文件就行", "Keep one crate and just use modules"], "why": ["单 crate 任何改动都触发整体重编，重写后编译时间会越来越长。", "One crate rebuilds everything on any change, and compile times only grow."]}]},
+        {"prompt": ["共享类型怎么放，你决定——", "Where do shared types go? You decide —"],
+         "correct": {"text": ["放一个不依赖业务逻辑的 `types` crate，前后端都依赖它", "Put them in a `types` crate with no business logic that both frontend and backend depend on"], "why": ["前后端共用同一份结构体定义，字段不一致会在编译期暴露。", "One shared definition means field mismatches surface at compile time."]},
+         "wrong": [{"text": ["前后端各自复制一份结构体", "Duplicate the structs in frontend and backend"], "why": ["改了一个字段忘了另一个，序列化失败会在运行时才出现。", "Change one side and forget the other; serialization fails only at runtime."]},
+                  {"text": ["把类型定义放进 `infra` crate", "Put type definitions inside the `infra` crate"], "why": ["`domain` 依赖 `infra` 会把依赖方向倒过来，形成循环依赖。", "Having `domain` depend on `infra` reverses the dependency and creates a cycle."]}]}
+      ],
+      "screens": [
+        {"app": "vscode", "lines": [["out", "crates/api  crates/domain  crates/infra  crates/types", "crates/api  crates/domain  crates/infra  crates/types"], ["dim", "（按边界拆分）", "(split by boundaries)"]]},
+        {"app": "cmd", "lines": [["cmd", "D:/Rust/backend>cargo build", "D:/Rust/backend>cargo build"], ["err", "error: cyclic package dependency: domain -> infra -> domain", "error: cyclic package dependency: domain -> infra -> domain"]]},
+        {"app": "cmd", "lines": [["cmd", "D:/Rust/backend>cargo build -p web", "D:/Rust/backend>cargo build -p web"], ["ok", "Finished dev profile in 1.2s", "Finished dev profile in 1.2s"]]}
+      ]
+    },
+    {
+      "id": "ch103", "num": "103",
+      "title": ["共享类型漂移", "Shared Type Drift"],
+      "tagline": ["前后端都依赖 `types`，但数据库字段改了之后，序列化出来的 JSON 多了一个前端不认识的字段。", "Both sides depend on `types`, but after a database change the JSON carries a field the frontend doesn't know."],
+      "goal": ["处理 API 演进和前后端版本不一致，避免共享类型变成同步陷阱。", "Handle API evolution and version skew so shared types don't become a sync trap."],
+      "steps": [
+        {"prompt": ["新增响应字段，你决定——", "Adding a new response field. You decide —"],
+         "correct": {"text": ["新增字段用 `Option` 并加 `#[serde(default)]`，老客户端忽略未知字段", "Add the field as `Option` with `#[serde(default)]` so old clients can ignore unknown fields"], "why": ["追加可选字段是向后兼容的，老版本客户端和缓存都能继续工作。", "Appending optional fields is backward compatible; old clients and caches keep working."]},
+         "wrong": [{"text": ["直接把字段改成必填，前后端同时发布", "Make the field required and deploy both sides together"], "why": ["发布总有先后，滚动部署期间必然有一端先看到新结构。", "Deployments are staggered; during rolling updates one side always sees the new shape first."]},
+                  {"text": ["改字段名，让名字更准确", "Rename the field to be more accurate"], "why": ["改名字是破坏性变更，旧客户端会直接拿不到数据。", "Renaming is a breaking change; old clients silently lose the data."]}]},
+        {"prompt": ["共享 crate 的版本怎么管，你决定——", "How do you version the shared crate? You decide —"],
+         "correct": {"text": ["把 `types` 当独立库维护版本，破坏性变更走主版本并保留旧类型", "Version `types` as its own library and bump the major version for breaking changes, keeping old types"], "why": ["明确的版本边界让前后端可以独立升级和回滚。", "Clear version boundaries let frontend and backend upgrade and roll back independently."]},
+         "wrong": [{"text": ["前后端永远锁死同一个提交", "Always lock frontend and backend to the same commit"], "why": ["任何一端回滚都会拖累另一端，部署灵活性完全丧失。", "Rolling back either side drags the other with it, killing deployment flexibility."]},
+                  {"text": ["在共享 crate 里放数据库查询逻辑", "Put database query logic in the shared crate"], "why": ["共享 crate 被前端编译时会把数据库依赖也带进 WASM，体积爆炸。", "When the frontend compiles the shared crate, database dependencies get pulled into WASM and bloat it."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "GET /api/me -> unknown field 'nickname'", "GET /api/me -> unknown field 'nickname'"], ["dim", "（旧前端）", "(old frontend)"]]},
+        {"app": "vscode", "lines": [["ok", "#[serde(default)] pub nickname: Option<String>,", "#[serde(default)] pub nickname: Option<String>,"], ["dim", "（可选字段）", "(optional field)"]]},
+        {"app": "browser", "lines": [["ok", "200 OK", "200 OK"], ["dim", "（前后端各自升级）", "(independent upgrades)"]]}
+      ]
+    },
+    {
+      "id": "ch104", "num": "104",
+      "title": ["前端也要 Rust", "Frontend in Rust"],
+      "tagline": ["你宣布前端也用 Rust 写：WASM + Yew。第一个页面编译出来 4.2MB，手机打开要 8 秒。", "You announce a Rust frontend: WASM + Yew. The first page compiles to 4.2MB and takes 8 seconds on mobile."],
+      "goal": ["正确构建和优化 WASM 前端，别让包体积把用户挡在门外。", "Build and optimize the WASM frontend so bundle size doesn't turn users away."],
+      "steps": [
+        {"prompt": ["WASM 包体积 4.2MB，你决定——", "The WASM bundle is 4.2MB. You decide —"],
+         "correct": {"text": ["release 构建 + `wasm-opt -Oz`，开启 LTO，按需加载路由代码", "Build in release, run `wasm-opt -Oz`, enable LTO, and code-split routes"], "why": ["调试构建带大量符号和未优化代码，release 加优化通常能砍掉一大半体积。", "Debug builds carry symbols and unoptimized code; release plus optimization usually cuts more than half."]},
+         "wrong": [{"text": ["继续用 debug 构建部署，方便看报错", "Deploy the debug build to keep better error messages"], "why": ["debug 版 WASM 体积是 release 的好几倍，首屏加载时间直接翻倍。", "Debug WASM is several times larger than release, doubling first-load time."]},
+                  {"text": ["把整个包压缩后让浏览器解压", "Gzip the whole bundle and let the browser unpack it"], "why": ["压缩传输能减小下载量，但解析和执行 4MB 的代码照样慢。", "Compression shrinks transfer, but parsing and executing 4MB of code is still slow."]}]},
+        {"prompt": ["前端需要调用后端 API，你决定——", "The frontend calls the backend API. You decide —"],
+         "correct": {"text": ["用 `gloo-net` 或 `reqwest` 的 WASM 版本，错误统一处理", "Use `gloo-net` or the WASM build of `reqwest`, with unified error handling"], "why": ["浏览器环境没有标准 TCP，必须用基于 fetch 的客户端。", "Browsers have no raw TCP, so a fetch-based client is required."]},
+         "wrong": [{"text": ["直接用 `std::net::TcpStream` 发请求", "Use `std::net::TcpStream` directly to send requests"], "why": ["WASM 沙箱里没有 socket，代码根本编译不过。", "The WASM sandbox has no sockets; the code won't even compile."]},
+                  {"text": ["每个组件各自 `fetch`，不做统一封装", "Let every component call `fetch` with no shared wrapper"], "why": ["错误处理和鉴权逻辑散落各处，改一次要改几十个地方。", "Error handling and auth scatter everywhere, requiring dozens of edits per change."]}]}
+      ],
+      "screens": [
+        {"app": "cmd", "lines": [["cmd", "D:/Rust/backend>wasm-pack build --release", "D:/Rust/backend>wasm-pack build --release"], ["ok", "web/pkg size: 1.1MB (was 4.2MB)", "web/pkg size: 1.1MB (was 4.2MB)"]]},
+        {"app": "browser", "lines": [["warn", "Loading... 8.2s", "Loading... 8.2s"], ["dim", "（4.2MB WASM）", "(4.2MB WASM)"]]},
+        {"app": "browser", "lines": [["ok", "First paint 1.1s", "First paint 1.1s"], ["dim", "（优化后）", "(after optimization)"]]}
+      ]
+    },
+    {
+      "id": "ch105", "num": "105",
+      "title": ["WASM 工具链", "WASM Toolchain"],
+      "tagline": ["`wasm-pack` 装好了，`cargo build` 却报 `wasm32-unknown-unknown target not found`。", "`wasm-pack` is installed, but `cargo build` fails: `wasm32-unknown-unknown target not found`."],
+      "goal": ["配好 WASM 构建工具链，让本地和 CI 行为一致。", "Set up the WASM toolchain so local and CI behave the same."],
+      "steps": [
+        {"prompt": ["本地构建失败，你决定——", "The local build fails. You decide —"],
+         "correct": {"text": ["执行 `rustup target add wasm32-unknown-unknown`，并把工具链版本写进 `rust-toolchain.toml`", "Run `rustup target add wasm32-unknown-unknown` and pin the toolchain in `rust-toolchain.toml`"], "why": ["固定工具链和 target，保证每个开发者和 CI 用同样的编译环境。", "Pinning toolchain and target keeps every developer and CI on the same compiler setup."]},
+         "wrong": [{"text": ["在 README 里写一句“自己装一下 wasm 目标”", "Add a README note telling people to install the wasm target themselves"], "why": ["总有人漏看，CI 上第一个报错的就是这个。", "Someone always misses it, and it's the first CI failure."]},
+                  {"text": ["把前端改成普通 JS 项目，不折腾 WASM", "Switch the frontend to plain JS and drop WASM"], "why": ["这和“前端也用 Rust 重写”的承诺矛盾，等于半途而废。", "That contradicts the promise of a Rust frontend and is half-giving-up."]}]},
+        {"prompt": ["CI 上构建产物和本地不一样，你决定——", "CI builds differ from local builds. You decide —"],
+         "correct": {"text": ["CI 用和本地相同的 `rust-toolchain.toml` 和锁文件，缓存 cargo 与 target 目录", "Have CI use the same `rust-toolchain.toml` and lockfile, caching cargo and target directories"], "why": ["环境和依赖完全一致，构建结果才可复现，缓存也能大幅缩短时间。", "Identical environment and dependencies make builds reproducible, and caching cuts build time."]},
+         "wrong": [{"text": ["CI 每次用最新 stable，出问题再说", "Let CI use the latest stable and deal with failures later"], "why": ["编译器更新可能引入新警告或行为变化，构建会莫名其妙失败。", "Compiler updates bring new warnings or behavior that break builds unexpectedly."]},
+                  {"text": ["在 CI 里重新下载所有依赖，不缓存", "Re-download all dependencies in CI with no cache"], "why": ["每次构建都多花几分钟，网络抖动还会导致随机失败。", "Every build wastes minutes and network hiccups cause random failures."]}]}
+      ],
+      "screens": [
+        {"app": "cmd", "lines": [["cmd", "D:/Rust/backend>cargo build --target wasm32-unknown-unknown", "D:/Rust/backend>cargo build --target wasm32-unknown-unknown"], ["err", "error: target wasm32-unknown-unknown not found", "error: target wasm32-unknown-unknown not found"]]},
+        {"app": "cmd", "lines": [["cmd", "D:/Rust/backend>rustup target add wasm32-unknown-unknown", "D:/Rust/backend>rustup target add wasm32-unknown-unknown"], ["ok", "info: downloading component 'rust-std'", "info: downloading component 'rust-std'"]]},
+        {"app": "vscode", "lines": [["out", "[toolchain]", "[toolchain]"], ["ok", "channel = \"1.80.0\"", "channel = \"1.80.0\""]]}
+      ]
+    },
+    {
+      "id": "ch106", "num": "106",
+      "title": ["单页路由", "SPA Routing"],
+      "tagline": ["刷新 `/users/42` 直接 404，因为服务器上根本没有这个文件。", "Refreshing `/users/42` returns 404 because no such file exists on the server."],
+      "goal": ["配置 SPA fallback 和静态资源缓存，让刷新和直达都能工作。", "Configure SPA fallback and static caching so refreshes and deep links work."],
+      "steps": [
+        {"prompt": ["前端路由刷新 404，你决定——", "Refreshing a frontend route returns 404. You decide —"],
+         "correct": {"text": ["服务器对非静态资源路径回退到 `index.html`，静态资源单独处理", "Fall back to `index.html` for non-asset paths and serve static assets separately"], "why": ["前端路由由浏览器解析，服务器只需要把入口页面交给它。", "Frontend routes are resolved by the browser, so the server just needs to hand over the entry page."]},
+         "wrong": [{"text": ["把所有 404 都改成返回首页", "Turn every 404 into the homepage"], "why": ["真正的 API 404 也会变成 200 HTML，客户端解析 JSON 直接报错。", "Real API 404s become 200 HTML, and clients expecting JSON break."]},
+                  {"text": ["改用 hash 路由 `/#/users/42`，不配服务器", "Switch to hash routing `/#/users/42` and skip server config"], "why": ["能用，但链接变丑、SEO 差，还会破坏已有分享链接。", "It works, but URLs are uglier, SEO suffers, and existing shared links break."]}]},
+        {"prompt": ["静态资源缓存怎么配，你决定——", "How do you cache static assets? You decide —"],
+         "correct": {"text": ["带哈希的文件名设长缓存 `immutable`，`index.html` 设 `no-cache`", "Long-cache hashed filenames as `immutable` and set `index.html` to `no-cache`"], "why": ["哈希文件名内容变则名字变，可以放心长缓存；入口页面不缓存才能拿到新版本。", "Hashed filenames change with content, so long caching is safe; not caching the entry page delivers new versions."]},
+         "wrong": [{"text": ["所有文件都设 `max-age=31536000`", "Set `max-age=31536000` on everything"], "why": ["`index.html` 被缓存一年，用户永远加载旧版前端。", "Caching `index.html` for a year leaves users on the old frontend forever."]},
+                  {"text": ["所有文件都不缓存，保证最新", "Disable caching everywhere to always be fresh"], "why": ["每次访问都重新下载 WASM 包，加载慢且浪费流量。", "Every visit re-downloads the WASM bundle, slow and wasteful."]}]}
+      ],
+      "screens": [
+        {"app": "browser", "lines": [["err", "404 Not Found: /users/42", "404 Not Found: /users/42"], ["dim", "（刷新页面）", "(page refresh)"]]},
+        {"app": "vscode", "lines": [["ok", "location / { try_files $uri /index.html; }", "location / { try_files $uri /index.html; }"], ["dim", "（SPA fallback）", "(SPA fallback)"]]},
+        {"app": "browser", "lines": [["ok", "200 OK: /users/42", "200 OK: /users/42"], ["ok", "index.html: Cache-Control no-cache", "index.html: Cache-Control no-cache"]]}
+      ]
+    },
+    {
+      "id": "ch107", "num": "107",
+      "title": ["水合不一致", "Hydration Mismatch"],
+      "tagline": ["服务端渲染出 `2026-01-01`，浏览器水合后变成 `2026-01-01 08:00`，整页闪了一下。", "The server renders `2026-01-01`, hydration turns it into `2026-01-01 08:00`, and the page flashes."],
+      "goal": ["避免 SSR 水合不一致，处理时间、随机数和环境差异。", "Avoid hydration mismatches from time, randomness, and environment differences."],
+      "steps": [
+        {"prompt": ["页面出现水合警告，你决定——", "Hydration warnings appear. You decide —"],
+         "correct": {"text": ["把时区格式化放到客户端 `use_effect` 里，服务端和客户端首屏输出一致", "Format time zones in a client `use_effect` so server and client first render match"], "why": ["服务端不知道用户时区，首屏用统一格式，挂载后再按本地时区更新。", "The server doesn't know the user's timezone; render a fixed format first and update after mount."]},
+         "wrong": [{"text": ["关掉警告，反正页面能用", "Disable warnings; the page works anyway"], "why": ["警告背后是 DOM 和虚拟 DOM 不一致，后续交互可能出现错乱。", "Behind the warning, DOM and virtual DOM diverge and later interactions glitch."]},
+                  {"text": ["让服务端也猜一个时区", "Make the server guess a timezone too"], "why": ["服务端猜的和用户所在时区大概率不同，问题只是换了个形式。", "The server's guess rarely matches the user's zone; the bug just changes shape."]}]},
+        {"prompt": ["首屏要显示随机内容，你决定——", "The first screen shows random content. You decide —"],
+         "correct": {"text": ["随机值只在客户端挂载后生成，或用固定占位符", "Generate random values only after client mount, or render a fixed placeholder"], "why": ["服务端和客户端各自生成随机数必然不同，占位符能保证首屏一致。", "Server and client generate different random values; a placeholder keeps the first render identical."]},
+         "wrong": [{"text": ["在服务端和客户端都直接 `random()`", "Call `random()` on both server and client"], "why": ["两边结果不同，水合必报错。", "The two results differ, so hydration always fails."]},
+                  {"text": ["首屏干脆不渲染，全部等客户端", "Render nothing on the server and wait for the client"], "why": ["失去 SSR 的意义，首屏变白，加载体验更差。", "That defeats SSR, shows a blank first screen, and worsens loading."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "hydration mismatch: text node 2026-01-01", "hydration mismatch: text node 2026-01-01"], ["dim", "（时区不同）", "(timezone differs)"]]},
+        {"app": "vscode", "lines": [["ok", "use_effect(|| set_time(local_now()));", "use_effect(|| set_time(local_now()));"], ["dim", "（挂载后再更新）", "(update after mount)"]]},
+        {"app": "browser", "lines": [["ok", "rendered without warnings", "rendered without warnings"], ["dim", "（无闪烁）", "(no flash)"]]}
+      ]
+    },
+    {
+      "id": "ch108", "num": "108",
+      "title": ["同构校验", "Isomorphic Checks"],
+      "tagline": ["同一个函数在服务端算出来是 `0.30000000000000004`，在浏览器里是 `0.3`，你怀疑自己眼花了。", "The same function returns `0.30000000000000004` on the server and `0.3` in the browser; you think your eyes are playing tricks."],
+      "goal": ["处理浮点和平台差异，保证前后端计算结果一致。", "Handle float and platform differences so frontend and backend agree."],
+      "steps": [
+        {"prompt": ["前后端计算不一致，你决定——", "Frontend and backend disagree. You decide —"],
+         "correct": {"text": ["金额用整数分计算，前后端共用同一个 `types` 里的计算函数", "Compute money in integer cents with one shared function in `types`"], "why": ["整数运算没有浮点误差，共用函数避免两套实现。", "Integer math has no float error, and one shared function avoids duplicate implementations."]},
+         "wrong": [{"text": ["前端显示时 `toFixed(2)` 一下就行", "Just `toFixed(2)` when the frontend displays it"], "why": ["显示修好了，判断和比较时仍然带着误差。", "Display looks fine, but comparisons still carry the error."]},
+                  {"text": ["让后端多算一次，前端直接显示", "Let the backend compute and the frontend just display"], "why": ["前端交互需要实时计算时还是绕不开，而且多一次请求。", "Real-time frontend interactions still need local math and add a request."]}]},
+        {"prompt": ["前后端都需要校验用户输入，你决定——", "Both sides validate user input. You decide —"],
+         "correct": {"text": ["校验规则放进共享 crate，后端做最终权威校验，前端做即时提示", "Put validation rules in the shared crate; the backend is authoritative and the frontend gives instant hints"], "why": ["共享规则保证提示一致，后端校验保证安全，前端校验提升体验。", "Shared rules keep hints consistent, backend checks enforce security, and frontend checks improve UX."]},
+         "wrong": [{"text": ["只在前端校验，后端信任前端", "Validate only in the frontend and trust it on the backend"], "why": ["绕过前端直接调接口就能提交非法数据。", "Calling the API directly bypasses frontend checks and submits invalid data."]},
+                  {"text": ["前后端各写一套校验，互不通信", "Write two separate validators that never share code"], "why": ["规则迟早不一致，用户会遇到前端通过后端拒绝的情况。", "The rules drift apart; users pass frontend checks and get rejected by the backend."]}]}
+      ],
+      "screens": [
+        {"app": "log", "lines": [["warn", "server: 0.30000000000000004", "server: 0.30000000000000004"], ["warn", "browser: 0.3", "browser: 0.3"]]},
+        {"app": "vscode", "lines": [["ok", "let total_cents = price_cents * qty;", "let total_cents = price_cents * qty;"], ["dim", "（整数分）", "(integer cents)"]]},
+        {"app": "browser", "lines": [["ok", "39.98 == 39.98", "39.98 == 39.98"], ["dim", "（前后端一致）", "(frontend and backend agree)"]]}
+      ]
+    },
+    {
+      "id": "ch109", "num": "109",
+      "title": ["数据迁移", "Data Migration"],
+      "tagline": ["新后端用新表结构，旧库里有 200 万行数据，字段类型还对不上。", "The new backend uses a new schema while the old database has two million rows and mismatched column types."],
+      "goal": ["安全迁移数据，可验证、可回滚、不丢数据。", "Migrate data safely: verifiable, reversible, and lossless."],
+      "steps": [
+        {"prompt": ["旧数据怎么迁，你决定——", "How do you migrate the old data? You decide —"],
+         "correct": {"text": ["写一次性迁移脚本分批读写，记录进度，跑完后抽样比对行数和校验和", "Write a one-off script that migrates in batches, records progress, and verifies row counts and checksums afterward"], "why": ["分批能避免长事务和内存爆炸，校验和能证明数据没丢没变。", "Batching avoids long transactions and memory blowups, and checksums prove nothing was lost or changed."]},
+         "wrong": [{"text": ["写条 SQL 一次全量转换", "Run one SQL statement to convert everything"], "why": ["大事务会锁表、占满日志，中途失败还要从头再来。", "A giant transaction locks tables and fills logs, and a failure means starting over."]},
+                  {"text": ["新系统直接重新收集数据，不迁移旧的", "Collect data fresh in the new system and skip migration"], "why": ["用户的历史订单和账号全没了，这是业务灾难。", "Users' order history and accounts vanish, which is a business disaster."]}]},
+        {"prompt": ["迁移过程中旧系统还在写，你决定——", "The old system is still writing during migration. You decide —"],
+         "correct": {"text": ["先迁历史数据，再开双写或增量同步追平，最后短暂停写切换", "Migrate history first, then dual-write or sync increments to catch up, and briefly pause writes for the cutover"], "why": ["这样迁移期间旧系统照常服务，最后切换窗口只需要几秒钟。", "The old system keeps serving during migration and the final cutover takes seconds."]},
+         "wrong": [{"text": ["停机 6 小时专门迁数据", "Take a six-hour outage just for migration"], "why": ["用户无法接受，而且 200 万行可能比预估更久。", "Users won't accept it, and two million rows may take even longer."]},
+                  {"text": ["迁完历史数据直接切，不管期间新增", "Cut over right after history without handling new writes"], "why": ["迁移期间产生的新订单会丢，对账直接对不上。", "Orders placed during migration are lost and reconciliation fails."]}]}
+      ],
+      "screens": [
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ ./migrate --batch 5000", "ubuntu@server:~$ ./migrate --batch 5000"], ["ok", "migrated 2000000 rows in 3m", "migrated 2000000 rows in 3m"]]},
+        {"app": "log", "lines": [["ok", "checksum old=9f3a new=9f3a", "checksum old=9f3a new=9f3a"], ["dim", "（数据一致）", "(data matches)"]]},
+        {"app": "bash", "lines": [["cmd", "ubuntu@server:~$ ./cutover --pause-writes 5s", "ubuntu@server:~$ ./cutover --pause-writes 5s"], ["ok", "cutover complete, 0 lost rows", "cutover complete, 0 lost rows"]]}
+      ]
+    },
+    {
+      "id": "ch110", "num": "110",
+      "title": ["兼容层", "Compatibility Layer"],
+      "tagline": ["新 API 路径变了，旧版手机 App 还在用老接口，一上线就大量报错。", "The new API changed paths while old mobile apps still call the old endpoints, causing a flood of errors."],
+      "goal": ["为旧客户端保留兼容层，并制定退场时间。", "Keep a compatibility layer for old clients and set a retirement date."],
+      "steps": [
+        {"prompt": ["旧接口怎么办，你决定——", "What about the old endpoints? You decide —"],
+         "correct": {"text": ["新路径提供新实现，旧路径做薄转发到新逻辑，并加弃用响应头和文档", "Serve new paths with new logic and forward old paths thinly, adding deprecation headers and docs"], "why": ["兼容层复用新逻辑，避免两套实现分叉，弃用头给客户端迁移提示。", "A thin layer reuses new logic so implementations don't diverge, and deprecation headers prompt migration."]},
+         "wrong": [{"text": ["直接删掉旧接口，强制所有人升级", "Delete old endpoints and force everyone to upgrade"], "why": ["旧版 App 不会立刻消失，用户打开就报错，差评直接上来。", "Old apps don't vanish overnight; users open them to errors and bad reviews."]},
+                  {"text": ["把旧逻辑整段复制一份维护", "Copy the old logic and maintain both copies"], "why": ["两份代码迟早行为不一致，修 bug 要修两遍。", "Two copies drift apart and every bug must be fixed twice."]}]},
+        {"prompt": ["兼容层要保留多久，你决定——", "How long does the compatibility layer stay? You decide —"],
+         "correct": {"text": ["设定明确下线日期，统计旧接口调用量，通知仍在使用的大客户", "Set a clear retirement date, measure old-endpoint traffic, and notify large clients still using it"], "why": ["有数据有日期才能安全下线，大客户也能提前安排升级。", "Data and a date make retirement safe, and big clients can plan upgrades."]},
+         "wrong": [{"text": ["永久保留兼容层，省事", "Keep the compatibility layer forever for convenience"], "why": ["技术债越背越重，新功能每次都要考虑旧接口，永远甩不掉。", "The debt grows; every new feature must account for old endpoints forever."]},
+                  {"text": ["某天直接关掉，看看谁还在用", "Turn it off one day and see who complains"], "why": ["发现还在用的方式是线上故障，代价太大。", "The way you find out is a production outage, which is too costly."]}]}
+      ],
+      "screens": [
+        {"app": "browser", "lines": [["err", "404 /api/v1/users (old app)", "404 /api/v1/users (old app)"], ["dim", "（旧版客户端）", "(old client)"]]},
+        {"app": "vscode", "lines": [["ok", "Deprecation: true", "Deprecation: true"], ["ok", "Sunset: Sat, 01 Mar 2027 00:00:00 GMT", "Sunset: Sat, 01 Mar 2027 00:00:00 GMT"]]},
+        {"app": "log", "lines": [["ok", "/api/v1/users -> forwarded (legacy)", "/api/v1/users -> forwarded (legacy)"], ["dim", "（兼容层生效）", "(compat layer working)"]]}
+      ]
+    }
+  ]
+}
