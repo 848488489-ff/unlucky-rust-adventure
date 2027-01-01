@@ -5,7 +5,7 @@ window.UNLUCKY_DATA_EN = {
   "meta": {
     "title": "The Unlucky Rust Adventure",
     "subtitle": "Install Git. Then install Rust. Then rewrite your backend in Rust.",
-    "version": "0.4.0"
+    "version": "1.0.0"
   },
   "ui": {
     "brandSub": "The Unlucky Rust Adventure",
@@ -19,7 +19,7 @@ window.UNLUCKY_DATA_EN = {
     "clearedBadge": "CLEARED",
     "selectEyebrow": "Chapter Select",
     "selectTitle": "Which chapter today?",
-    "selectSub": "A wrong choice fails the chapter, but a failed chapter still unlocks the next one. Clear all fifteen chapters to clear the game.",
+    "selectSub": "A wrong choice fails the chapter, but a failed chapter still unlocks the next one. Clear all hundred chapters to clear the game.",
     "progressLabel": "Progress",
     "overallCleared": "GAME CLEARED",
     "overallNotCleared": "NOT CLEARED",
@@ -9849,12 +9849,20193 @@ window.UNLUCKY_DATA_EN = {
           }
         }
       }
+    },
+    {
+      "id": "ch16",
+      "number": "16",
+      "title": "Lockfile Wars",
+      "tagline": "After v1.0.0 you bring in a teammate. One `git pull` later, their build differs from yours.",
+      "goal": "Settle whether Cargo.lock belongs in the repo and stop dependency versions from drifting.",
+      "status": "ready",
+      "minutes": 140,
+      "start": "ch16-001",
+      "complete": {
+        "title": "The lockfile is committed and builds are reproducible.",
+        "text": "Versions are pinned and a fresh clone builds exactly what you have.\nCargo.lock is in the repo — next up, feature flags."
+      },
+      "screens": {
+        "ch16-001": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "git status — backend",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>git status"
+            ],
+            [
+              "warn",
+              "Untracked files: Cargo.lock"
+            ],
+            [
+              "dim",
+              "(ignored by .gitignore?)"
+            ]
+          ]
+        },
+        "ch16-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": ".gitignore — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "/target"
+            ],
+            [
+              "err",
+              "Cargo.lock"
+            ],
+            [
+              "dim",
+              "(a library rule copied onto a binary project)"
+            ]
+          ]
+        },
+        "ch16-010": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Command Prompt",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo build --release --locked"
+            ],
+            [
+              "err",
+              "error: the lock file Cargo.lock needs to be updated but --locked was passed"
+            ],
+            [
+              "dim",
+              "(caught before merge)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch16-001": {
+          "speaker": "narrator",
+          "text": "Your new teammate clones the repo and runs `cargo build --release`. On startup it panics:\n`tokio: version mismatch`.\nYou check their `Cargo.lock` — it is nothing like yours.",
+          "next": "ch16-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch16-002": {
+          "speaker": "narrator",
+          "text": "You check `.gitignore`. There it is: `Cargo.lock`.\nSomeone ignored it back when `cargo new` ran, following the old rule that library projects don't commit the lockfile.",
+          "next": "ch16-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch16-003": {
+          "speaker": "you",
+          "text": "\"But this is a binary we deploy, not a library.\"",
+          "next": "ch16-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch16-004": {
+          "speaker": "narrator",
+          "text": "Should Cargo.lock be committed? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Commit `Cargo.lock` and remove it from `.gitignore`",
+              "next": "ch16-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "Committed Cargo.lock to the repo",
+              "why": "Binary and application projects should commit `Cargo.lock`: it pins the exact version of every dependency so every person and every CI build gets the same code. Only library crates need to think twice."
+            },
+            {
+              "text": "Add `Cargo.lock` to `.gitignore`; everyone keeps their own locally",
+              "next": "ch16-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "Left Cargo.lock local only",
+              "why": "A local lockfile never reaches anyone else. Everyone resolves their own \"latest compatible\" versions, builds drift apart, and production never matches local."
+            },
+            {
+              "text": "Delete `Cargo.lock` and let Cargo re-resolve on every build",
+              "next": "ch16-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "Deleted Cargo.lock",
+              "why": "Without a lockfile, Cargo picks the newest compatible versions on every build. It compiles today, and tomorrow the same source pulls a different patch release."
+            }
+          ]
+        },
+        "ch16-005a": {
+          "speaker": "narrator",
+          "text": "You remove `Cargo.lock` from `.gitignore`, run `git add Cargo.lock`, and commit.\nYour teammate re-clones and `cargo build --release` produces exactly your build.",
+          "next": "ch16-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch16-005b": {
+          "speaker": "narrator",
+          "text": "You leave `Cargo.lock` in `.gitignore`.\nThe next day your teammate pulls and a fresh batch of dependencies changes API behavior.\nYou remove the ignore rule and commit the lockfile.",
+          "next": "ch16-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch16-005c": {
+          "speaker": "narrator",
+          "text": "You delete `Cargo.lock`.\nOn the third build a dependency silently bumps a patch version and its serialization format changes.\nNow you understand why the lockfile belongs in the repo.",
+          "next": "ch16-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch16-007": {
+          "speaker": "narrator",
+          "text": "A dependency needs an upgrade. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Run `cargo update -p tokio --precise 1.40.0` for just that crate, run the tests, then commit the lock",
+              "next": "ch16-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "Upgraded only tokio precisely and ran tests",
+              "why": "`--precise` touches only the crate you name, so the blast radius is small. The lockfile diff shows exactly what changed, and tests gate the commit."
+            },
+            {
+              "text": "Just run `cargo update` and bump everything to latest; the lockfile records it anyway",
+              "next": "ch16-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "Ran a blanket cargo update",
+              "why": "A blanket `cargo update` moves dozens of crates at once. When tests fail you have no idea which one caused it; the lockfile records the result, not the cause."
+            },
+            {
+              "text": "Hand-edit the version in `Cargo.toml`, then delete `Cargo.lock` and let it regenerate",
+              "next": "ch16-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "Hand-edited versions and deleted the lock",
+              "why": "Deleting the lockfile re-resolves every other dependency too, turning one small upgrade into full-scale drift. And editing `Cargo.toml` changes constraints, not what is locked."
+            }
+          ]
+        },
+        "ch16-008a": {
+          "speaker": "narrator",
+          "text": "You run `cargo update -p tokio --precise 1.40.0`, `cargo test` is green, and you commit the lockfile diff.\nOne crate at a time, so any regression is obvious.",
+          "next": "ch16-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch16-008b": {
+          "speaker": "narrator",
+          "text": "You run `cargo update` and bump 47 crates at once.\nThree tests go red and it takes an afternoon to trace it to an unrelated dependency changing a default feature.\nFrom then on you upgrade one crate at a time with `--precise`.",
+          "next": "ch16-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch16-008c": {
+          "speaker": "narrator",
+          "text": "You delete and regenerate `Cargo.lock`, and the diff shows a hundred crates changing version.\nThe reviewer stares at it for ages and still can't tell what the upgrade was for.\nYou revert and upgrade only the named crate.",
+          "next": "ch16-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch16-010": {
+          "speaker": "narrator",
+          "text": "How do you make sure CI and production use the same dependencies? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Use `cargo build --locked` in CI so a stale lockfile fails the build",
+              "next": "ch16-011a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "Switched CI to cargo build --locked",
+              "why": "`--locked` requires `Cargo.lock` to be up to date. If someone edits dependencies and forgets to commit the lock, CI fails immediately instead of silently updating it."
+            },
+            {
+              "text": "Keep plain `cargo build` in CI and let it refresh the lock",
+              "next": "ch16-011b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "Left CI auto-updating the lock",
+              "why": "If CI rewrites the lock, every build may use dependencies that differ from what the repo records. Production runs something other than what you think you pinned."
+            },
+            {
+              "text": "Ignore `Cargo.lock` and keep it only in the CI cache",
+              "next": "ch16-011c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "Kept the lock only in the CI cache",
+              "why": "CI caches expire or get cleared, and when they do the lock is gone. Local developers never get the pinned versions at all."
+            }
+          ]
+        },
+        "ch16-011a": {
+          "speaker": "narrator",
+          "text": "You change the workflow to `cargo build --release --locked`.\nNext time someone forgets to commit the lock, CI goes red and the problem is caught before merge.",
+          "next": "ch16-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch16-011b": {
+          "speaker": "narrator",
+          "text": "CI quietly refreshes the lock on every build, and the logs are full of version drift.\nA midnight release breaks before you realize CI hasn't used the repo's lock in weeks.\nYou add `--locked` to the build.",
+          "next": "ch16-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch16-011c": {
+          "speaker": "narrator",
+          "text": "The cache expires, CI resolves a brand-new set of dependencies, and the build breaks.\nYou take `Cargo.lock` out of the ignore list and commit it properly.",
+          "next": "ch16-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch16-013": {
+          "speaker": "narrator",
+          "text": "The lockfile is in the repo and your teammate's build finally matches yours.\nBut another trap is already waiting at the next build — feature flags.",
+          "next": "ch16-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch16-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch17",
+      "number": "17",
+      "title": "Feature Flags",
+      "tagline": "A teammate adds `features = ['full']` and the binary jumps from 8MB to 40MB overnight.",
+      "goal": "Understand default features and opt-in features so dependencies stop dragging in dead weight.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch17-001",
+      "complete": {
+        "title": "Cleared: Feature Flags",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch17-001": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Feature Flags",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo build --release"
+            ],
+            [
+              "dim",
+              "(default features pull in everything)"
+            ]
+          ]
+        },
+        "ch17-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Feature Flags",
+          "lines": [
+            [
+              "out",
+              "serde = { version = '1', features = ['derive'] }"
+            ],
+            [
+              "dim",
+              "(default features still on)"
+            ]
+          ]
+        },
+        "ch17-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Feature Flags",
+          "lines": [
+            [
+              "err",
+              "error[E0277]: the trait bound `Value: Serialize` is not satisfied"
+            ],
+            [
+              "dim",
+              "(one feature missing)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch17-001": {
+          "speaker": "narrator",
+          "text": "A teammate adds `features = ['full']` and the binary jumps from 8MB to 40MB overnight.\nThe problem is right in front of you.",
+          "next": "ch17-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch17-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Understand default features and opt-in features so dependencies stop dragging in dead weight.",
+          "next": "ch17-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch17-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch17-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch17-004": {
+          "speaker": "narrator",
+          "text": "A dependency enables features you never use by default. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Disable defaults and enable only what you need: `default-features = false, features = ['json']`",
+              "next": "ch17-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Disable defaults and enable only what you need: `default-features = false, features = ['json']`",
+              "why": "Default features often pull in things you never use. Listing the ones you need keeps the dependency tree small, builds fast, and behavior predictable."
+            },
+            {
+              "text": "Keep the defaults; it runs, doesn't it",
+              "next": "ch17-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Keep the defaults; it runs, doesn't it",
+              "why": "Default features can quietly add dependencies or change behavior, bloat the binary, slow builds, and make upgrades risky."
+            },
+            {
+              "text": "Turn on `features = ['full']` so nothing is missing later",
+              "next": "ch17-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Turn on `features = ['full']` so nothing is missing later",
+              "why": "`full` drags in every optional dependency, bloating the binary, widening the attack surface, and making upgrades unpredictable."
+            }
+          ]
+        },
+        "ch17-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Disable defaults and enable only what you need: `default-features = false, features = ['json']`.\nThis holds.",
+          "next": "ch17-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch17-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Keep the defaults; it runs, doesn't it.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch17-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch17-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Turn on `features = ['full']` so nothing is missing later.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch17-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch17-007": {
+          "speaker": "narrator",
+          "text": "After trimming features the build fails on a missing trait. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Read the error, find which feature provides the trait, and add only that one",
+              "next": "ch17-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Read the error, find which feature provides the trait, and add only that one",
+              "why": "Enable only what's needed for the smallest change, and learn what that feature actually brings."
+            },
+            {
+              "text": "Switch every dependency to `features = ['full']`",
+              "next": "ch17-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Switch every dependency to `features = ['full']`",
+              "why": "That trades bloat for convenience and hides the problem until next time."
+            },
+            {
+              "text": "Copy the trait implementation from upstream into your code",
+              "next": "ch17-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Copy the trait implementation from upstream into your code",
+              "why": "A hand-copied impl drifts from upstream, behaves differently after upgrades, and becomes a maintenance burden."
+            }
+          ]
+        },
+        "ch17-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Read the error, find which feature provides the trait, and add only that one.\nThis holds.",
+          "next": "ch17-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch17-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Switch every dependency to `features = ['full']`.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch17-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch17-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Copy the trait implementation from upstream into your code.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch17-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch17-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch17-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch17-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch18",
+      "number": "18",
+      "title": "Workspace Woes",
+      "tagline": "You add a `shared` crate to reuse models, and it pulls in an older `axum` — now two versions are fighting.",
+      "goal": "Use a Cargo workspace to manage multiple crates and their versions in one place.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch18-001",
+      "complete": {
+        "title": "Cleared: Workspace Woes",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch18-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Workspace Woes",
+          "lines": [
+            [
+              "out",
+              "[workspace]"
+            ],
+            [
+              "out",
+              "members = ['backend', 'shared']"
+            ],
+            [
+              "dim",
+              "(root Cargo.toml)"
+            ]
+          ]
+        },
+        "ch18-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Workspace Woes",
+          "lines": [
+            [
+              "warn",
+              "axum v0.7.5"
+            ],
+            [
+              "warn",
+              "axum v0.6.20"
+            ],
+            [
+              "dim",
+              "(two copies of one crate compiled)"
+            ]
+          ]
+        },
+        "ch18-007": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Workspace Woes",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo tree -d"
+            ],
+            [
+              "ok",
+              "workspace members share one Cargo.lock"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch18-001": {
+          "speaker": "narrator",
+          "text": "You add a `shared` crate to reuse models, and it pulls in an older `axum` — now two versions are fighting.\nThe problem is right in front of you.",
+          "next": "ch18-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch18-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Use a Cargo workspace to manage multiple crates and their versions in one place.",
+          "next": "ch18-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch18-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch18-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch18-004": {
+          "speaker": "narrator",
+          "text": "The new `shared` crate's dependency versions clash with the main app. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Create a workspace, declare versions once under `[workspace.dependencies]` in the root `Cargo.toml`, and have members use `workspace = true`",
+              "next": "ch18-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Create a workspace, declare versions once under `[workspace.dependencies]` in the root `Cargo.toml`, and have members use `workspace = true`",
+              "why": "A workspace shares one dependency resolution and one `Cargo.lock` across members, so crates no longer resolve versions separately."
+            },
+            {
+              "text": "Let each crate pin its own version; Cargo will sort it out",
+              "next": "ch18-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Let each crate pin its own version; Cargo will sort it out",
+              "why": "Different members pinning different versions makes Cargo compile multiple copies of the same crate; types don't interoperate and builds double."
+            },
+            {
+              "text": "Copy the `shared` dependencies into the main app and delete `shared`",
+              "next": "ch18-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Copy the `shared` dependencies into the main app and delete `shared`",
+              "why": "Copying code abandons reuse; every model change has to be made twice and will drift."
+            }
+          ]
+        },
+        "ch18-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Create a workspace, declare versions once under `[workspace.dependencies]` in the root `Cargo.toml`, and have members use `workspace = true`.\nThis holds.",
+          "next": "ch18-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch18-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Let each crate pin its own version; Cargo will sort it out.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch18-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch18-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Copy the `shared` dependencies into the main app and delete `shared`.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch18-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch18-007": {
+          "speaker": "narrator",
+          "text": "With the workspace in place, how do you cache in CI? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Cache `~/.cargo` and `target/` with a cache key derived from the workspace `Cargo.lock`",
+              "next": "ch18-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Cache `~/.cargo` and `target/` with a cache key derived from the workspace `Cargo.lock`",
+              "why": "Keying on the lockfile hits the cache when dependencies are unchanged and invalidates automatically when they change."
+            },
+            {
+              "text": "Cache the whole repo with a fixed cache key",
+              "next": "ch18-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Cache the whole repo with a fixed cache key",
+              "why": "A fixed key never invalidates; after a dependency bump CI keeps using stale artifacts."
+            },
+            {
+              "text": "Skip caching and rebuild everything every time",
+              "next": "ch18-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Skip caching and rebuild everything every time",
+              "why": "It works, but every CI run recompiles dozens of crates, turning a two-minute feedback loop into ten."
+            }
+          ]
+        },
+        "ch18-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Cache `~/.cargo` and `target/` with a cache key derived from the workspace `Cargo.lock`.\nThis holds.",
+          "next": "ch18-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch18-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Cache the whole repo with a fixed cache key.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch18-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch18-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Skip caching and rebuild everything every time.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch18-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch18-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch18-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch18-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch19",
+      "number": "19",
+      "title": "Build Script",
+      "tagline": "Your `build.rs` reads a config file, and after editing it the rebuild ignores your change.",
+      "goal": "Understand when `build.rs` reruns and control it with `rerun-if-changed`.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch19-001",
+      "complete": {
+        "title": "Cleared: Build Script",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch19-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Build Script",
+          "lines": [
+            [
+              "out",
+              "fn main() {"
+            ],
+            [
+              "out",
+              "    println!(\"cargo:rerun-if-changed=config.toml\");"
+            ],
+            [
+              "dim",
+              "}"
+            ]
+          ]
+        },
+        "ch19-004": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Build Script",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo build"
+            ],
+            [
+              "dim",
+              "Compiling backend v1.0.0"
+            ],
+            [
+              "dim",
+              "(build.rs did not rerun)"
+            ]
+          ]
+        },
+        "ch19-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Build Script",
+          "lines": [
+            [
+              "warn",
+              "debug: reading config.toml"
+            ],
+            [
+              "dim",
+              "(build output that shouldn't be there)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch19-001": {
+          "speaker": "narrator",
+          "text": "Your `build.rs` reads a config file, and after editing it the rebuild ignores your change.\nThe problem is right in front of you.",
+          "next": "ch19-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch19-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Understand when `build.rs` reruns and control it with `rerun-if-changed`.",
+          "next": "ch19-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch19-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch19-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch19-004": {
+          "speaker": "narrator",
+          "text": "Editing the config that `build.rs` reads doesn't trigger a rerun. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Print `cargo:rerun-if-changed=config.toml` from `build.rs`",
+              "next": "ch19-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Print `cargo:rerun-if-changed=config.toml` from `build.rs`",
+              "why": "Cargo only reruns on changes to `build.rs` itself by default. `rerun-if-changed` tells it which input files to watch too."
+            },
+            {
+              "text": "Run `cargo clean` before every build",
+              "next": "ch19-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Run `cargo clean` before every build",
+              "why": "It works, but wiping `target/` every time recompiles every dependency from scratch."
+            },
+            {
+              "text": "Bake the config in with `include_str!` and drop `build.rs`",
+              "next": "ch19-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Bake the config in with `include_str!` and drop `build.rs`",
+              "why": "Baked-in config requires a rebuild and redeploy to change, and edits on the server do nothing."
+            }
+          ]
+        },
+        "ch19-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Print `cargo:rerun-if-changed=config.toml` from `build.rs`.\nThis holds.",
+          "next": "ch19-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch19-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Run `cargo clean` before every build.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch19-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch19-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Bake the config in with `include_str!` and drop `build.rs`.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch19-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch19-007": {
+          "speaker": "narrator",
+          "text": "There's still a stray `println!` in `build.rs`. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Remove the debug output and keep only `cargo:` directives",
+              "next": "ch19-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Remove the debug output and keep only `cargo:` directives",
+              "why": "Cargo parses `build.rs` stdout; stray lines without the `cargo:` prefix pollute build output and can confuse Cargo."
+            },
+            {
+              "text": "Switch it to `eprintln!`; stderr isn't parsed",
+              "next": "ch19-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Switch it to `eprintln!`; stderr isn't parsed",
+              "why": "Stderr isn't parsed, but it floods the terminal on every build and drowns your CI logs."
+            },
+            {
+              "text": "Add an env-var switch with debug output on by default",
+              "next": "ch19-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Add an env-var switch with debug output on by default",
+              "why": "On by default is the same as never turning it off; everyone's build log gets polluted."
+            }
+          ]
+        },
+        "ch19-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Remove the debug output and keep only `cargo:` directives.\nThis holds.",
+          "next": "ch19-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch19-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Switch it to `eprintln!`; stderr isn't parsed.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch19-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch19-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Add an env-var switch with debug output on by default.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch19-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch19-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch19-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch19-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch20",
+      "number": "20",
+      "title": "Cross Compilation",
+      "tagline": "You try to build a Linux binary from Windows and the linker gives up first.",
+      "goal": "Pick the right target and toolchain for cross-compilation and stop platform differences from breaking releases.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch20-001",
+      "complete": {
+        "title": "Cleared: Cross Compilation",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch20-001": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Cross Compilation",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo build --release --target x86_64-unknown-linux-musl"
+            ],
+            [
+              "err",
+              "error: linker `cc` not found"
+            ]
+          ]
+        },
+        "ch20-004": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "Cross Compilation",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ ./backend"
+            ],
+            [
+              "err",
+              "bash: ./backend: cannot execute binary file: Exec format error"
+            ]
+          ]
+        },
+        "ch20-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "Cross Compilation",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ file backend"
+            ],
+            [
+              "ok",
+              "ELF 64-bit LSB static-pie linked, x86-64"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch20-001": {
+          "speaker": "narrator",
+          "text": "You try to build a Linux binary from Windows and the linker gives up first.\nThe problem is right in front of you.",
+          "next": "ch20-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch20-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Pick the right target and toolchain for cross-compilation and stop platform differences from breaking releases.",
+          "next": "ch20-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch20-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch20-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch20-004": {
+          "speaker": "narrator",
+          "text": "Building the Linux backend from Windows: you decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Build on a Linux CI runner, or use `cross build --target x86_64-unknown-linux-musl`",
+              "next": "ch20-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Build on a Linux CI runner, or use `cross build --target x86_64-unknown-linux-musl`",
+              "why": "The target platform's toolchain and system libraries are the most reliable. A Linux runner or `cross` container avoids hand-rolling a linker."
+            },
+            {
+              "text": "Run `cargo build --release` and upload the `.exe` without its suffix",
+              "next": "ch20-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Run `cargo build --release` and upload the `.exe` without its suffix",
+              "why": "Renaming a Windows PE file doesn't make it a Linux ELF; the server just replies `Exec format error`."
+            },
+            {
+              "text": "Install a random gcc locally and point `linker` at it",
+              "next": "ch20-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Install a random gcc locally and point `linker` at it",
+              "why": "Without the target's libc and crt objects the link fails; even if it links, glibc version mismatches bite at runtime."
+            }
+          ]
+        },
+        "ch20-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Build on a Linux CI runner, or use `cross build --target x86_64-unknown-linux-musl`.\nThis holds.",
+          "next": "ch20-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch20-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Run `cargo build --release` and upload the `.exe` without its suffix.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch20-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch20-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Install a random gcc locally and point `linker` at it.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch20-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch20-007": {
+          "speaker": "narrator",
+          "text": "musl or gnu target? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "For a single static binary independent of the server's glibc, pick `x86_64-unknown-linux-musl`",
+              "next": "ch20-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: For a single static binary independent of the server's glibc, pick `x86_64-unknown-linux-musl`",
+              "why": "musl links statically so it runs on any Linux; gnu links dynamically and the server's glibc may not match what you built against."
+            },
+            {
+              "text": "Just pick `gnu`; it's Linux either way",
+              "next": "ch20-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Just pick `gnu`; it's Linux either way",
+              "why": "The gnu target depends on the target machine's glibc; when build and server versions differ you get `GLIBC_2.xx not found`."
+            },
+            {
+              "text": "Build both targets and let the server choose",
+              "next": "ch20-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Build both targets and let the server choose",
+              "why": "The release doubles in size and the deploy script has to pick, adding complexity for nothing."
+            }
+          ]
+        },
+        "ch20-008a": {
+          "speaker": "narrator",
+          "text": "You pick: For a single static binary independent of the server's glibc, pick `x86_64-unknown-linux-musl`.\nThis holds.",
+          "next": "ch20-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch20-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Just pick `gnu`; it's Linux either way.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch20-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch20-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Build both targets and let the server choose.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch20-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch20-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch20-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch20-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch21",
+      "number": "21",
+      "title": "Version Drift",
+      "tagline": "`Cargo.toml` says `serde = '1'`, then one patch release lands and JSON field names change.",
+      "goal": "Understand semver constraints and control the drift that dependency upgrades bring.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch21-001",
+      "complete": {
+        "title": "Cleared: Version Drift",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch21-001": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Version Drift",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo update"
+            ],
+            [
+              "warn",
+              "Updating tracing-subscriber v0.3.18 -> v0.3.20"
+            ]
+          ]
+        },
+        "ch21-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Version Drift",
+          "lines": [
+            [
+              "err",
+              "test result: FAILED. 3 passed; 2 failed"
+            ],
+            [
+              "dim",
+              "(only after the upgrade)"
+            ]
+          ]
+        },
+        "ch21-007": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Version Drift",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo update -p tracing-subscriber --precise 0.3.18"
+            ],
+            [
+              "ok",
+              "test result: ok. 5 passed; 0 failed"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch21-001": {
+          "speaker": "narrator",
+          "text": "`Cargo.toml` says `serde = '1'`, then one patch release lands and JSON field names change.\nThe problem is right in front of you.",
+          "next": "ch21-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch21-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Understand semver constraints and control the drift that dependency upgrades bring.",
+          "next": "ch21-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch21-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch21-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch21-004": {
+          "speaker": "narrator",
+          "text": "How wide should the version range be? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Keep the default compatible range in `Cargo.toml`, pin actual versions with `Cargo.lock`, and upgrade through explicit PRs",
+              "next": "ch21-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Keep the default compatible range in `Cargo.toml`, pin actual versions with `Cargo.lock`, and upgrade through explicit PRs",
+              "why": "`Cargo.toml` declares the compatible range; `Cargo.lock` records the actual versions. Day-to-day builds use the lock, upgrades get their own review."
+            },
+            {
+              "text": "Pin every dependency exactly, `=1.0.3`",
+              "next": "ch21-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Pin every dependency exactly, `=1.0.3`",
+              "why": "Exact pins also block security patches; upgrading means editing every line, so nobody does it."
+            },
+            {
+              "text": "Write `*` everywhere and always take the latest",
+              "next": "ch21-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Write `*` everywhere and always take the latest",
+              "why": "`*` lets breaking changes straight in; it compiles today and breaks tomorrow."
+            }
+          ]
+        },
+        "ch21-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Keep the default compatible range in `Cargo.toml`, pin actual versions with `Cargo.lock`, and upgrade through explicit PRs.\nThis holds.",
+          "next": "ch21-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch21-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Pin every dependency exactly, `=1.0.3`.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch21-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch21-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Write `*` everywhere and always take the latest.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch21-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch21-007": {
+          "speaker": "narrator",
+          "text": "A `cargo update` bumps the logging crate from 0.4.20 to 0.4.22 and tests fail. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Roll back to 0.4.20, read the 0.4.22 changelog, find the breaking change, then upgrade",
+              "next": "ch21-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Roll back to 0.4.20, read the 0.4.22 changelog, find the breaking change, then upgrade",
+              "why": "Patch releases can change behavior. Rolling back keeps production stable, the changelog explains what changed, and you upgrade with understanding."
+            },
+            {
+              "text": "Edit the tests to match the new version",
+              "next": "ch21-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Edit the tests to match the new version",
+              "why": "You haven't found out why tests fail and you turn them green anyway, possibly hiding a real regression."
+            },
+            {
+              "text": "Delete the failing tests so CI passes",
+              "next": "ch21-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Delete the failing tests so CI passes",
+              "why": "CI turns green while production keeps hitting the same bug; now nobody reports it."
+            }
+          ]
+        },
+        "ch21-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Roll back to 0.4.20, read the 0.4.22 changelog, find the breaking change, then upgrade.\nThis holds.",
+          "next": "ch21-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch21-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Edit the tests to match the new version.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch21-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch21-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Delete the failing tests so CI passes.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch21-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch21-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch21-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch21-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch22",
+      "number": "22",
+      "title": "Test Contamination",
+      "tagline": "Two tests pass alone and fail together. They share one global config.",
+      "goal": "Isolate tests from each other so global state stops making them flaky.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch22-001",
+      "complete": {
+        "title": "Cleared: Test Contamination",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch22-001": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Test Contamination",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo test"
+            ],
+            [
+              "ok",
+              "test_a ... ok"
+            ],
+            [
+              "err",
+              "test_b ... FAILED"
+            ]
+          ]
+        },
+        "ch22-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Test Contamination",
+          "lines": [
+            [
+              "out",
+              "static CONFIG: OnceLock<Config> = ..."
+            ],
+            [
+              "dim",
+              "(two tests share one global)"
+            ]
+          ]
+        },
+        "ch22-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Test Contamination",
+          "lines": [
+            [
+              "ok",
+              "test_a ... ok"
+            ],
+            [
+              "ok",
+              "test_b ... ok"
+            ],
+            [
+              "dim",
+              "(each with its own state)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch22-001": {
+          "speaker": "narrator",
+          "text": "Two tests pass alone and fail together. They share one global config.\nThe problem is right in front of you.",
+          "next": "ch22-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch22-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Isolate tests from each other so global state stops making them flaky.",
+          "next": "ch22-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch22-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch22-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch22-004": {
+          "speaker": "narrator",
+          "text": "Tests are contaminating each other. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Give each test its own temp state or dedicated instance instead of relying on shared globals",
+              "next": "ch22-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Give each test its own temp state or dedicated instance instead of relying on shared globals",
+              "why": "Parallel tests run in arbitrary order, so shared state interferes. Each test owning its state makes it runnable alone, in parallel, and repeatedly."
+            },
+            {
+              "text": "Run tests with `--test-threads=1`",
+              "next": "ch22-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Run tests with `--test-threads=1`",
+              "why": "Serial runs hide the symptom, slow tests down, and can still fail under a different order in CI. The root cause remains."
+            },
+            {
+              "text": "Mark the failing test `#[ignore]`",
+              "next": "ch22-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Mark the failing test `#[ignore]`",
+              "why": "Ignoring the test deletes your safety net; the bug returns later with nothing to catch it."
+            }
+          ]
+        },
+        "ch22-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Give each test its own temp state or dedicated instance instead of relying on shared globals.\nThis holds.",
+          "next": "ch22-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch22-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Run tests with `--test-threads=1`.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch22-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch22-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Mark the failing test `#[ignore]`.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch22-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch22-007": {
+          "speaker": "narrator",
+          "text": "Tests need to read and write a database. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Use a separate temporary schema or a rolled-back transaction per test, cleaned up afterwards",
+              "next": "ch22-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Use a separate temporary schema or a rolled-back transaction per test, cleaned up afterwards",
+              "why": "Isolated data keeps tests repeatable and leaves your real dev database alone."
+            },
+            {
+              "text": "Point tests at the dev database and delete rows by hand afterwards",
+              "next": "ch22-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Point tests at the dev database and delete rows by hand afterwards",
+              "why": "Manual cleanup is always forgotten, and when a test fails its dirty rows stay and break the next run."
+            },
+            {
+              "text": "Run tests against a read-only account on production",
+              "next": "ch22-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Run tests against a read-only account on production",
+              "why": "Read-write tests can't run at all, and pointing tests at production is a gamble you don't need."
+            }
+          ]
+        },
+        "ch22-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Use a separate temporary schema or a rolled-back transaction per test, cleaned up afterwards.\nThis holds.",
+          "next": "ch22-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch22-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Point tests at the dev database and delete rows by hand afterwards.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch22-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch22-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Run tests against a read-only account on production.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch22-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch22-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch22-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch22-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch23",
+      "number": "23",
+      "title": "Dev Dependencies",
+      "tagline": "You add `fake` to `[dependencies]` just for tests and production images grow by 12MB.",
+      "goal": "Separate `[dependencies]` from `[dev-dependencies]` so test tooling stays out of production.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch23-001",
+      "complete": {
+        "title": "Cleared: Dev Dependencies",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch23-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Dev Dependencies",
+          "lines": [
+            [
+              "out",
+              "[dependencies]"
+            ],
+            [
+              "err",
+              "fake = '2.9'"
+            ],
+            [
+              "dim",
+              "[dev-dependencies]"
+            ]
+          ]
+        },
+        "ch23-004": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Dev Dependencies",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo tree -e normal | findstr fake"
+            ],
+            [
+              "dim",
+              "(no output = not in production deps)"
+            ]
+          ]
+        },
+        "ch23-007": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Dev Dependencies",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo build --release"
+            ],
+            [
+              "ok",
+              "Finished release profile 9.1 MB"
+            ],
+            [
+              "dim",
+              "(was 21 MB)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch23-001": {
+          "speaker": "narrator",
+          "text": "You add `fake` to `[dependencies]` just for tests and production images grow by 12MB.\nThe problem is right in front of you.",
+          "next": "ch23-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch23-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Separate `[dependencies]` from `[dev-dependencies]` so test tooling stays out of production.",
+          "next": "ch23-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch23-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch23-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch23-004": {
+          "speaker": "narrator",
+          "text": "A mock library for tests ended up in `[dependencies]`. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Move it to `[dev-dependencies]`, used only by tests and examples",
+              "next": "ch23-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Move it to `[dev-dependencies]`, used only by tests and examples",
+              "why": "`[dev-dependencies]` aren't part of the production build, cutting size and shrinking the dependency tree's risk surface."
+            },
+            {
+              "text": "Leave it in `[dependencies]`; the size is acceptable",
+              "next": "ch23-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Leave it in `[dependencies]`; the size is acceptable",
+              "why": "12MB today becomes 30MB after a few more; worse, it drags its own dependencies into production."
+            },
+            {
+              "text": "Gate it by operating system in `Cargo.toml`",
+              "next": "ch23-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Gate it by operating system in `Cargo.toml`",
+              "why": "Platform gating isn't the same as test-only; production still ships it."
+            }
+          ]
+        },
+        "ch23-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Move it to `[dev-dependencies]`, used only by tests and examples.\nThis holds.",
+          "next": "ch23-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch23-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Leave it in `[dependencies]`; the size is acceptable.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch23-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch23-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Gate it by operating system in `Cargo.toml`.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch23-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch23-007": {
+          "speaker": "narrator",
+          "text": "How do you verify in CI that dev-only crates stay out? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Run `cargo tree -e normal` in CI and assert the production tree has no test-only crates",
+              "next": "ch23-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Run `cargo tree -e normal` in CI and assert the production tree has no test-only crates",
+              "why": "`-e normal` shows only normal dependencies, so a test crate sneaking into production is obvious."
+            },
+            {
+              "text": "Just watch `Cargo.toml` during code review",
+              "next": "ch23-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Just watch `Cargo.toml` during code review",
+              "why": "With dozens of dependencies, human eyes miss it eventually, and one miss reaches production."
+            },
+            {
+              "text": "Check the binary size with `du -sh` after building",
+              "next": "ch23-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Check the binary size with `du -sh` after building",
+              "why": "Size changes hint that something is wrong but never tell you which crate snuck in."
+            }
+          ]
+        },
+        "ch23-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Run `cargo tree -e normal` in CI and assert the production tree has no test-only crates.\nThis holds.",
+          "next": "ch23-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch23-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Just watch `Cargo.toml` during code review.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch23-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch23-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Check the binary size with `du -sh` after building.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch23-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch23-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch23-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch23-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch24",
+      "number": "24",
+      "title": "Release Profile",
+      "tagline": "You turn on `lto`, `strip`, and `panic = 'abort'`, and now panics lose their line numbers.",
+      "goal": "Weigh release profile options so size tuning doesn't strip away your ability to debug.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch24-001",
+      "complete": {
+        "title": "Cleared: Release Profile",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch24-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Release Profile",
+          "lines": [
+            [
+              "out",
+              "[profile.release]"
+            ],
+            [
+              "out",
+              "lto = 'thin'"
+            ],
+            [
+              "out",
+              "debug = 1"
+            ]
+          ]
+        },
+        "ch24-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Release Profile",
+          "lines": [
+            [
+              "err",
+              "thread 'main' panicked at 0x7f3a..."
+            ],
+            [
+              "dim",
+              "(only addresses after strip)"
+            ]
+          ]
+        },
+        "ch24-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Release Profile",
+          "lines": [
+            [
+              "err",
+              "thread 'main' panicked at src/handlers.rs:88:42"
+            ],
+            [
+              "dim",
+              "(with symbols kept)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch24-001": {
+          "speaker": "narrator",
+          "text": "You turn on `lto`, `strip`, and `panic = 'abort'`, and now panics lose their line numbers.\nThe problem is right in front of you.",
+          "next": "ch24-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch24-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Weigh release profile options so size tuning doesn't strip away your ability to debug.",
+          "next": "ch24-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch24-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch24-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch24-004": {
+          "speaker": "narrator",
+          "text": "How do you configure the release profile? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Start from default `opt-level = 3` with debug symbols, add `lto = 'thin'`, and strip later once stable",
+              "next": "ch24-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Start from default `opt-level = 3` with debug symbols, add `lto = 'thin'`, and strip later once stable",
+              "why": "Defaults keep full debug info; `thin` LTO gets most of the benefit without exploding build time."
+            },
+            {
+              "text": "Turn everything on at once: `lto = 'fat'`, `strip = true`, `panic = 'abort'`",
+              "next": "ch24-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Turn everything on at once: `lto = 'fat'`, `strip = true`, `panic = 'abort'`",
+              "why": "`fat` LTO is slow, `strip` leaves production panics as bare addresses, and `abort` breaks unwinding cleanup."
+            },
+            {
+              "text": "Set `opt-level = 0` for predictable behavior",
+              "next": "ch24-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Set `opt-level = 0` for predictable behavior",
+              "why": "`opt-level = 0` tanks performance and exposes undefined behavior differently than release builds."
+            }
+          ]
+        },
+        "ch24-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Start from default `opt-level = 3` with debug symbols, add `lto = 'thin'`, and strip later once stable.\nThis holds.",
+          "next": "ch24-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch24-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Turn everything on at once: `lto = 'fat'`, `strip = true`, `panic = 'abort'`.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch24-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch24-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Set `opt-level = 0` for predictable behavior.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch24-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch24-007": {
+          "speaker": "narrator",
+          "text": "Production panics show only raw addresses. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Keep `debug = 1` in release or upload the symbol-bearing binary separately to resolve stack traces",
+              "next": "ch24-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Keep `debug = 1` in release or upload the symbol-bearing binary separately to resolve stack traces",
+              "why": "Line info lets panics point to file and line; keeping symbols separate doesn't bloat the deployed binary."
+            },
+            {
+              "text": "Ship `strip = false` to production and call it a backup",
+              "next": "ch24-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Ship `strip = false` to production and call it a backup",
+              "why": "Shipping full debug symbols bloats the binary and leaks internal function names and paths you don't need to publish."
+            },
+            {
+              "text": "Ask users to screenshot the address and look it up by hand",
+              "next": "ch24-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Ask users to screenshot the address and look it up by hand",
+              "why": "Users won't cooperate, addresses differ each time, and every incident becomes a guessing game."
+            }
+          ]
+        },
+        "ch24-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Keep `debug = 1` in release or upload the symbol-bearing binary separately to resolve stack traces.\nThis holds.",
+          "next": "ch24-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch24-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Ship `strip = false` to production and call it a backup.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch24-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch24-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Ask users to screenshot the address and look it up by hand.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch24-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch24-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch24-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch24-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch25",
+      "number": "25",
+      "title": "Vulnerable Crates",
+      "tagline": "GitHub shows an advisory: a parser crate you depend on has a memory bug affecting every version.",
+      "goal": "Use `cargo audit` to catch vulnerable dependencies and know how to respond.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch25-001",
+      "complete": {
+        "title": "Cleared: Vulnerable Crates",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch25-001": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Vulnerable Crates",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo audit"
+            ],
+            [
+              "err",
+              "RUSTSEC-2024-0001: memory corruption in parser"
+            ],
+            [
+              "dim",
+              "1 vulnerability found"
+            ]
+          ]
+        },
+        "ch25-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Vulnerable Crates",
+          "lines": [
+            [
+              "warn",
+              "advisory: affects versions < 0.9.4"
+            ],
+            [
+              "dim",
+              "(currently locked at 0.9.1)"
+            ]
+          ]
+        },
+        "ch25-007": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Vulnerable Crates",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo audit"
+            ],
+            [
+              "ok",
+              "0 vulnerabilities found"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch25-001": {
+          "speaker": "narrator",
+          "text": "GitHub shows an advisory: a parser crate you depend on has a memory bug affecting every version.\nThe problem is right in front of you.",
+          "next": "ch25-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch25-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Use `cargo audit` to catch vulnerable dependencies and know how to respond.",
+          "next": "ch25-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch25-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch25-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch25-004": {
+          "speaker": "narrator",
+          "text": "How do you scan for vulnerable dependencies? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Add `cargo audit` to CI and fail the build on vulnerabilities",
+              "next": "ch25-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Add `cargo audit` to CI and fail the build on vulnerabilities",
+              "why": "`cargo audit` checks `Cargo.lock` against the RustSec database — automatic, repeatable, and not dependent on memory."
+            },
+            {
+              "text": "Manually skim the advisory list once a month",
+              "next": "ch25-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Manually skim the advisory list once a month",
+              "why": "Manual checks miss things and new advisories appear anytime; by month's end it may already be exploited."
+            },
+            {
+              "text": "Rely only on GitHub Dependabot PRs",
+              "next": "ch25-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Rely only on GitHub Dependabot PRs",
+              "why": "Dependabot opening a PR doesn't mean anyone merges it; unreviewed PRs pile up."
+            }
+          ]
+        },
+        "ch25-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Add `cargo audit` to CI and fail the build on vulnerabilities.\nThis holds.",
+          "next": "ch25-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch25-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Manually skim the advisory list once a month.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch25-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch25-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Rely only on GitHub Dependabot PRs.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch25-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch25-007": {
+          "speaker": "narrator",
+          "text": "`cargo audit` flags a vulnerability with no fixed version yet. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Check whether the bug affects your usage, temporarily `deny` it or switch crates, and record the risk",
+              "next": "ch25-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Check whether the bug affects your usage, temporarily `deny` it or switch crates, and record the risk",
+              "why": "Assess the impact first: record and allow if unreachable, switch crates or patch if affected — never just ignore it."
+            },
+            {
+              "text": "Remove `cargo audit` from CI so it stops bothering you",
+              "next": "ch25-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Remove `cargo audit` from CI so it stops bothering you",
+              "why": "Removing the check doesn't fix the bug; it just silences every future security alert."
+            },
+            {
+              "text": "Bump a version number in `Cargo.toml` to fool the scanner",
+              "next": "ch25-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Bump a version number in `Cargo.toml` to fool the scanner",
+              "why": "The audit reads the resolved versions in `Cargo.lock`; editing constraints won't fool it and may introduce incompatible versions."
+            }
+          ]
+        },
+        "ch25-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Check whether the bug affects your usage, temporarily `deny` it or switch crates, and record the risk.\nThis holds.",
+          "next": "ch25-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch25-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Remove `cargo audit` from CI so it stops bothering you.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch25-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch25-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Bump a version number in `Cargo.toml` to fool the scanner.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch25-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch25-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch25-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch25-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch26",
+      "number": "26",
+      "title": "Binary Slimming",
+      "tagline": "The deploy bundle is 40MB and slow servers take ages to receive it. Someone suggests UPX.",
+      "goal": "Shrink the binary safely without trading startup time or antivirus false positives.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch26-001",
+      "complete": {
+        "title": "Cleared: Binary Slimming",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch26-001": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Binary Slimming",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>dir target/release/backend.exe"
+            ],
+            [
+              "warn",
+              "40,123,392 bytes"
+            ],
+            [
+              "dim",
+              "(too big to ship)"
+            ]
+          ]
+        },
+        "ch26-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Binary Slimming",
+          "lines": [
+            [
+              "out",
+              "[profile.release]"
+            ],
+            [
+              "out",
+              "strip = true"
+            ],
+            [
+              "dim",
+              "lto = 'thin'"
+            ]
+          ]
+        },
+        "ch26-007": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Binary Slimming",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>dir target/release/backend.exe"
+            ],
+            [
+              "ok",
+              "9,802,240 bytes"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch26-001": {
+          "speaker": "narrator",
+          "text": "The deploy bundle is 40MB and slow servers take ages to receive it. Someone suggests UPX.\nThe problem is right in front of you.",
+          "next": "ch26-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch26-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Shrink the binary safely without trading startup time or antivirus false positives.",
+          "next": "ch26-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch26-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch26-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch26-004": {
+          "speaker": "narrator",
+          "text": "You want a smaller binary. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Drop unused features first, then add `strip = true`, and only then try `lto` and `opt-level = 's'`",
+              "next": "ch26-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Drop unused features first, then add `strip = true`, and only then try `lto` and `opt-level = 's'`",
+              "why": "Trimming features gives the biggest win with no downside; `strip` removes symbols for more; `opt-level = 's'` is the final speed-for-size trade."
+            },
+            {
+              "text": "Compress the executable with UPX",
+              "next": "ch26-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Compress the executable with UPX",
+              "why": "UPX-packed binaries decompress at startup, slow launches, and are frequently flagged as malware by antivirus."
+            },
+            {
+              "text": "Enable `panic = 'abort'` with `strip` and drop error handling too",
+              "next": "ch26-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Enable `panic = 'abort'` with `strip` and drop error handling too",
+              "why": "Dropping error handling doesn't make the program stabler; it just leaves you blind when it panics."
+            }
+          ]
+        },
+        "ch26-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Drop unused features first, then add `strip = true`, and only then try `lto` and `opt-level = 's'`.\nThis holds.",
+          "next": "ch26-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch26-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Compress the executable with UPX.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch26-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch26-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Enable `panic = 'abort'` with `strip` and drop error handling too.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch26-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch26-007": {
+          "speaker": "narrator",
+          "text": "After slimming, how do you verify size and startup? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Record binary size and startup time before and after, and load test to confirm latency didn't regress",
+              "next": "ch26-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Record binary size and startup time before and after, and load test to confirm latency didn't regress",
+              "why": "Smaller doesn't mean fine; `opt-level = 's'` can slow hot paths. Only numbers confirm it."
+            },
+            {
+              "text": "Only look at file size; smaller is always better",
+              "next": "ch26-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Only look at file size; smaller is always better",
+              "why": "`opt-level = 'z'` can give the smallest file and worst performance, doubling latency unnoticed."
+            },
+            {
+              "text": "Ship the compressed build; no complaints means no problems",
+              "next": "ch26-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Ship the compressed build; no complaints means no problems",
+              "why": "Slow startups and antivirus flags only surface when users hit them, and then it's too late."
+            }
+          ]
+        },
+        "ch26-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Record binary size and startup time before and after, and load test to confirm latency didn't regress.\nThis holds.",
+          "next": "ch26-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch26-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Only look at file size; smaller is always better.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch26-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch26-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Ship the compressed build; no complaints means no problems.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch26-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch26-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch26-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch26-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch27",
+      "number": "27",
+      "title": "Doc Comments",
+      "tagline": "A teammate asks how a function works, and your comment still reads `// TODO: figure this out`.",
+      "goal": "Write real doc comments and generate `cargo doc` so the code explains itself.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch27-001",
+      "complete": {
+        "title": "Cleared: Doc Comments",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch27-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Doc Comments",
+          "lines": [
+            [
+              "out",
+              "/// Finds a user by name."
+            ],
+            [
+              "out",
+              "/// Returns `None` when no row matches."
+            ],
+            [
+              "dim",
+              "pub async fn find_user(...)"
+            ]
+          ]
+        },
+        "ch27-004": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Doc Comments",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo doc --no-deps"
+            ],
+            [
+              "warn",
+              "warning: unresolved link to `User`"
+            ]
+          ]
+        },
+        "ch27-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Doc Comments",
+          "lines": [
+            [
+              "out",
+              "Docs.rs — backend"
+            ],
+            [
+              "ok",
+              "find_user: Finds a user by name."
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch27-001": {
+          "speaker": "narrator",
+          "text": "A teammate asks how a function works, and your comment still reads `// TODO: figure this out`.\nThe problem is right in front of you.",
+          "next": "ch27-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch27-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Write real doc comments and generate `cargo doc` so the code explains itself.",
+          "next": "ch27-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch27-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch27-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch27-004": {
+          "speaker": "narrator",
+          "text": "How do you document your functions? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Use `///` doc comments covering purpose, arguments, errors, and an example, then check with `cargo doc`",
+              "next": "ch27-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Use `///` doc comments covering purpose, arguments, errors, and an example, then check with `cargo doc`",
+              "why": "`///` renders into HTML via `cargo doc` and shows in IDE hovers; examples even run as doctests."
+            },
+            {
+              "text": "Use `//` comments that repeat each line of code",
+              "next": "ch27-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Use `//` comments that repeat each line of code",
+              "why": "Plain comments never reach the docs, and line-by-line restatements go stale the moment code changes."
+            },
+            {
+              "text": "Write no comments; good names are enough",
+              "next": "ch27-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Write no comments; good names are enough",
+              "why": "Names say what, not the edge cases, error meanings, or usage examples; the next person still guesses."
+            }
+          ]
+        },
+        "ch27-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Use `///` doc comments covering purpose, arguments, errors, and an example, then check with `cargo doc`.\nThis holds.",
+          "next": "ch27-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch27-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Use `//` comments that repeat each line of code.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch27-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch27-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Write no comments; good names are enough.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch27-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch27-007": {
+          "speaker": "narrator",
+          "text": "`cargo doc` warns about broken intra-doc links. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Fix the link paths and add `RUSTDOCFLAGS='-D warnings' cargo doc --no-deps` to CI",
+              "next": "ch27-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Fix the link paths and add `RUSTDOCFLAGS='-D warnings' cargo doc --no-deps` to CI",
+              "why": "Doc links rot like code; treating warnings as errors keeps docs working long-term."
+            },
+            {
+              "text": "Add `#![allow(rustdoc::broken_intra_doc_links)]` at the crate root to silence everything",
+              "next": "ch27-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Add `#![allow(rustdoc::broken_intra_doc_links)]` at the crate root to silence everything",
+              "why": "Silencing the warning leaves dead links all over the docs; readers click into 404s."
+            },
+            {
+              "text": "Generate docs locally once and skip CI",
+              "next": "ch27-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Generate docs locally once and skip CI",
+              "why": "The next code change breaks links and nobody notices; docs drift from the code."
+            }
+          ]
+        },
+        "ch27-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Fix the link paths and add `RUSTDOCFLAGS='-D warnings' cargo doc --no-deps` to CI.\nThis holds.",
+          "next": "ch27-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch27-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Add `#![allow(rustdoc::broken_intra_doc_links)]` at the crate root to silence everything.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch27-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch27-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Generate docs locally once and skip CI.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch27-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch27-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch27-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch27-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch28",
+      "number": "28",
+      "title": "SemVer Discipline",
+      "tagline": "You remove a field from the API, bump 1.4.2 to 1.4.3, and every client breaks.",
+      "goal": "Bump versions according to SemVer so dependents know when things will break.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch28-001",
+      "complete": {
+        "title": "Cleared: SemVer Discipline",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch28-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "SemVer Discipline",
+          "lines": [
+            [
+              "out",
+              "version = '1.4.2'"
+            ],
+            [
+              "err",
+              "- id, name, nickname"
+            ],
+            [
+              "dim",
+              "(nickname removed)"
+            ]
+          ]
+        },
+        "ch28-004": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "SemVer Discipline",
+          "lines": [
+            [
+              "err",
+              "TypeError: Cannot read properties of undefined (reading 'nickname')"
+            ],
+            [
+              "dim",
+              "(client crashed)"
+            ]
+          ]
+        },
+        "ch28-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "SemVer Discipline",
+          "lines": [
+            [
+              "out",
+              "changelog: v2.0.0"
+            ],
+            [
+              "warn",
+              "BREAKING: removed nickname field"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch28-001": {
+          "speaker": "narrator",
+          "text": "You remove a field from the API, bump 1.4.2 to 1.4.3, and every client breaks.\nThe problem is right in front of you.",
+          "next": "ch28-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch28-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Bump versions according to SemVer so dependents know when things will break.",
+          "next": "ch28-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch28-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch28-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch28-004": {
+          "speaker": "narrator",
+          "text": "You removed a public response field. How do you bump the version? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Bump the major version to `2.0.0` and document it in the changelog and migration notes",
+              "next": "ch28-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Bump the major version to `2.0.0` and document it in the changelog and migration notes",
+              "why": "Removing a public field is a breaking change; SemVer requires a major bump so downstream knows to adapt."
+            },
+            {
+              "text": "Bump only the patch version to `1.4.3`; it's a small change",
+              "next": "ch28-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Bump only the patch version to `1.4.3`; it's a small change",
+              "why": "Patch versions promise backward compatibility. Dependents auto-upgrade and fail to parse."
+            },
+            {
+              "text": "Bump the minor version to `1.5.0` as a feature",
+              "next": "ch28-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Bump the minor version to `1.5.0` as a feature",
+              "why": "A minor bump may add features but must not break existing fields; removing one still violates the compatibility promise."
+            }
+          ]
+        },
+        "ch28-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Bump the major version to `2.0.0` and document it in the changelog and migration notes.\nThis holds.",
+          "next": "ch28-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch28-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Bump only the patch version to `1.4.3`; it's a small change.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch28-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch28-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Bump the minor version to `1.5.0` as a feature.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch28-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch28-007": {
+          "speaker": "narrator",
+          "text": "You need to add a required field to an existing endpoint. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Give the new field a default or make it optional, stay compatible with old clients, and tighten in the next major",
+              "next": "ch28-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Give the new field a default or make it optional, stay compatible with old clients, and tighten in the next major",
+              "why": "Old clients don't know the field; making it required breaks all their requests immediately. Gradual change is safe."
+            },
+            {
+              "text": "Make it required and let clients upgrade themselves",
+              "next": "ch28-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Make it required and let clients upgrade themselves",
+              "why": "You don't control every client; old versions all fail at once and production fills with 422s."
+            },
+            {
+              "text": "Rename the field to the new name while you're at it",
+              "next": "ch28-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Rename the field to the new name while you're at it",
+              "why": "Renaming looks like deleting the old field to clients — a breaking change."
+            }
+          ]
+        },
+        "ch28-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Give the new field a default or make it optional, stay compatible with old clients, and tighten in the next major.\nThis holds.",
+          "next": "ch28-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch28-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Make it required and let clients upgrade themselves.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch28-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch28-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Rename the field to the new name while you're at it.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch28-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch28-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch28-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch28-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch29",
+      "number": "29",
+      "title": "Merge Conflicts",
+      "tagline": "You and a teammate edit the same block of `handlers.rs`, and after `git pull` the file is full of `<<<<<<<`.",
+      "goal": "Resolve Git conflicts safely without deleting someone else's work.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch29-001",
+      "complete": {
+        "title": "Cleared: Merge Conflicts",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch29-001": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Merge Conflicts",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>git pull origin main"
+            ],
+            [
+              "err",
+              "CONFLICT (content): Merge conflict in src/handlers.rs"
+            ]
+          ]
+        },
+        "ch29-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Merge Conflicts",
+          "lines": [
+            [
+              "err",
+              "<<<<<<< HEAD"
+            ],
+            [
+              "warn",
+              "async fn list_users() { ... }"
+            ],
+            [
+              "dim",
+              ">>>>>>> origin/main"
+            ]
+          ]
+        },
+        "ch29-007": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Merge Conflicts",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo test"
+            ],
+            [
+              "ok",
+              "test result: ok. 6 passed; 0 failed"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch29-001": {
+          "speaker": "narrator",
+          "text": "You and a teammate edit the same block of `handlers.rs`, and after `git pull` the file is full of `<<<<<<<`.\nThe problem is right in front of you.",
+          "next": "ch29-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch29-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Resolve Git conflicts safely without deleting someone else's work.",
+          "next": "ch29-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch29-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch29-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch29-004": {
+          "speaker": "narrator",
+          "text": "Pulling code produces a conflict. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Read what each side changed, merge by hand keeping both intents, and commit only after it compiles and passes tests",
+              "next": "ch29-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Read what each side changed, merge by hand keeping both intents, and commit only after it compiles and passes tests",
+              "why": "Conflict markers hold two people's real changes; understanding both intents is how you merge correctly, and building and testing is the final safety net."
+            },
+            {
+              "text": "Just run `git checkout --ours` and keep your version",
+              "next": "ch29-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Just run `git checkout --ours` and keep your version",
+              "why": "That silently discards your teammate's changes; they find the code missing the next day and trace it back to you."
+            },
+            {
+              "text": "Randomly delete one side of the markers until it compiles",
+              "next": "ch29-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Randomly delete one side of the markers until it compiles",
+              "why": "Compiling doesn't mean correct; the deleted branch may be exactly the fix your teammate was making."
+            }
+          ]
+        },
+        "ch29-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Read what each side changed, merge by hand keeping both intents, and commit only after it compiles and passes tests.\nThis holds.",
+          "next": "ch29-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch29-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Just run `git checkout --ours` and keep your version.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch29-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch29-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Randomly delete one side of the markers until it compiles.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch29-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch29-007": {
+          "speaker": "narrator",
+          "text": "Conflict resolved and ready to commit. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Run `cargo test` and `git diff` locally first, then commit and push to your branch",
+              "next": "ch29-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Run `cargo test` and `git diff` locally first, then commit and push to your branch",
+              "why": "A conflict resolution is itself a change; testing before commit catches bad merges, and pushing to your branch doesn't affect anyone else."
+            },
+            {
+              "text": "Force-push straight to main",
+              "next": "ch29-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Force-push straight to main",
+              "why": "Force-pushing overwrites remote history and breaks everyone working on top of the old commits — one of the most hated moves on a team."
+            },
+            {
+              "text": "Copy the conflicted file to the desktop, delete the repo, and re-clone",
+              "next": "ch29-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Copy the conflicted file to the desktop, delete the repo, and re-clone",
+              "why": "Re-cloning just postpones the problem, and the hand-edited file on your desktop may still contain conflict markers."
+            }
+          ]
+        },
+        "ch29-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Run `cargo test` and `git diff` locally first, then commit and push to your branch.\nThis holds.",
+          "next": "ch29-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch29-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Force-push straight to main.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch29-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch29-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Copy the conflicted file to the desktop, delete the repo, and re-clone.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch29-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch29-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch29-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch29-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch30",
+      "number": "30",
+      "title": "Ignore Rules",
+      "tagline": "A teammate accidentally commits `.env`, and it contains the production database password.",
+      "goal": "Set up `.gitignore` properly and know how to recover after a secret leaks.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch30-001",
+      "complete": {
+        "title": "Cleared: Ignore Rules",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch30-001": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Ignore Rules",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>git status"
+            ],
+            [
+              "err",
+              "modified: .env"
+            ],
+            [
+              "dim",
+              "(shouldn't be here)"
+            ]
+          ]
+        },
+        "ch30-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Ignore Rules",
+          "lines": [
+            [
+              "out",
+              ".env"
+            ],
+            [
+              "err",
+              "DATABASE_URL=postgres://admin:********"
+            ],
+            [
+              "dim",
+              "(committed to the repo)"
+            ]
+          ]
+        },
+        "ch30-007": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Ignore Rules",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>git rm --cached .env"
+            ],
+            [
+              "ok",
+              "rm '.env'"
+            ],
+            [
+              "dim",
+              "(file stays, no longer tracked)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch30-001": {
+          "speaker": "narrator",
+          "text": "A teammate accidentally commits `.env`, and it contains the production database password.\nThe problem is right in front of you.",
+          "next": "ch30-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch30-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Set up `.gitignore` properly and know how to recover after a secret leaks.",
+          "next": "ch30-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch30-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch30-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch30-004": {
+          "speaker": "narrator",
+          "text": "`.env` has been committed to the repo. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Rotate the password now, add `.env` to `.gitignore`, untrack it with `git rm --cached .env`, and scrub history if needed",
+              "next": "ch30-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Rotate the password now, add `.env` to `.gitignore`, untrack it with `git rm --cached .env`, and scrub history if needed",
+              "why": "Once a password enters Git history it stays there; deleting the file doesn't delete the history. Rotate first to stop the bleeding, then fix the repo."
+            },
+            {
+              "text": "Delete the file and commit again",
+              "next": "ch30-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Delete the file and commit again",
+              "why": "The old `.env` is still in history; one `git log -p` reveals the plaintext password."
+            },
+            {
+              "text": "Rename `.env` and pretend nothing happened",
+              "next": "ch30-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Rename `.env` and pretend nothing happened",
+              "why": "A new name doesn't change history; anyone who cloned the repo may already have it."
+            }
+          ]
+        },
+        "ch30-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Rotate the password now, add `.env` to `.gitignore`, untrack it with `git rm --cached .env`, and scrub history if needed.\nThis holds.",
+          "next": "ch30-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch30-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Delete the file and commit again.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch30-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch30-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Rename `.env` and pretend nothing happened.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch30-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch30-007": {
+          "speaker": "narrator",
+          "text": "How do you fix `.gitignore`? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Ignore `.env`, `target/`, logs, and local database files, and commit a `.env.example` template",
+              "next": "ch30-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Ignore `.env`, `target/`, logs, and local database files, and commit a `.env.example` template",
+              "why": "Ignore only what truly doesn't belong, and leave a template showing which variable names are needed so new devs can fill in their own."
+            },
+            {
+              "text": "Clear `.gitignore` and commit everything",
+              "next": "ch30-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Clear `.gitignore` and commit everything",
+              "why": "`target/` runs to hundreds of MB; pushes hit limits and history balloons with junk."
+            },
+            {
+              "text": "Fill `.env.example` with the real password for convenience",
+              "next": "ch30-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Fill `.env.example` with the real password for convenience",
+              "why": "The template is visible to everyone with repo access — posting the password on the front door."
+            }
+          ]
+        },
+        "ch30-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Ignore `.env`, `target/`, logs, and local database files, and commit a `.env.example` template.\nThis holds.",
+          "next": "ch30-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch30-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Clear `.gitignore` and commit everything.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch30-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch30-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Fill `.env.example` with the real password for convenience.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch30-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch30-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch30-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch30-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch31",
+      "number": "31",
+      "title": "Unwrap Roulette",
+      "tagline": "The service dies at 3 a.m. and the log has one line: `called Result::unwrap() on an Err value`.",
+      "goal": "Handle `Result` properly in production code so `unwrap()` stops being a time bomb.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch31-001",
+      "complete": {
+        "title": "Cleared: Unwrap Roulette",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch31-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Unwrap Roulette",
+          "lines": [
+            [
+              "err",
+              "thread 'tokio-runtime-worker' panicked at src/handlers.rs:88:42"
+            ],
+            [
+              "dim",
+              "(the 03:12 log line)"
+            ]
+          ]
+        },
+        "ch31-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Unwrap Roulette",
+          "lines": [
+            [
+              "err",
+              "let user = row.unwrap();"
+            ],
+            [
+              "dim",
+              "(error takes down the process)"
+            ]
+          ]
+        },
+        "ch31-007": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Unwrap Roulette",
+          "lines": [
+            [
+              "ok",
+              "let user = row.ok_or(AppError::NotFound)?;"
+            ],
+            [
+              "dim",
+              "(handed to the caller)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch31-001": {
+          "speaker": "narrator",
+          "text": "The service dies at 3 a.m. and the log has one line: `called Result::unwrap() on an Err value`.\nThe problem is right in front of you.",
+          "next": "ch31-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch31-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Handle `Result` properly in production code so `unwrap()` stops being a time bomb.",
+          "next": "ch31-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch31-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch31-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch31-004": {
+          "speaker": "narrator",
+          "text": "Handlers are full of `unwrap()`. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Return `Result<_, AppError>`, propagate with `?`, and map errors to HTTP responses in one central handler",
+              "next": "ch31-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Return `Result<_, AppError>`, propagate with `?`, and map errors to HTTP responses in one central handler",
+              "why": "`?` hands errors to the caller instead of crashing the process, and central handling keeps responses consistent."
+            },
+            {
+              "text": "Replace `unwrap()` with `expect('failed')` for clearer errors",
+              "next": "ch31-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Replace `unwrap()` with `expect('failed')` for clearer errors",
+              "why": "`expect` only changes the panic message; the process still crashes and the user still gets no response."
+            },
+            {
+              "text": "Wrap everything in `catch_unwind` and restart on panic",
+              "next": "ch31-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Wrap everything in `catch_unwind` and restart on panic",
+              "why": "A panic may leave half-modified state behind; restarting hides it and can duplicate writes."
+            }
+          ]
+        },
+        "ch31-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Return `Result<_, AppError>`, propagate with `?`, and map errors to HTTP responses in one central handler.\nThis holds.",
+          "next": "ch31-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch31-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Replace `unwrap()` with `expect('failed')` for clearer errors.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch31-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch31-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Wrap everything in `catch_unwind` and restart on panic.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch31-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch31-007": {
+          "speaker": "narrator",
+          "text": "Some `unwrap()` calls can't fail — like a constant regex. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Compile once at startup with `OnceLock`; if it fails, panic at startup, and comment why it's safe",
+              "next": "ch31-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Compile once at startup with `OnceLock`; if it fails, panic at startup, and comment why it's safe",
+              "why": "Failing at startup is far easier to diagnose than mid-request, and a comment tells reviewers it's intentional."
+            },
+            {
+              "text": "Leave it in the handler; it always works anyway",
+              "next": "ch31-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Leave it in the handler; it always works anyway",
+              "why": "Once an input change breaks the 'can't fail' assumption, it's a production panic."
+            },
+            {
+              "text": "Change it to `.unwrap_or_default()` so it never panics",
+              "next": "ch31-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Change it to `.unwrap_or_default()` so it never panics",
+              "why": "On failure it silently returns a default, hiding the bug and quietly corrupting data."
+            }
+          ]
+        },
+        "ch31-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Compile once at startup with `OnceLock`; if it fails, panic at startup, and comment why it's safe.\nThis holds.",
+          "next": "ch31-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch31-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Leave it in the handler; it always works anyway.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch31-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch31-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Change it to `.unwrap_or_default()` so it never panics.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch31-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch31-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch31-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch31-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch32",
+      "number": "32",
+      "title": "Error Types",
+      "tagline": "You return `anyhow::Error` everywhere in library code, and callers can't tell 'not found' from 'database down'.",
+      "goal": "Separate `anyhow` from `thiserror` so errors can both propagate and be matched.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch32-001",
+      "complete": {
+        "title": "Cleared: Error Types",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch32-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Error Types",
+          "lines": [
+            [
+              "out",
+              "#[derive(Debug, thiserror::Error)]"
+            ],
+            [
+              "out",
+              "pub enum AppError {"
+            ],
+            [
+              "dim",
+              "    #[error('user not found')] NotFound,"
+            ]
+          ]
+        },
+        "ch32-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Error Types",
+          "lines": [
+            [
+              "err",
+              "ERROR internal error"
+            ],
+            [
+              "dim",
+              "(original error swallowed)"
+            ]
+          ]
+        },
+        "ch32-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Error Types",
+          "lines": [
+            [
+              "err",
+              "ERROR failed to query user: connection refused"
+            ],
+            [
+              "dim",
+              "(context plus root cause)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch32-001": {
+          "speaker": "narrator",
+          "text": "You return `anyhow::Error` everywhere in library code, and callers can't tell 'not found' from 'database down'.\nThe problem is right in front of you.",
+          "next": "ch32-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch32-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Separate `anyhow` from `thiserror` so errors can both propagate and be matched.",
+          "next": "ch32-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch32-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch32-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch32-004": {
+          "speaker": "narrator",
+          "text": "How do you design the error type? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Define a concrete `AppError` enum with `thiserror` in the domain layer, and use `anyhow` with `context` in the app layer and main",
+              "next": "ch32-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Define a concrete `AppError` enum with `thiserror` in the domain layer, and use `anyhow` with `context` in the app layer and main",
+              "why": "`thiserror` is for errors that must be matched or mapped to HTTP status codes; `anyhow` is for top-level propagation with added context."
+            },
+            {
+              "text": "Use `anyhow::Error` everywhere; it's easy",
+              "next": "ch32-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Use `anyhow::Error` everywhere; it's easy",
+              "why": "Callers only get a string, can't match variants, and can't return different status codes per error."
+            },
+            {
+              "text": "Hand-write `impl std::error::Error` for everything, no crates",
+              "next": "ch32-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Hand-write `impl std::error::Error` for everything, no crates",
+              "why": "Hand-writing `Display` and `From` for dozens of variants is long boilerplate that's easy to get wrong."
+            }
+          ]
+        },
+        "ch32-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Define a concrete `AppError` enum with `thiserror` in the domain layer, and use `anyhow` with `context` in the app layer and main.\nThis holds.",
+          "next": "ch32-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch32-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Use `anyhow::Error` everywhere; it's easy.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch32-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch32-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Hand-write `impl std::error::Error` for everything, no crates.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch32-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch32-007": {
+          "speaker": "narrator",
+          "text": "A `sqlx::Error` becomes `AppError` via `?` and the log doesn't say which operation failed. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Add `.context('failed to query user')` before `?` to keep the original error chain while adding context",
+              "next": "ch32-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Add `.context('failed to query user')` before `?` to keep the original error chain while adding context",
+              "why": "`context` wraps the error with a step description while the chain keeps the root cause."
+            },
+            {
+              "text": "Use `.map_err(|_| AppError::Internal)` to swallow the original error",
+              "next": "ch32-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Use `.map_err(|_| AppError::Internal)` to swallow the original error",
+              "why": "The original database error disappears; logs only say internal error and you can't tell where it broke."
+            },
+            {
+              "text": "Use `unwrap()` so it crashes with full details",
+              "next": "ch32-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Use `unwrap()` so it crashes with full details",
+              "why": "You get detail, but the production process dies and takes every request down with it."
+            }
+          ]
+        },
+        "ch32-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Add `.context('failed to query user')` before `?` to keep the original error chain while adding context.\nThis holds.",
+          "next": "ch32-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch32-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Use `.map_err(|_| AppError::Internal)` to swallow the original error.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch32-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch32-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Use `unwrap()` so it crashes with full details.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch32-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch32-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch32-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch32-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch33",
+      "number": "33",
+      "title": "Question Mark Tax",
+      "tagline": "The API starts returning `500` and the log only says `error: invalid digit found in string` — no idea which field.",
+      "goal": "Stop `?` conversions from swallowing context, and learn to add meaning to errors.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch33-001",
+      "complete": {
+        "title": "Cleared: Question Mark Tax",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch33-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Question Mark Tax",
+          "lines": [
+            [
+              "err",
+              "ERROR invalid digit found in string"
+            ],
+            [
+              "dim",
+              "(no idea which field)"
+            ]
+          ]
+        },
+        "ch33-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Question Mark Tax",
+          "lines": [
+            [
+              "out",
+              "let age = raw.parse::<u32>()"
+            ],
+            [
+              "out",
+              "    .map_err(|e| AppError::BadField { field: 'age', source: e })?;"
+            ]
+          ]
+        },
+        "ch33-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Question Mark Tax",
+          "lines": [
+            [
+              "warn",
+              "400 Bad Request"
+            ],
+            [
+              "out",
+              "{\"error\":\"invalid field: age\"}"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch33-001": {
+          "speaker": "narrator",
+          "text": "The API starts returning `500` and the log only says `error: invalid digit found in string` — no idea which field.\nThe problem is right in front of you.",
+          "next": "ch33-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch33-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Stop `?` conversions from swallowing context, and learn to add meaning to errors.",
+          "next": "ch33-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch33-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch33-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch33-004": {
+          "speaker": "narrator",
+          "text": "Parsing request fields loses which field failed. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Define a parse error carrying the field name and add it with `.map_err`",
+              "next": "ch33-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Define a parse error carrying the field name and add it with `.map_err`",
+              "why": "Including the field name makes the failing input obvious and lets you return an accurate 400 to clients."
+            },
+            {
+              "text": "Log the whole request body with `Debug`",
+              "next": "ch33-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Log the whole request body with `Debug`",
+              "why": "The body may contain passwords or tokens, which then land in the logs."
+            },
+            {
+              "text": "Return `500` for every parse failure",
+              "next": "ch33-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Return `500` for every parse failure",
+              "why": "Bad client input is a 400, not a server fault; returning 500 triggers alerts and misleads responders."
+            }
+          ]
+        },
+        "ch33-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Define a parse error carrying the field name and add it with `.map_err`.\nThis holds.",
+          "next": "ch33-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch33-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Log the whole request body with `Debug`.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch33-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch33-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Return `500` for every parse failure.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch33-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch33-007": {
+          "speaker": "narrator",
+          "text": "Converting `Option` to `Result` always uses a vague `ok_or` message. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Say what the absence means, e.g. `ok_or(AppError::UserNotFound(id))`",
+              "next": "ch33-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Say what the absence means, e.g. `ok_or(AppError::UserNotFound(id))`",
+              "why": "Errors should answer what happened, not just that something failed; including the id makes logs directly searchable."
+            },
+            {
+              "text": "Always use `ok_or(AppError::Internal)`",
+              "next": "ch33-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Always use `ok_or(AppError::Internal)`",
+              "why": "Everything looks the same; logs can't distinguish missing data from logic bugs."
+            },
+            {
+              "text": "Use `unwrap()` for convenience",
+              "next": "ch33-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Use `unwrap()` for convenience",
+              "why": "Unexpected input panics and takes the service down, leaving users with nothing."
+            }
+          ]
+        },
+        "ch33-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Say what the absence means, e.g. `ok_or(AppError::UserNotFound(id))`.\nThis holds.",
+          "next": "ch33-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch33-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Always use `ok_or(AppError::Internal)`.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch33-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch33-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Use `unwrap()` for convenience.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch33-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch33-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch33-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch33-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch34",
+      "number": "34",
+      "title": "String vs &str",
+      "tagline": "A teammate's helper takes `&String`, so every caller clones just to pass a string.",
+      "goal": "Prefer `&str` in parameters and only take `String` when you need ownership.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch34-001",
+      "complete": {
+        "title": "Cleared: String vs &str",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch34-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "String vs &str",
+          "lines": [
+            [
+              "out",
+              "fn greet(name: &str) -> String {"
+            ],
+            [
+              "ok",
+              "    format!('Hello, {name}!')"
+            ],
+            [
+              "dim",
+              "}"
+            ]
+          ]
+        },
+        "ch34-004": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "String vs &str",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo check"
+            ],
+            [
+              "err",
+              "error[E0308]: mismatched types expected `&String`, found `&str`"
+            ]
+          ]
+        },
+        "ch34-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "String vs &str",
+          "lines": [
+            [
+              "ok",
+              "greet('Rust') -> Hello, Rust!"
+            ],
+            [
+              "dim",
+              "(no clone needed)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch34-001": {
+          "speaker": "narrator",
+          "text": "A teammate's helper takes `&String`, so every caller clones just to pass a string.\nThe problem is right in front of you.",
+          "next": "ch34-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch34-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Prefer `&str` in parameters and only take `String` when you need ownership.",
+          "next": "ch34-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch34-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch34-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch34-004": {
+          "speaker": "narrator",
+          "text": "What type should a string parameter use? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Use `&str` for read-only parameters and `String` only when you need to store or move ownership",
+              "next": "ch34-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Use `&str` for read-only parameters and `String` only when you need to store or move ownership",
+              "why": "`&str` accepts `String`, `&String`, and literals, so callers don't clone just to satisfy the type."
+            },
+            {
+              "text": "Take `String` everywhere to avoid lifetimes",
+              "next": "ch34-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Take `String` everywhere to avoid lifetimes",
+              "why": "Callers must give up or clone the string every time, wasting work and making the API awkward."
+            },
+            {
+              "text": "Take `&String` everywhere; it's a string",
+              "next": "ch34-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Take `&String` everywhere; it's a string",
+              "why": "`&String` can't take literals directly; callers write `&String::from(...)` — strictly less flexible than `&str`."
+            }
+          ]
+        },
+        "ch34-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Use `&str` for read-only parameters and `String` only when you need to store or move ownership.\nThis holds.",
+          "next": "ch34-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch34-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Take `String` everywhere to avoid lifetimes.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch34-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch34-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Take `&String` everywhere; it's a string.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch34-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch34-007": {
+          "speaker": "narrator",
+          "text": "Should a struct store `&str` or `String`? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Store `String` in most cases unless lifetimes are simple and borrowing is clearly intended",
+              "next": "ch34-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Store `String` in most cases unless lifetimes are simple and borrowing is clearly intended",
+              "why": "Owning `String` lets the struct be returned and sent across threads freely, without spreading lifetimes through the call chain."
+            },
+            {
+              "text": "Store `&'a str` everywhere for zero copy",
+              "next": "ch34-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Store `&'a str` everywhere for zero copy",
+              "why": "Lifetime parameters infect every function using the struct; small changes stop compiling."
+            },
+            {
+              "text": "Store `&'static str` everywhere; names never change",
+              "next": "ch34-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Store `&'static str` everywhere; names never change",
+              "why": "Strings read from a database or request at runtime can never be `'static`."
+            }
+          ]
+        },
+        "ch34-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Store `String` in most cases unless lifetimes are simple and borrowing is clearly intended.\nThis holds.",
+          "next": "ch34-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch34-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Store `&'a str` everywhere for zero copy.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch34-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch34-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Store `&'static str` everywhere; names never change.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch34-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch34-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch34-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch34-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch35",
+      "number": "35",
+      "title": "Iterators vs Loops",
+      "tagline": "You rewrite an index loop as a `for` to be 'faster', hit an out-of-bounds panic, and someone says iterators are slower anyway.",
+      "goal": "Choose sensibly between iterators and loops without index bugs or imagined performance costs.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch35-001",
+      "complete": {
+        "title": "Cleared: Iterators vs Loops",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch35-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Iterators vs Loops",
+          "lines": [
+            [
+              "out",
+              "let names: Vec<_> = users.iter()"
+            ],
+            [
+              "out",
+              "    .filter(|u| u.active)"
+            ],
+            [
+              "ok",
+              "    .map(|u| u.name.as_str()).collect();"
+            ]
+          ]
+        },
+        "ch35-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Iterators vs Loops",
+          "lines": [
+            [
+              "err",
+              "thread 'main' panicked: index out of bounds: the len is 3 but the index is 3"
+            ],
+            [
+              "dim",
+              "(hand-written index loop)"
+            ]
+          ]
+        },
+        "ch35-007": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Iterators vs Loops",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo run --release"
+            ],
+            [
+              "ok",
+              "processed 10000 rows in 12ms"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch35-001": {
+          "speaker": "narrator",
+          "text": "You rewrite an index loop as a `for` to be 'faster', hit an out-of-bounds panic, and someone says iterators are slower anyway.\nThe problem is right in front of you.",
+          "next": "ch35-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch35-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Choose sensibly between iterators and loops without index bugs or imagined performance costs.",
+          "next": "ch35-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch35-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch35-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch35-004": {
+          "speaker": "narrator",
+          "text": "Iterating a collection: you decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Prefer iterators (`iter`, `map`, `filter`), and use `for (i, x) in xs.iter().enumerate()` when you need indices or early exits",
+              "next": "ch35-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Prefer iterators (`iter`, `map`, `filter`), and use `for (i, x) in xs.iter().enumerate()` when you need indices or early exits",
+              "why": "Iterators can't go out of bounds, chain readably, and optimize as well as hand loops; `enumerate` covers index needs."
+            },
+            {
+              "text": "Write `for i in 0..xs.len()` and index with `xs[i]`",
+              "next": "ch35-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Write `for i in 0..xs.len()` and index with `xs[i]`",
+              "why": "Indexing does bounds checks and is easier to get wrong; one variable mix-up in later edits panics."
+            },
+            {
+              "text": "Switch everything to `while` loops and `unsafe` pointers for speed",
+              "next": "ch35-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Switch everything to `while` loops and `unsafe` pointers for speed",
+              "why": "Iterators usually compile to the same code as hand loops; `unsafe` only adds memory-safety risk."
+            }
+          ]
+        },
+        "ch35-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Prefer iterators (`iter`, `map`, `filter`), and use `for (i, x) in xs.iter().enumerate()` when you need indices or early exits.\nThis holds.",
+          "next": "ch35-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch35-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Write `for i in 0..xs.len()` and index with `xs[i]`.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch35-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch35-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Switch everything to `while` loops and `unsafe` pointers for speed.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch35-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch35-007": {
+          "speaker": "narrator",
+          "text": "Collecting results inside the loop: you decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Use `.map(...).collect::<Result<Vec<_>, _>>()` to collect once; errors short-circuit automatically",
+              "next": "ch35-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Use `.map(...).collect::<Result<Vec<_>, _>>()` to collect once; errors short-circuit automatically",
+              "why": "Collecting into `Result` stops at the first error, keeps code short and clear, and removes manual `match` blocks."
+            },
+            {
+              "text": "Push inside the loop and `unwrap()` each step",
+              "next": "ch35-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Push inside the loop and `unwrap()` each step",
+              "why": "One failing item panics instead of returning an error to the caller."
+            },
+            {
+              "text": "Use `filter_map(|x| x.ok())` to silently skip failures",
+              "next": "ch35-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Use `filter_map(|x| x.ok())` to silently skip failures",
+              "why": "Failed items vanish silently; nobody notices the result is missing rows."
+            }
+          ]
+        },
+        "ch35-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Use `.map(...).collect::<Result<Vec<_>, _>>()` to collect once; errors short-circuit automatically.\nThis holds.",
+          "next": "ch35-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch35-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Push inside the loop and `unwrap()` each step.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch35-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch35-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Use `filter_map(|x| x.ok())` to silently skip failures.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch35-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch35-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch35-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch35-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch36",
+      "number": "36",
+      "title": "Clone Addiction",
+      "tagline": "To silence the borrow checker you `.clone()` every parameter at the top of each function, and memory use keeps climbing.",
+      "goal": "Tell when cloning is warranted and when borrowing is better, instead of trading performance for convenience.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch36-001",
+      "complete": {
+        "title": "Cleared: Clone Addiction",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch36-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Clone Addiction",
+          "lines": [
+            [
+              "out",
+              "async fn list_users(State(state): State<AppState>) -> Json<Vec<User>> {"
+            ],
+            [
+              "err",
+              "    let users = state.users.clone();"
+            ],
+            [
+              "dim",
+              "(every request copies everything)"
+            ]
+          ]
+        },
+        "ch36-004": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Clone Addiction",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo check"
+            ],
+            [
+              "err",
+              "error[E0502]: cannot borrow `state` as mutable because it is also borrowed as immutable"
+            ]
+          ]
+        },
+        "ch36-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Clone Addiction",
+          "lines": [
+            [
+              "ok",
+              "GET /api/users 200 3ms"
+            ],
+            [
+              "dim",
+              "(after dropping the clone)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch36-001": {
+          "speaker": "narrator",
+          "text": "To silence the borrow checker you `.clone()` every parameter at the top of each function, and memory use keeps climbing.\nThe problem is right in front of you.",
+          "next": "ch36-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch36-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Tell when cloning is warranted and when borrowing is better, instead of trading performance for convenience.",
+          "next": "ch36-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch36-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch36-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch36-004": {
+          "speaker": "narrator",
+          "text": "The borrow checker complains. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Understand the borrow first, borrow with `&` or adjust scopes, and clone only when ownership is truly needed",
+              "next": "ch36-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Understand the borrow first, borrow with `&` or adjust scopes, and clone only when ownership is truly needed",
+              "why": "Most borrow errors come from scope or mutable/immutable overlap; restructuring fixes them, while clone hides the issue and wastes memory."
+            },
+            {
+              "text": "Just `.clone()` the parameter to get it compiling",
+              "next": "ch36-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Just `.clone()` the parameter to get it compiling",
+              "why": "Every request copies the data; large payloads raise memory and latency, and the habit spreads."
+            },
+            {
+              "text": "Wrap the variable in `Rc<RefCell<...>>` to bypass the borrow checker",
+              "next": "ch36-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Wrap the variable in `Rc<RefCell<...>>` to bypass the borrow checker",
+              "why": "Borrow errors signal a design issue; interior mutability may panic at runtime or complicate the data model further."
+            }
+          ]
+        },
+        "ch36-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Understand the borrow first, borrow with `&` or adjust scopes, and clone only when ownership is truly needed.\nThis holds.",
+          "next": "ch36-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch36-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Just `.clone()` the parameter to get it compiling.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch36-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch36-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Wrap the variable in `Rc<RefCell<...>>` to bypass the borrow checker.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch36-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch36-007": {
+          "speaker": "narrator",
+          "text": "A hot function genuinely needs to return owned data. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Clone only the fields that must be independent and borrow the rest",
+              "next": "ch36-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Clone only the fields that must be independent and borrow the rest",
+              "why": "Copy only what's needed to cut allocations; on hot paths every allocation adds up."
+            },
+            {
+              "text": "Clone the whole struct and then tweak a few fields",
+              "next": "ch36-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Clone the whole struct and then tweak a few fields",
+              "why": "The struct may hold big strings or Vecs; copying everything to change two fields is wasteful."
+            },
+            {
+              "text": "Use `mem::take` to move the caller's data out",
+              "next": "ch36-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Use `mem::take` to move the caller's data out",
+              "why": "The caller's data is left empty; using it later gives blanks and subtle bugs."
+            }
+          ]
+        },
+        "ch36-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Clone only the fields that must be independent and borrow the rest.\nThis holds.",
+          "next": "ch36-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch36-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Clone the whole struct and then tweak a few fields.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch36-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch36-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Use `mem::take` to move the caller's data out.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch36-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch36-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch36-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch36-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch37",
+      "number": "37",
+      "title": "Shared State",
+      "tagline": "You put a counter in `Rc<RefCell>`, tests pass single-threaded, and the multi-threaded handler won't compile.",
+      "goal": "Pick the right shared-state container: `Rc<RefCell>` for single thread, `Arc<Mutex>` across threads.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch37-001",
+      "complete": {
+        "title": "Cleared: Shared State",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch37-001": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Shared State",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo check"
+            ],
+            [
+              "err",
+              "error[E0277]: `Rc<RefCell<u64>>` cannot be sent between threads safely"
+            ]
+          ]
+        },
+        "ch37-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Shared State",
+          "lines": [
+            [
+              "out",
+              "let counter = Arc::new(Mutex::new(0u64));"
+            ],
+            [
+              "ok",
+              "let mut n = counter.lock().unwrap(); *n += 1;"
+            ]
+          ]
+        },
+        "ch37-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Shared State",
+          "lines": [
+            [
+              "ok",
+              "counter=1 requests=1"
+            ],
+            [
+              "dim",
+              "(safe across threads)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch37-001": {
+          "speaker": "narrator",
+          "text": "You put a counter in `Rc<RefCell>`, tests pass single-threaded, and the multi-threaded handler won't compile.\nThe problem is right in front of you.",
+          "next": "ch37-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch37-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Pick the right shared-state container: `Rc<RefCell>` for single thread, `Arc<Mutex>` across threads.",
+          "next": "ch37-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch37-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch37-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch37-004": {
+          "speaker": "narrator",
+          "text": "What should a cross-thread counter use? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Use `Arc<Mutex<T>>` (or `Arc<RwLock<T>>` for read-heavy use) and keep the locked scope small",
+              "next": "ch37-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Use `Arc<Mutex<T>>` (or `Arc<RwLock<T>>` for read-heavy use) and keep the locked scope small",
+              "why": "`Arc` shares ownership across threads and `Mutex` ensures one writer at a time; the compiler also checks `Send`."
+            },
+            {
+              "text": "Use `Rc<RefCell<T>>` plus `unsafe impl Send`",
+              "next": "ch37-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Use `Rc<RefCell<T>>` plus `unsafe impl Send`",
+              "why": "`Rc`'s refcount isn't atomic; concurrent updates cause memory errors, and `unsafe` only silences the compiler."
+            },
+            {
+              "text": "Use a `static mut` global with no locking",
+              "next": "ch37-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Use a `static mut` global with no locking",
+              "why": "Concurrent reads and writes to one mutable global are a data race and undefined behavior; the program can crash randomly or read garbage."
+            }
+          ]
+        },
+        "ch37-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Use `Arc<Mutex<T>>` (or `Arc<RwLock<T>>` for read-heavy use) and keep the locked scope small.\nThis holds.",
+          "next": "ch37-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch37-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Use `Rc<RefCell<T>>` plus `unsafe impl Send`.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch37-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch37-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Use a `static mut` global with no locking.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch37-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch37-007": {
+          "speaker": "narrator",
+          "text": "In the handler, you need to await a database call while holding a lock. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Don't hold a `std::sync::MutexGuard` across `.await`; take the data, drop the lock, or use `tokio::sync::Mutex` with a small scope",
+              "next": "ch37-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Don't hold a `std::sync::MutexGuard` across `.await`; take the data, drop the lock, or use `tokio::sync::Mutex` with a small scope",
+              "why": "A std mutex guard can't cross await and the compiler rejects it; even tokio's mutex blocks concurrency if held too long."
+            },
+            {
+              "text": "Switch to `tokio::sync::Mutex` and hold it across the await",
+              "next": "ch37-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Switch to `tokio::sync::Mutex` and hold it across the await",
+              "why": "It compiles, but every request queues behind the lock during a slow query and throughput collapses."
+            },
+            {
+              "text": "Call a function that needs the same lock while holding it",
+              "next": "ch37-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Call a function that needs the same lock while holding it",
+              "why": "Re-entering the same lock on the same thread deadlocks immediately and the request hangs forever."
+            }
+          ]
+        },
+        "ch37-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Don't hold a `std::sync::MutexGuard` across `.await`; take the data, drop the lock, or use `tokio::sync::Mutex` with a small scope.\nThis holds.",
+          "next": "ch37-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch37-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Switch to `tokio::sync::Mutex` and hold it across the await.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch37-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch37-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Call a function that needs the same lock while holding it.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch37-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch37-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch37-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch37-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch38",
+      "number": "38",
+      "title": "Send and Sync",
+      "tagline": "You move a struct containing `Rc` into `tokio::spawn` and get a wall of `future cannot be sent between threads safely`.",
+      "goal": "Understand `Send` and `Sync`, why the compiler blocks you, and how to fix it.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch38-001",
+      "complete": {
+        "title": "Cleared: Send and Sync",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch38-001": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Send and Sync",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo check"
+            ],
+            [
+              "err",
+              "error: future cannot be sent between threads safely"
+            ],
+            [
+              "dim",
+              "help: `Rc<u64>` cannot be sent between threads safely"
+            ]
+          ]
+        },
+        "ch38-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Send and Sync",
+          "lines": [
+            [
+              "err",
+              "let rc = Rc::new(1);"
+            ],
+            [
+              "ok",
+              "let shared = Arc::new(1);"
+            ],
+            [
+              "dim",
+              "tokio::spawn(async move { ... })"
+            ]
+          ]
+        },
+        "ch38-007": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Send and Sync",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo check"
+            ],
+            [
+              "ok",
+              "Finished dev profile"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch38-001": {
+          "speaker": "narrator",
+          "text": "You move a struct containing `Rc` into `tokio::spawn` and get a wall of `future cannot be sent between threads safely`.\nThe problem is right in front of you.",
+          "next": "ch38-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch38-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Understand `Send` and `Sync`, why the compiler blocks you, and how to fix it.",
+          "next": "ch38-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch38-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch38-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch38-004": {
+          "speaker": "narrator",
+          "text": "`tokio::spawn` says the future isn't `Send`. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Check what the future holds across `.await`: replace `Rc`/`RefCell` with `Arc`/`Mutex`, and end lock scopes before `.await`",
+              "next": "ch38-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Check what the future holds across `.await`: replace `Rc`/`RefCell` with `Arc`/`Mutex`, and end lock scopes before `.await`",
+              "why": "Spawned tasks can run on any worker thread, so values held across await must be `Send`. Find the exact variable and swap in a thread-safe type."
+            },
+            {
+              "text": "Swap `tokio::spawn` for `tokio::task::spawn_local` to bypass `Send`",
+              "next": "ch38-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Swap `tokio::spawn` for `tokio::task::spawn_local` to bypass `Send`",
+              "why": "`spawn_local` requires a `LocalSet`, runs on one thread, and won't work from a normal `main`."
+            },
+            {
+              "text": "Add `unsafe impl Send` to force it through",
+              "next": "ch38-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Add `unsafe impl Send` to force it through",
+              "why": "When the struct really contains non-thread-safe data, forcing `Send` lets data races explode at runtime."
+            }
+          ]
+        },
+        "ch38-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Check what the future holds across `.await`: replace `Rc`/`RefCell` with `Arc`/`Mutex`, and end lock scopes before `.await`.\nThis holds.",
+          "next": "ch38-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch38-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Swap `tokio::spawn` for `tokio::task::spawn_local` to bypass `Send`.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch38-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch38-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Add `unsafe impl Send` to force it through.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch38-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch38-007": {
+          "speaker": "narrator",
+          "text": "A read-only config struct must be shared across threads. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Share it as `Arc<Config>` containing only `Send + Sync` fields and never mutate it after startup",
+              "next": "ch38-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Share it as `Arc<Config>` containing only `Send + Sync` fields and never mutate it after startup",
+              "why": "`Arc<Config>` lets all threads cheaply share one read-only value, and `Sync` guarantees concurrent reads are safe."
+            },
+            {
+              "text": "Give each thread its own clone of `Config`",
+              "next": "ch38-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Give each thread its own clone of `Config`",
+              "why": "It runs but wastes memory, and threads see different copies so config changes behave inconsistently."
+            },
+            {
+              "text": "Use `Arc<Mutex<Config>>` so config stays mutable",
+              "next": "ch38-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Use `Arc<Mutex<Config>>` so config stays mutable",
+              "why": "Config is only read at startup; locking is pure overhead and makes every read contend on one lock."
+            }
+          ]
+        },
+        "ch38-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Share it as `Arc<Config>` containing only `Send + Sync` fields and never mutate it after startup.\nThis holds.",
+          "next": "ch38-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch38-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Give each thread its own clone of `Config`.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch38-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch38-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Use `Arc<Mutex<Config>>` so config stays mutable.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch38-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch38-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch38-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch38-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch39",
+      "number": "39",
+      "title": "dyn vs Generics",
+      "tagline": "You want one list of different database backends and discover `Vec<impl Database>` doesn't exist.",
+      "goal": "Choose correctly between generics and trait objects.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch39-001",
+      "complete": {
+        "title": "Cleared: dyn vs Generics",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch39-001": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "dyn vs Generics",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo check"
+            ],
+            [
+              "err",
+              "error[E0782]: trait objects must include the `dyn` keyword"
+            ]
+          ]
+        },
+        "ch39-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "dyn vs Generics",
+          "lines": [
+            [
+              "out",
+              "let backends: Vec<Box<dyn Database>> = vec!["
+            ],
+            [
+              "ok",
+              "    Box::new(Postgres::new()), Box::new(Sqlite::new()),"
+            ],
+            [
+              "dim",
+              "];"
+            ]
+          ]
+        },
+        "ch39-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "dyn vs Generics",
+          "lines": [
+            [
+              "ok",
+              "backend=postgres ok"
+            ],
+            [
+              "ok",
+              "backend=sqlite ok"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch39-001": {
+          "speaker": "narrator",
+          "text": "You want one list of different database backends and discover `Vec<impl Database>` doesn't exist.\nThe problem is right in front of you.",
+          "next": "ch39-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch39-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Choose correctly between generics and trait objects.",
+          "next": "ch39-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch39-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch39-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch39-004": {
+          "speaker": "narrator",
+          "text": "You need one container holding different implementations. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Store trait objects as `Box<dyn Trait>` or `&dyn Trait`, accepting a little dynamic dispatch cost",
+              "next": "ch39-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Store trait objects as `Box<dyn Trait>` or `&dyn Trait`, accepting a little dynamic dispatch cost",
+              "why": "Different types have different sizes and can't share a `Vec` via generics; trait objects unify the type and dispatch through a vtable at runtime."
+            },
+            {
+              "text": "Use `Vec<Box<dyn Any>>` and `downcast` on retrieval",
+              "next": "ch39-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Use `Vec<Box<dyn Any>>` and `downcast` on retrieval",
+              "why": "Type checking moves to runtime, a wrong downcast panics, and you lose the trait's guarantees."
+            },
+            {
+              "text": "Write an enum with a match arm for every implementation",
+              "next": "ch39-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Write an enum with a match arm for every implementation",
+              "why": "Every new implementation requires touching every match; the enum grows with each variant."
+            }
+          ]
+        },
+        "ch39-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Store trait objects as `Box<dyn Trait>` or `&dyn Trait`, accepting a little dynamic dispatch cost.\nThis holds.",
+          "next": "ch39-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch39-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Use `Vec<Box<dyn Any>>` and `downcast` on retrieval.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch39-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch39-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Write an enum with a match arm for every implementation.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch39-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch39-007": {
+          "speaker": "narrator",
+          "text": "A helper function only needs compile-time types, no dynamic collection. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Use a generic `fn run<D: Database>(db: &D)`; it's fast and monomorphizes with no overhead",
+              "next": "ch39-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Use a generic `fn run<D: Database>(db: &D)`; it's fast and monomorphizes with no overhead",
+              "why": "Generics generate code per type at compile time, with no vtable overhead and full type information."
+            },
+            {
+              "text": "Use `&dyn Trait` everywhere; it's simpler",
+              "next": "ch39-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Use `&dyn Trait` everywhere; it's simpler",
+              "why": "It works, but hot paths pay an indirect call and may lose inlining."
+            },
+            {
+              "text": "Use a macro to duplicate the function per type",
+              "next": "ch39-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Use a macro to duplicate the function per type",
+              "why": "Macros bloat code and hurt debugging; generics already do the same job cleanly."
+            }
+          ]
+        },
+        "ch39-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Use a generic `fn run<D: Database>(db: &D)`; it's fast and monomorphizes with no overhead.\nThis holds.",
+          "next": "ch39-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch39-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Use `&dyn Trait` everywhere; it's simpler.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch39-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch39-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Use a macro to duplicate the function per type.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch39-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch39-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch39-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch39-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch40",
+      "number": "40",
+      "title": "Lifetime Elision",
+      "tagline": "You store a `&str` in a struct and suddenly every function touching it needs `'a`.",
+      "goal": "Understand lifetime elision rules and when to store owned data instead.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch40-001",
+      "complete": {
+        "title": "Cleared: Lifetime Elision",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch40-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Lifetime Elision",
+          "lines": [
+            [
+              "out",
+              "struct User<'a> { name: &'a str }"
+            ],
+            [
+              "err",
+              "fn list_users<'a>(u: &'a User<'a>) -> &'a str"
+            ],
+            [
+              "dim",
+              "(lifetimes spreading)"
+            ]
+          ]
+        },
+        "ch40-004": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Lifetime Elision",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo check"
+            ],
+            [
+              "err",
+              "error[E0106]: missing lifetime specifier"
+            ],
+            [
+              "dim",
+              "help: consider introducing a named lifetime parameter"
+            ]
+          ]
+        },
+        "ch40-007": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Lifetime Elision",
+          "lines": [
+            [
+              "ok",
+              "struct User { name: String }"
+            ],
+            [
+              "dim",
+              "(owned data, no more spreading)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch40-001": {
+          "speaker": "narrator",
+          "text": "You store a `&str` in a struct and suddenly every function touching it needs `'a`.\nThe problem is right in front of you.",
+          "next": "ch40-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch40-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Understand lifetime elision rules and when to store owned data instead.",
+          "next": "ch40-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch40-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch40-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch40-004": {
+          "speaker": "narrator",
+          "text": "Should you spell out every lifetime in a signature? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Start with elision, and add an explicit `'a` only when the compiler needs disambiguation",
+              "next": "ch40-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Start with elision, and add an explicit `'a` only when the compiler needs disambiguation",
+              "why": "Single-input references are usually inferred; explicit lifetimes are only needed when it's ambiguous which input the output borrows from."
+            },
+            {
+              "text": "Add `'a`, `'b` to every function to look rigorous",
+              "next": "ch40-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Add `'a`, `'b` to every function to look rigorous",
+              "why": "Unnecessary lifetime parameters bloat signatures, hurt readability, and invite relationship mistakes."
+            },
+            {
+              "text": "Switch every parameter to `String` to dodge lifetimes",
+              "next": "ch40-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Switch every parameter to `String` to dodge lifetimes",
+              "why": "Callers must clone or give up ownership; the API gets awkward and slower."
+            }
+          ]
+        },
+        "ch40-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Start with elision, and add an explicit `'a` only when the compiler needs disambiguation.\nThis holds.",
+          "next": "ch40-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch40-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Add `'a`, `'b` to every function to look rigorous.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch40-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch40-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Switch every parameter to `String` to dodge lifetimes.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch40-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch40-007": {
+          "speaker": "narrator",
+          "text": "A `&str` field is spreading lifetimes through your struct. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Store `String` when data comes from runtime or lives long; keep `&'a str` only when borrowing is simple and clear",
+              "next": "ch40-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Store `String` when data comes from runtime or lives long; keep `&'a str` only when borrowing is simple and clear",
+              "why": "Owned data can be returned and sent across threads without dragging lifetime parameters into every signature."
+            },
+            {
+              "text": "Change the struct's lifetime to `'static`",
+              "next": "ch40-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Change the struct's lifetime to `'static`",
+              "why": "Runtime-read strings can never be `'static`; this just makes the code fail to compile."
+            },
+            {
+              "text": "Add a lifetime parameter to every function until it compiles",
+              "next": "ch40-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Add a lifetime parameter to every function until it compiles",
+              "why": "It compiles, but complexity infects the whole call chain and maintenance gets worse."
+            }
+          ]
+        },
+        "ch40-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Store `String` when data comes from runtime or lives long; keep `&'a str` only when borrowing is simple and clear.\nThis holds.",
+          "next": "ch40-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch40-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Change the struct's lifetime to `'static`.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch40-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch40-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Add a lifetime parameter to every function until it compiles.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch40-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch40-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch40-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch40-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch41",
+      "number": "41",
+      "title": "Integer Overflow",
+      "tagline": "The debug build panics on a stock subtraction, while release silently wraps to a huge number.",
+      "goal": "Handle integer arithmetic correctly so overflow doesn't silently happen in release builds.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch41-001",
+      "complete": {
+        "title": "Cleared: Integer Overflow",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch41-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Integer Overflow",
+          "lines": [
+            [
+              "err",
+              "thread 'main' panicked: attempt to subtract with overflow"
+            ],
+            [
+              "dim",
+              "(debug build)"
+            ]
+          ]
+        },
+        "ch41-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Integer Overflow",
+          "lines": [
+            [
+              "warn",
+              "stock = 18446744073709551615"
+            ],
+            [
+              "dim",
+              "(release build wrapped silently)"
+            ]
+          ]
+        },
+        "ch41-007": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Integer Overflow",
+          "lines": [
+            [
+              "ok",
+              "let left = stock.checked_sub(qty).ok_or(AppError::OutOfStock)?;"
+            ],
+            [
+              "dim",
+              "(explicit handling)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch41-001": {
+          "speaker": "narrator",
+          "text": "The debug build panics on a stock subtraction, while release silently wraps to a huge number.\nThe problem is right in front of you.",
+          "next": "ch41-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch41-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Handle integer arithmetic correctly so overflow doesn't silently happen in release builds.",
+          "next": "ch41-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch41-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch41-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch41-004": {
+          "speaker": "narrator",
+          "text": "Stock math can go negative. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Use `checked_sub` or `saturating_sub` explicitly and return a business error when stock is insufficient",
+              "next": "ch41-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Use `checked_sub` or `saturating_sub` explicitly and return a business error when stock is insufficient",
+              "why": "`checked_*` returns `None` so you decide, and `saturating_*` clamps at zero; neither lets the value silently turn astronomically large."
+            },
+            {
+              "text": "Use plain `stock - qty` and trust the data",
+              "next": "ch41-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Use plain `stock - qty` and trust the data",
+              "why": "It panics in debug and wraps to something like `u64::MAX` in release, wrecking stock and accounting."
+            },
+            {
+              "text": "Switch the type to `i64` so negatives fit",
+              "next": "ch41-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Switch the type to `i64` so negatives fit",
+              "why": "Negative stock is a business error; allowing it only pushes the problem into later calculations."
+            }
+          ]
+        },
+        "ch41-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Use `checked_sub` or `saturating_sub` explicitly and return a business error when stock is insufficient.\nThis holds.",
+          "next": "ch41-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch41-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Use plain `stock - qty` and trust the data.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch41-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch41-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Switch the type to `i64` so negatives fit.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch41-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch41-007": {
+          "speaker": "narrator",
+          "text": "A counter can be spammed by a user. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Use `saturating_add` or check the limit first and return an error once it's exceeded",
+              "next": "ch41-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Use `saturating_add` or check the limit first and return an error once it's exceeded",
+              "why": "An explicit limit makes behavior predictable and prevents wraparound to zero flipping the logic."
+            },
+            {
+              "text": "Add `#[allow(arithmetic_overflow)]` to silence the check",
+              "next": "ch41-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Add `#[allow(arithmetic_overflow)]` to silence the check",
+              "why": "Silencing the lint doesn't change the overflow; release still wraps and nobody warns you."
+            },
+            {
+              "text": "Change the counter to `f64` for a bigger range",
+              "next": "ch41-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Change the counter to `f64` for a bigger range",
+              "why": "Floats lose precision; past a point `+1` stops changing the value and data silently breaks."
+            }
+          ]
+        },
+        "ch41-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Use `saturating_add` or check the limit first and return an error once it's exceeded.\nThis holds.",
+          "next": "ch41-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch41-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Add `#[allow(arithmetic_overflow)]` to silence the check.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch41-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch41-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Change the counter to `f64` for a bigger range.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch41-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch41-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch41-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch41-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch42",
+      "number": "42",
+      "title": "Money in Floats",
+      "tagline": "Reconciliation shows 0.1 + 0.2 = 0.30000000000000004, and the invoice is off by a cent.",
+      "goal": "Store money as integer cents or a decimal type, never as floats.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch42-001",
+      "complete": {
+        "title": "Cleared: Money in Floats",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch42-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Money in Floats",
+          "lines": [
+            [
+              "warn",
+              "0.1 + 0.2 = 0.30000000000000004"
+            ],
+            [
+              "dim",
+              "(one cent off in reconciliation)"
+            ]
+          ]
+        },
+        "ch42-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Money in Floats",
+          "lines": [
+            [
+              "ok",
+              "let price_cents: i64 = 1999;"
+            ],
+            [
+              "dim",
+              "let total = price_cents * qty;"
+            ]
+          ]
+        },
+        "ch42-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Money in Floats",
+          "lines": [
+            [
+              "ok",
+              "invoice total: 39.98"
+            ],
+            [
+              "dim",
+              "(converted from cents)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch42-001": {
+          "speaker": "narrator",
+          "text": "Reconciliation shows 0.1 + 0.2 = 0.30000000000000004, and the invoice is off by a cent.\nThe problem is right in front of you.",
+          "next": "ch42-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch42-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Store money as integer cents or a decimal type, never as floats.",
+          "next": "ch42-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch42-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch42-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch42-004": {
+          "speaker": "narrator",
+          "text": "What type should money fields use? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Store integer minor units (cents), or use `rust_decimal::Decimal`",
+              "next": "ch42-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Store integer minor units (cents), or use `rust_decimal::Decimal`",
+              "why": "Integers and decimal types represent amounts exactly, avoiding binary floating-point rounding errors."
+            },
+            {
+              "text": "Use `f64` and `round` at display time",
+              "next": "ch42-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Use `f64` and `round` at display time",
+              "why": "Rounding errors accumulate across operations; reconciliation is always off by cents and gets messier."
+            },
+            {
+              "text": "Use `f32` to save database space",
+              "next": "ch42-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Use `f32` to save database space",
+              "why": "`f32` has even less precision; large amounts lose digits and errors are worse than `f64`."
+            }
+          ]
+        },
+        "ch42-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Store integer minor units (cents), or use `rust_decimal::Decimal`.\nThis holds.",
+          "next": "ch42-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch42-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Use `f64` and `round` at display time.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch42-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch42-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Use `f32` to save database space.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch42-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch42-007": {
+          "speaker": "narrator",
+          "text": "How do you define the money column in the database? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Use `BIGINT` cents or `NUMERIC(12,2)`, converting consistently in code",
+              "next": "ch42-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Use `BIGINT` cents or `NUMERIC(12,2)`, converting consistently in code",
+              "why": "Using one exact representation in both database and code keeps reads, writes, and math error-free."
+            },
+            {
+              "text": "Use `DOUBLE PRECISION`; floats are universal",
+              "next": "ch42-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Use `DOUBLE PRECISION`; floats are universal",
+              "why": "Database floats have the same rounding issues as Rust `f64`; precision is already lost on write."
+            },
+            {
+              "text": "Use `REAL` to save space",
+              "next": "ch42-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Use `REAL` to save space",
+              "why": "`REAL` is single precision with larger errors — unusable for money."
+            }
+          ]
+        },
+        "ch42-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Use `BIGINT` cents or `NUMERIC(12,2)`, converting consistently in code.\nThis holds.",
+          "next": "ch42-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch42-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Use `DOUBLE PRECISION`; floats are universal.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch42-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch42-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Use `REAL` to save space.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch42-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch42-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch42-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch42-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch43",
+      "number": "43",
+      "title": "Time Zones",
+      "tagline": "A user says yesterday's order vanished; the database stores UTC while the page filters by local time.",
+      "goal": "Store all timestamps in UTC and convert only for display.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch43-001",
+      "complete": {
+        "title": "Cleared: Time Zones",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch43-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Time Zones",
+          "lines": [
+            [
+              "out",
+              "created_at TIMESTAMPTZ NOT NULL DEFAULT now()"
+            ],
+            [
+              "ok",
+              "(all UTC in the database)"
+            ]
+          ]
+        },
+        "ch43-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Time Zones",
+          "lines": [
+            [
+              "warn",
+              "2026-01-01 00:05:12+08:00"
+            ],
+            [
+              "dim",
+              "(local time compared directly)"
+            ]
+          ]
+        },
+        "ch43-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Time Zones",
+          "lines": [
+            [
+              "ok",
+              "2025-12-31T16:05:12Z"
+            ],
+            [
+              "dim",
+              "(same instant in UTC)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch43-001": {
+          "speaker": "narrator",
+          "text": "A user says yesterday's order vanished; the database stores UTC while the page filters by local time.\nThe problem is right in front of you.",
+          "next": "ch43-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch43-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Store all timestamps in UTC and convert only for display.",
+          "next": "ch43-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch43-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch43-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch43-004": {
+          "speaker": "narrator",
+          "text": "How do you store timestamps? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Store UTC everywhere with a timezone-aware type (`TIMESTAMPTZ`), converting to the user's zone for display",
+              "next": "ch43-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Store UTC everywhere with a timezone-aware type (`TIMESTAMPTZ`), converting to the user's zone for display",
+              "why": "UTC has no DST or regional ambiguity, sorts and compares correctly, and display conversion preserves the exact instant."
+            },
+            {
+              "text": "Store server local time; there's only one server",
+              "next": "ch43-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Store server local time; there's only one server",
+              "why": "Moving servers or changing the timezone corrupts the data, and multiple servers disagree."
+            },
+            {
+              "text": "Store naive strings and let the frontend parse them",
+              "next": "ch43-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Store naive strings and let the frontend parse them",
+              "why": "Strings carry no timezone, so browsers guess by local zone and one order shows different times in different regions."
+            }
+          ]
+        },
+        "ch43-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Store UTC everywhere with a timezone-aware type (`TIMESTAMPTZ`), converting to the user's zone for display.\nThis holds.",
+          "next": "ch43-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch43-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Store server local time; there's only one server.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch43-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch43-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Store naive strings and let the frontend parse them.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch43-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch43-007": {
+          "speaker": "narrator",
+          "text": "A user asks for today's orders. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Convert the user's local 'today' into a UTC range and filter by that range in the database",
+              "next": "ch43-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Convert the user's local 'today' into a UTC range and filter by that range in the database",
+              "why": "'Today' is a local concept; converting it to a UTC range is what matches stored UTC timestamps."
+            },
+            {
+              "text": "Compare `date(created_at)` in SQL directly",
+              "next": "ch43-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Compare `date(created_at)` in SQL directly",
+              "why": "SQL `date()` uses the database timezone, which can be a day off from the user's zone."
+            },
+            {
+              "text": "Change the server timezone to the user's city",
+              "next": "ch43-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Change the server timezone to the user's city",
+              "why": "With global users the server can't be in everyone's zone at once, and changing it affects logs and other data."
+            }
+          ]
+        },
+        "ch43-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Convert the user's local 'today' into a UTC range and filter by that range in the database.\nThis holds.",
+          "next": "ch43-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch43-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Compare `date(created_at)` in SQL directly.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch43-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch43-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Change the server timezone to the user's city.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch43-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch43-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch43-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch43-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch44",
+      "number": "44",
+      "title": "UTF-8 Slicing",
+      "tagline": "You slice usernames to 10 bytes and a Chinese name panics: `byte index is not a char boundary`.",
+      "goal": "Handle UTF-8 by characters and stop slicing with byte indices.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch44-001",
+      "complete": {
+        "title": "Cleared: UTF-8 Slicing",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch44-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "UTF-8 Slicing",
+          "lines": [
+            [
+              "err",
+              "thread 'main' panicked: byte index 10 is not a char boundary"
+            ],
+            [
+              "dim",
+              "(Chinese username)"
+            ]
+          ]
+        },
+        "ch44-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "UTF-8 Slicing",
+          "lines": [
+            [
+              "ok",
+              "let short: String = name.chars().take(10).collect();"
+            ],
+            [
+              "dim",
+              "(slicing by characters)"
+            ]
+          ]
+        },
+        "ch44-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "UTF-8 Slicing",
+          "lines": [
+            [
+              "ok",
+              "Hello, world"
+            ],
+            [
+              "dim",
+              "(no more panic)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch44-001": {
+          "speaker": "narrator",
+          "text": "You slice usernames to 10 bytes and a Chinese name panics: `byte index is not a char boundary`.\nThe problem is right in front of you.",
+          "next": "ch44-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch44-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Handle UTF-8 by characters and stop slicing with byte indices.",
+          "next": "ch44-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch44-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch44-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch44-004": {
+          "speaker": "narrator",
+          "text": "You need the first N characters of a string. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Use `chars().take(n).collect::<String>()`, or find boundaries with `char_indices`",
+              "next": "ch44-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Use `chars().take(n).collect::<String>()`, or find boundaries with `char_indices`",
+              "why": "Rust `String` is UTF-8 bytes and a Chinese character spans several bytes, so you must cut on character boundaries."
+            },
+            {
+              "text": "Just use `&s[..n]`; it's fast",
+              "next": "ch44-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Just use `&s[..n]`; it's fast",
+              "why": "If `n` lands inside a multi-byte character it panics, crashing the service on Chinese input."
+            },
+            {
+              "text": "Convert to bytes and take the first N bytes",
+              "next": "ch44-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Convert to bytes and take the first N bytes",
+              "why": "The sliced bytes may not be valid UTF-8; converting back fails or produces mojibake."
+            }
+          ]
+        },
+        "ch44-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Use `chars().take(n).collect::<String>()`, or find boundaries with `char_indices`.\nThis holds.",
+          "next": "ch44-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch44-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Just use `&s[..n]`; it's fast.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch44-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch44-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Convert to bytes and take the first N bytes.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch44-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch44-007": {
+          "speaker": "narrator",
+          "text": "You need to check whether a string exceeds a length limit. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Decide whether the limit is characters or bytes, use `chars().count()` or `len()`, and document it",
+              "next": "ch44-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Decide whether the limit is characters or bytes, use `chars().count()` or `len()`, and document it",
+              "why": "Database `VARCHAR(20)` usually counts characters while UTF-8 byte length can exceed it; decide and validate explicitly."
+            },
+            {
+              "text": "Use `len()` everywhere for simplicity",
+              "next": "ch44-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Use `len()` everywhere for simplicity",
+              "why": "A 10-character Chinese name is 30 bytes; byte limits reject perfectly normal names."
+            },
+            {
+              "text": "Skip length validation and let the database error",
+              "next": "ch44-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Skip length validation and let the database error",
+              "why": "The database error becomes a 500 with no clue for the user and only a constraint violation in logs."
+            }
+          ]
+        },
+        "ch44-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Decide whether the limit is characters or bytes, use `chars().count()` or `len()`, and document it.\nThis holds.",
+          "next": "ch44-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch44-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Use `len()` everywhere for simplicity.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch44-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch44-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Skip length validation and let the database error.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch44-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch44-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch44-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch44-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch45",
+      "number": "45",
+      "title": "Regex Redos",
+      "tagline": "A user submits a nested email string, the validation endpoint hangs for 40 seconds, and CPU hits 100%.",
+      "goal": "Write safe regexes and input validation so backtracking doesn't kill the service.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch45-001",
+      "complete": {
+        "title": "Cleared: Regex Redos",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch45-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Regex Redos",
+          "lines": [
+            [
+              "err",
+              "POST /api/register 200 41230ms"
+            ],
+            [
+              "dim",
+              "(CPU usage 100%)"
+            ]
+          ]
+        },
+        "ch45-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Regex Redos",
+          "lines": [
+            [
+              "err",
+              "let re = Regex::new('^([a-z]+)+@([a-z]+\\.)+[a-z]+$')"
+            ],
+            [
+              "dim",
+              "(nested quantifiers)"
+            ]
+          ]
+        },
+        "ch45-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Regex Redos",
+          "lines": [
+            [
+              "warn",
+              "400 Bad Request"
+            ],
+            [
+              "out",
+              "{\"error\":\"invalid email\"}"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch45-001": {
+          "speaker": "narrator",
+          "text": "A user submits a nested email string, the validation endpoint hangs for 40 seconds, and CPU hits 100%.\nThe problem is right in front of you.",
+          "next": "ch45-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch45-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Write safe regexes and input validation so backtracking doesn't kill the service.",
+          "next": "ch45-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch45-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch45-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch45-004": {
+          "speaker": "narrator",
+          "text": "The email validation regex is slow. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Use a simple regex with a length cap, or a mature validation crate like `validator`",
+              "next": "ch45-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Use a simple regex with a length cap, or a mature validation crate like `validator`",
+              "why": "Avoid nested quantifiers that cause catastrophic backtracking, and cap input length to keep hostile inputs out."
+            },
+            {
+              "text": "Use one huge regex covering every RFC rule",
+              "next": "ch45-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Use one huge regex covering every RFC rule",
+              "why": "Complex regexes have nested quantifiers; one malicious input makes backtracking explode exponentially."
+            },
+            {
+              "text": "Run the regex in `spawn_blocking` and let it grind",
+              "next": "ch45-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Run the regex in `spawn_blocking` and let it grind",
+              "why": "Backtracking is CPU-bound; moving it to a thread pool just pins threads, and a few concurrent requests take the service down."
+            }
+          ]
+        },
+        "ch45-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Use a simple regex with a length cap, or a mature validation crate like `validator`.\nThis holds.",
+          "next": "ch45-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch45-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Use one huge regex covering every RFC rule.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch45-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch45-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Run the regex in `spawn_blocking` and let it grind.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch45-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch45-007": {
+          "speaker": "narrator",
+          "text": "A user submits an extremely long field. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Limit request body size and field length before parsing, returning 400 when exceeded",
+              "next": "ch45-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Limit request body size and field length before parsing, returning 400 when exceeded",
+              "why": "Rejecting early prevents memory and CPU exhaustion from huge inputs and honors the API contract."
+            },
+            {
+              "text": "Read everything into memory first, then check length",
+              "next": "ch45-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Read everything into memory first, then check length",
+              "why": "A 500MB body exhausts memory before the length check ever runs."
+            },
+            {
+              "text": "Let the database's unique constraint enforce limits",
+              "next": "ch45-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Let the database's unique constraint enforce limits",
+              "why": "Unique constraints handle duplicates, not length or performance; huge inputs still get processed first."
+            }
+          ]
+        },
+        "ch45-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Limit request body size and field length before parsing, returning 400 when exceeded.\nThis holds.",
+          "next": "ch45-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch45-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Read everything into memory first, then check length.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch45-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch45-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Let the database's unique constraint enforce limits.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch45-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch45-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch45-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch45-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch46",
+      "number": "46",
+      "title": "Body Limits",
+      "tagline": "Someone POSTs a 300MB JSON body to the sign-up endpoint and the server runs out of memory.",
+      "goal": "Set sensible request body limits so oversized payloads can't take the service down.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch46-001",
+      "complete": {
+        "title": "Cleared: Body Limits",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch46-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Body Limits",
+          "lines": [
+            [
+              "err",
+              "500 Internal Server Error"
+            ],
+            [
+              "dim",
+              "(one 300MB JSON body)"
+            ]
+          ]
+        },
+        "ch46-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Body Limits",
+          "lines": [
+            [
+              "ok",
+              "Router::new().route('/api/register', post(register))"
+            ],
+            [
+              "ok",
+              "    .layer(DefaultBodyLimit::max(64 * 1024));"
+            ]
+          ]
+        },
+        "ch46-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Body Limits",
+          "lines": [
+            [
+              "warn",
+              "413 Payload Too Large"
+            ],
+            [
+              "dim",
+              "(rejected early)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch46-001": {
+          "speaker": "narrator",
+          "text": "Someone POSTs a 300MB JSON body to the sign-up endpoint and the server runs out of memory.\nThe problem is right in front of you.",
+          "next": "ch46-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch46-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Set sensible request body limits so oversized payloads can't take the service down.",
+          "next": "ch46-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch46-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch46-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch46-004": {
+          "speaker": "narrator",
+          "text": "Should the sign-up endpoint cap request body size? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Cap it with a middleware like `DefaultBodyLimit::max(64 * 1024)` and return 413 when exceeded",
+              "next": "ch46-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Cap it with a middleware like `DefaultBodyLimit::max(64 * 1024)` and return 413 when exceeded",
+              "why": "Sign-up bodies are small by nature; capping early blocks huge inputs and saves memory and bandwidth."
+            },
+            {
+              "text": "Don't set a limit; axum handles it by default",
+              "next": "ch46-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Don't set a limit; axum handles it by default",
+              "why": "The framework default is generous; big bodies consume lots of memory before parsing and a few concurrent requests slow the service."
+            },
+            {
+              "text": "Set the limit to 1GB to avoid breaking uploads",
+              "next": "ch46-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Set the limit to 1GB to avoid breaking uploads",
+              "why": "Sign-up never needs 1GB; real uploads belong on a separate streaming endpoint."
+            }
+          ]
+        },
+        "ch46-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Cap it with a middleware like `DefaultBodyLimit::max(64 * 1024)` and return 413 when exceeded.\nThis holds.",
+          "next": "ch46-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch46-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Don't set a limit; axum handles it by default.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch46-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch46-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Set the limit to 1GB to avoid breaking uploads.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch46-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch46-007": {
+          "speaker": "narrator",
+          "text": "The image upload endpoint also needs files. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Give it a separate higher limit and stream to disk or object storage instead of buffering the whole file in memory",
+              "next": "ch46-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Give it a separate higher limit and stream to disk or object storage instead of buffering the whole file in memory",
+              "why": "Streaming keeps memory use independent of file size, so concurrent uploads can't exhaust memory."
+            },
+            {
+              "text": "Keep the default small limit for uploads too",
+              "next": "ch46-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Keep the default small limit for uploads too",
+              "why": "Any normal-sized photo gets a 413 and the feature is unusable."
+            },
+            {
+              "text": "Allow uploads but read the whole file into a `Vec<u8>` first",
+              "next": "ch46-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Allow uploads but read the whole file into a `Vec<u8>` first",
+              "why": "Large files land in memory all at once; a few concurrent uploads trigger OOM."
+            }
+          ]
+        },
+        "ch46-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Give it a separate higher limit and stream to disk or object storage instead of buffering the whole file in memory.\nThis holds.",
+          "next": "ch46-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch46-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Keep the default small limit for uploads too.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch46-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch46-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Allow uploads but read the whole file into a `Vec<u8>` first.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch46-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch46-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch46-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch46-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch47",
+      "number": "47",
+      "title": "Lenient Deserialization",
+      "tagline": "A client sends an extra `is_admin: true` and you're shocked to find the user is now an admin.",
+      "goal": "Control deserialization so extra fields and type confusion can't reach your business logic.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch47-001",
+      "complete": {
+        "title": "Cleared: Lenient Deserialization",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch47-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Lenient Deserialization",
+          "lines": [
+            [
+              "out",
+              "struct RegisterInput {"
+            ],
+            [
+              "out",
+              "    name: String,"
+            ],
+            [
+              "err",
+              "    is_admin: Option<bool>,"
+            ]
+          ]
+        },
+        "ch47-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Lenient Deserialization",
+          "lines": [
+            [
+              "warn",
+              "user registered: role=admin"
+            ],
+            [
+              "dim",
+              "(who sent is_admin?)"
+            ]
+          ]
+        },
+        "ch47-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Lenient Deserialization",
+          "lines": [
+            [
+              "warn",
+              "400 Bad Request"
+            ],
+            [
+              "out",
+              "{\"error\":\"unknown field: is_admin\"}"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch47-001": {
+          "speaker": "narrator",
+          "text": "A client sends an extra `is_admin: true` and you're shocked to find the user is now an admin.\nThe problem is right in front of you.",
+          "next": "ch47-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch47-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Control deserialization so extra fields and type confusion can't reach your business logic.",
+          "next": "ch47-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch47-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch47-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch47-004": {
+          "speaker": "narrator",
+          "text": "The request body parses an extra `is_admin` field. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Define a dedicated input struct with only allowed fields and let the server decide sensitive ones",
+              "next": "ch47-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Define a dedicated input struct with only allowed fields and let the server decide sensitive ones",
+              "why": "The input struct is a whitelist; fields not in it never reach business logic, and permissions should never come from the client."
+            },
+            {
+              "text": "Reuse the database `User` struct as the request body",
+              "next": "ch47-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Reuse the database `User` struct as the request body",
+              "why": "Database models include `id`, `role`, `password_hash` — clients can send far more than you expect."
+            },
+            {
+              "text": "Parse it then manually reset `is_admin` to false",
+              "next": "ch47-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Parse it then manually reset `is_admin` to false",
+              "why": "Field-by-field resets miss one eventually; an allowlist input struct is the real fix."
+            }
+          ]
+        },
+        "ch47-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Define a dedicated input struct with only allowed fields and let the server decide sensitive ones.\nThis holds.",
+          "next": "ch47-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch47-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Reuse the database `User` struct as the request body.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch47-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch47-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Parse it then manually reset `is_admin` to false.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch47-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch47-007": {
+          "speaker": "narrator",
+          "text": "serde ignores unknown fields by default. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Add `#[serde(deny_unknown_fields)]` to input structs so typos fail fast",
+              "next": "ch47-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Add `#[serde(deny_unknown_fields)]` to input structs so typos fail fast",
+              "why": "Silently ignoring a typo makes clients think the update succeeded, which is painful to debug."
+            },
+            {
+              "text": "Keep ignoring unknowns for compatibility",
+              "next": "ch47-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Keep ignoring unknowns for compatibility",
+              "why": "A misspelled field still returns 200; users think it saved when nothing changed."
+            },
+            {
+              "text": "Enable strict mode only in production",
+              "next": "ch47-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Enable strict mode only in production",
+              "why": "Local tests stay green and it blows up in production — the worst possible timing."
+            }
+          ]
+        },
+        "ch47-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Add `#[serde(deny_unknown_fields)]` to input structs so typos fail fast.\nThis holds.",
+          "next": "ch47-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch47-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Keep ignoring unknowns for compatibility.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch47-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch47-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Enable strict mode only in production.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch47-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch47-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch47-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch47-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch48",
+      "number": "48",
+      "title": "Status Codes",
+      "tagline": "You return 200 for creation and 200 with an empty body for deletion, so the frontend can't tell what happened.",
+      "goal": "Use HTTP status codes correctly so the API speaks clearly.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch48-001",
+      "complete": {
+        "title": "Cleared: Status Codes",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch48-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Status Codes",
+          "lines": [
+            [
+              "out",
+              "HTTP/1.1 200 OK"
+            ],
+            [
+              "dim",
+              "(created, yet 200)"
+            ]
+          ]
+        },
+        "ch48-004": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Status Codes",
+          "lines": [
+            [
+              "ok",
+              "HTTP/1.1 201 Created"
+            ],
+            [
+              "ok",
+              "Location: /api/users/42"
+            ]
+          ]
+        },
+        "ch48-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Status Codes",
+          "lines": [
+            [
+              "warn",
+              "HTTP/1.1 404 Not Found"
+            ],
+            [
+              "out",
+              "{\"error\":\"user not found\"}"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch48-001": {
+          "speaker": "narrator",
+          "text": "You return 200 for creation and 200 with an empty body for deletion, so the frontend can't tell what happened.\nThe problem is right in front of you.",
+          "next": "ch48-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch48-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Use HTTP status codes correctly so the API speaks clearly.",
+          "next": "ch48-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch48-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch48-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch48-004": {
+          "speaker": "narrator",
+          "text": "The response for creating a resource. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Return `201 Created` and put the new resource's URL in the `Location` header",
+              "next": "ch48-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Return `201 Created` and put the new resource's URL in the `Location` header",
+              "why": "201 clearly means created, and `Location` tells clients where the new resource lives — standard REST practice."
+            },
+            {
+              "text": "Return `200 OK`; it succeeded",
+              "next": "ch48-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Return `200 OK`; it succeeded",
+              "why": "200 means success without distinguishing create from fetch, so clients can't follow up automatically."
+            },
+            {
+              "text": "Return `202 Accepted` and sort it out later",
+              "next": "ch48-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Return `202 Accepted` and sort it out later",
+              "why": "202 means async processing is still pending; your endpoint already wrote to the database and misleads clients into polling."
+            }
+          ]
+        },
+        "ch48-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Return `201 Created` and put the new resource's URL in the `Location` header.\nThis holds.",
+          "next": "ch48-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch48-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Return `200 OK`; it succeeded.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch48-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch48-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Return `202 Accepted` and sort it out later.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch48-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch48-007": {
+          "speaker": "narrator",
+          "text": "Validation failure and missing resource. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Use `400` for malformed input, `422` for semantic field errors, and `404` for missing resources",
+              "next": "ch48-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Use `400` for malformed input, `422` for semantic field errors, and `404` for missing resources",
+              "why": "Distinct codes let clients and monitoring tell malformed requests apart from missing resources."
+            },
+            {
+              "text": "Return `500` for all failures",
+              "next": "ch48-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Return `500` for all failures",
+              "why": "500 means server failure; it triggers alerts, misleads responders, and leaves clients unsure about retrying."
+            },
+            {
+              "text": "Return `200` everywhere with `success: false` in the body",
+              "next": "ch48-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Return `200` everywhere with `success: false` in the body",
+              "why": "At the HTTP layer everything looks fine; proxies, caches, and monitoring see success while errors hide in the body."
+            }
+          ]
+        },
+        "ch48-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Use `400` for malformed input, `422` for semantic field errors, and `404` for missing resources.\nThis holds.",
+          "next": "ch48-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch48-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Return `500` for all failures.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch48-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch48-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Return `200` everywhere with `success: false` in the body.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch48-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch48-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch48-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch48-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch49",
+      "number": "49",
+      "title": "Error Responses",
+      "tagline": "On errors you return the raw database message to clients, complete with table names and SQL fragments.",
+      "goal": "Standardize error responses and never leak internals to clients.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch49-001",
+      "complete": {
+        "title": "Cleared: Error Responses",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch49-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Error Responses",
+          "lines": [
+            [
+              "err",
+              "relation \"users\" does not exist at character 42"
+            ],
+            [
+              "dim",
+              "(table name leaked)"
+            ]
+          ]
+        },
+        "ch49-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Error Responses",
+          "lines": [
+            [
+              "out",
+              "#[derive(Serialize)]"
+            ],
+            [
+              "out",
+              "struct ErrorBody { code: String, message: String }"
+            ]
+          ]
+        },
+        "ch49-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Error Responses",
+          "lines": [
+            [
+              "ok",
+              "{\"error\":{\"code\":\"user_not_found\",\"message\":\"user not found\"}}"
+            ],
+            [
+              "dim",
+              "(only an error code exposed)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch49-001": {
+          "speaker": "narrator",
+          "text": "On errors you return the raw database message to clients, complete with table names and SQL fragments.\nThe problem is right in front of you.",
+          "next": "ch49-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch49-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Standardize error responses and never leak internals to clients.",
+          "next": "ch49-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch49-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch49-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch49-004": {
+          "speaker": "narrator",
+          "text": "How do you design error responses? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Use one JSON shape `{\"error\":{\"code\":\"...\",\"message\":\"...\"}}` and keep internal details in logs only",
+              "next": "ch49-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Use one JSON shape `{\"error\":{\"code\":\"...\",\"message\":\"...\"}}` and keep internal details in logs only",
+              "why": "A consistent shape is easy for clients, and logging internals helps debugging without exposing schema or SQL to attackers."
+            },
+            {
+              "text": "Return `sqlx::Error`'s `Display` output directly",
+              "next": "ch49-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Return `sqlx::Error`'s `Display` output directly",
+              "why": "Messages often contain table, column, and constraint names — handing attackers your schema."
+            },
+            {
+              "text": "Include the stack trace for easier debugging",
+              "next": "ch49-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Include the stack trace for easier debugging",
+              "why": "Stack traces leak code paths, dependency versions, and server paths — an attacker's favorite intel."
+            }
+          ]
+        },
+        "ch49-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Use one JSON shape `{\"error\":{\"code\":\"...\",\"message\":\"...\"}}` and keep internal details in logs only.\nThis holds.",
+          "next": "ch49-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch49-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Return `sqlx::Error`'s `Display` output directly.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch49-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch49-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Include the stack trace for easier debugging.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch49-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch49-007": {
+          "speaker": "narrator",
+          "text": "Clients need to distinguish error kinds. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Include a stable error code (like `user_not_found`) in the body; keep messages readable but don't branch on them",
+              "next": "ch49-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Include a stable error code (like `user_not_found`) in the body; keep messages readable but don't branch on them",
+              "why": "Error codes are a stable contract; changing wording later won't break clients — humans read messages, programs read codes."
+            },
+            {
+              "text": "Make clients match on the error message text",
+              "next": "ch49-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Make clients match on the error message text",
+              "why": "One punctuation change breaks client logic, and localized messages can't be matched at all."
+            },
+            {
+              "text": "Distinguish every error with HTTP status codes",
+              "next": "ch49-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Distinguish every error with HTTP status codes",
+              "why": "There are only a few dozen status codes and hundreds of business errors; they can't fit."
+            }
+          ]
+        },
+        "ch49-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Include a stable error code (like `user_not_found`) in the body; keep messages readable but don't branch on them.\nThis holds.",
+          "next": "ch49-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch49-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Make clients match on the error message text.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch49-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch49-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Distinguish every error with HTTP status codes.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch49-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch49-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch49-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch49-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch50",
+      "number": "50",
+      "title": "CORS Pitfalls",
+      "tagline": "The browser blocks the frontend call, you set `Access-Control-Allow-Origin: *`, and now cookies won't send.",
+      "goal": "Configure CORS correctly without erasing your security boundary with a wildcard.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch50-001",
+      "complete": {
+        "title": "Cleared: CORS Pitfalls",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch50-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "CORS Pitfalls",
+          "lines": [
+            [
+              "err",
+              "Access to fetch has been blocked by CORS policy"
+            ],
+            [
+              "dim",
+              "(origin mismatch)"
+            ]
+          ]
+        },
+        "ch50-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "CORS Pitfalls",
+          "lines": [
+            [
+              "ok",
+              "CorsLayer::new()"
+            ],
+            [
+              "ok",
+              "    .allow_origin('https://app.example.com')"
+            ],
+            [
+              "dim",
+              "    .allow_credentials(true)"
+            ]
+          ]
+        },
+        "ch50-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "CORS Pitfalls",
+          "lines": [
+            [
+              "ok",
+              "Access-Control-Allow-Origin: https://app.example.com"
+            ],
+            [
+              "dim",
+              "(exact match)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch50-001": {
+          "speaker": "narrator",
+          "text": "The browser blocks the frontend call, you set `Access-Control-Allow-Origin: *`, and now cookies won't send.\nThe problem is right in front of you.",
+          "next": "ch50-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch50-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Configure CORS correctly without erasing your security boundary with a wildcard.",
+          "next": "ch50-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch50-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch50-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch50-004": {
+          "speaker": "narrator",
+          "text": "The frontend origin needs API access. How do you configure CORS? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Allow only explicitly listed frontend origins, with explicit methods and headers",
+              "next": "ch50-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Allow only explicitly listed frontend origins, with explicit methods and headers",
+              "why": "An allowlist means only your site can make cross-origin calls; requests from other origins are blocked by the browser."
+            },
+            {
+              "text": "Use `allow_origin(Any)` for dev convenience",
+              "next": "ch50-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Use `allow_origin(Any)` for dev convenience",
+              "why": "Any site can call your API with the user's cookies, effectively opening the door to CSRF."
+            },
+            {
+              "text": "Just deploy the frontend under the same domain as the backend",
+              "next": "ch50-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Just deploy the frontend under the same domain as the backend",
+              "why": "Same-origin removes CORS, but it's often impossible; frontends on CDNs and APIs on separate domains are normal."
+            }
+          ]
+        },
+        "ch50-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Allow only explicitly listed frontend origins, with explicit methods and headers.\nThis holds.",
+          "next": "ch50-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch50-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Use `allow_origin(Any)` for dev convenience.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch50-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch50-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Just deploy the frontend under the same domain as the backend.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch50-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch50-007": {
+          "speaker": "narrator",
+          "text": "Auth cookies don't get sent on cross-origin requests. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Set `credentials: true` on the backend with an explicit `Access-Control-Allow-Origin`, and use `credentials: 'include'` in `fetch`",
+              "next": "ch50-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Set `credentials: true` on the backend with an explicit `Access-Control-Allow-Origin`, and use `credentials: 'include'` in `fetch`",
+              "why": "Browsers forbid wildcard origins with credentials; exact matching is required, and both sides must opt in for cookies to be sent."
+            },
+            {
+              "text": "Keep `*` with `allow_credentials(true)` and see if it passes",
+              "next": "ch50-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Keep `*` with `allow_credentials(true)` and see if it passes",
+              "why": "Browsers reject that combination outright; the response header is ignored and you debug in circles."
+            },
+            {
+              "text": "Put the token in a URL parameter to bypass cookie rules",
+              "next": "ch50-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Put the token in a URL parameter to bypass cookie rules",
+              "why": "Tokens in URLs leak into logs, history, and Referer headers — far more exposure than cookies."
+            }
+          ]
+        },
+        "ch50-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Set `credentials: true` on the backend with an explicit `Access-Control-Allow-Origin`, and use `credentials: 'include'` in `fetch`.\nThis holds.",
+          "next": "ch50-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch50-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Keep `*` with `allow_credentials(true)` and see if it passes.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch50-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch50-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Put the token in a URL parameter to bypass cookie rules.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch50-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch50-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch50-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch50-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch51",
+      "number": "51",
+      "title": "Cookie Attributes",
+      "tagline": "A scanner says your session cookie is missing three attributes; one XSS steals the login state.",
+      "goal": "Set HttpOnly, Secure, and SameSite on session cookies.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch51-001",
+      "complete": {
+        "title": "Cleared: Cookie Attributes",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch51-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Cookie Attributes",
+          "lines": [
+            [
+              "warn",
+              "Set-Cookie: session=abc123; Path=/"
+            ],
+            [
+              "dim",
+              "(three attributes missing)"
+            ]
+          ]
+        },
+        "ch51-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Cookie Attributes",
+          "lines": [
+            [
+              "ok",
+              "Set-Cookie: session=abc123; HttpOnly; Secure; SameSite=Lax; Path=/"
+            ],
+            [
+              "dim",
+              "(all three attributes present)"
+            ]
+          ]
+        },
+        "ch51-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Cookie Attributes",
+          "lines": [
+            [
+              "ok",
+              "Set-Cookie: session=; Max-Age=0; HttpOnly; Secure; SameSite=Lax"
+            ],
+            [
+              "dim",
+              "(cleared on logout)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch51-001": {
+          "speaker": "narrator",
+          "text": "A scanner says your session cookie is missing three attributes; one XSS steals the login state.\nThe problem is right in front of you.",
+          "next": "ch51-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch51-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Set HttpOnly, Secure, and SameSite on session cookies.",
+          "next": "ch51-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch51-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch51-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch51-004": {
+          "speaker": "narrator",
+          "text": "How do you set the session cookie? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Set `HttpOnly; Secure; SameSite=Lax` (or Strict) and scope Path to what's needed",
+              "next": "ch51-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Set `HttpOnly; Secure; SameSite=Lax` (or Strict) and scope Path to what's needed",
+              "why": "HttpOnly hides the cookie from scripts, Secure forces HTTPS, and SameSite limits cross-site sending — all three together."
+            },
+            {
+              "text": "Set only `Secure` and leave the rest",
+              "next": "ch51-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Set only `Secure` and leave the rest",
+              "why": "XSS can still read the session via `document.cookie`, and cross-site requests still carry it."
+            },
+            {
+              "text": "Store the session in `localStorage` for convenience",
+              "next": "ch51-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Store the session in `localStorage` for convenience",
+              "why": "Any script can read `localStorage`; one XSS leaks everything and it doesn't expire with requests."
+            }
+          ]
+        },
+        "ch51-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Set `HttpOnly; Secure; SameSite=Lax` (or Strict) and scope Path to what's needed.\nThis holds.",
+          "next": "ch51-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch51-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Set only `Secure` and leave the rest.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch51-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch51-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Store the session in `localStorage` for convenience.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch51-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch51-007": {
+          "speaker": "narrator",
+          "text": "The user clicks log out. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Invalidate the session server-side and clear the cookie with the same attributes (`Max-Age=0`)",
+              "next": "ch51-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Invalidate the session server-side and clear the cookie with the same attributes (`Max-Age=0`)",
+              "why": "Deleting the browser cookie isn't enough; the token may be copied. Server-side invalidation is the real logout."
+            },
+            {
+              "text": "Just call `localStorage.clear()` on the frontend",
+              "next": "ch51-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Just call `localStorage.clear()` on the frontend",
+              "why": "The server session is still alive, so any stolen token keeps working."
+            },
+            {
+              "text": "Let the cookie expire naturally via Max-Age",
+              "next": "ch51-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Let the cookie expire naturally via Max-Age",
+              "why": "After clicking log out the old token still works — especially dangerous on shared computers."
+            }
+          ]
+        },
+        "ch51-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Invalidate the session server-side and clear the cookie with the same attributes (`Max-Age=0`).\nThis holds.",
+          "next": "ch51-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch51-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Just call `localStorage.clear()` on the frontend.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch51-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch51-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Let the cookie expire naturally via Max-Age.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch51-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch51-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch51-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch51-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch52",
+      "number": "52",
+      "title": "CSRF",
+      "tagline": "A user clicks a link in an email and money moves — your endpoint trusts cookies alone.",
+      "goal": "Prevent CSRF so other websites can't send requests as your user.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch52-001",
+      "complete": {
+        "title": "Cleared: CSRF",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch52-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "CSRF",
+          "lines": [
+            [
+              "warn",
+              "POST /api/transfer 200"
+            ],
+            [
+              "dim",
+              "(from an unfamiliar page)"
+            ]
+          ]
+        },
+        "ch52-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "CSRF",
+          "lines": [
+            [
+              "ok",
+              "SameSite=Lax"
+            ],
+            [
+              "ok",
+              "X-CSRF-Token: 8f3a..."
+            ]
+          ]
+        },
+        "ch52-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "CSRF",
+          "lines": [
+            [
+              "err",
+              "403 Forbidden"
+            ],
+            [
+              "out",
+              "{\"error\":\"csrf token missing\"}"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch52-001": {
+          "speaker": "narrator",
+          "text": "A user clicks a link in an email and money moves — your endpoint trusts cookies alone.\nThe problem is right in front of you.",
+          "next": "ch52-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch52-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Prevent CSRF so other websites can't send requests as your user.",
+          "next": "ch52-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch52-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch52-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch52-004": {
+          "speaker": "narrator",
+          "text": "How do you protect cookie-authenticated write endpoints from CSRF? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Use `SameSite=Lax/Strict` plus a CSRF token or a required custom header on writes",
+              "next": "ch52-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Use `SameSite=Lax/Strict` plus a CSRF token or a required custom header on writes",
+              "why": "Cross-site forms can't set custom headers or guess tokens; two layers block forged requests."
+            },
+            {
+              "text": "Only check the `Origin` header and nothing else",
+              "next": "ch52-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Only check the `Origin` header and nothing else",
+              "why": "Old browsers and some clients omit Origin; relying on it alone leaves gaps."
+            },
+            {
+              "text": "Only accept POST and call it done",
+              "next": "ch52-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Only accept POST and call it done",
+              "why": "Cross-site forms can still POST; the method isn't a defense."
+            }
+          ]
+        },
+        "ch52-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Use `SameSite=Lax/Strict` plus a CSRF token or a required custom header on writes.\nThis holds.",
+          "next": "ch52-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch52-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Only check the `Origin` header and nothing else.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch52-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch52-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Only accept POST and call it done.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch52-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch52-007": {
+          "speaker": "narrator",
+          "text": "Does a Bearer-token API need CSRF protection? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Put the token in the `Authorization` header, not cookies — inherently CSRF-free, though XSS still matters",
+              "next": "ch52-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Put the token in the `Authorization` header, not cookies — inherently CSRF-free, though XSS still matters",
+              "why": "CSRF exploits browsers auto-sending cookies; the `Authorization` header must be set explicitly by script, which cross-site pages can't do."
+            },
+            {
+              "text": "Store the token in a cookie too so frontend and backend share it",
+              "next": "ch52-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Store the token in a cookie too so frontend and backend share it",
+              "why": "Putting it in a cookie brings CSRF risk back and loses the Bearer advantage."
+            },
+            {
+              "text": "Keep the token in `localStorage`; it's completely safe",
+              "next": "ch52-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Keep the token in `localStorage`; it's completely safe",
+              "why": "`localStorage` doesn't protect against XSS; one injected script reads the token."
+            }
+          ]
+        },
+        "ch52-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Put the token in the `Authorization` header, not cookies — inherently CSRF-free, though XSS still matters.\nThis holds.",
+          "next": "ch52-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch52-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Store the token in a cookie too so frontend and backend share it.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch52-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch52-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Keep the token in `localStorage`; it's completely safe.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch52-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch52-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch52-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch52-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch53",
+      "number": "53",
+      "title": "Output Escaping",
+      "tagline": "A user sets their nickname to `<img src=x onerror=alert(1)>` and your comment page starts popping alerts.",
+      "goal": "Escape by output context and stop splicing user input into HTML raw.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch53-001",
+      "complete": {
+        "title": "Cleared: Output Escaping",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch53-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Output Escaping",
+          "lines": [
+            [
+              "warn",
+              "Comment: <img src=x onerror=alert(1)>"
+            ],
+            [
+              "dim",
+              "(the page starts alerting)"
+            ]
+          ]
+        },
+        "ch53-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Output Escaping",
+          "lines": [
+            [
+              "ok",
+              "el.textContent = comment;"
+            ],
+            [
+              "dim",
+              "(tags are not parsed)"
+            ]
+          ]
+        },
+        "ch53-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Output Escaping",
+          "lines": [
+            [
+              "ok",
+              "Comment: &lt;img src=x onerror=alert(1)&gt;"
+            ],
+            [
+              "dim",
+              "(shown as plain text)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch53-001": {
+          "speaker": "narrator",
+          "text": "A user sets their nickname to `<img src=x onerror=alert(1)>` and your comment page starts popping alerts.\nThe problem is right in front of you.",
+          "next": "ch53-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch53-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Escape by output context and stop splicing user input into HTML raw.",
+          "next": "ch53-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch53-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch53-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch53-004": {
+          "speaker": "narrator",
+          "text": "Rendering user-provided content on a page. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Keep template auto-escaping on by default and use an allowlist sanitizer like `ammonia` for rich text",
+              "next": "ch53-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Keep template auto-escaping on by default and use an allowlist sanitizer like `ammonia` for rich text",
+              "why": "Different contexts (HTML, attributes, JS) need different escaping; auto-escaping covers most cases and an allowlist sanitizer handles rich text."
+            },
+            {
+              "text": "Output user input raw with `|safe` so formatting shows",
+              "next": "ch53-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Output user input raw with `|safe` so formatting shows",
+              "why": "`|safe` disables escaping; scripts in user input execute in every visitor's browser."
+            },
+            {
+              "text": "Manually replace `<` and `>` and call it done",
+              "next": "ch53-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Manually replace `<` and `>` and call it done",
+              "why": "Quotes in attribute context and closing tags in JS context still inject; hand-replacement misses cases."
+            }
+          ]
+        },
+        "ch53-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Keep template auto-escaping on by default and use an allowlist sanitizer like `ammonia` for rich text.\nThis holds.",
+          "next": "ch53-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch53-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Output user input raw with `|safe` so formatting shows.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch53-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch53-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Manually replace `<` and `>` and call it done.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch53-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch53-007": {
+          "speaker": "narrator",
+          "text": "The API returns JSON to the frontend. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Set `Content-Type: application/json` and render with `textContent` instead of `innerHTML`",
+              "next": "ch53-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Set `Content-Type: application/json` and render with `textContent` instead of `innerHTML`",
+              "why": "The JSON content type stops browsers parsing it as HTML, and `textContent` never interprets tags."
+            },
+            {
+              "text": "Concatenate with `innerHTML` to show rich text easily",
+              "next": "ch53-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Concatenate with `innerHTML` to show rich text easily",
+              "why": "`innerHTML` parses tags and event attributes, turning user input into executable HTML."
+            },
+            {
+              "text": "Allow all CORS origins on the API to avoid problems",
+              "next": "ch53-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Allow all CORS origins on the API to avoid problems",
+              "why": "CORS governs cross-origin reads, not XSS; opening origins just widens the risk."
+            }
+          ]
+        },
+        "ch53-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Set `Content-Type: application/json` and render with `textContent` instead of `innerHTML`.\nThis holds.",
+          "next": "ch53-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch53-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Concatenate with `innerHTML` to show rich text easily.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch53-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch53-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Allow all CORS origins on the API to avoid problems.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch53-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch53-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch53-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch53-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch54",
+      "number": "54",
+      "title": "Path Traversal",
+      "tagline": "The download endpoint `/files?name=../../etc/passwd` happily serves the system file.",
+      "goal": "Serve files by name safely without letting `../` escape the directory.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch54-001",
+      "complete": {
+        "title": "Cleared: Path Traversal",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch54-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Path Traversal",
+          "lines": [
+            [
+              "warn",
+              "GET /files?name=../../etc/passwd"
+            ],
+            [
+              "err",
+              "root:x:0:0:root:/root:/bin/bash"
+            ]
+          ]
+        },
+        "ch54-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Path Traversal",
+          "lines": [
+            [
+              "ok",
+              "let path = root.join(name);"
+            ],
+            [
+              "ok",
+              "if !path.starts_with(&root) { return Err(Forbidden); }"
+            ]
+          ]
+        },
+        "ch54-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Path Traversal",
+          "lines": [
+            [
+              "warn",
+              "403 Forbidden"
+            ],
+            [
+              "dim",
+              "(escape blocked)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch54-001": {
+          "speaker": "narrator",
+          "text": "The download endpoint `/files?name=../../etc/passwd` happily serves the system file.\nThe problem is right in front of you.",
+          "next": "ch54-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch54-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Serve files by name safely without letting `../` escape the directory.",
+          "next": "ch54-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch54-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch54-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch54-004": {
+          "speaker": "narrator",
+          "text": "Reading a file by name. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Canonicalize the path and confirm it stays inside the allowed root, or allow only filenames with no separators",
+              "next": "ch54-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Canonicalize the path and confirm it stays inside the allowed root, or allow only filenames with no separators",
+              "why": "`../` escapes the directory; resolve the real path and check the prefix, or simply accept only bare filenames."
+            },
+            {
+              "text": "Just filter with `replace(\"../\", \"\")`",
+              "next": "ch54-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Just filter with `replace(\"../\", \"\")`",
+              "why": "Payloads like `....//` collapse back into `../` after filtering; string blocklists always have bypasses."
+            },
+            {
+              "text": "Concatenate the user path onto the root and read it",
+              "next": "ch54-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Concatenate the user path onto the root and read it",
+              "why": "No validation at all: anyone who can craft a path reads any file on the server."
+            }
+          ]
+        },
+        "ch54-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Canonicalize the path and confirm it stays inside the allowed root, or allow only filenames with no separators.\nThis holds.",
+          "next": "ch54-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch54-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Just filter with `replace(\"../\", \"\")`.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch54-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch54-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Concatenate the user path onto the root and read it.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch54-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch54-007": {
+          "speaker": "narrator",
+          "text": "You also need to stop directory listing on downloads. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Store files in the database or object storage and download by ID instead of exposing filesystem paths",
+              "next": "ch54-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Store files in the database or object storage and download by ID instead of exposing filesystem paths",
+              "why": "Downloading by ID is inherently immune to traversal and enables permission checks and access logs."
+            },
+            {
+              "text": "Drop an `.htaccess` in the directory to block listing",
+              "next": "ch54-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Drop an `.htaccess` in the directory to block listing",
+              "why": "That only hides listings, not traversal to known names, and doesn't apply outside Apache."
+            },
+            {
+              "text": "Hash filenames with MD5 and use that as the real name",
+              "next": "ch54-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Hash filenames with MD5 and use that as the real name",
+              "why": "If you still concatenate the user's raw path, the hash is never used; hashing doesn't fix path joining."
+            }
+          ]
+        },
+        "ch54-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Store files in the database or object storage and download by ID instead of exposing filesystem paths.\nThis holds.",
+          "next": "ch54-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch54-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Drop an `.htaccess` in the directory to block listing.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch54-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch54-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Hash filenames with MD5 and use that as the real name.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch54-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch54-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch54-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch54-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch55",
+      "number": "55",
+      "title": "SSRF",
+      "tagline": "Your 'import remote image' feature gets `http://169.254.169.254/latest/meta-data/` and cloud credentials walk out.",
+      "goal": "Restrict server-initiated requests so the server can't be used to reach internal networks.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch55-001",
+      "complete": {
+        "title": "Cleared: SSRF",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch55-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "SSRF",
+          "lines": [
+            [
+              "warn",
+              "POST /api/import {url: 'http://169.254.169.254/...'}"
+            ],
+            [
+              "err",
+              "ami-id: i-0a1b2c3d"
+            ]
+          ]
+        },
+        "ch55-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "SSRF",
+          "lines": [
+            [
+              "ok",
+              "let addrs = lookup_host(host).await?;"
+            ],
+            [
+              "ok",
+              "if addrs.any(is_private) { return Err(Forbidden); }"
+            ]
+          ]
+        },
+        "ch55-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "SSRF",
+          "lines": [
+            [
+              "warn",
+              "403 Forbidden"
+            ],
+            [
+              "dim",
+              "(internal address rejected)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch55-001": {
+          "speaker": "narrator",
+          "text": "Your 'import remote image' feature gets `http://169.254.169.254/latest/meta-data/` and cloud credentials walk out.\nThe problem is right in front of you.",
+          "next": "ch55-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch55-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Restrict server-initiated requests so the server can't be used to reach internal networks.",
+          "next": "ch55-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch55-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch55-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch55-004": {
+          "speaker": "narrator",
+          "text": "Letting the server fetch a user-supplied URL. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Allow only `https` and a preset domain allowlist, reject private/loopback/link-local IPs after DNS resolution, and block redirects",
+              "next": "ch55-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Allow only `https` and a preset domain allowlist, reject private/loopback/link-local IPs after DNS resolution, and block redirects",
+              "why": "SSRF exploits the server's access to internal networks; restricting protocol, domain, IP, and redirects closes the usual bypasses."
+            },
+            {
+              "text": "Just check the URL string doesn't contain `127.0.0.1`",
+              "next": "ch55-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Just check the URL string doesn't contain `127.0.0.1`",
+              "why": "Hex IPs, decimal IPs, DNS rebinding, and 302 redirects all bypass string checks."
+            },
+            {
+              "text": "Route through an internal proxy so the server doesn't fetch directly",
+              "next": "ch55-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Route through an internal proxy so the server doesn't fetch directly",
+              "why": "The proxy is still inside your network; it just adds a hop while still reaching internal addresses."
+            }
+          ]
+        },
+        "ch55-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Allow only `https` and a preset domain allowlist, reject private/loopback/link-local IPs after DNS resolution, and block redirects.\nThis holds.",
+          "next": "ch55-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch55-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Just check the URL string doesn't contain `127.0.0.1`.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch55-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch55-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Route through an internal proxy so the server doesn't fetch directly.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch55-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch55-007": {
+          "speaker": "narrator",
+          "text": "The import feature genuinely needs to download images. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Upload to object storage first and let the server read from that controlled store instead of fetching arbitrary URLs",
+              "next": "ch55-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Upload to object storage first and let the server read from that controlled store instead of fetching arbitrary URLs",
+              "why": "Replacing 'server fetches arbitrary URL' with 'user uploads to controlled storage' removes the arbitrary request capability at the root."
+            },
+            {
+              "text": "Have the frontend download the image and send it to the backend",
+              "next": "ch55-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Have the frontend download the image and send it to the backend",
+              "why": "Frontend downloads hit CORS and behave poorly, and the backend still has to validate uploads or the SSRF becomes an upload bug."
+            },
+            {
+              "text": "Allow both http and https for convenience",
+              "next": "ch55-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Allow both http and https for convenience",
+              "why": "`http` is unencrypted and internal services often speak it, widening the attack surface."
+            }
+          ]
+        },
+        "ch55-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Upload to object storage first and let the server read from that controlled store instead of fetching arbitrary URLs.\nThis holds.",
+          "next": "ch55-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch55-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Have the frontend download the image and send it to the backend.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch55-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch55-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Allow both http and https for convenience.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch55-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch55-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch55-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch55-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch56",
+      "number": "56",
+      "title": "Open Redirect",
+      "tagline": "After login, `redirect=https://evil.example.com` takes the user to a phishing site from your own domain.",
+      "goal": "Handle redirect parameters safely so your login page can't be used as a phishing hop.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch56-001",
+      "complete": {
+        "title": "Cleared: Open Redirect",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch56-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Open Redirect",
+          "lines": [
+            [
+              "warn",
+              "https://yourapp.com/login?redirect=https://evil.example.com"
+            ],
+            [
+              "dim",
+              "(redirects after login)"
+            ]
+          ]
+        },
+        "ch56-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Open Redirect",
+          "lines": [
+            [
+              "ok",
+              "fn is_safe_redirect(p: &str) -> bool {"
+            ],
+            [
+              "ok",
+              "    p.starts_with('/') && !p.starts_with(\"//\")"
+            ],
+            [
+              "dim",
+              "}"
+            ]
+          ]
+        },
+        "ch56-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Open Redirect",
+          "lines": [
+            [
+              "ok",
+              "https://yourapp.com/dashboard"
+            ],
+            [
+              "dim",
+              "(external target dropped)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch56-001": {
+          "speaker": "narrator",
+          "text": "After login, `redirect=https://evil.example.com` takes the user to a phishing site from your own domain.\nThe problem is right in front of you.",
+          "next": "ch56-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch56-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Handle redirect parameters safely so your login page can't be used as a phishing hop.",
+          "next": "ch56-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch56-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch56-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch56-004": {
+          "speaker": "narrator",
+          "text": "After login, you need to return to the original page. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Allow only same-site relative paths (starting with `/` but not `//`), or validate full URLs against an allowlist",
+              "next": "ch56-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Allow only same-site relative paths (starting with `/` but not `//`), or validate full URLs against an allowlist",
+              "why": "Keeping redirect targets on-site stops attackers from sending users to external phishing pages."
+            },
+            {
+              "text": "Just `Redirect::to(&query.redirect)` and let users go anywhere",
+              "next": "ch56-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Just `Redirect::to(&query.redirect)` and let users go anywhere",
+              "why": "Anyone can craft a login link with a phishing target; victims only see your domain on the login page."
+            },
+            {
+              "text": "Check that `redirect` contains your domain",
+              "next": "ch56-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Check that `redirect` contains your domain",
+              "why": "A string like `https://evil.com/?your-domain.com` contains your domain too; you must parse the URL properly before prefix checks."
+            }
+          ]
+        },
+        "ch56-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Allow only same-site relative paths (starting with `/` but not `//`), or validate full URLs against an allowlist.\nThis holds.",
+          "next": "ch56-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch56-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Just `Redirect::to(&query.redirect)` and let users go anywhere.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch56-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch56-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Check that `redirect` contains your domain.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch56-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch56-007": {
+          "speaker": "narrator",
+          "text": "The page has a redirect parameter and the user is already logged in. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Go straight to the default home page or an in-site path and drop suspicious external parameters",
+              "next": "ch56-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Go straight to the default home page or an in-site path and drop suspicious external parameters",
+              "why": "When logged in there's no need to redirect; ignoring external parameters removes the phishing hook."
+            },
+            {
+              "text": "Redirect anyway; the user is already logged in",
+              "next": "ch56-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Redirect anyway; the user is already logged in",
+              "why": "Redirecting after login is even more dangerous — users just typed their password and land on a phishing page."
+            },
+            {
+              "text": "Pop a confirm dialog asking whether to leave",
+              "next": "ch56-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Pop a confirm dialog asking whether to leave",
+              "why": "Users click OK out of habit; a confirm dialog isn't a security boundary and hurts usability."
+            }
+          ]
+        },
+        "ch56-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Go straight to the default home page or an in-site path and drop suspicious external parameters.\nThis holds.",
+          "next": "ch56-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch56-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Redirect anyway; the user is already logged in.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch56-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch56-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Pop a confirm dialog asking whether to leave.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch56-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch56-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch56-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch56-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch57",
+      "number": "57",
+      "title": "Timeouts",
+      "tagline": "A payment upstream stalls and your requests hang for 60 seconds, exhausting the pool and taking the site down.",
+      "goal": "Set timeouts on every external call so a slow dependency can't take the service down.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch57-001",
+      "complete": {
+        "title": "Cleared: Timeouts",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch57-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Timeouts",
+          "lines": [
+            [
+              "warn",
+              "POST /api/pay waiting 60000ms"
+            ],
+            [
+              "err",
+              "pool exhausted"
+            ]
+          ]
+        },
+        "ch57-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Timeouts",
+          "lines": [
+            [
+              "ok",
+              "let client = reqwest::Client::builder()"
+            ],
+            [
+              "ok",
+              "    .timeout(Duration::from_secs(5))"
+            ],
+            [
+              "dim",
+              "    .build()?;"
+            ]
+          ]
+        },
+        "ch57-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Timeouts",
+          "lines": [
+            [
+              "warn",
+              "POST /api/pay 504 upstream timeout 5002ms"
+            ],
+            [
+              "dim",
+              "(failing fast)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch57-001": {
+          "speaker": "narrator",
+          "text": "A payment upstream stalls and your requests hang for 60 seconds, exhausting the pool and taking the site down.\nThe problem is right in front of you.",
+          "next": "ch57-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch57-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Set timeouts on every external call so a slow dependency can't take the service down.",
+          "next": "ch57-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch57-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch57-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch57-004": {
+          "speaker": "narrator",
+          "text": "Calling an external HTTP API. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Set connect and total request timeouts on the HTTP client, and return a clear error on timeout",
+              "next": "ch57-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Set connect and total request timeouts on the HTTP client, and return a clear error on timeout",
+              "why": "Requests without timeouts can hold connections and tasks forever; explicit timeouts fail fast so callers can degrade or retry."
+            },
+            {
+              "text": "Use the default client and wait for it to return",
+              "next": "ch57-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Use the default client and wait for it to return",
+              "why": "Many clients set no total timeout; when the upstream stalls your requests stall too."
+            },
+            {
+              "text": "Set the timeout to 5 minutes to avoid false timeouts",
+              "next": "ch57-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Set the timeout to 5 minutes to avoid false timeouts",
+              "why": "Five minutes is enough to exhaust pools and workers; a few slow requests take the whole site down."
+            }
+          ]
+        },
+        "ch57-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Set connect and total request timeouts on the HTTP client, and return a clear error on timeout.\nThis holds.",
+          "next": "ch57-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch57-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Use the default client and wait for it to return.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch57-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch57-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Set the timeout to 5 minutes to avoid false timeouts.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch57-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch57-007": {
+          "speaker": "narrator",
+          "text": "Database queries are occasionally slow too. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Cap queries with `statement_timeout` or `tokio::time::timeout` and log slow queries",
+              "next": "ch57-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Cap queries with `statement_timeout` or `tokio::time::timeout` and log slow queries",
+              "why": "Query timeouts protect the service and slow-query logs reveal missing indexes or bad SQL."
+            },
+            {
+              "text": "Leave it to the database without a timeout",
+              "next": "ch57-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Leave it to the database without a timeout",
+              "why": "One runaway query can lock rows and slow the whole table, dragging every request down."
+            },
+            {
+              "text": "Set a flat 1-second timeout on every query",
+              "next": "ch57-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Set a flat 1-second timeout on every query",
+              "why": "Reports and batch jobs legitimately take longer; a flat cut kills valid work too."
+            }
+          ]
+        },
+        "ch57-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Cap queries with `statement_timeout` or `tokio::time::timeout` and log slow queries.\nThis holds.",
+          "next": "ch57-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch57-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Leave it to the database without a timeout.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch57-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch57-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Set a flat 1-second timeout on every query.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch57-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch57-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch57-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch57-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch58",
+      "number": "58",
+      "title": "Retries and Backoff",
+      "tagline": "After an upstream 500 you retry immediately, ten thousand times a second, and finish off their service.",
+      "goal": "Implement retries properly: only retry retryable errors, with backoff and jitter.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch58-001",
+      "complete": {
+        "title": "Cleared: Retries and Backoff",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch58-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Retries and Backoff",
+          "lines": [
+            [
+              "err",
+              "upstream 500"
+            ],
+            [
+              "warn",
+              "retry 1/3 after 0ms"
+            ],
+            [
+              "warn",
+              "retry 2/3 after 0ms"
+            ]
+          ]
+        },
+        "ch58-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Retries and Backoff",
+          "lines": [
+            [
+              "ok",
+              "for attempt in 1..=3 {"
+            ],
+            [
+              "ok",
+              "    let delay = base * 2u64.pow(attempt) + jitter();"
+            ],
+            [
+              "dim",
+              "}"
+            ]
+          ]
+        },
+        "ch58-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Retries and Backoff",
+          "lines": [
+            [
+              "ok",
+              "upstream 200 after retry 2 (delay 800ms)"
+            ],
+            [
+              "dim",
+              "(recovered after backoff)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch58-001": {
+          "speaker": "narrator",
+          "text": "After an upstream 500 you retry immediately, ten thousand times a second, and finish off their service.\nThe problem is right in front of you.",
+          "next": "ch58-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch58-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Implement retries properly: only retry retryable errors, with backoff and jitter.",
+          "next": "ch58-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch58-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch58-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch58-004": {
+          "speaker": "narrator",
+          "text": "The upstream times out occasionally. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Retry only timeouts, 429s, and 5xx, with a small attempt cap, exponential backoff, and jitter",
+              "next": "ch58-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Retry only timeouts, 429s, and 5xx, with a small attempt cap, exponential backoff, and jitter",
+              "why": "Only retryable errors deserve retries; backoff gives the upstream time to recover, and jitter prevents synchronized retry storms."
+            },
+            {
+              "text": "Retry immediately three times on any failure",
+              "next": "ch58-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Retry immediately three times on any failure",
+              "why": "400-class errors won't succeed on retry, and immediate retries amplify outages — that's how cascades start."
+            },
+            {
+              "text": "Retry forever until it succeeds",
+              "next": "ch58-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Retry forever until it succeeds",
+              "why": "When the upstream is truly down, endless retries pile up requests and connections until you collapse too."
+            }
+          ]
+        },
+        "ch58-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Retry only timeouts, 429s, and 5xx, with a small attempt cap, exponential backoff, and jitter.\nThis holds.",
+          "next": "ch58-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch58-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Retry immediately three times on any failure.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch58-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch58-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Retry forever until it succeeds.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch58-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch58-007": {
+          "speaker": "narrator",
+          "text": "Retrying a POST request. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Retry only if the endpoint supports an idempotency key, or confirm the request wasn't processed",
+              "next": "ch58-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Retry only if the endpoint supports an idempotency key, or confirm the request wasn't processed",
+              "why": "A POST timeout may mean the server already succeeded and only the response was lost; blind retries double-charge or double-order."
+            },
+            {
+              "text": "Retry POSTs too; the odds are low",
+              "next": "ch58-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Retry POSTs too; the odds are low",
+              "why": "A double charge is real money; low odds don't mean never."
+            },
+            {
+              "text": "Turn the request into GET and retry, since GET is idempotent",
+              "next": "ch58-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Turn the request into GET and retry, since GET is idempotent",
+              "why": "GET shouldn't mutate data; switching to GET just dodges the semantics while the side effect remains."
+            }
+          ]
+        },
+        "ch58-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Retry only if the endpoint supports an idempotency key, or confirm the request wasn't processed.\nThis holds.",
+          "next": "ch58-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch58-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Retry POSTs too; the odds are low.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch58-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch58-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Turn the request into GET and retry, since GET is idempotent.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch58-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch58-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch58-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch58-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch59",
+      "number": "59",
+      "title": "Idempotency",
+      "tagline": "A user double-clicks Pay and the order gets charged twice.",
+      "goal": "Make write endpoints idempotent so retries and double clicks don't duplicate side effects.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch59-001",
+      "complete": {
+        "title": "Cleared: Idempotency",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch59-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Idempotency",
+          "lines": [
+            [
+              "warn",
+              "POST /api/pay key=abc-123"
+            ],
+            [
+              "warn",
+              "POST /api/pay key=abc-123"
+            ],
+            [
+              "err",
+              "charged twice"
+            ]
+          ]
+        },
+        "ch59-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Idempotency",
+          "lines": [
+            [
+              "ok",
+              "INSERT INTO idempotency_keys (key, request_hash, status)"
+            ],
+            [
+              "ok",
+              "VALUES ($1, $2, 'processing')"
+            ]
+          ]
+        },
+        "ch59-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Idempotency",
+          "lines": [
+            [
+              "ok",
+              "POST /api/pay key=abc-123 200 (replayed)"
+            ],
+            [
+              "dim",
+              "(no double charge)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch59-001": {
+          "speaker": "narrator",
+          "text": "A user double-clicks Pay and the order gets charged twice.\nThe problem is right in front of you.",
+          "next": "ch59-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch59-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Make write endpoints idempotent so retries and double clicks don't duplicate side effects.",
+          "next": "ch59-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch59-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch59-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch59-004": {
+          "speaker": "narrator",
+          "text": "The payment endpoint can be called twice. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Require an `Idempotency-Key` from the client, store the key and result in a transaction, and return the original result on duplicates",
+              "next": "ch59-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Require an `Idempotency-Key` from the client, store the key and result in a transaction, and return the original result on duplicates",
+              "why": "An idempotency key ties retries to the same operation; retries get the original result without charging twice."
+            },
+            {
+              "text": "Disable the button for 2 seconds on the frontend",
+              "next": "ch59-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Disable the button for 2 seconds on the frontend",
+              "why": "Frontend guards can't stop network retries, refreshes, or direct API calls; the backend must be idempotent."
+            },
+            {
+              "text": "Rely on a unique order number in the database and error on duplicates",
+              "next": "ch59-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Rely on a unique order number in the database and error on duplicates",
+              "why": "It prevents duplicate rows, but users get an error instead of the original success, and retry storms follow."
+            }
+          ]
+        },
+        "ch59-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Require an `Idempotency-Key` from the client, store the key and result in a transaction, and return the original result on duplicates.\nThis holds.",
+          "next": "ch59-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch59-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Disable the button for 2 seconds on the frontend.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch59-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch59-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Rely on a unique order number in the database and error on duplicates.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch59-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch59-007": {
+          "speaker": "narrator",
+          "text": "How do you store idempotency keys? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Store the key, request hash, response status, and expiry in the same database transaction as the business data",
+              "next": "ch59-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Store the key, request hash, response status, and expiry in the same database transaction as the business data",
+              "why": "One transaction makes the charge and the key record atomic; you can't charge without recording the key."
+            },
+            {
+              "text": "Keep idempotency keys in an in-memory `HashMap`",
+              "next": "ch59-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Keep idempotency keys in an in-memory `HashMap`",
+              "why": "A restart or multiple instances lose memory state and retries charge again."
+            },
+            {
+              "text": "Charge first and write the idempotency record after",
+              "next": "ch59-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Charge first and write the idempotency record after",
+              "why": "If the process dies between steps, money moved with no record and the retry charges again."
+            }
+          ]
+        },
+        "ch59-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Store the key, request hash, response status, and expiry in the same database transaction as the business data.\nThis holds.",
+          "next": "ch59-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch59-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Keep idempotency keys in an in-memory `HashMap`.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch59-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch59-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Charge first and write the idempotency record after.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch59-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch59-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch59-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch59-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch60",
+      "number": "60",
+      "title": "Pagination Traps",
+      "tagline": "Page 1000 of the list takes 3 seconds, and inserts during paging cause duplicates and skipped rows.",
+      "goal": "Choose the right pagination strategy and handle deep pages and shifting results.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch60-001",
+      "complete": {
+        "title": "Cleared: Pagination Traps",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch60-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Pagination Traps",
+          "lines": [
+            [
+              "warn",
+              "GET /api/orders?page=1000 3120ms"
+            ],
+            [
+              "dim",
+              "(OFFSET 100000)"
+            ]
+          ]
+        },
+        "ch60-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Pagination Traps",
+          "lines": [
+            [
+              "ok",
+              "SELECT id, total FROM orders"
+            ],
+            [
+              "ok",
+              "WHERE (created_at, id) < ($1, $2)"
+            ],
+            [
+              "ok",
+              "ORDER BY created_at DESC, id DESC LIMIT 20"
+            ]
+          ]
+        },
+        "ch60-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Pagination Traps",
+          "lines": [
+            [
+              "ok",
+              "GET /api/orders?cursor=eyJpZCI6NDJ9 8ms"
+            ],
+            [
+              "dim",
+              "(fast at any depth)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch60-001": {
+          "speaker": "narrator",
+          "text": "Page 1000 of the list takes 3 seconds, and inserts during paging cause duplicates and skipped rows.\nThe problem is right in front of you.",
+          "next": "ch60-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch60-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Choose the right pagination strategy and handle deep pages and shifting results.",
+          "next": "ch60-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch60-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch60-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch60-004": {
+          "speaker": "narrator",
+          "text": "The list has hundreds of thousands of rows. How do you paginate? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Use cursor pagination ordered by `(created_at, id)` with `WHERE (created_at, id) < ($1, $2)`, returning a next cursor",
+              "next": "ch60-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Use cursor pagination ordered by `(created_at, id)` with `WHERE (created_at, id) < ($1, $2)`, returning a next cursor",
+              "why": "Cursor pagination uses the index on every page, stays fast at any depth, and its stable sort key keeps inserts from shifting results."
+            },
+            {
+              "text": "Keep using `LIMIT 20 OFFSET 100000`; it's simple",
+              "next": "ch60-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Keep using `LIMIT 20 OFFSET 100000`; it's simple",
+              "why": "The database counts past 100,000 rows before skipping them, slowing every deeper page and pinning CPU."
+            },
+            {
+              "text": "Cap OFFSET at 100 and tell users not to go deeper",
+              "next": "ch60-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Cap OFFSET at 100 and tell users not to go deeper",
+              "why": "Users who need history are simply blocked — trading UX for implementation convenience while the problem remains."
+            }
+          ]
+        },
+        "ch60-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Use cursor pagination ordered by `(created_at, id)` with `WHERE (created_at, id) < ($1, $2)`, returning a next cursor.\nThis holds.",
+          "next": "ch60-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch60-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Keep using `LIMIT 20 OFFSET 100000`; it's simple.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch60-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch60-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Cap OFFSET at 100 and tell users not to go deeper.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch60-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch60-007": {
+          "speaker": "narrator",
+          "text": "Data keeps changing while users page through. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Include the sort value and ID in the cursor for a stable 'less than' condition, with a fixed sort order per page",
+              "next": "ch60-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Include the sort value and ID in the cursor for a stable 'less than' condition, with a fixed sort order per page",
+              "why": "A fixed sort plus a unique tiebreaker makes page boundaries deterministic, so rows never repeat or vanish between pages."
+            },
+            {
+              "text": "Sort by `created_at` alone and ignore ties",
+              "next": "ch60-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Sort by `created_at` alone and ignore ties",
+              "why": "Rows sharing a timestamp have no stable order and can be duplicated or skipped across pages."
+            },
+            {
+              "text": "Randomize the order on each request so nobody reaches the last page",
+              "next": "ch60-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Randomize the order on each request so nobody reaches the last page",
+              "why": "Users can never find the item they want, and results aren't reproducible."
+            }
+          ]
+        },
+        "ch60-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Include the sort value and ID in the cursor for a stable 'less than' condition, with a fixed sort order per page.\nThis holds.",
+          "next": "ch60-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch60-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Sort by `created_at` alone and ignore ties.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch60-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch60-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Randomize the order on each request so nobody reaches the last page.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch60-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch60-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch60-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch60-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch61",
+      "number": "61",
+      "title": "Migration Rollback",
+      "tagline": "A migration drops a column, you roll back the release, and old code queries the missing column — total outage.",
+      "goal": "Write reversible, forward-compatible migrations so releases and rollbacks both work.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch61-001",
+      "complete": {
+        "title": "Cleared: Migration Rollback",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch61-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Migration Rollback",
+          "lines": [
+            [
+              "err",
+              "ERROR column \"nickname\" does not exist"
+            ],
+            [
+              "dim",
+              "(old code after rollback)"
+            ]
+          ]
+        },
+        "ch61-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Migration Rollback",
+          "lines": [
+            [
+              "ok",
+              "-- up"
+            ],
+            [
+              "ok",
+              "ALTER TABLE users DROP COLUMN nickname;"
+            ],
+            [
+              "dim",
+              "-- down: backup data first"
+            ]
+          ]
+        },
+        "ch61-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "Migration Rollback",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ sqlx migrate run"
+            ],
+            [
+              "ok",
+              "applied 20260101_drop_nickname"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch61-001": {
+          "speaker": "narrator",
+          "text": "A migration drops a column, you roll back the release, and old code queries the missing column — total outage.\nThe problem is right in front of you.",
+          "next": "ch61-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch61-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Write reversible, forward-compatible migrations so releases and rollbacks both work.",
+          "next": "ch61-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch61-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch61-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch61-004": {
+          "speaker": "narrator",
+          "text": "You need to remove an old field. How do you write the migration? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Split it: ship code that stops reading and writing the column first, then drop it in a separate migration once stable",
+              "next": "ch61-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Split it: ship code that stops reading and writing the column first, then drop it in a separate migration once stable",
+              "why": "Code and schema can't switch at the same instant; staged rollout keeps a compatible version for rollback at every step."
+            },
+            {
+              "text": "Change the code and drop the column in the same release",
+              "next": "ch61-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Change the code and drop the column in the same release",
+              "why": "The moment you roll back the code, the old version queries a column that no longer exists."
+            },
+            {
+              "text": "Drop the column now and update code later",
+              "next": "ch61-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Drop the column now and update code later",
+              "why": "Production code is still reading and writing that column; dropping it breaks immediately."
+            }
+          ]
+        },
+        "ch61-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Split it: ship code that stops reading and writing the column first, then drop it in a separate migration once stable.\nThis holds.",
+          "next": "ch61-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch61-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Change the code and drop the column in the same release.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch61-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch61-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Drop the column now and update code later.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch61-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch61-007": {
+          "speaker": "narrator",
+          "text": "How do you write the migration file? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Write a `down` step (or ensure reversibility) for every migration and rehearse rollback on a backup database before release",
+              "next": "ch61-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Write a `down` step (or ensure reversibility) for every migration and rehearse rollback on a backup database before release",
+              "why": "Rollback is release insurance; rehearsing surfaces irreversible issues like constraints and data loss early."
+            },
+            {
+              "text": "Write only `up`; you'll never roll back after release",
+              "next": "ch61-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Write only `up`; you'll never roll back after release",
+              "why": "Everyone thinks that until an incident forces hand-written emergency SQL, where haste breeds mistakes."
+            },
+            {
+              "text": "Just `DROP TABLE` and recreate inside the migration",
+              "next": "ch61-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Just `DROP TABLE` and recreate inside the migration",
+              "why": "Recreating wipes all historical data, and rollback can't bring it back."
+            }
+          ]
+        },
+        "ch61-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Write a `down` step (or ensure reversibility) for every migration and rehearse rollback on a backup database before release.\nThis holds.",
+          "next": "ch61-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch61-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Write only `up`; you'll never roll back after release.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch61-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch61-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Just `DROP TABLE` and recreate inside the migration.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch61-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch61-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch61-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch61-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch62",
+      "number": "62",
+      "title": "Index Design",
+      "tagline": "You index every column on `users`; queries barely sped up and writes keep getting slower.",
+      "goal": "Design indexes around query patterns instead of indexing blindly or getting composite order wrong.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch62-001",
+      "complete": {
+        "title": "Cleared: Index Design",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch62-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Index Design",
+          "lines": [
+            [
+              "ok",
+              "CREATE INDEX idx_users_status_created"
+            ],
+            [
+              "ok",
+              "ON users (status, created_at DESC);"
+            ]
+          ]
+        },
+        "ch62-004": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "Index Design",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ psql -c \"EXPLAIN ANALYZE SELECT * FROM users WHERE status='active' ORDER BY created_at DESC LIMIT 20\""
+            ],
+            [
+              "ok",
+              "Index Scan using idx_users_status_created 0.4ms"
+            ]
+          ]
+        },
+        "ch62-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "Index Design",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ psql -c \"SELECT indexrelname, idx_scan FROM pg_stat_user_indexes\""
+            ],
+            [
+              "warn",
+              "idx_users_email_unused | 0"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch62-001": {
+          "speaker": "narrator",
+          "text": "You index every column on `users`; queries barely sped up and writes keep getting slower.\nThe problem is right in front of you.",
+          "next": "ch62-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch62-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Design indexes around query patterns instead of indexing blindly or getting composite order wrong.",
+          "next": "ch62-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch62-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch62-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch62-004": {
+          "speaker": "narrator",
+          "text": "The list filters by `status` and sorts by `created_at`. What index do you create? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Create a composite index `(status, created_at)` — equality column first, sort column second",
+              "next": "ch62-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Create a composite index `(status, created_at)` — equality column first, sort column second",
+              "why": "Composite indexes match by leftmost prefix; equality first and sort second lets one index scan satisfy both filtering and ordering."
+            },
+            {
+              "text": "Create two single-column indexes, `(status)` and `(created_at)`",
+              "next": "ch62-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Create two single-column indexes, `(status)` and `(created_at)`",
+              "why": "The planner uses one or merges and sorts; the extra index just slows writes."
+            },
+            {
+              "text": "Create `(created_at, status)`; order doesn't matter",
+              "next": "ch62-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Create `(created_at, status)`; order doesn't matter",
+              "why": "Order matters: putting the sort column first breaks leftmost-prefix use for the equality filter."
+            }
+          ]
+        },
+        "ch62-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Create a composite index `(status, created_at)` — equality column first, sort column second.\nThis holds.",
+          "next": "ch62-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch62-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Create two single-column indexes, `(status)` and `(created_at)`.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch62-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch62-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Create `(created_at, status)`; order doesn't matter.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch62-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch62-007": {
+          "speaker": "narrator",
+          "text": "Someone says 'just index every column', you decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Index based on real queries and use `pg_stat_user_indexes` to find and drop unused indexes",
+              "next": "ch62-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Index based on real queries and use `pg_stat_user_indexes` to find and drop unused indexes",
+              "why": "Every index costs writes and storage; unused ones are pure overhead."
+            },
+            {
+              "text": "Index every column so every query is fast",
+              "next": "ch62-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Index every column so every query is fast",
+              "why": "Writes maintain every index and slow as the table grows, storage doubles, and the planner has a harder time choosing."
+            },
+            {
+              "text": "Add indexes ad hoc whenever users complain about slowness",
+              "next": "ch62-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Add indexes ad hoc whenever users complain about slowness",
+              "why": "Creating an index on a big table locks or burns resources, and by then users are already hurting."
+            }
+          ]
+        },
+        "ch62-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Index based on real queries and use `pg_stat_user_indexes` to find and drop unused indexes.\nThis holds.",
+          "next": "ch62-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch62-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Index every column so every query is fast.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch62-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch62-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Add indexes ad hoc whenever users complain about slowness.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch62-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch62-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch62-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch62-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch63",
+      "number": "63",
+      "title": "Slow Queries",
+      "tagline": "The order list keeps getting slower; you guess at the SQL and it's still slow after every change.",
+      "goal": "Use `EXPLAIN ANALYZE` to find the real cause instead of guessing at SQL.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch63-001",
+      "complete": {
+        "title": "Cleared: Slow Queries",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch63-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "Slow Queries",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ psql -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM orders WHERE user_id=42\""
+            ],
+            [
+              "warn",
+              "Seq Scan on orders  (rows=10 width=64) (actual rows=1000000 loops=1)"
+            ],
+            [
+              "err",
+              "Planning Time: 0.1ms  Execution Time: 1840ms"
+            ]
+          ]
+        },
+        "ch63-004": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "Slow Queries",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ psql -c \"ANALYZE orders\""
+            ],
+            [
+              "ok",
+              "ANALYZE"
+            ]
+          ]
+        },
+        "ch63-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "Slow Queries",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ psql -c \"EXPLAIN ANALYZE SELECT * FROM orders WHERE user_id=42\""
+            ],
+            [
+              "ok",
+              "Index Scan using idx_orders_user_id 1.2ms"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch63-001": {
+          "speaker": "narrator",
+          "text": "The order list keeps getting slower; you guess at the SQL and it's still slow after every change.\nThe problem is right in front of you.",
+          "next": "ch63-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch63-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Use `EXPLAIN ANALYZE` to find the real cause instead of guessing at SQL.",
+          "next": "ch63-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch63-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch63-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch63-004": {
+          "speaker": "narrator",
+          "text": "A query got slow. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Run `EXPLAIN (ANALYZE, BUFFERS)` on the query and inspect actual rows, scan type, and timing",
+              "next": "ch63-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Run `EXPLAIN (ANALYZE, BUFFERS)` on the query and inspect actual rows, scan type, and timing",
+              "why": "`ANALYZE` reports real execution data, revealing full scans, bad row estimates, or sort spills directly."
+            },
+            {
+              "text": "Try swapping `SELECT *` for a column list by experience",
+              "next": "ch63-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Try swapping `SELECT *` for a column list by experience",
+              "why": "`SELECT *` can be slow, but the cause may be a missing index or a sort spill; blind edits are luck."
+            },
+            {
+              "text": "Add an index on every `WHERE` column",
+              "next": "ch63-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Add an index on every `WHERE` column",
+              "why": "Adding indexes without reading the plan may create unused ones and raise write costs."
+            }
+          ]
+        },
+        "ch63-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Run `EXPLAIN (ANALYZE, BUFFERS)` on the query and inspect actual rows, scan type, and timing.\nThis holds.",
+          "next": "ch63-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch63-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Try swapping `SELECT *` for a column list by experience.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch63-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch63-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Add an index on every `WHERE` column.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch63-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch63-007": {
+          "speaker": "narrator",
+          "text": "The plan shows 'estimated 10 rows, actual 1,000,000'. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Run `ANALYZE` to refresh statistics, then check data types and predicates for index usability",
+              "next": "ch63-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Run `ANALYZE` to refresh statistics, then check data types and predicates for index usability",
+              "why": "Severe row misestimates usually come from stale statistics or type mismatches, making the planner choose the wrong join strategy."
+            },
+            {
+              "text": "Force indexes with `SET enable_seqscan = off`",
+              "next": "ch63-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Force indexes with `SET enable_seqscan = off`",
+              "why": "Forcing sequential scans off can make the planner pick worse plans and hides the statistics problem."
+            },
+            {
+              "text": "Split the query into many small queries to dodge the planner",
+              "next": "ch63-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Split the query into many small queries to dodge the planner",
+              "why": "Splitting into round trips introduces N+1 behavior and is slower overall."
+            }
+          ]
+        },
+        "ch63-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Run `ANALYZE` to refresh statistics, then check data types and predicates for index usability.\nThis holds.",
+          "next": "ch63-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch63-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Force indexes with `SET enable_seqscan = off`.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch63-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch63-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Split the query into many small queries to dodge the planner.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch63-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch63-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch63-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch63-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch64",
+      "number": "64",
+      "title": "Pool Sizing",
+      "tagline": "You raise `max_connections` from 5 to 200, load tests barely improve, and the database hits its connection limit.",
+      "goal": "Size the connection pool properly instead of pushing all concurrency onto the database.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch64-001",
+      "complete": {
+        "title": "Cleared: Pool Sizing",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch64-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Pool Sizing",
+          "lines": [
+            [
+              "err",
+              "PgPoolOptions::new().max_connections(200)"
+            ],
+            [
+              "dim",
+              "(database limit is 100)"
+            ]
+          ]
+        },
+        "ch64-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Pool Sizing",
+          "lines": [
+            [
+              "err",
+              "ERROR pool timed out while waiting for an open connection"
+            ],
+            [
+              "dim",
+              "(200 concurrent load)"
+            ]
+          ]
+        },
+        "ch64-007": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Pool Sizing",
+          "lines": [
+            [
+              "ok",
+              "PgPoolOptions::new().max_connections(20)"
+            ],
+            [
+              "dim",
+              "(leaves admin headroom)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch64-001": {
+          "speaker": "narrator",
+          "text": "You raise `max_connections` from 5 to 200, load tests barely improve, and the database hits its connection limit.\nThe problem is right in front of you.",
+          "next": "ch64-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch64-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Size the connection pool properly instead of pushing all concurrency onto the database.",
+          "next": "ch64-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch64-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch64-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch64-004": {
+          "speaker": "narrator",
+          "text": "How do you size the pool? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Estimate from the database's connection limit and CPU cores (say 2-4 per core), leaving headroom under the server limit",
+              "next": "ch64-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Estimate from the database's connection limit and CPU cores (say 2-4 per core), leaving headroom under the server limit",
+              "why": "More connections aren't better: parallel query execution is CPU-bound, and excess connections just queue and eat memory."
+            },
+            {
+              "text": "Set the pool to the database's `max_connections` limit",
+              "next": "ch64-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Set the pool to the database's `max_connections` limit",
+              "why": "Once the app fills every slot, migrations, monitoring, and admin logins can't connect and the database becomes unmanageable."
+            },
+            {
+              "text": "Smaller pools save resources; set it to 1",
+              "next": "ch64-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Smaller pools save resources; set it to 1",
+              "why": "One connection serializes every request; any concurrency queues and latency explodes."
+            }
+          ]
+        },
+        "ch64-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Estimate from the database's connection limit and CPU cores (say 2-4 per core), leaving headroom under the server limit.\nThis holds.",
+          "next": "ch64-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch64-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Set the pool to the database's `max_connections` limit.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch64-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch64-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Smaller pools save resources; set it to 1.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch64-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch64-007": {
+          "speaker": "narrator",
+          "text": "Under load the app reports `pool timed out while waiting for an open connection`. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Check whether queries hold connections too long (slow SQL, missing indexes, uncommitted transactions); optimize before resizing",
+              "next": "ch64-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Check whether queries hold connections too long (slow SQL, missing indexes, uncommitted transactions); optimize before resizing",
+              "why": "Pool timeouts usually mean slow queries are hogging connections; the root cause is query efficiency, not pool size."
+            },
+            {
+              "text": "Enlarge the pool and let them wait",
+              "next": "ch64-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Enlarge the pool and let them wait",
+              "why": "That shifts all pressure to the database: more slow queries, more connections, a vicious cycle."
+            },
+            {
+              "text": "Set the acquisition timeout to 0 so requests fail instantly",
+              "next": "ch64-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Set the acquisition timeout to 0 so requests fail instantly",
+              "why": "Even normal traffic spikes get rejected immediately and users see waves of 500s."
+            }
+          ]
+        },
+        "ch64-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Check whether queries hold connections too long (slow SQL, missing indexes, uncommitted transactions); optimize before resizing.\nThis holds.",
+          "next": "ch64-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch64-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Enlarge the pool and let them wait.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch64-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch64-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Set the acquisition timeout to 0 so requests fail instantly.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch64-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch64-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch64-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch64-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch65",
+      "number": "65",
+      "title": "N+1 Again",
+      "tagline": "The user list crawls, the logs show 101 SQL statements per request, and the old bug is back.",
+      "goal": "Spot and eliminate N+1 queries by batching.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch65-001",
+      "complete": {
+        "title": "Cleared: N+1 Again",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch65-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "N+1 Again",
+          "lines": [
+            [
+              "warn",
+              "GET /api/users/with-orders"
+            ],
+            [
+              "err",
+              "101 queries · 1.8s"
+            ]
+          ]
+        },
+        "ch65-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "N+1 Again",
+          "lines": [
+            [
+              "ok",
+              "SELECT id, user_id, total FROM orders"
+            ],
+            [
+              "ok",
+              "WHERE user_id = ANY($1)"
+            ]
+          ]
+        },
+        "ch65-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "N+1 Again",
+          "lines": [
+            [
+              "ok",
+              "GET /api/users/with-orders 200 40ms"
+            ],
+            [
+              "dim",
+              "(2 queries)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch65-001": {
+          "speaker": "narrator",
+          "text": "The user list crawls, the logs show 101 SQL statements per request, and the old bug is back.\nThe problem is right in front of you.",
+          "next": "ch65-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch65-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Spot and eliminate N+1 queries by batching.",
+          "next": "ch65-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch65-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch65-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch65-004": {
+          "speaker": "narrator",
+          "text": "The list page shows each user's latest order. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Fetch the page of users once, fetch all their orders in one `WHERE user_id = ANY($1)`, and group by `user_id` in memory",
+              "next": "ch65-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Fetch the page of users once, fetch all their orders in one `WHERE user_id = ANY($1)`, and group by `user_id` in memory",
+              "why": "Two queries instead of N+1 round trips cuts latency from seconds to milliseconds and eases database load."
+            },
+            {
+              "text": "Query orders inside the loop for each user; it's the clearest code",
+              "next": "ch65-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Query orders inside the loop for each user; it's the clearest code",
+              "why": "100 users means 101 round trips; with more data the endpoint inevitably crawls."
+            },
+            {
+              "text": "Add an in-memory cache for each user's orders with a 10-minute TTL",
+              "next": "ch65-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Add an in-memory cache for each user's orders with a 10-minute TTL",
+              "why": "A cache only defers the slowness until expiry; query count is unchanged and consistency gets harder."
+            }
+          ]
+        },
+        "ch65-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Fetch the page of users once, fetch all their orders in one `WHERE user_id = ANY($1)`, and group by `user_id` in memory.\nThis holds.",
+          "next": "ch65-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch65-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Query orders inside the loop for each user; it's the clearest code.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch65-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch65-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Add an in-memory cache for each user's orders with a 10-minute TTL.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch65-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch65-007": {
+          "speaker": "narrator",
+          "text": "Some related data lives in another service and can't be joined. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Call the other service in batch with a list of IDs, or fetch concurrently with `futures::future::join_all` under a concurrency limit",
+              "next": "ch65-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Call the other service in batch with a list of IDs, or fetch concurrently with `futures::future::join_all` under a concurrency limit",
+              "why": "One batch call turns N network trips into one; concurrent calls bound total time by the slowest request."
+            },
+            {
+              "text": "Call the other service one by one in a loop",
+              "next": "ch65-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Call the other service one by one in a loop",
+              "why": "Network round trips are slower than SQL; a 100-iteration loop stacks 100 latencies."
+            },
+            {
+              "text": "Fetch every user's related data and filter locally",
+              "next": "ch65-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Fetch every user's related data and filter locally",
+              "why": "At scale it eats memory and bandwidth and latency gets worse."
+            }
+          ]
+        },
+        "ch65-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Call the other service in batch with a list of IDs, or fetch concurrently with `futures::future::join_all` under a concurrency limit.\nThis holds.",
+          "next": "ch65-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch65-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Call the other service one by one in a loop.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch65-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch65-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Fetch every user's related data and filter locally.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch65-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch65-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch65-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch65-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch66",
+      "number": "66",
+      "title": "Isolation Levels",
+      "tagline": "Two users order at once, stock is 1, and both get it.",
+      "goal": "Understand isolation levels and concurrent writes so check-then-update stops failing.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch66-001",
+      "complete": {
+        "title": "Cleared: Isolation Levels",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch66-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Isolation Levels",
+          "lines": [
+            [
+              "warn",
+              "tx A: SELECT qty -> 1"
+            ],
+            [
+              "warn",
+              "tx B: SELECT qty -> 1"
+            ],
+            [
+              "err",
+              "both UPDATE -> qty = 0"
+            ]
+          ]
+        },
+        "ch66-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Isolation Levels",
+          "lines": [
+            [
+              "ok",
+              "UPDATE stock SET qty = qty - $1"
+            ],
+            [
+              "ok",
+              "WHERE id = $2 AND qty >= $1"
+            ],
+            [
+              "dim",
+              "rows_affected == 1"
+            ]
+          ]
+        },
+        "ch66-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Isolation Levels",
+          "lines": [
+            [
+              "ok",
+              "tx A: rows_affected=1"
+            ],
+            [
+              "err",
+              "tx B: rows_affected=0 -> 409 out of stock"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch66-001": {
+          "speaker": "narrator",
+          "text": "Two users order at once, stock is 1, and both get it.\nThe problem is right in front of you.",
+          "next": "ch66-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch66-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Understand isolation levels and concurrent writes so check-then-update stops failing.",
+          "next": "ch66-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch66-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch66-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch66-004": {
+          "speaker": "narrator",
+          "text": "The check-then-decrement stock flow breaks under concurrency. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "In a transaction use an atomic update `UPDATE stock SET qty = qty - $1 WHERE id = $2 AND qty >= $1` and check rows affected",
+              "next": "ch66-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: In a transaction use an atomic update `UPDATE stock SET qty = qty - $1 WHERE id = $2 AND qty >= $1` and check rows affected",
+              "why": "Combining the check and update into one conditional statement lets row locks prevent overselling."
+            },
+            {
+              "text": "`SELECT qty`, check in Rust, then `UPDATE`",
+              "next": "ch66-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: `SELECT qty`, check in Rust, then `UPDATE`",
+              "why": "Between the select and update, two requests can both read 1 and each decrement, overselling."
+            },
+            {
+              "text": "Set the isolation level to `SERIALIZABLE` and change nothing else",
+              "next": "ch66-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Set the isolation level to `SERIALIZABLE` and change nothing else",
+              "why": "`SERIALIZABLE` makes conflicting transactions fail or retry; your check-then-update logic doesn't handle retries and still breaks."
+            }
+          ]
+        },
+        "ch66-005a": {
+          "speaker": "narrator",
+          "text": "You pick: In a transaction use an atomic update `UPDATE stock SET qty = qty - $1 WHERE id = $2 AND qty >= $1` and check rows affected.\nThis holds.",
+          "next": "ch66-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch66-005b": {
+          "speaker": "narrator",
+          "text": "You pick: `SELECT qty`, check in Rust, then `UPDATE`.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch66-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch66-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Set the isolation level to `SERIALIZABLE` and change nothing else.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch66-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch66-007": {
+          "speaker": "narrator",
+          "text": "A transfer must update two accounts together. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Do both updates in one transaction, lock in a fixed order (smaller ID first), and roll back together on failure",
+              "next": "ch66-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Do both updates in one transaction, lock in a fixed order (smaller ID first), and roll back together on failure",
+              "why": "One transaction gives atomicity, and fixed lock order prevents two transfers from deadlocking on each other."
+            },
+            {
+              "text": "Run the two `UPDATE`s separately and patch with another statement on failure",
+              "next": "ch66-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Run the two `UPDATE`s separately and patch with another statement on failure",
+              "why": "If it fails midway, money already left one side and the patch can fail too, leaving books unbalanced."
+            },
+            {
+              "text": "Lock whichever account is requested first",
+              "next": "ch66-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Lock whichever account is requested first",
+              "why": "Two opposite transfers each lock one side and wait for the other — instant deadlock."
+            }
+          ]
+        },
+        "ch66-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Do both updates in one transaction, lock in a fixed order (smaller ID first), and roll back together on failure.\nThis holds.",
+          "next": "ch66-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch66-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Run the two `UPDATE`s separately and patch with another statement on failure.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch66-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch66-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Lock whichever account is requested first.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch66-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch66-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch66-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch66-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch67",
+      "number": "67",
+      "title": "Deadlocks",
+      "tagline": "Two transfers run at the same time, the database logs `deadlock detected`, and both requests fail.",
+      "goal": "Avoid row-lock deadlocks: fixed lock order, short transactions, and retry handling.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch67-001",
+      "complete": {
+        "title": "Cleared: Deadlocks",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch67-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Deadlocks",
+          "lines": [
+            [
+              "err",
+              "ERROR deadlock detected"
+            ],
+            [
+              "dim",
+              "(two transfers at once)"
+            ]
+          ]
+        },
+        "ch67-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Deadlocks",
+          "lines": [
+            [
+              "ok",
+              "UPDATE accounts SET balance = balance - $1 WHERE id = $2"
+            ],
+            [
+              "dim",
+              "-- run both UPDATEs in ascending id order"
+            ]
+          ]
+        },
+        "ch67-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Deadlocks",
+          "lines": [
+            [
+              "ok",
+              "tx committed 12ms"
+            ],
+            [
+              "ok",
+              "tx committed 14ms"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch67-001": {
+          "speaker": "narrator",
+          "text": "Two transfers run at the same time, the database logs `deadlock detected`, and both requests fail.\nThe problem is right in front of you.",
+          "next": "ch67-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch67-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Avoid row-lock deadlocks: fixed lock order, short transactions, and retry handling.",
+          "next": "ch67-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch67-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch67-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch67-004": {
+          "speaker": "narrator",
+          "text": "Two transfers deadlock each other. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Always update both rows in ascending primary-key order so every transaction locks in the same order, and retry on deadlock errors",
+              "next": "ch67-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Always update both rows in ascending primary-key order so every transaction locks in the same order, and retry on deadlock errors",
+              "why": "When everyone locks in the same order no wait cycle forms; retrying on deadlock errors improves success."
+            },
+            {
+              "text": "Put a per-user lock in the app and serialize transfers",
+              "next": "ch67-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Put a per-user lock in the app and serialize transfers",
+              "why": "App-level locks only work on one instance; multiple instances still deadlock and concurrency drops."
+            },
+            {
+              "text": "Return 500 on deadlock and make users retry",
+              "next": "ch67-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Return 500 on deadlock and make users retry",
+              "why": "Users don't know what happened, retry at the wrong moment, and create more conflicts."
+            }
+          ]
+        },
+        "ch67-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Always update both rows in ascending primary-key order so every transaction locks in the same order, and retry on deadlock errors.\nThis holds.",
+          "next": "ch67-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch67-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Put a per-user lock in the app and serialize transfers.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch67-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch67-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Return 500 on deadlock and make users retry.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch67-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch67-007": {
+          "speaker": "narrator",
+          "text": "A transaction both queries, updates, and calls an external API. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Move the external call outside the transaction; keep only database work inside and commit quickly",
+              "next": "ch67-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Move the external call outside the transaction; keep only database work inside and commit quickly",
+              "why": "Longer transactions hold locks longer, raising conflict and deadlock odds; external calls make duration unpredictable."
+            },
+            {
+              "text": "Let the slow external call stay inside the transaction for easy rollback",
+              "next": "ch67-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Let the slow external call stay inside the transaction for easy rollback",
+              "why": "A 30-second external call holds locks for 30 seconds and blocks every request touching that row."
+            },
+            {
+              "text": "Wrap the whole request in one transaction",
+              "next": "ch67-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Wrap the whole request in one transaction",
+              "why": "One transaction spanning everything holds locks wide and long, multiplying deadlock odds."
+            }
+          ]
+        },
+        "ch67-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Move the external call outside the transaction; keep only database work inside and commit quickly.\nThis holds.",
+          "next": "ch67-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch67-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Let the slow external call stay inside the transaction for easy rollback.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch67-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch67-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Wrap the whole request in one transaction.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch67-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch67-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch67-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch67-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch68",
+      "number": "68",
+      "title": "Optimistic Locking",
+      "tagline": "Two admins edit the same article and the second save silently overwrites the first.",
+      "goal": "Use a version column for optimistic locking so concurrent updates don't overwrite each other.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch68-001",
+      "complete": {
+        "title": "Cleared: Optimistic Locking",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch68-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Optimistic Locking",
+          "lines": [
+            [
+              "warn",
+              "UPDATE articles SET body=... WHERE id=7"
+            ],
+            [
+              "err",
+              "rows_affected=0 (version mismatch)"
+            ]
+          ]
+        },
+        "ch68-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Optimistic Locking",
+          "lines": [
+            [
+              "ok",
+              "UPDATE articles SET body=$1, version=version+1"
+            ],
+            [
+              "ok",
+              "WHERE id=$2 AND version=$3"
+            ]
+          ]
+        },
+        "ch68-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Optimistic Locking",
+          "lines": [
+            [
+              "warn",
+              "409 Conflict"
+            ],
+            [
+              "out",
+              "{\"error\":\"content changed, refresh and retry\"}"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch68-001": {
+          "speaker": "narrator",
+          "text": "Two admins edit the same article and the second save silently overwrites the first.\nThe problem is right in front of you.",
+          "next": "ch68-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch68-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Use a version column for optimistic locking so concurrent updates don't overwrite each other.",
+          "next": "ch68-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch68-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch68-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch68-004": {
+          "speaker": "narrator",
+          "text": "Preventing lost edits. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Add a `version` column, update with `WHERE id = $1 AND version = $2`, increment on success, and report a conflict when 0 rows match",
+              "next": "ch68-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Add a `version` column, update with `WHERE id = $1 AND version = $2`, increment on success, and report a conflict when 0 rows match",
+              "why": "A version mismatch means someone else changed the row, so the update fails and the user refreshes to merge instead of silently overwriting."
+            },
+            {
+              "text": "Compare `updated_at` after a separate select before updating",
+              "next": "ch68-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Compare `updated_at` after a separate select before updating",
+              "why": "There's still a window between select and update, and `updated_at` precision can tie, so it can't replace an atomic condition."
+            },
+            {
+              "text": "Use `SELECT ... FOR UPDATE` and hold the row lock while editing",
+              "next": "ch68-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Use `SELECT ... FOR UPDATE` and hold the row lock while editing",
+              "why": "An edit page may stay open for ten minutes; holding the lock blocks everyone else until timeout."
+            }
+          ]
+        },
+        "ch68-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Add a `version` column, update with `WHERE id = $1 AND version = $2`, increment on success, and report a conflict when 0 rows match.\nThis holds.",
+          "next": "ch68-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch68-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Compare `updated_at` after a separate select before updating.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch68-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch68-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Use `SELECT ... FOR UPDATE` and hold the row lock while editing.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch68-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch68-007": {
+          "speaker": "narrator",
+          "text": "The update matches 0 rows. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Return `409 Conflict` and tell the client the content changed, asking them to refresh and retry",
+              "next": "ch68-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Return `409 Conflict` and tell the client the content changed, asking them to refresh and retry",
+              "why": "A conflict is a normal business state; telling the user to reload avoids silent data loss."
+            },
+            {
+              "text": "Return 500 and call it a server error",
+              "next": "ch68-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Return 500 and call it a server error",
+              "why": "It's not a server failure; 500 triggers alerts and makes users think the system broke."
+            },
+            {
+              "text": "Ignore it and return 200 as if it succeeded",
+              "next": "ch68-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Ignore it and return 200 as if it succeeded",
+              "why": "The user's edit was never saved yet they see success — inconsistent data with no trace."
+            }
+          ]
+        },
+        "ch68-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Return `409 Conflict` and tell the client the content changed, asking them to refresh and retry.\nThis holds.",
+          "next": "ch68-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch68-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Return 500 and call it a server error.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch68-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch68-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Ignore it and return 200 as if it succeeded.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch68-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch68-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch68-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch68-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch69",
+      "number": "69",
+      "title": "Soft Deletes",
+      "tagline": "Deleting a user only sets `deleted_at`, and now the same email registers twice and logins get mixed up.",
+      "goal": "Implement soft deletes properly: query filtering, unique constraints, and restore all matter.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch69-001",
+      "complete": {
+        "title": "Cleared: Soft Deletes",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch69-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Soft Deletes",
+          "lines": [
+            [
+              "err",
+              "duplicate key value violates unique constraint users_email_key"
+            ],
+            [
+              "dim",
+              "(the soft-deleted row still holds the email)"
+            ]
+          ]
+        },
+        "ch69-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Soft Deletes",
+          "lines": [
+            [
+              "ok",
+              "CREATE UNIQUE INDEX users_email_live"
+            ],
+            [
+              "ok",
+              "ON users (email) WHERE deleted_at IS NULL;"
+            ]
+          ]
+        },
+        "ch69-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Soft Deletes",
+          "lines": [
+            [
+              "ok",
+              "201 Created"
+            ],
+            [
+              "dim",
+              "(same email registers again)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch69-001": {
+          "speaker": "narrator",
+          "text": "Deleting a user only sets `deleted_at`, and now the same email registers twice and logins get mixed up.\nThe problem is right in front of you.",
+          "next": "ch69-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch69-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Implement soft deletes properly: query filtering, unique constraints, and restore all matter.",
+          "next": "ch69-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch69-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch69-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch69-004": {
+          "speaker": "narrator",
+          "text": "Soft-deleted rows break the email uniqueness. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Make it a partial unique index `WHERE deleted_at IS NULL`, or rewrite the email with a suffix on delete",
+              "next": "ch69-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Make it a partial unique index `WHERE deleted_at IS NULL`, or rewrite the email with a suffix on delete",
+              "why": "Soft-deleted rows still hold the value; a partial index constrains only live rows so deleted emails can be reused."
+            },
+            {
+              "text": "Set the email to an empty string on delete",
+              "next": "ch69-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Set the email to an empty string on delete",
+              "why": "Every deleted user becomes an empty string, colliding on the unique constraint and losing original data."
+            },
+            {
+              "text": "Skip soft delete and delete rows physically",
+              "next": "ch69-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Skip soft delete and delete rows physically",
+              "why": "Physical deletes lose audit trail and recovery; accidental deletions are unrecoverable."
+            }
+          ]
+        },
+        "ch69-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Make it a partial unique index `WHERE deleted_at IS NULL`, or rewrite the email with a suffix on delete.\nThis holds.",
+          "next": "ch69-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch69-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Set the email to an empty string on delete.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch69-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch69-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Skip soft delete and delete rows physically.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch69-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch69-007": {
+          "speaker": "narrator",
+          "text": "How do queries and login treat soft-deleted rows? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Add `deleted_at IS NULL` by default to all queries, check it on login, and provide an explicit restore endpoint",
+              "next": "ch69-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Add `deleted_at IS NULL` by default to all queries, check it on login, and provide an explicit restore endpoint",
+              "why": "Filtering everywhere keeps deleted users out of lists, counts, and logins."
+            },
+            {
+              "text": "Filter only in the user list endpoint",
+              "next": "ch69-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Filter only in the user list endpoint",
+              "why": "Search, login, and stats still find deleted users — ghost accounts."
+            },
+            {
+              "text": "Don't filter in queries; hide them on the frontend",
+              "next": "ch69-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Don't filter in queries; hide them on the frontend",
+              "why": "Frontend hiding isn't security; calling the API directly still returns deleted users' data."
+            }
+          ]
+        },
+        "ch69-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Add `deleted_at IS NULL` by default to all queries, check it on login, and provide an explicit restore endpoint.\nThis holds.",
+          "next": "ch69-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch69-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Filter only in the user list endpoint.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch69-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch69-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Don't filter in queries; hide them on the frontend.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch69-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch69-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch69-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch69-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch70",
+      "number": "70",
+      "title": "Bulk Import",
+      "tagline": "Importing 100,000 CSV rows with one INSERT per row has been running 40 minutes.",
+      "goal": "Use batched inserts and chunked transactions to speed imports up while keeping failures recoverable.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch70-001",
+      "complete": {
+        "title": "Cleared: Bulk Import",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch70-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "Bulk Import",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ time ./import.sh users.csv"
+            ],
+            [
+              "err",
+              "real 40m12s"
+            ],
+            [
+              "dim",
+              "(row-by-row INSERT)"
+            ]
+          ]
+        },
+        "ch70-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Bulk Import",
+          "lines": [
+            [
+              "ok",
+              "COPY users (name, email) FROM STDIN"
+            ],
+            [
+              "dim",
+              "(1000 rows per batch)"
+            ]
+          ]
+        },
+        "ch70-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "Bulk Import",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ time ./import.sh users.csv"
+            ],
+            [
+              "ok",
+              "real 0m14s"
+            ],
+            [
+              "warn",
+              "skipped 3 bad rows -> import_errors"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch70-001": {
+          "speaker": "narrator",
+          "text": "Importing 100,000 CSV rows with one INSERT per row has been running 40 minutes.\nThe problem is right in front of you.",
+          "next": "ch70-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch70-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Use batched inserts and chunked transactions to speed imports up while keeping failures recoverable.",
+          "next": "ch70-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch70-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch70-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch70-004": {
+          "speaker": "narrator",
+          "text": "Importing 100,000 rows. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Use `COPY` or multi-row `INSERT ... VALUES (...), (...)` with a transaction commit every 1000 rows",
+              "next": "ch70-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Use `COPY` or multi-row `INSERT ... VALUES (...), (...)` with a transaction commit every 1000 rows",
+              "why": "Batching cuts round trips a thousandfold; chunked commits avoid a giant transaction holding locks or rolling back everything."
+            },
+            {
+              "text": "`INSERT` row by row with auto-commit in a loop",
+              "next": "ch70-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: `INSERT` row by row with auto-commit in a loop",
+              "why": "One round trip and commit per row means 100,000 disk syncs — absurdly slow."
+            },
+            {
+              "text": "Put all 100,000 rows in one transaction and commit once",
+              "next": "ch70-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Put all 100,000 rows in one transaction and commit once",
+              "why": "One huge transaction rolls back entirely on any failure and strains logs and locks."
+            }
+          ]
+        },
+        "ch70-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Use `COPY` or multi-row `INSERT ... VALUES (...), (...)` with a transaction commit every 1000 rows.\nThis holds.",
+          "next": "ch70-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch70-005b": {
+          "speaker": "narrator",
+          "text": "You pick: `INSERT` row by row with auto-commit in a loop.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch70-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch70-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Put all 100,000 rows in one transaction and commit once.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch70-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch70-007": {
+          "speaker": "narrator",
+          "text": "Row 5000 is malformed. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Log the bad row and line number to an error table, skip and continue, then report a summary",
+              "next": "ch70-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Log the bad row and line number to an error table, skip and continue, then report a summary",
+              "why": "Partial failure shouldn't void the whole import; recording bad rows lets users fix and retry."
+            },
+            {
+              "text": "Roll back the whole batch and say the import failed",
+              "next": "ch70-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Roll back the whole batch and say the import failed",
+              "why": "The user doesn't know which row broke it; retrying fails forever."
+            },
+            {
+              "text": "Ignore bad rows and continue without recording anything",
+              "next": "ch70-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Ignore bad rows and continue without recording anything",
+              "why": "The user thinks everything imported while hundreds of rows are missing — hard to notice later."
+            }
+          ]
+        },
+        "ch70-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Log the bad row and line number to an error table, skip and continue, then report a summary.\nThis holds.",
+          "next": "ch70-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch70-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Roll back the whole batch and say the import failed.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch70-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch70-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Ignore bad rows and continue without recording anything.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch70-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch70-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch70-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch70-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch71",
+      "number": "71",
+      "title": "Cache Stampede",
+      "tagline": "The moment the homepage cache expires, 5,000 requests hit the database at once and it keels over.",
+      "goal": "Prevent cache stampedes by coalescing rebuilds when a hot key expires.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch71-001",
+      "complete": {
+        "title": "Cleared: Cache Stampede",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch71-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Cache Stampede",
+          "lines": [
+            [
+              "warn",
+              "cache miss: home:feed"
+            ],
+            [
+              "err",
+              "5000 concurrent queries to db"
+            ]
+          ]
+        },
+        "ch71-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Cache Stampede",
+          "lines": [
+            [
+              "ok",
+              "let cell = cache.entry(key).or_insert_with(OnceCell::new);"
+            ],
+            [
+              "ok",
+              "let data = cell.get_or_try_init(|| load_from_db()).await?;"
+            ]
+          ]
+        },
+        "ch71-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Cache Stampede",
+          "lines": [
+            [
+              "ok",
+              "db queries for home:feed = 1"
+            ],
+            [
+              "ok",
+              "GET /home 200 12ms"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch71-001": {
+          "speaker": "narrator",
+          "text": "The moment the homepage cache expires, 5,000 requests hit the database at once and it keels over.\nThe problem is right in front of you.",
+          "next": "ch71-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch71-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Prevent cache stampedes by coalescing rebuilds when a hot key expires.",
+          "next": "ch71-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch71-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch71-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch71-004": {
+          "speaker": "narrator",
+          "text": "Hot cache entries expire and cause concurrent rebuilds. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Use a lock or `tokio::sync::OnceCell` so only one request rebuilds a key while others wait for the result",
+              "next": "ch71-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Use a lock or `tokio::sync::OnceCell` so only one request rebuilds a key while others wait for the result",
+              "why": "One request queries the database and refills the cache while others wait and reuse it, sparing the database."
+            },
+            {
+              "text": "Set the TTL to 24 hours so it rarely expires",
+              "next": "ch71-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Set the TTL to 24 hours so it rarely expires",
+              "why": "You postpone the stampede 24 hours; it still hits then, and data is stale all day."
+            },
+            {
+              "text": "Let every request query and refill; fastest writer wins",
+              "next": "ch71-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Let every request query and refill; fastest writer wins",
+              "why": "Concurrent refills are the stampede; the database takes exactly the load you wanted to avoid."
+            }
+          ]
+        },
+        "ch71-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Use a lock or `tokio::sync::OnceCell` so only one request rebuilds a key while others wait for the result.\nThis holds.",
+          "next": "ch71-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch71-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Set the TTL to 24 hours so it rarely expires.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch71-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch71-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Let every request query and refill; fastest writer wins.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch71-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch71-007": {
+          "speaker": "narrator",
+          "text": "You want to refresh keys before they expire. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Refresh hot keys from a background job, or use logical expiry: serve the old value and refresh asynchronously",
+              "next": "ch71-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Refresh hot keys from a background job, or use logical expiry: serve the old value and refresh asynchronously",
+              "why": "Async refresh keeps users reading available data and removes the burst of origin hits."
+            },
+            {
+              "text": "Refresh the cache on every request",
+              "next": "ch71-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Refresh the cache on every request",
+              "why": "Every request hits the origin, making the cache pointless and database load worse."
+            },
+            {
+              "text": "Skip caching and always query the database",
+              "next": "ch71-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Skip caching and always query the database",
+              "why": "Querying hot data every time saturates database CPU and latency suffers."
+            }
+          ]
+        },
+        "ch71-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Refresh hot keys from a background job, or use logical expiry: serve the old value and refresh asynchronously.\nThis holds.",
+          "next": "ch71-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch71-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Refresh the cache on every request.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch71-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch71-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Skip caching and always query the database.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch71-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch71-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch71-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch71-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch72",
+      "number": "72",
+      "title": "Cache Penetration",
+      "tagline": "Someone hammers the API with nonexistent IDs; every cache miss falls through and saturates the database.",
+      "goal": "Handle cache penetration and avalanche with null caching, bloom filters, and staggered TTLs.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch72-001",
+      "complete": {
+        "title": "Cleared: Cache Penetration",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch72-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Cache Penetration",
+          "lines": [
+            [
+              "warn",
+              "GET /api/users/999999 404"
+            ],
+            [
+              "warn",
+              "GET /api/users/999998 404"
+            ],
+            [
+              "err",
+              "db QPS 4000"
+            ]
+          ]
+        },
+        "ch72-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Cache Penetration",
+          "lines": [
+            [
+              "ok",
+              "cache.set(key, NULL, 60s + jitter)"
+            ],
+            [
+              "dim",
+              "(cache missing keys too)"
+            ]
+          ]
+        },
+        "ch72-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Cache Penetration",
+          "lines": [
+            [
+              "ok",
+              "cache hit: null"
+            ],
+            [
+              "dim",
+              "(database QPS drops)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch72-001": {
+          "speaker": "narrator",
+          "text": "Someone hammers the API with nonexistent IDs; every cache miss falls through and saturates the database.\nThe problem is right in front of you.",
+          "next": "ch72-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch72-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Handle cache penetration and avalanche with null caching, bloom filters, and staggered TTLs.",
+          "next": "ch72-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch72-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch72-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch72-004": {
+          "speaker": "narrator",
+          "text": "Many queries ask for keys that don't exist. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Cache a short-TTL null for missing keys, or put a bloom filter in front to reject invalid IDs",
+              "next": "ch72-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Cache a short-TTL null for missing keys, or put a bloom filter in front to reject invalid IDs",
+              "why": "Null caching stops repeated invalid lookups from hitting the origin; a bloom filter rejects most nonexistent keys before the cache."
+            },
+            {
+              "text": "Don't cache missing keys; query the database every time",
+              "next": "ch72-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Don't cache missing keys; query the database every time",
+              "why": "Attackers exploit exactly that: every invalid request lands on the database."
+            },
+            {
+              "text": "Give every cache entry the same one-hour TTL for simplicity",
+              "next": "ch72-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Give every cache entry the same one-hour TTL for simplicity",
+              "why": "Entries written in batches expire together, causing a cache avalanche and doubling database load at once."
+            }
+          ]
+        },
+        "ch72-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Cache a short-TTL null for missing keys, or put a bloom filter in front to reject invalid IDs.\nThis holds.",
+          "next": "ch72-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch72-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Don't cache missing keys; query the database every time.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch72-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch72-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Give every cache entry the same one-hour TTL for simplicity.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch72-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch72-007": {
+          "speaker": "narrator",
+          "text": "How do you set cache TTLs? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Add random jitter to TTLs (say base ±20%) and stagger expiry for hot keys",
+              "next": "ch72-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Add random jitter to TTLs (say base ±20%) and stagger expiry for hot keys",
+              "why": "Jitter spreads expiries so a large set of keys doesn't expire together."
+            },
+            {
+              "text": "Use a flat 60 seconds; it's easy to reason about",
+              "next": "ch72-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Use a flat 60 seconds; it's easy to reason about",
+              "why": "Batch refreshes make many keys expire in the same second and all requests hit the origin."
+            },
+            {
+              "text": "Never expire; let memory hold everything",
+              "next": "ch72-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Never expire; let memory hold everything",
+              "why": "Memory grows until it explodes and data never updates, showing stale content forever."
+            }
+          ]
+        },
+        "ch72-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Add random jitter to TTLs (say base ±20%) and stagger expiry for hot keys.\nThis holds.",
+          "next": "ch72-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch72-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Use a flat 60 seconds; it's easy to reason about.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch72-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch72-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Never expire; let memory hold everything.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch72-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch72-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch72-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch72-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch73",
+      "number": "73",
+      "title": "Backups and Restores",
+      "tagline": "You assumed nightly backups existed until you needed a restore and found the job had been failing for months.",
+      "goal": "A backup isn't the goal — recovery is. Rehearse restores regularly.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch73-001",
+      "complete": {
+        "title": "Cleared: Backups and Restores",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch73-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "Backups and Restores",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ systemctl status backup.timer"
+            ],
+            [
+              "err",
+              "Active: failed (Result: exit-code) since 2025-11-02"
+            ]
+          ]
+        },
+        "ch73-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Backups and Restores",
+          "lines": [
+            [
+              "ok",
+              "0 3 * * * pg_dump -Fc app | aws s3 cp - s3://backups/app.dump"
+            ],
+            [
+              "dim",
+              "(off-site + daily)"
+            ]
+          ]
+        },
+        "ch73-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "Backups and Restores",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ pg_restore --list /tmp/app.dump | head -3"
+            ],
+            [
+              "ok",
+              "1; 2615 1259 TABLE public users postgres"
+            ],
+            [
+              "ok",
+              "restore drill OK in 6m"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch73-001": {
+          "speaker": "narrator",
+          "text": "You assumed nightly backups existed until you needed a restore and found the job had been failing for months.\nThe problem is right in front of you.",
+          "next": "ch73-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch73-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: A backup isn't the goal — recovery is. Rehearse restores regularly.",
+          "next": "ch73-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch73-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch73-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch73-004": {
+          "speaker": "narrator",
+          "text": "How do you back up the database? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Run nightly `pg_dump` full backups to off-site storage with retention, and rehearse restores regularly",
+              "next": "ch73-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Run nightly `pg_dump` full backups to off-site storage with retention, and rehearse restores regularly",
+              "why": "Off-site storage survives host loss, retention survives accidents, and restore drills prove backups actually work."
+            },
+            {
+              "text": "Keep backups on the same server to save transfers",
+              "next": "ch73-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Keep backups on the same server to save transfers",
+              "why": "If the disk dies or someone wipes the server, backups vanish too — no backup at all."
+            },
+            {
+              "text": "Take logical backups and never test a restore",
+              "next": "ch73-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Take logical backups and never test a restore",
+              "why": "Backup files can be corrupt, permissions wrong, or commands unfamiliar; you find out when it's too late."
+            }
+          ]
+        },
+        "ch73-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Run nightly `pg_dump` full backups to off-site storage with retention, and rehearse restores regularly.\nThis holds.",
+          "next": "ch73-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch73-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Keep backups on the same server to save transfers.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch73-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch73-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Take logical backups and never test a restore.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch73-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch73-007": {
+          "speaker": "narrator",
+          "text": "The restore drill takes four hours. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Record a recovery time objective, improve backups (WAL archiving or incremental), and re-test regularly",
+              "next": "ch73-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Record a recovery time objective, improve backups (WAL archiving or incremental), and re-test regularly",
+              "why": "Knowing your RTO tells you whether four hours is acceptable; improvements bring recovery within a promise."
+            },
+            {
+              "text": "Four hours is fine; at least a backup exists",
+              "next": "ch73-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Four hours is fine; at least a backup exists",
+              "why": "A real incident means four hours of downtime losing users and revenue — unacceptable."
+            },
+            {
+              "text": "Take full backups every hour; more is safer",
+              "next": "ch73-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Take full backups every hour; more is safer",
+              "why": "Full backups are IO- and storage-heavy; hourly ones bog down the database and disks."
+            }
+          ]
+        },
+        "ch73-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Record a recovery time objective, improve backups (WAL archiving or incremental), and re-test regularly.\nThis holds.",
+          "next": "ch73-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch73-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Four hours is fine; at least a backup exists.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch73-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch73-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Take full backups every hour; more is safer.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch73-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch73-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch73-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch73-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch74",
+      "number": "74",
+      "title": "Field Encryption",
+      "tagline": "Phone numbers sit in plaintext; ops exports the table to a colleague and thousands of numbers leak.",
+      "goal": "Encrypt sensitive fields and transit so plaintext is controlled.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch74-001",
+      "complete": {
+        "title": "Cleared: Field Encryption",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch74-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "Field Encryption",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ psql -c \"SELECT phone FROM users LIMIT 3\""
+            ],
+            [
+              "err",
+              "13800138000"
+            ],
+            [
+              "err",
+              "13900139000"
+            ]
+          ]
+        },
+        "ch74-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Field Encryption",
+          "lines": [
+            [
+              "ok",
+              "let ct = aes_gcm.encrypt(phone.as_bytes())?;"
+            ],
+            [
+              "ok",
+              "let idx = hmac_sha256(salt, phone);"
+            ]
+          ]
+        },
+        "ch74-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "Field Encryption",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ psql -c \"SELECT phone_enc FROM users LIMIT 2\""
+            ],
+            [
+              "ok",
+              "\\x9f3a...  \\x71c2..."
+            ],
+            [
+              "dim",
+              "(only ciphertext in the database)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch74-001": {
+          "speaker": "narrator",
+          "text": "Phone numbers sit in plaintext; ops exports the table to a colleague and thousands of numbers leak.\nThe problem is right in front of you.",
+          "next": "ch74-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch74-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Encrypt sensitive fields and transit so plaintext is controlled.",
+          "next": "ch74-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch74-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch74-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch74-004": {
+          "speaker": "narrator",
+          "text": "How do you store sensitive fields like phone numbers? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Encrypt at the application layer (e.g., `AES-GCM`), keep keys in a key management service, and store ciphertext plus a non-reversible lookup index",
+              "next": "ch74-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Encrypt at the application layer (e.g., `AES-GCM`), keep keys in a key management service, and store ciphertext plus a non-reversible lookup index",
+              "why": "Field-level encryption keeps plaintext safe even if the database or backups leak, with separately managed keys and auditable access."
+            },
+            {
+              "text": "Rely on the database password alone; no field encryption needed",
+              "next": "ch74-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Rely on the database password alone; no field encryption needed",
+              "why": "Anyone who can query the database (DBAs, ops, a leaked backup) sees all plaintext."
+            },
+            {
+              "text": "Store the key next to the ciphertext for easy decryption",
+              "next": "ch74-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Store the key next to the ciphertext for easy decryption",
+              "why": "Whoever gets the table gets the key; the encryption is theater."
+            }
+          ]
+        },
+        "ch74-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Encrypt at the application layer (e.g., `AES-GCM`), keep keys in a key management service, and store ciphertext plus a non-reversible lookup index.\nThis holds.",
+          "next": "ch74-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch74-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Rely on the database password alone; no field encryption needed.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch74-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch74-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Store the key next to the ciphertext for easy decryption.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch74-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch74-007": {
+          "speaker": "narrator",
+          "text": "After encrypting, you need to look up users by phone. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Store a salted HMAC index for exact lookups and keep plaintext in memory only briefly",
+              "next": "ch74-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Store a salted HMAC index for exact lookups and keep plaintext in memory only briefly",
+              "why": "HMAC is irreversible yet supports exact matching, locating records without decryption."
+            },
+            {
+              "text": "Decrypt the whole table and compare in memory",
+              "next": "ch74-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Decrypt the whole table and compare in memory",
+              "why": "With many users you decrypt everything, too slow and pulling all plaintext into memory."
+            },
+            {
+              "text": "Use `LIKE` on the ciphertext for fuzzy matching",
+              "next": "ch74-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Use `LIKE` on the ciphertext for fuzzy matching",
+              "why": "Ciphertext is random; fuzzy matching finds nothing."
+            }
+          ]
+        },
+        "ch74-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Store a salted HMAC index for exact lookups and keep plaintext in memory only briefly.\nThis holds.",
+          "next": "ch74-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch74-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Decrypt the whole table and compare in memory.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch74-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch74-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Use `LIKE` on the ciphertext for fuzzy matching.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch74-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch74-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch74-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch74-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch75",
+      "number": "75",
+      "title": "Right to Erasure",
+      "tagline": "A user asks for account deletion; you delete the `users` row and find their personal data in logs, backups, and orders.",
+      "goal": "Handle deletion requests properly across compliance and business data.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch75-001",
+      "complete": {
+        "title": "Cleared: Right to Erasure",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch75-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Right to Erasure",
+          "lines": [
+            [
+              "warn",
+              "delete request #1024 user=alice"
+            ],
+            [
+              "warn",
+              "users row deleted"
+            ],
+            [
+              "err",
+              "orders still contain alice@example.com"
+            ]
+          ]
+        },
+        "ch75-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Right to Erasure",
+          "lines": [
+            [
+              "ok",
+              "UPDATE orders SET email = NULL, name = 'deleted-user'"
+            ],
+            [
+              "ok",
+              "WHERE user_id = $1;"
+            ]
+          ]
+        },
+        "ch75-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Right to Erasure",
+          "lines": [
+            [
+              "ok",
+              "request #1024 completed in 2h"
+            ],
+            [
+              "dim",
+              "(audit record saved)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch75-001": {
+          "speaker": "narrator",
+          "text": "A user asks for account deletion; you delete the `users` row and find their personal data in logs, backups, and orders.\nThe problem is right in front of you.",
+          "next": "ch75-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch75-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Handle deletion requests properly across compliance and business data.",
+          "next": "ch75-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch75-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch75-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch75-004": {
+          "speaker": "narrator",
+          "text": "A user requests deletion of their personal data. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Map every table holding personal data (users, logs, audit, backups), anonymize or delete per retention policy, and record the outcome",
+              "next": "ch75-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Map every table holding personal data (users, logs, audit, backups), anonymize or delete per retention policy, and record the outcome",
+              "why": "Personal data is scattered; deleting only the main table is incomplete. Anonymizing keeps business stats while honoring erasure."
+            },
+            {
+              "text": "Delete only the `users` row and ignore the rest",
+              "next": "ch75-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Delete only the `users` row and ignore the rest",
+              "why": "Names and emails remain in orders, logs, and audit tables — erasure isn't done."
+            },
+            {
+              "text": "Physically delete all related records including orders",
+              "next": "ch75-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Physically delete all related records including orders",
+              "why": "Deleting orders breaks financial reports and audit compliance; keep what must be kept but anonymize it."
+            }
+          ]
+        },
+        "ch75-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Map every table holding personal data (users, logs, audit, backups), anonymize or delete per retention policy, and record the outcome.\nThis holds.",
+          "next": "ch75-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch75-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Delete only the `users` row and ignore the rest.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch75-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch75-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Physically delete all related records including orders.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch75-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch75-007": {
+          "speaker": "narrator",
+          "text": "How do you guarantee deletion deadlines? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Track each request as a ticket with status, set deadline reminders, and audit for missed ones",
+              "next": "ch75-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Track each request as a ticket with status, set deadline reminders, and audit for missed ones",
+              "why": "Regulations require clear deadlines and provable records; memory and email threads will miss some."
+            },
+            {
+              "text": "Delete on demand from email without tracking",
+              "next": "ch75-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Delete on demand from email without tracking",
+              "why": "Nobody knows what was handled or missed, and audits have no evidence."
+            },
+            {
+              "text": "Batch-process at month end; users can wait",
+              "next": "ch75-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Batch-process at month end; users can wait",
+              "why": "It may exceed legal deadlines and batching invites missed requests."
+            }
+          ]
+        },
+        "ch75-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Track each request as a ticket with status, set deadline reminders, and audit for missed ones.\nThis holds.",
+          "next": "ch75-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch75-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Delete on demand from email without tracking.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch75-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch75-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Batch-process at month end; users can wait.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch75-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch75-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch75-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch75-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch76",
+      "number": "76",
+      "title": "Config Validation",
+      "tagline": "The service starts fine, then the first request fails: `DATABASE_URL` is misspelled, never validated at boot.",
+      "goal": "Validate config at startup so bad settings fail immediately.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch76-001",
+      "complete": {
+        "title": "Cleared: Config Validation",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch76-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "Config Validation",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ PORT=abc ./backend"
+            ],
+            [
+              "err",
+              "config error: PORT must be a number, got 'abc'"
+            ],
+            [
+              "err",
+              "exit code 1"
+            ]
+          ]
+        },
+        "ch76-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Config Validation",
+          "lines": [
+            [
+              "ok",
+              "#[derive(Deserialize)]"
+            ],
+            [
+              "ok",
+              "struct Config { database_url: String, port: u16 }"
+            ]
+          ]
+        },
+        "ch76-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "Config Validation",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ PORT=3000 ./backend"
+            ],
+            [
+              "ok",
+              "listening on 0.0.0.0:3000"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch76-001": {
+          "speaker": "narrator",
+          "text": "The service starts fine, then the first request fails: `DATABASE_URL` is misspelled, never validated at boot.\nThe problem is right in front of you.",
+          "next": "ch76-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch76-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Validate config at startup so bad settings fail immediately.",
+          "next": "ch76-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch76-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch76-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch76-004": {
+          "speaker": "narrator",
+          "text": "Reading config from environment variables. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Load everything into one `serde` struct, validate at startup, and exit with a clear message on missing or malformed values",
+              "next": "ch76-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Load everything into one `serde` struct, validate at startup, and exit with a clear message on missing or malformed values",
+              "why": "Failing fast at startup catches bad config during deploy instead of during live requests."
+            },
+            {
+              "text": "Call `std::env::var().unwrap()` everywhere on demand",
+              "next": "ch76-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Call `std::env::var().unwrap()` everywhere on demand",
+              "why": "Scattered reads can't be validated together; errors surface mid-request and panic the process."
+            },
+            {
+              "text": "Fill defaults for missing config and start anyway",
+              "next": "ch76-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Fill defaults for missing config and start anyway",
+              "why": "Defaults may point at the wrong database or disable security, hiding the problem until runtime."
+            }
+          ]
+        },
+        "ch76-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Load everything into one `serde` struct, validate at startup, and exit with a clear message on missing or malformed values.\nThis holds.",
+          "next": "ch76-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch76-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Call `std::env::var().unwrap()` everywhere on demand.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch76-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch76-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Fill defaults for missing config and start anyway.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch76-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch76-007": {
+          "speaker": "narrator",
+          "text": "`PORT` is set to a non-number at deploy time. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Parse it into `u16` with `serde`; on failure print the variable name and expected format and exit non-zero",
+              "next": "ch76-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Parse it into `u16` with `serde`; on failure print the variable name and expected format and exit non-zero",
+              "why": "Type validation happens at startup and the error names the offending variable and expected format, so fixes are quick."
+            },
+            {
+              "text": "Use `parse().unwrap_or(3000)` so a typo falls back to the default port",
+              "next": "ch76-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Use `parse().unwrap_or(3000)` so a typo falls back to the default port",
+              "why": "The service starts on a port nobody expects, health checks miss it, and debugging gets harder."
+            },
+            {
+              "text": "Keep it a string and parse at runtime",
+              "next": "ch76-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Keep it a string and parse at runtime",
+              "why": "The error is deferred to the request path and may fail every request."
+            }
+          ]
+        },
+        "ch76-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Parse it into `u16` with `serde`; on failure print the variable name and expected format and exit non-zero.\nThis holds.",
+          "next": "ch76-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch76-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Use `parse().unwrap_or(3000)` so a typo falls back to the default port.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch76-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch76-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Keep it a string and parse at runtime.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch76-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch76-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch76-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch76-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch77",
+      "number": "77",
+      "title": "Config Hygiene",
+      "tagline": "You hardcoded the staging database URL and forgot to change it; production ran against staging for three days.",
+      "goal": "Separate config from code completely, inject per environment, and never keep secrets in the repo.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch77-001",
+      "complete": {
+        "title": "Cleared: Config Hygiene",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch77-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Config Hygiene",
+          "lines": [
+            [
+              "err",
+              "const DB_URL: &str = 'postgres://localhost:5432/test';"
+            ],
+            [
+              "dim",
+              "(hardcoded in the source)"
+            ]
+          ]
+        },
+        "ch77-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Config Hygiene",
+          "lines": [
+            [
+              "out",
+              "DATABASE_URL="
+            ],
+            [
+              "out",
+              "JWT_SECRET="
+            ],
+            [
+              "dim",
+              "(.env.example template)"
+            ]
+          ]
+        },
+        "ch77-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "Config Hygiene",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ sudo systemctl cat backend | grep Environment"
+            ],
+            [
+              "ok",
+              "EnvironmentFile=/etc/backend.env"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch77-001": {
+          "speaker": "narrator",
+          "text": "You hardcoded the staging database URL and forgot to change it; production ran against staging for three days.\nThe problem is right in front of you.",
+          "next": "ch77-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch77-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Separate config from code completely, inject per environment, and never keep secrets in the repo.",
+          "next": "ch77-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch77-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch77-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch77-004": {
+          "speaker": "narrator",
+          "text": "How do you manage config across environments? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Code reads environment variables only; systemd's `EnvironmentFile` or container config injects them, and the repo keeps only `.env.example`",
+              "next": "ch77-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Code reads environment variables only; systemd's `EnvironmentFile` or container config injects them, and the repo keeps only `.env.example`",
+              "why": "One build artifact runs in every environment with different config, eliminating 'forgot to change the URL' incidents."
+            },
+            {
+              "text": "Branch on `cfg!(debug_assertions)` for staging vs production URLs",
+              "next": "ch77-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Branch on `cfg!(debug_assertions)` for staging vs production URLs",
+              "why": "A release build is production, so staging can't be distinguished, and hardcoded URLs leak internal hostnames."
+            },
+            {
+              "text": "Keep `config.prod.toml` and `config.dev.toml` in the repo",
+              "next": "ch77-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Keep `config.prod.toml` and `config.dev.toml` in the repo",
+              "why": "Production config in the repo exposes passwords and hostnames to everyone with code access."
+            }
+          ]
+        },
+        "ch77-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Code reads environment variables only; systemd's `EnvironmentFile` or container config injects them, and the repo keeps only `.env.example`.\nThis holds.",
+          "next": "ch77-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch77-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Branch on `cfg!(debug_assertions)` for staging vs production URLs.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch77-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch77-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Keep `config.prod.toml` and `config.dev.toml` in the repo.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch77-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch77-007": {
+          "speaker": "narrator",
+          "text": "Local dev needs a database. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Commit `.env.example` listing variable names; developers copy it to `.env` and fill in local values, with `.env` gitignored",
+              "next": "ch77-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Commit `.env.example` listing variable names; developers copy it to `.env` and fill in local values, with `.env` gitignored",
+              "why": "New devs see exactly which settings are needed without real secrets entering the repo."
+            },
+            {
+              "text": "Commit a `.env` filled with local passwords",
+              "next": "ch77-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Commit a `.env` filled with local passwords",
+              "why": "Local passwords often resemble production ones, leaks are costly, and teammates overwrite each other."
+            },
+            {
+              "text": "Skip the example file and make newcomers read code to find env vars",
+              "next": "ch77-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Skip the example file and make newcomers read code to find env vars",
+              "why": "Newcomers miss a variable, can't start the service, and guess for a while."
+            }
+          ]
+        },
+        "ch77-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Commit `.env.example` listing variable names; developers copy it to `.env` and fill in local values, with `.env` gitignored.\nThis holds.",
+          "next": "ch77-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch77-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Commit a `.env` filled with local passwords.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch77-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch77-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Skip the example file and make newcomers read code to find env vars.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch77-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch77-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch77-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch77-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch78",
+      "number": "78",
+      "title": "Service Supervision",
+      "tagline": "You start the service with `nohup ./backend &`; after a reboot it never comes back and users complain for two days.",
+      "goal": "Use systemd to supervise the service with proper restart policy and logging.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch78-001",
+      "complete": {
+        "title": "Cleared: Service Supervision",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch78-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "Service Supervision",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ ps aux | grep backend"
+            ],
+            [
+              "dim",
+              "(no process after reboot)"
+            ]
+          ]
+        },
+        "ch78-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Service Supervision",
+          "lines": [
+            [
+              "out",
+              "[Service]"
+            ],
+            [
+              "out",
+              "ExecStart=/opt/backend/backend"
+            ],
+            [
+              "ok",
+              "Restart=on-failure"
+            ]
+          ]
+        },
+        "ch78-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "Service Supervision",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ systemctl status backend"
+            ],
+            [
+              "ok",
+              "Active: active (running)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch78-001": {
+          "speaker": "narrator",
+          "text": "You start the service with `nohup ./backend &`; after a reboot it never comes back and users complain for two days.\nThe problem is right in front of you.",
+          "next": "ch78-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch78-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Use systemd to supervise the service with proper restart policy and logging.",
+          "next": "ch78-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch78-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch78-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch78-004": {
+          "speaker": "narrator",
+          "text": "How do you keep the backend running? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Write a systemd unit with `Restart=on-failure`, `RestartSec=3`, and `WantedBy=multi-user.target`, and read logs via `journalctl`",
+              "next": "ch78-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Write a systemd unit with `Restart=on-failure`, `RestartSec=3`, and `WantedBy=multi-user.target`, and read logs via `journalctl`",
+              "why": "systemd handles boot startup, automatic restart on crash, and log collection — far more reliable than `nohup` and `&`."
+            },
+            {
+              "text": "Keep `nohup` with `&` and add a cron job to check every minute",
+              "next": "ch78-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Keep `nohup` with `&` and add a cron job to check every minute",
+              "why": "Cron checks are delayed by up to a minute and don't start anything after a reboot."
+            },
+            {
+              "text": "Run it inside `screen` or `tmux`",
+              "next": "ch78-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Run it inside `screen` or `tmux`",
+              "why": "A session crash or reboot kills it, nobody notices, and management is awkward."
+            }
+          ]
+        },
+        "ch78-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Write a systemd unit with `Restart=on-failure`, `RestartSec=3`, and `WantedBy=multi-user.target`, and read logs via `journalctl`.\nThis holds.",
+          "next": "ch78-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch78-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Keep `nohup` with `&` and add a cron job to check every minute.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch78-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch78-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Run it inside `screen` or `tmux`.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch78-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch78-007": {
+          "speaker": "narrator",
+          "text": "systemd restarts 200 times in five minutes. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Add `RestartSec` to pace restarts, use `StartLimitBurst` and `StartLimitIntervalSec` as a breaker, and read logs for the root cause",
+              "next": "ch78-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Add `RestartSec` to pace restarts, use `StartLimitBurst` and `StartLimitIntervalSec` as a breaker, and read logs for the root cause",
+              "why": "Rapid restarts mean startup fails; pacing prevents log spam and wasted resources while logs reveal the cause."
+            },
+            {
+              "text": "Set `Restart=no` so it stops restarting",
+              "next": "ch78-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Set `Restart=no` so it stops restarting",
+              "why": "Even transient crashes won't recover; a dead service stays dead."
+            },
+            {
+              "text": "Disable logging to hide the restart spam",
+              "next": "ch78-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Disable logging to hide the restart spam",
+              "why": "Logs are your only clue to the root cause; turning them off leaves you guessing."
+            }
+          ]
+        },
+        "ch78-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Add `RestartSec` to pace restarts, use `StartLimitBurst` and `StartLimitIntervalSec` as a breaker, and read logs for the root cause.\nThis holds.",
+          "next": "ch78-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch78-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Set `Restart=no` so it stops restarting.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch78-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch78-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Disable logging to hide the restart spam.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch78-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch78-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch78-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch78-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch79",
+      "number": "79",
+      "title": "Graceful Shutdown",
+      "tagline": "A `systemctl restart backend` hard-cuts 30 in-flight requests and users see 502s.",
+      "goal": "Implement graceful shutdown: stop accepting new requests on SIGTERM and let in-flight ones finish.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch79-001",
+      "complete": {
+        "title": "Cleared: Graceful Shutdown",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch79-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Graceful Shutdown",
+          "lines": [
+            [
+              "warn",
+              "SIGTERM received"
+            ],
+            [
+              "err",
+              "30 requests aborted"
+            ]
+          ]
+        },
+        "ch79-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Graceful Shutdown",
+          "lines": [
+            [
+              "ok",
+              "axum::serve(listener, app)"
+            ],
+            [
+              "ok",
+              "    .with_graceful_shutdown(shutdown_signal())"
+            ],
+            [
+              "dim",
+              "    .await?;"
+            ]
+          ]
+        },
+        "ch79-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Graceful Shutdown",
+          "lines": [
+            [
+              "ok",
+              "shutdown: waiting for 2 active requests"
+            ],
+            [
+              "ok",
+              "pool closed, bye"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch79-001": {
+          "speaker": "narrator",
+          "text": "A `systemctl restart backend` hard-cuts 30 in-flight requests and users see 502s.\nThe problem is right in front of you.",
+          "next": "ch79-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch79-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Implement graceful shutdown: stop accepting new requests on SIGTERM and let in-flight ones finish.",
+          "next": "ch79-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch79-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch79-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch79-004": {
+          "speaker": "narrator",
+          "text": "How do you avoid dropping requests during releases? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Listen for `SIGTERM` and use `axum::serve(...).with_graceful_shutdown(signal)` to finish open connections before exiting",
+              "next": "ch79-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Listen for `SIGTERM` and use `axum::serve(...).with_graceful_shutdown(signal)` to finish open connections before exiting",
+              "why": "systemd sends SIGTERM first; graceful shutdown lets active requests complete while new ones are routed elsewhere or retried."
+            },
+            {
+              "text": "Just `kill -9` or let the process be killed immediately",
+              "next": "ch79-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Just `kill -9` or let the process be killed immediately",
+              "why": "Connections drop abruptly, clients get no response, and half-written database state can remain."
+            },
+            {
+              "text": "Sleep 10 seconds before exiting to look graceful",
+              "next": "ch79-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Sleep 10 seconds before exiting to look graceful",
+              "why": "New requests keep arriving during the sleep and still get cut after 10 seconds."
+            }
+          ]
+        },
+        "ch79-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Listen for `SIGTERM` and use `axum::serve(...).with_graceful_shutdown(signal)` to finish open connections before exiting.\nThis holds.",
+          "next": "ch79-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch79-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Just `kill -9` or let the process be killed immediately.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch79-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch79-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Sleep 10 seconds before exiting to look graceful.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch79-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch79-007": {
+          "speaker": "narrator",
+          "text": "After the shutdown signal, what about database connections and background tasks? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Set an overall shutdown timeout (say 15 seconds) then force-exit, and close the pool with `pool.close().await` while awaiting background tasks",
+              "next": "ch79-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Set an overall shutdown timeout (say 15 seconds) then force-exit, and close the pool with `pool.close().await` while awaiting background tasks",
+              "why": "A total timeout guarantees exit, `pool.close()` waits for borrowed connections, and background tasks aren't cut mid-work."
+            },
+            {
+              "text": "Call `process::exit(0)` immediately on signal",
+              "next": "ch79-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Call `process::exit(0)` immediately on signal",
+              "why": "All in-progress writes are interrupted and data may be half-written."
+            },
+            {
+              "text": "Wait indefinitely for all requests without a timeout",
+              "next": "ch79-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Wait indefinitely for all requests without a timeout",
+              "why": "One stuck connection blocks exit forever until systemd force-kills it."
+            }
+          ]
+        },
+        "ch79-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Set an overall shutdown timeout (say 15 seconds) then force-exit, and close the pool with `pool.close().await` while awaiting background tasks.\nThis holds.",
+          "next": "ch79-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch79-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Call `process::exit(0)` immediately on signal.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch79-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch79-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Wait indefinitely for all requests without a timeout.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch79-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch79-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch79-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch79-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch80",
+      "number": "80",
+      "title": "Health Checks",
+      "tagline": "Your `/health` always returns 200; the database is down and the load balancer keeps sending traffic.",
+      "goal": "Separate liveness from readiness so health checks reflect real service state.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch80-001",
+      "complete": {
+        "title": "Cleared: Health Checks",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch80-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Health Checks",
+          "lines": [
+            [
+              "ok",
+              "GET /health 200 {\"status\":\"ok\"}"
+            ],
+            [
+              "dim",
+              "(database is actually down)"
+            ]
+          ]
+        },
+        "ch80-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Health Checks",
+          "lines": [
+            [
+              "ok",
+              "async fn ready(State(state): State<AppState>) -> StatusCode {"
+            ],
+            [
+              "ok",
+              "    sqlx::query(\"SELECT 1\").execute(&state.pool).await"
+            ],
+            [
+              "dim",
+              "}"
+            ]
+          ]
+        },
+        "ch80-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Health Checks",
+          "lines": [
+            [
+              "warn",
+              "GET /health/ready 503"
+            ],
+            [
+              "out",
+              "{\"status\":\"degraded\"}"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch80-001": {
+          "speaker": "narrator",
+          "text": "Your `/health` always returns 200; the database is down and the load balancer keeps sending traffic.\nThe problem is right in front of you.",
+          "next": "ch80-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch80-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Separate liveness from readiness so health checks reflect real service state.",
+          "next": "ch80-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch80-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch80-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch80-004": {
+          "speaker": "narrator",
+          "text": "What should `/health` check? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Split into `/health/live` (200 while the process runs) and `/health/ready` (200 only when the database and key dependencies are reachable)",
+              "next": "ch80-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Split into `/health/live` (200 while the process runs) and `/health/ready` (200 only when the database and key dependencies are reachable)",
+              "why": "Liveness decides restarts, readiness decides traffic; mixing them makes dependency blips restart healthy processes."
+            },
+            {
+              "text": "One `/health` checking every dependency and returning 500 if any fails",
+              "next": "ch80-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: One `/health` checking every dependency and returning 500 if any fails",
+              "why": "A brief database blip makes the orchestrator think the process died and restart it repeatedly."
+            },
+            {
+              "text": "Always return 200 from `/health` without checking",
+              "next": "ch80-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Always return 200 from `/health` without checking",
+              "why": "Load balancers and monitoring are fooled; the service is down and nobody knows."
+            }
+          ]
+        },
+        "ch80-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Split into `/health/live` (200 while the process runs) and `/health/ready` (200 only when the database and key dependencies are reachable).\nThis holds.",
+          "next": "ch80-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch80-005b": {
+          "speaker": "narrator",
+          "text": "You pick: One `/health` checking every dependency and returning 500 if any fails.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch80-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch80-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Always return 200 from `/health` without checking.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch80-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch80-007": {
+          "speaker": "narrator",
+          "text": "Should readiness run a real query on the database? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Run a lightweight query with a timeout (like `SELECT 1`) and cache the result for a few seconds so checks don't hammer the database",
+              "next": "ch80-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Run a lightweight query with a timeout (like `SELECT 1`) and cache the result for a few seconds so checks don't hammer the database",
+              "why": "A real query detects broken connections, and caching for a few seconds keeps frequent probes from becoming load themselves."
+            },
+            {
+              "text": "Just check whether the pool object exists",
+              "next": "ch80-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Just check whether the pool object exists",
+              "why": "The pool object stays in memory even when the database is gone, so the check means nothing."
+            },
+            {
+              "text": "Run a full `SELECT * FROM users` on every probe",
+              "next": "ch80-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Run a full `SELECT * FROM users` on every probe",
+              "why": "The probe itself becomes a heavy query and slows the database under frequent checks."
+            }
+          ]
+        },
+        "ch80-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Run a lightweight query with a timeout (like `SELECT 1`) and cache the result for a few seconds so checks don't hammer the database.\nThis holds.",
+          "next": "ch80-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch80-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Just check whether the pool object exists.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch80-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch80-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Run a full `SELECT * FROM users` on every probe.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch80-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch80-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch80-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch80-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch81",
+      "number": "81",
+      "title": "Metric Labels",
+      "tagline": "You use user ID as a Prometheus label and memory grows 8GB in a week.",
+      "goal": "Use metric labels correctly and avoid high cardinality dragging down monitoring.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch81-001",
+      "complete": {
+        "title": "Cleared: Metric Labels",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch81-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Metric Labels",
+          "lines": [
+            [
+              "err",
+              "http_requests_total{user_id='42', request_id='7f3a'}"
+            ],
+            [
+              "dim",
+              "(cardinality explosion)"
+            ]
+          ]
+        },
+        "ch81-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Metric Labels",
+          "lines": [
+            [
+              "ok",
+              "http_requests_total{method='GET', route='/api/users/:id', status='200'}"
+            ],
+            [
+              "dim",
+              "(low-cardinality labels)"
+            ]
+          ]
+        },
+        "ch81-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Metric Labels",
+          "lines": [
+            [
+              "ok",
+              "series count: 120"
+            ],
+            [
+              "dim",
+              "(was 400,000)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch81-001": {
+          "speaker": "narrator",
+          "text": "You use user ID as a Prometheus label and memory grows 8GB in a week.\nThe problem is right in front of you.",
+          "next": "ch81-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch81-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Use metric labels correctly and avoid high cardinality dragging down monitoring.",
+          "next": "ch81-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch81-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch81-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch81-004": {
+          "speaker": "narrator",
+          "text": "How do you label the request counter? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Use only low-cardinality labels: method, route template, and status code, e.g. `http_requests_total{method='GET',route='/api/users/:id',status='200'}`",
+              "next": "ch81-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Use only low-cardinality labels: method, route template, and status code, e.g. `http_requests_total{method='GET',route='/api/users/:id',status='200'}`",
+              "why": "Each label combination creates a time series; low cardinality stays manageable while high-cardinality fields like user IDs explode series count."
+            },
+            {
+              "text": "Add user ID and request ID as labels for precise debugging",
+              "next": "ch81-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Add user ID and request ID as labels for precise debugging",
+              "why": "With hundreds of thousands of users, series count explodes and Prometheus memory and queries collapse."
+            },
+            {
+              "text": "Use the full URL including query string as a label",
+              "next": "ch81-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Use the full URL including query string as a label",
+              "why": "Every distinct query string creates a new series, and cardinality runs away just the same."
+            }
+          ]
+        },
+        "ch81-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Use only low-cardinality labels: method, route template, and status code, e.g. `http_requests_total{method='GET',route='/api/users/:id',status='200'}`.\nThis holds.",
+          "next": "ch81-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch81-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Add user ID and request ID as labels for precise debugging.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch81-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch81-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Use the full URL including query string as a label.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch81-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch81-007": {
+          "speaker": "narrator",
+          "text": "You want to trace a single request by user. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Correlate with `request_id` across logs and traces; keep metrics aggregated only",
+              "next": "ch81-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Correlate with `request_id` across logs and traces; keep metrics aggregated only",
+              "why": "Logs and traces record individual events while metrics aggregate trends — each has its job."
+            },
+            {
+              "text": "Put user info into metric labels",
+              "next": "ch81-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Put user info into metric labels",
+              "why": "High cardinality plus user data leaking into your monitoring system."
+            },
+            {
+              "text": "Turn off metrics and rely on logs only",
+              "next": "ch81-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Turn off metrics and rely on logs only",
+              "why": "Logs are costly and poor for trends and alerting; dashboards become slow."
+            }
+          ]
+        },
+        "ch81-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Correlate with `request_id` across logs and traces; keep metrics aggregated only.\nThis holds.",
+          "next": "ch81-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch81-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Put user info into metric labels.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch81-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch81-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Turn off metrics and rely on logs only.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch81-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch81-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch81-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch81-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch82",
+      "number": "82",
+      "title": "Log Levels",
+      "tagline": "Production runs with `RUST_LOG=debug`, writes 80GB of logs a day, fills the disk, and takes the service down.",
+      "goal": "Set log levels and sampling so you can see problems without filling the disk.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch82-001",
+      "complete": {
+        "title": "Cleared: Log Levels",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch82-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "Log Levels",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ df -h /"
+            ],
+            [
+              "err",
+              "/dev/vda1 100% /"
+            ],
+            [
+              "dim",
+              "(80GB of logs)"
+            ]
+          ]
+        },
+        "ch82-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Log Levels",
+          "lines": [
+            [
+              "ok",
+              "RUST_LOG=info"
+            ],
+            [
+              "dim",
+              "(when needed: RUST_LOG=backend=debug)"
+            ]
+          ]
+        },
+        "ch82-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "Log Levels",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ df -h /"
+            ],
+            [
+              "ok",
+              "/dev/vda1 42% /"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch82-001": {
+          "speaker": "narrator",
+          "text": "Production runs with `RUST_LOG=debug`, writes 80GB of logs a day, fills the disk, and takes the service down.\nThe problem is right in front of you.",
+          "next": "ch82-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch82-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Set log levels and sampling so you can see problems without filling the disk.",
+          "next": "ch82-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch82-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch82-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch82-004": {
+          "speaker": "narrator",
+          "text": "What log level do you use in production? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Default to `info`, temporarily switch to `debug` or per-module levels when debugging, then revert, with log rotation configured",
+              "next": "ch82-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Default to `info`, temporarily switch to `debug` or per-module levels when debugging, then revert, with log rotation configured",
+              "why": "`info` captures key events and errors at manageable volume; `debug` is for investigations, and rotation prevents disk-full outages."
+            },
+            {
+              "text": "Keep `trace` on in production for complete information",
+              "next": "ch82-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Keep `trace` on in production for complete information",
+              "why": "Hundreds of lines per request fill disks and saturate IO while drowning the useful lines."
+            },
+            {
+              "text": "Keep only `error` and drop everything else",
+              "next": "ch82-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Keep only `error` and drop everything else",
+              "why": "When something breaks you can't see request paths or context and are left guessing."
+            }
+          ]
+        },
+        "ch82-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Default to `info`, temporarily switch to `debug` or per-module levels when debugging, then revert, with log rotation configured.\nThis holds.",
+          "next": "ch82-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch82-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Keep `trace` on in production for complete information.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch82-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch82-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Keep only `error` and drop everything else.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch82-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch82-007": {
+          "speaker": "narrator",
+          "text": "High-traffic request logs flood the output. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Sample normal requests or log only slow ones and errors, keeping `request_id` for correlation",
+              "next": "ch82-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Sample normal requests or log only slow ones and errors, keeping `request_id` for correlation",
+              "why": "Sampling cuts volume while slow requests and errors stay fully logged for debugging."
+            },
+            {
+              "text": "Log full request and response bodies for every request",
+              "next": "ch82-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Log full request and response bodies for every request",
+              "why": "Log volume explodes and passwords or tokens can end up in the logs."
+            },
+            {
+              "text": "Delete all normal request logs",
+              "next": "ch82-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Delete all normal request logs",
+              "why": "Traffic spikes and anomalies become invisible with no baseline to compare against."
+            }
+          ]
+        },
+        "ch82-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Sample normal requests or log only slow ones and errors, keeping `request_id` for correlation.\nThis holds.",
+          "next": "ch82-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch82-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Log full request and response bodies for every request.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch82-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch82-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Delete all normal request logs.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch82-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch82-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch82-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch82-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch83",
+      "number": "83",
+      "title": "Alert Fatigue",
+      "tagline": "Your alert channel fires 300 times a day, everyone muted it, and nobody saw the real outage.",
+      "goal": "Set sensible alert thresholds and severity so alert fatigue doesn't hide real incidents.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch83-001",
+      "complete": {
+        "title": "Cleared: Alert Fatigue",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch83-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Alert Fatigue",
+          "lines": [
+            [
+              "warn",
+              "CPU 51% (daily x280)"
+            ],
+            [
+              "dim",
+              "(nobody reads it anymore)"
+            ]
+          ]
+        },
+        "ch83-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Alert Fatigue",
+          "lines": [
+            [
+              "ok",
+              "error_rate > 5% for 5m"
+            ],
+            [
+              "ok",
+              "severity: critical"
+            ]
+          ]
+        },
+        "ch83-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Alert Fatigue",
+          "lines": [
+            [
+              "err",
+              "error_rate 12% since 03:12"
+            ],
+            [
+              "ok",
+              "runbook: /docs/runbooks/5xx.md"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch83-001": {
+          "speaker": "narrator",
+          "text": "Your alert channel fires 300 times a day, everyone muted it, and nobody saw the real outage.\nThe problem is right in front of you.",
+          "next": "ch83-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch83-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Set sensible alert thresholds and severity so alert fatigue doesn't hide real incidents.",
+          "next": "ch83-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch83-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch83-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch83-004": {
+          "speaker": "narrator",
+          "text": "How do you set CPU alerts? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Alert on sustained threshold breaches (CPU > 90% for 5 minutes) and include user-facing signals like error rate and latency",
+              "next": "ch83-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Alert on sustained threshold breaches (CPU > 90% for 5 minutes) and include user-facing signals like error rate and latency",
+              "why": "Momentary spikes are normal; sustained breaches indicate trouble, and error rate and latency reflect what users feel."
+            },
+            {
+              "text": "Alert the moment CPU passes 50%",
+              "next": "ch83-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Alert the moment CPU passes 50%",
+              "why": "Normal traffic triggers it daily; alerts become noise and get ignored."
+            },
+            {
+              "text": "Monitor server metrics only, ignoring business error rates",
+              "next": "ch83-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Monitor server metrics only, ignoring business error rates",
+              "why": "CPU can look fine while every request returns 500; machine metrics alone miss real outages."
+            }
+          ]
+        },
+        "ch83-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Alert on sustained threshold breaches (CPU > 90% for 5 minutes) and include user-facing signals like error rate and latency.\nThis holds.",
+          "next": "ch83-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch83-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Alert the moment CPU passes 50%.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch83-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch83-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Monitor server metrics only, ignoring business error rates.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch83-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch83-007": {
+          "speaker": "narrator",
+          "text": "Where do alerts go? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Tier by severity: phone or SMS for critical outages, tickets or next-day for minor ones, with runbook links in each alert",
+              "next": "ch83-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Tier by severity: phone or SMS for critical outages, tickets or next-day for minor ones, with runbook links in each alert",
+              "why": "Tiering makes urgent issues visible without waking people for minor ones, and runbooks shorten response time."
+            },
+            {
+              "text": "Send every alert to one channel with sound and @everyone",
+              "next": "ch83-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Send every alert to one channel with sound and @everyone",
+              "why": "Too noisy; everyone learns to ignore it, including real critical alerts."
+            },
+            {
+              "text": "Log everything and wait for user complaints",
+              "next": "ch83-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Log everything and wait for user complaints",
+              "why": "By the time users complain the outage has already cost the business."
+            }
+          ]
+        },
+        "ch83-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Tier by severity: phone or SMS for critical outages, tickets or next-day for minor ones, with runbook links in each alert.\nThis holds.",
+          "next": "ch83-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch83-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Send every alert to one channel with sound and @everyone.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch83-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch83-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Log everything and wait for user complaints.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch83-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch83-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch83-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch83-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch84",
+      "number": "84",
+      "title": "Canary Releases",
+      "tagline": "The new version goes live for everyone, errors spike, and every user is hit at once.",
+      "goal": "Roll out with canary releases, ramping traffic gradually and stopping early on trouble.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch84-001",
+      "complete": {
+        "title": "Cleared: Canary Releases",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch84-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Canary Releases",
+          "lines": [
+            [
+              "warn",
+              "canary 1% -> 10%"
+            ],
+            [
+              "err",
+              "p99 latency 30ms -> 210ms"
+            ]
+          ]
+        },
+        "ch84-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Canary Releases",
+          "lines": [
+            [
+              "ok",
+              "if canary_error_rate > 2% { rollback(); }"
+            ],
+            [
+              "dim",
+              "(roll back on anomaly)"
+            ]
+          ]
+        },
+        "ch84-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Canary Releases",
+          "lines": [
+            [
+              "ok",
+              "rollback complete: 100% traffic on v1.0.0"
+            ],
+            [
+              "dim",
+              "(issue contained to 1% of users)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch84-001": {
+          "speaker": "narrator",
+          "text": "The new version goes live for everyone, errors spike, and every user is hit at once.\nThe problem is right in front of you.",
+          "next": "ch84-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch84-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Roll out with canary releases, ramping traffic gradually and stopping early on trouble.",
+          "next": "ch84-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch84-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch84-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch84-004": {
+          "speaker": "narrator",
+          "text": "How do you roll out a new version? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Send 1% of traffic first, watch error rate and latency, then ramp to 10%, 50%, 100%, rolling back immediately on anomalies",
+              "next": "ch84-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Send 1% of traffic first, watch error rate and latency, then ramp to 10%, 50%, 100%, rolling back immediately on anomalies",
+              "why": "Small traffic limits the blast radius, and metric-driven ramps are far more reliable than gut feeling."
+            },
+            {
+              "text": "Ship to 100% once tests pass",
+              "next": "ch84-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Ship to 100% once tests pass",
+              "why": "Tests can't cover real traffic and data; any issue hits every user at once."
+            },
+            {
+              "text": "Judge canary success by whether anyone complains",
+              "next": "ch84-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Judge canary success by whether anyone complains",
+              "why": "Users rarely complain proactively; by the time they do, errors may be widespread."
+            }
+          ]
+        },
+        "ch84-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Send 1% of traffic first, watch error rate and latency, then ramp to 10%, 50%, 100%, rolling back immediately on anomalies.\nThis holds.",
+          "next": "ch84-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch84-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Ship to 100% once tests pass.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch84-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch84-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Judge canary success by whether anyone complains.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch84-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch84-007": {
+          "speaker": "narrator",
+          "text": "During the canary, latency rises on the new version. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Route traffic back to the old version immediately, preserve logs and metrics, and investigate before retrying",
+              "next": "ch84-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Route traffic back to the old version immediately, preserve logs and metrics, and investigate before retrying",
+              "why": "Stop the bleeding first: rolling back beats debugging in place, and preserving state helps find the cause."
+            },
+            {
+              "text": "Keep watching; latency might drop by itself",
+              "next": "ch84-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Keep watching; latency might drop by itself",
+              "why": "Problems rarely fix themselves; continuing exposes more users."
+            },
+            {
+              "text": "Disable logs on the new version to avoid exposing the problem",
+              "next": "ch84-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Disable logs on the new version to avoid exposing the problem",
+              "why": "Logs are how you diagnose it; turning them off leaves you clueless even after rolling back."
+            }
+          ]
+        },
+        "ch84-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Route traffic back to the old version immediately, preserve logs and metrics, and investigate before retrying.\nThis holds.",
+          "next": "ch84-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch84-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Keep watching; latency might drop by itself.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch84-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch84-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Disable logs on the new version to avoid exposing the problem.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch84-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch84-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch84-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch84-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch85",
+      "number": "85",
+      "title": "Rollback Plan",
+      "tagline": "The new release has a bug, you try to roll back, and the migration already dropped a column the old code needs.",
+      "goal": "Make every release reversible: both code and migrations must be backward compatible.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch85-001",
+      "complete": {
+        "title": "Cleared: Rollback Plan",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch85-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Rollback Plan",
+          "lines": [
+            [
+              "err",
+              "rollback failed: column \"nickname\" does not exist"
+            ],
+            [
+              "dim",
+              "(migration dropped the old column)"
+            ]
+          ]
+        },
+        "ch85-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Rollback Plan",
+          "lines": [
+            [
+              "ok",
+              "ALTER TABLE users ADD COLUMN display_name TEXT;"
+            ],
+            [
+              "dim",
+              "-- drop old column only after dual-write period"
+            ]
+          ]
+        },
+        "ch85-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "Rollback Plan",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ systemctl restart backend"
+            ],
+            [
+              "ok",
+              "rollback to v1.0.0 succeeded in 4s"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch85-001": {
+          "speaker": "narrator",
+          "text": "The new release has a bug, you try to roll back, and the migration already dropped a column the old code needs.\nThe problem is right in front of you.",
+          "next": "ch85-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch85-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Make every release reversible: both code and migrations must be backward compatible.",
+          "next": "ch85-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch85-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch85-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch85-004": {
+          "speaker": "narrator",
+          "text": "How do you guarantee rollback before releasing? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Keep the previous binary and use expand-contract migrations: add the new column and dual-write while old code still works, then drop the old column later",
+              "next": "ch85-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Keep the previous binary and use expand-contract migrations: add the new column and dual-write while old code still works, then drop the old column later",
+              "why": "Rolling back code is swapping the binary; as long as the schema still supports old code, rollback takes seconds."
+            },
+            {
+              "text": "Rename and drop columns in the migration in one shot",
+              "next": "ch85-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Rename and drop columns in the migration in one shot",
+              "why": "Old code breaks immediately; rolling back queries a missing column and extends the outage."
+            },
+            {
+              "text": "Skip migrations and handle both schemas in code",
+              "next": "ch85-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Skip migrations and handle both schemas in code",
+              "why": "Code gets messier and some version of schema and code will mismatch eventually."
+            }
+          ]
+        },
+        "ch85-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Keep the previous binary and use expand-contract migrations: add the new column and dual-write while old code still works, then drop the old column later.\nThis holds.",
+          "next": "ch85-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch85-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Rename and drop columns in the migration in one shot.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch85-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch85-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Skip migrations and handle both schemas in code.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch85-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch85-007": {
+          "speaker": "narrator",
+          "text": "After rollback the database already holds data written by the new version. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Design changes so old code can read new data (nullable fields with defaults), losing nothing after rollback",
+              "next": "ch85-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Design changes so old code can read new data (nullable fields with defaults), losing nothing after rollback",
+              "why": "Forward-compatible data formats let old and new code coexist; rollback needs no data cleanup."
+            },
+            {
+              "text": "Drop all new-field data during rollback",
+              "next": "ch85-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Drop all new-field data during rollback",
+              "why": "The new version wrote real user data; deleting it is permanent data loss."
+            },
+            {
+              "text": "Manually rewrite the database back to the old format before rollback",
+              "next": "ch85-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Manually rewrite the database back to the old format before rollback",
+              "why": "Hand-editing the database during an incident is risky and easy to get wrong or miss rows."
+            }
+          ]
+        },
+        "ch85-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Design changes so old code can read new data (nullable fields with defaults), losing nothing after rollback.\nThis holds.",
+          "next": "ch85-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch85-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Drop all new-field data during rollback.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch85-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch85-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Manually rewrite the database back to the old format before rollback.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch85-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch85-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch85-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch85-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch86",
+      "number": "86",
+      "title": "Zero-Downtime Deploys",
+      "tagline": "Every release has a three-second gap during restart, and users keep hitting 502s.",
+      "goal": "Use blue-green or rolling deploys to ship without downtime.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch86-001",
+      "complete": {
+        "title": "Cleared: Zero-Downtime Deploys",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch86-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Zero-Downtime Deploys",
+          "lines": [
+            [
+              "err",
+              "restarting backend: 502 for 3s"
+            ],
+            [
+              "dim",
+              "(seconds of downtime every release)"
+            ]
+          ]
+        },
+        "ch86-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Zero-Downtime Deploys",
+          "lines": [
+            [
+              "out",
+              "upstream backend {"
+            ],
+            [
+              "ok",
+              "    server 127.0.0.1:3000;"
+            ],
+            [
+              "dim",
+              "    server 127.0.0.1:3001 backup;"
+            ]
+          ]
+        },
+        "ch86-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "Zero-Downtime Deploys",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ nginx -s reload"
+            ],
+            [
+              "ok",
+              "new version serving 0 errors"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch86-001": {
+          "speaker": "narrator",
+          "text": "Every release has a three-second gap during restart, and users keep hitting 502s.\nThe problem is right in front of you.",
+          "next": "ch86-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch86-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Use blue-green or rolling deploys to ship without downtime.",
+          "next": "ch86-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch86-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch86-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch86-004": {
+          "speaker": "narrator",
+          "text": "With a single server, how do you deploy without downtime? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Switch traffic via a reverse proxy: the old version keeps serving while the new one starts on another port, passes health checks, takes the upstream, and the old one stops",
+              "next": "ch86-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Switch traffic via a reverse proxy: the old version keeps serving while the new one starts on another port, passes health checks, takes the upstream, and the old one stops",
+              "why": "Old and new coexist; the proxy only switches after health checks pass, so users never hit connection refused."
+            },
+            {
+              "text": "Stop the old service, start the new one, and accept a few seconds down",
+              "next": "ch86-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Stop the old service, start the new one, and accept a few seconds down",
+              "why": "Every release produces errors and complaints; with frequent deploys the experience is awful."
+            },
+            {
+              "text": "Use `kill -9` then start the new process to be faster",
+              "next": "ch86-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Use `kill -9` then start the new process to be faster",
+              "why": "Force-killing cuts active requests and can leave corrupted data and files."
+            }
+          ]
+        },
+        "ch86-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Switch traffic via a reverse proxy: the old version keeps serving while the new one starts on another port, passes health checks, takes the upstream, and the old one stops.\nThis holds.",
+          "next": "ch86-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch86-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Stop the old service, start the new one, and accept a few seconds down.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch86-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch86-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Use `kill -9` then start the new process to be faster.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch86-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch86-007": {
+          "speaker": "narrator",
+          "text": "The new version fails to start. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Leave the proxy pointing at the old upstream, have the deploy script fail loudly, and keep serving the old version",
+              "next": "ch86-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Leave the proxy pointing at the old upstream, have the deploy script fail loudly, and keep serving the old version",
+              "why": "No traffic switches without health checks, so the failure stays in the deploy stage and users notice nothing."
+            },
+            {
+              "text": "Stop the old version first and start the new one; rollback is the same",
+              "next": "ch86-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Stop the old version first and start the new one; rollback is the same",
+              "why": "If the new one won't start and the old one is already stopped, the whole site is down."
+            },
+            {
+              "text": "Retry starting the new version 10 times and ignore the old one",
+              "next": "ch86-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Retry starting the new version 10 times and ignore the old one",
+              "why": "Nothing is serving during retries; users see errors for longer."
+            }
+          ]
+        },
+        "ch86-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Leave the proxy pointing at the old upstream, have the deploy script fail loudly, and keep serving the old version.\nThis holds.",
+          "next": "ch86-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch86-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Stop the old version first and start the new one; rollback is the same.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch86-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch86-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Retry starting the new version 10 times and ignore the old one.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch86-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch86-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch86-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch86-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch87",
+      "number": "87",
+      "title": "Container Builds",
+      "tagline": "Your Dockerfile copies the whole source and `target/`, the image is 1.8GB, and every build re-downloads dependencies.",
+      "goal": "Use multi-stage builds and proper layer ordering to shrink images and speed builds.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch87-001",
+      "complete": {
+        "title": "Cleared: Container Builds",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch87-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "Container Builds",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ docker images backend"
+            ],
+            [
+              "err",
+              "backend latest 1.82GB"
+            ]
+          ]
+        },
+        "ch87-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Container Builds",
+          "lines": [
+            [
+              "out",
+              "FROM rust:1.80 AS builder"
+            ],
+            [
+              "out",
+              "FROM debian:bookworm-slim"
+            ],
+            [
+              "ok",
+              "COPY --from=builder /app/target/release/backend /usr/local/bin/backend"
+            ]
+          ]
+        },
+        "ch87-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "Container Builds",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ docker images backend"
+            ],
+            [
+              "ok",
+              "backend latest 48MB"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch87-001": {
+          "speaker": "narrator",
+          "text": "Your Dockerfile copies the whole source and `target/`, the image is 1.8GB, and every build re-downloads dependencies.\nThe problem is right in front of you.",
+          "next": "ch87-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch87-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Use multi-stage builds and proper layer ordering to shrink images and speed builds.",
+          "next": "ch87-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch87-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch87-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch87-004": {
+          "speaker": "narrator",
+          "text": "How do you build the Rust service image? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Use multi-stage builds: compile in a builder stage, then copy only the binary and required files into a slim runtime image",
+              "next": "ch87-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Use multi-stage builds: compile in a builder stage, then copy only the binary and required files into a slim runtime image",
+              "why": "The final image excludes compilers, source, and caches — dropping from GBs to tens of MBs and shrinking the attack surface."
+            },
+            {
+              "text": "Start from `rust:latest` and COPY the entire project",
+              "next": "ch87-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Start from `rust:latest` and COPY the entire project",
+              "why": "The image carries the whole toolchain and source, huge and slow to pull and deploy."
+            },
+            {
+              "text": "Leave `target/` in the image for easy debugging",
+              "next": "ch87-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Leave `target/` in the image for easy debugging",
+              "why": "`target/` is gigabytes; image transfer and startup suffer."
+            }
+          ]
+        },
+        "ch87-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Use multi-stage builds: compile in a builder stage, then copy only the binary and required files into a slim runtime image.\nThis holds.",
+          "next": "ch87-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch87-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Start from `rust:latest` and COPY the entire project.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch87-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch87-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Leave `target/` in the image for easy debugging.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch87-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch87-007": {
+          "speaker": "narrator",
+          "text": "Every one-line change re-downloads all dependencies. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "COPY `Cargo.toml` and `Cargo.lock` first and build the dependency layer, then COPY the source to use layer caching",
+              "next": "ch87-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: COPY `Cargo.toml` and `Cargo.lock` first and build the dependency layer, then COPY the source to use layer caching",
+              "why": "The dependency layer only rebuilds when `Cargo.lock` changes, so daily code edits mostly hit cache."
+            },
+            {
+              "text": "Always run `docker build --no-cache` for cleanliness",
+              "next": "ch87-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Always run `docker build --no-cache` for cleanliness",
+              "why": "Every build re-downloads and recompiles from scratch, turning seconds into ten-plus minutes."
+            },
+            {
+              "text": "COPY everything as one layer to reduce layer count",
+              "next": "ch87-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: COPY everything as one layer to reduce layer count",
+              "why": "Any file change invalidates the whole layer and rebuilds dependencies every time."
+            }
+          ]
+        },
+        "ch87-008a": {
+          "speaker": "narrator",
+          "text": "You pick: COPY `Cargo.toml` and `Cargo.lock` first and build the dependency layer, then COPY the source to use layer caching.\nThis holds.",
+          "next": "ch87-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch87-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Always run `docker build --no-cache` for cleanliness.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch87-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch87-008c": {
+          "speaker": "narrator",
+          "text": "You pick: COPY everything as one layer to reduce layer count.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch87-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch87-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch87-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch87-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch88",
+      "number": "88",
+      "title": "Container Runtime",
+      "tagline": "The service runs as root, logs are all UTC, and `docker stop` takes 10 seconds every time.",
+      "goal": "Configure containers properly: non-root, signal handling, and timezones.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch88-001",
+      "complete": {
+        "title": "Cleared: Container Runtime",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch88-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "Container Runtime",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ docker inspect -f '{{.Config.User}}' backend"
+            ],
+            [
+              "err",
+              "User = root"
+            ],
+            [
+              "dim",
+              "(empty = root)"
+            ]
+          ]
+        },
+        "ch88-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Container Runtime",
+          "lines": [
+            [
+              "ok",
+              "USER app"
+            ],
+            [
+              "ok",
+              "ENTRYPOINT ['/usr/local/bin/backend']"
+            ]
+          ]
+        },
+        "ch88-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "Container Runtime",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ docker stop backend"
+            ],
+            [
+              "ok",
+              "backend (exit 0) in 0.4s"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch88-001": {
+          "speaker": "narrator",
+          "text": "The service runs as root, logs are all UTC, and `docker stop` takes 10 seconds every time.\nThe problem is right in front of you.",
+          "next": "ch88-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch88-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Configure containers properly: non-root, signal handling, and timezones.",
+          "next": "ch88-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch88-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch88-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch88-004": {
+          "speaker": "narrator",
+          "text": "What user should the container process run as? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Create a non-root user to run the service, granting file permissions only where needed",
+              "next": "ch88-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Create a non-root user to run the service, granting file permissions only where needed",
+              "why": "If the container is compromised, a non-root user limits the damage and can't touch host root."
+            },
+            {
+              "text": "Run as root by default to avoid permission setup",
+              "next": "ch88-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Run as root by default to avoid permission setup",
+              "why": "Root inside the container is dangerous on escape or host mounts, and scanners flag it."
+            },
+            {
+              "text": "Map the host root account into the container",
+              "next": "ch88-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Map the host root account into the container",
+              "why": "That hands host privileges to the container and makes isolation meaningless."
+            }
+          ]
+        },
+        "ch88-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Create a non-root user to run the service, granting file permissions only where needed.\nThis holds.",
+          "next": "ch88-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch88-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Run as root by default to avoid permission setup.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch88-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch88-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Map the host root account into the container.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch88-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch88-007": {
+          "speaker": "narrator",
+          "text": "`docker stop` always waits 10 seconds before exiting. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Start the binary with exec form (`ENTRYPOINT ['/usr/local/bin/backend']`) so it receives SIGTERM directly and shuts down gracefully",
+              "next": "ch88-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Start the binary with exec form (`ENTRYPOINT ['/usr/local/bin/backend']`) so it receives SIGTERM directly and shuts down gracefully",
+              "why": "Shell form makes PID 1 a shell, so SIGTERM never reaches the Rust process and it waits for the kill timeout."
+            },
+            {
+              "text": "Lower the stop timeout to 1 second for fast exits",
+              "next": "ch88-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Lower the stop timeout to 1 second for fast exits",
+              "why": "Requests get cut and graceful shutdown never runs."
+            },
+            {
+              "text": "Use `CMD backend`; it's the same thing",
+              "next": "ch88-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Use `CMD backend`; it's the same thing",
+              "why": "`CMD backend` uses shell form in the image too, so SIGTERM is still lost."
+            }
+          ]
+        },
+        "ch88-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Start the binary with exec form (`ENTRYPOINT ['/usr/local/bin/backend']`) so it receives SIGTERM directly and shuts down gracefully.\nThis holds.",
+          "next": "ch88-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch88-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Lower the stop timeout to 1 second for fast exits.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch88-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch88-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Use `CMD backend`; it's the same thing.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch88-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch88-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch88-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch88-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch89",
+      "number": "89",
+      "title": "Real Client IP",
+      "tagline": "After putting nginx in front, every logged request IP is `127.0.0.1` and rate limits and bans stop working.",
+      "goal": "Get the real client IP at the backend without being fooled by spoofed headers.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch89-001",
+      "complete": {
+        "title": "Cleared: Real Client IP",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch89-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Real Client IP",
+          "lines": [
+            [
+              "warn",
+              "POST /api/login ip=127.0.0.1"
+            ],
+            [
+              "warn",
+              "POST /api/login ip=127.0.0.1"
+            ],
+            [
+              "dim",
+              "(real IPs all lost)"
+            ]
+          ]
+        },
+        "ch89-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Real Client IP",
+          "lines": [
+            [
+              "ok",
+              "proxy_set_header X-Real-IP $remote_addr;"
+            ],
+            [
+              "ok",
+              "proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;"
+            ]
+          ]
+        },
+        "ch89-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Real Client IP",
+          "lines": [
+            [
+              "ok",
+              "POST /api/login ip=203.0.113.7"
+            ],
+            [
+              "dim",
+              "(the hop from the trusted proxy)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch89-001": {
+          "speaker": "narrator",
+          "text": "After putting nginx in front, every logged request IP is `127.0.0.1` and rate limits and bans stop working.\nThe problem is right in front of you.",
+          "next": "ch89-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch89-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Get the real client IP at the backend without being fooled by spoofed headers.",
+          "next": "ch89-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch89-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch89-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch89-004": {
+          "speaker": "narrator",
+          "text": "The backend can't see the real client IP. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Have nginx pass `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for`, and trust only the last hop from the local proxy on the backend",
+              "next": "ch89-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Have nginx pass `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for`, and trust only the last hop from the local proxy on the backend",
+              "why": "The proxy appends its own address; client-forged values sit earlier, so only the hop written by a trusted proxy is safe."
+            },
+            {
+              "text": "Trust the whole `X-Forwarded-For` header from the client",
+              "next": "ch89-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Trust the whole `X-Forwarded-For` header from the client",
+              "why": "Anyone can send `X-Forwarded-For: 1.2.3.4` to bypass rate limits and bans."
+            },
+            {
+              "text": "Bind the backend to `0.0.0.0` and skip the proxy so clients connect directly",
+              "next": "ch89-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Bind the backend to `0.0.0.0` and skip the proxy so clients connect directly",
+              "why": "That shows the real IP but loses HTTPS, caching, and rate limiting while exposing the backend port."
+            }
+          ]
+        },
+        "ch89-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Have nginx pass `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for`, and trust only the last hop from the local proxy on the backend.\nThis holds.",
+          "next": "ch89-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch89-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Trust the whole `X-Forwarded-For` header from the client.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch89-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch89-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Bind the backend to `0.0.0.0` and skip the proxy so clients connect directly.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch89-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch89-007": {
+          "speaker": "narrator",
+          "text": "Rate limiting needs the real IP. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Key rate limits on nginx's `$binary_remote_addr` or the backend's resolved trusted IP, and log the same value in the app",
+              "next": "ch89-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Key rate limits on nginx's `$binary_remote_addr` or the backend's resolved trusted IP, and log the same value in the app",
+              "why": "Using the same IP value in proxy and app keeps limits, bans, and logs consistent."
+            },
+            {
+              "text": "Use the entire `X-Forwarded-For` string as the rate-limit key",
+              "next": "ch89-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Use the entire `X-Forwarded-For` string as the rate-limit key",
+              "why": "Attackers rotate forged values to get fresh buckets, making limits useless."
+            },
+            {
+              "text": "Rate-limit only by IP and ignore accounts and tokens",
+              "next": "ch89-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Rate-limit only by IP and ignore accounts and tokens",
+              "why": "Many normal users behind NAT share an IP and get blocked, while attackers rotate proxies."
+            }
+          ]
+        },
+        "ch89-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Key rate limits on nginx's `$binary_remote_addr` or the backend's resolved trusted IP, and log the same value in the app.\nThis holds.",
+          "next": "ch89-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch89-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Use the entire `X-Forwarded-For` string as the rate-limit key.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch89-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch89-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Rate-limit only by IP and ignore accounts and tokens.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch89-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch89-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch89-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch89-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch90",
+      "number": "90",
+      "title": "TLS Certificates",
+      "tagline": "At 3 a.m. Sunday the Let's Encrypt certificate expires and every browser shows a red warning.",
+      "goal": "Renew certificates automatically and configure HTTPS and HSTS correctly.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch90-001",
+      "complete": {
+        "title": "Cleared: TLS Certificates",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch90-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "TLS Certificates",
+          "lines": [
+            [
+              "err",
+              "NET::ERR_CERT_DATE_INVALID"
+            ],
+            [
+              "dim",
+              "(certificate expired)"
+            ]
+          ]
+        },
+        "ch90-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "TLS Certificates",
+          "lines": [
+            [
+              "ok",
+              "return 301 https://$host$request_uri;"
+            ],
+            [
+              "ok",
+              "add_header Strict-Transport-Security 'max-age=31536000' always;"
+            ]
+          ]
+        },
+        "ch90-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "TLS Certificates",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ certbot renew --dry-run"
+            ],
+            [
+              "ok",
+              "Congratulations, all simulated renewals succeeded"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch90-001": {
+          "speaker": "narrator",
+          "text": "At 3 a.m. Sunday the Let's Encrypt certificate expires and every browser shows a red warning.\nThe problem is right in front of you.",
+          "next": "ch90-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch90-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Renew certificates automatically and configure HTTPS and HSTS correctly.",
+          "next": "ch90-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch90-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch90-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch90-004": {
+          "speaker": "narrator",
+          "text": "How do you renew the certificate? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Use certbot or acme.sh on a timer to renew automatically, reload nginx after renewal, and alert on certificate expiry",
+              "next": "ch90-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Use certbot or acme.sh on a timer to renew automatically, reload nginx after renewal, and alert on certificate expiry",
+              "why": "Auto-renewal prevents expiry at the root, and expiry alerts catch silent renewal failures."
+            },
+            {
+              "text": "Buy a one-year cert manually and put a reminder on the calendar",
+              "next": "ch90-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Buy a one-year cert manually and put a reminder on the calendar",
+              "why": "People forget, or are on vacation that day, and only find out when the site breaks."
+            },
+            {
+              "text": "Ignore renewal failures while the cert hasn't expired yet",
+              "next": "ch90-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Ignore renewal failures while the cert hasn't expired yet",
+              "why": "The script may have been failing for days and only explodes at expiry, too late to fix calmly."
+            }
+          ]
+        },
+        "ch90-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Use certbot or acme.sh on a timer to renew automatically, reload nginx after renewal, and alert on certificate expiry.\nThis holds.",
+          "next": "ch90-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch90-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Buy a one-year cert manually and put a reminder on the calendar.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch90-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch90-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Ignore renewal failures while the cert hasn't expired yet.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch90-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch90-007": {
+          "speaker": "narrator",
+          "text": "How do you handle HTTP traffic? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Redirect port 80 to HTTPS with a 301 and add `Strict-Transport-Security` (start with a short `max-age`, then lengthen), while keeping the ACME challenge path open",
+              "next": "ch90-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Redirect port 80 to HTTPS with a 301 and add `Strict-Transport-Security` (start with a short `max-age`, then lengthen), while keeping the ACME challenge path open",
+              "why": "Redirects keep users encrypted, HSTS blocks downgrade attacks, and keeping the challenge path lets renewals succeed."
+            },
+            {
+              "text": "Serve content over both HTTP and HTTPS without redirecting",
+              "next": "ch90-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Serve content over both HTTP and HTTPS without redirecting",
+              "why": "Users may stay on plaintext, where passwords and cookies are captured on public networks."
+            },
+            {
+              "text": "Start with `max-age=63072000; includeSubDomains; preload` right away",
+              "next": "ch90-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Start with `max-age=63072000; includeSubDomains; preload` right away",
+              "why": "Any misconfiguration or non-HTTPS subdomain locks users out for a long time and is hard to undo."
+            }
+          ]
+        },
+        "ch90-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Redirect port 80 to HTTPS with a 301 and add `Strict-Transport-Security` (start with a short `max-age`, then lengthen), while keeping the ACME challenge path open.\nThis holds.",
+          "next": "ch90-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch90-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Serve content over both HTTP and HTTPS without redirecting.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch90-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch90-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Start with `max-age=63072000; includeSubDomains; preload` right away.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch90-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch90-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch90-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch90-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch91",
+      "number": "91",
+      "title": "Password Reset Tokens",
+      "tagline": "You notice the reset token is just `user_id + timestamp`; tweak it and you can reset anyone's password.",
+      "goal": "Generate secure reset tokens and use and invalidate them correctly.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch91-001",
+      "complete": {
+        "title": "Cleared: Password Reset Tokens",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch91-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Password Reset Tokens",
+          "lines": [
+            [
+              "err",
+              "token = format!('{}-{}', user_id, now.timestamp())"
+            ],
+            [
+              "dim",
+              "(predictable)"
+            ]
+          ]
+        },
+        "ch91-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Password Reset Tokens",
+          "lines": [
+            [
+              "ok",
+              "let token = rand::rngs::OsRng.gen::<[u8; 32]>();"
+            ],
+            [
+              "ok",
+              "store_hash(sha256(token), expires_in = 20 min)"
+            ]
+          ]
+        },
+        "ch91-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Password Reset Tokens",
+          "lines": [
+            [
+              "ok",
+              "Password reset; all devices signed out"
+            ],
+            [
+              "dim",
+              "(token revoked)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch91-001": {
+          "speaker": "narrator",
+          "text": "You notice the reset token is just `user_id + timestamp`; tweak it and you can reset anyone's password.\nThe problem is right in front of you.",
+          "next": "ch91-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch91-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Generate secure reset tokens and use and invalidate them correctly.",
+          "next": "ch91-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch91-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch91-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch91-004": {
+          "speaker": "narrator",
+          "text": "How do you generate the reset token? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Generate 32 random bytes with a CSPRNG, store only its hash in the database, expire in 15-30 minutes, and invalidate after one use",
+              "next": "ch91-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Generate 32 random bytes with a CSPRNG, store only its hash in the database, expire in 15-30 minutes, and invalidate after one use",
+              "why": "Random tokens are unguessable, hashing means a database leak yields no usable tokens, and short single-use life limits abuse."
+            },
+            {
+              "text": "Build the token from `user_id + current timestamp`",
+              "next": "ch91-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Build the token from `user_id + current timestamp`",
+              "why": "Predictable: trying a few timestamps resets anyone's password."
+            },
+            {
+              "text": "Use UUID v1 or an auto-increment ID as the token",
+              "next": "ch91-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Use UUID v1 or an auto-increment ID as the token",
+              "why": "UUID v1 embeds time and MAC and is predictable; auto-increment IDs are trivially enumerated."
+            }
+          ]
+        },
+        "ch91-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Generate 32 random bytes with a CSPRNG, store only its hash in the database, expire in 15-30 minutes, and invalidate after one use.\nThis holds.",
+          "next": "ch91-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch91-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Build the token from `user_id + current timestamp`.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch91-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch91-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Use UUID v1 or an auto-increment ID as the token.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch91-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch91-007": {
+          "speaker": "narrator",
+          "text": "After a successful password reset. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Invalidate all of the user's sessions, notify them by email, and revoke the token immediately",
+              "next": "ch91-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Invalidate all of the user's sessions, notify them by email, and revoke the token immediately",
+              "why": "If an attacker is logged in, old sessions survive a password change; killing all sessions is the real recovery."
+            },
+            {
+              "text": "Change the password and leave existing sessions alone",
+              "next": "ch91-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Change the password and leave existing sessions alone",
+              "why": "A hijacked account stays backdoored by the attacker's existing session."
+            },
+            {
+              "text": "Keep the token valid for 7 days so users can take their time",
+              "next": "ch91-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Keep the token valid for 7 days so users can take their time",
+              "why": "If the mailbox is compromised, attackers get a full week to reset the password."
+            }
+          ]
+        },
+        "ch91-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Invalidate all of the user's sessions, notify them by email, and revoke the token immediately.\nThis holds.",
+          "next": "ch91-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch91-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Change the password and leave existing sessions alone.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch91-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch91-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Keep the token valid for 7 days so users can take their time.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch91-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch91-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch91-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch91-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch92",
+      "number": "92",
+      "title": "Refresh Tokens",
+      "tagline": "A user changes their password or gets banned, yet their JWT still works for 24 hours because tokens can't be revoked.",
+      "goal": "Use short-lived access tokens with revocable refresh tokens for both security and usability.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch92-001",
+      "complete": {
+        "title": "Cleared: Refresh Tokens",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch92-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Refresh Tokens",
+          "lines": [
+            [
+              "ok",
+              "access_ttl = 15 min"
+            ],
+            [
+              "ok",
+              "refresh_token: stored in db, rotated on use"
+            ]
+          ]
+        },
+        "ch92-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Refresh Tokens",
+          "lines": [
+            [
+              "warn",
+              "refresh token reused -> all sessions revoked"
+            ],
+            [
+              "dim",
+              "(possible theft detected)"
+            ]
+          ]
+        },
+        "ch92-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Refresh Tokens",
+          "lines": [
+            [
+              "ok",
+              "POST /api/logout 204"
+            ],
+            [
+              "ok",
+              "refresh token deleted"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch92-001": {
+          "speaker": "narrator",
+          "text": "A user changes their password or gets banned, yet their JWT still works for 24 hours because tokens can't be revoked.\nThe problem is right in front of you.",
+          "next": "ch92-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch92-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Use short-lived access tokens with revocable refresh tokens for both security and usability.",
+          "next": "ch92-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch92-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch92-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch92-004": {
+          "speaker": "narrator",
+          "text": "How do you design login tokens? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Short-lived access tokens (15 minutes) plus long-lived refresh tokens stored in the database and revocable, rotated on refresh with reuse detection",
+              "next": "ch92-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Short-lived access tokens (15 minutes) plus long-lived refresh tokens stored in the database and revocable, rotated on refresh with reuse detection",
+              "why": "Short access tokens shrink the leak window, revocable refresh tokens make bans and password changes immediate, and rotation detects theft."
+            },
+            {
+              "text": "Issue 7-day JWTs and don't store them in the database",
+              "next": "ch92-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Issue 7-day JWTs and don't store them in the database",
+              "why": "Stateless JWTs can't be revoked; after a ban or password change the token works for days."
+            },
+            {
+              "text": "Make refresh tokens never expire so users never log in again",
+              "next": "ch92-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Make refresh tokens never expire so users never log in again",
+              "why": "A leaked token grants permanent access with no chance to reclaim it after inactivity."
+            }
+          ]
+        },
+        "ch92-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Short-lived access tokens (15 minutes) plus long-lived refresh tokens stored in the database and revocable, rotated on refresh with reuse detection.\nThis holds.",
+          "next": "ch92-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch92-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Issue 7-day JWTs and don't store them in the database.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch92-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch92-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Make refresh tokens never expire so users never log in again.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch92-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch92-007": {
+          "speaker": "narrator",
+          "text": "The user clicks log out. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Delete the server-side refresh token and blacklist the current access token until it expires",
+              "next": "ch92-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Delete the server-side refresh token and blacklist the current access token until it expires",
+              "why": "Deleting the refresh token stops new tokens, and the access token dies within 15 minutes at most."
+            },
+            {
+              "text": "Only delete the token from localStorage on the frontend",
+              "next": "ch92-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Only delete the token from localStorage on the frontend",
+              "why": "The server doesn't know about the logout; a copied token stays valid."
+            },
+            {
+              "text": "Do nothing and let the token expire",
+              "next": "ch92-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Do nothing and let the token expire",
+              "why": "On a shared device, anyone can keep using the account until expiry."
+            }
+          ]
+        },
+        "ch92-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Delete the server-side refresh token and blacklist the current access token until it expires.\nThis holds.",
+          "next": "ch92-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch92-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Only delete the token from localStorage on the frontend.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch92-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch92-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Do nothing and let the token expire.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch92-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch92-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch92-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch92-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch93",
+      "number": "93",
+      "title": "OAuth Callback",
+      "tagline": "You put the user ID in the `state` parameter, and someone used it to bind another person's account to their own.",
+      "goal": "Implement the OAuth authorization code flow correctly, preventing CSRF and code leakage.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch93-001",
+      "complete": {
+        "title": "Cleared: OAuth Callback",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch93-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "OAuth Callback",
+          "lines": [
+            [
+              "warn",
+              "GET /auth/callback?code=abc&state=42"
+            ],
+            [
+              "dim",
+              "(state is just the user ID)"
+            ]
+          ]
+        },
+        "ch93-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "OAuth Callback",
+          "lines": [
+            [
+              "ok",
+              "let state = random_token(32);"
+            ],
+            [
+              "ok",
+              "cookies.set('oauth_state', state, HttpOnly)"
+            ]
+          ]
+        },
+        "ch93-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "OAuth Callback",
+          "lines": [
+            [
+              "err",
+              "400 Bad Request: state mismatch"
+            ],
+            [
+              "dim",
+              "(blocked)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch93-001": {
+          "speaker": "narrator",
+          "text": "You put the user ID in the `state` parameter, and someone used it to bind another person's account to their own.\nThe problem is right in front of you.",
+          "next": "ch93-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch93-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Implement the OAuth authorization code flow correctly, preventing CSRF and code leakage.",
+          "next": "ch93-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch93-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch93-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch93-004": {
+          "speaker": "narrator",
+          "text": "How do you use the `state` parameter in third-party login? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Generate an unpredictable random `state`, store it in the session cookie, and verify it matches in the callback before proceeding",
+              "next": "ch93-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Generate an unpredictable random `state`, store it in the session cookie, and verify it matches in the callback before proceeding",
+              "why": "`state` binds the callback to the browser that started login, stopping attackers from tricking you into completing their authorization."
+            },
+            {
+              "text": "Put the user ID or a fixed string in `state`",
+              "next": "ch93-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Put the user ID or a fixed string in `state`",
+              "why": "Predictable or fixed state lets attackers craft callback URLs and perform CSRF-style account binding."
+            },
+            {
+              "text": "Omit `state` and exchange the code directly in the callback",
+              "next": "ch93-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Omit `state` and exchange the code directly in the callback",
+              "why": "Nothing binds the callback to the initiating session, so attackers can log you into their account with a stolen code."
+            }
+          ]
+        },
+        "ch93-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Generate an unpredictable random `state`, store it in the session cookie, and verify it matches in the callback before proceeding.\nThis holds.",
+          "next": "ch93-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch93-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Put the user ID or a fixed string in `state`.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch93-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch93-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Omit `state` and exchange the code directly in the callback.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch93-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch93-007": {
+          "speaker": "narrator",
+          "text": "How do you exchange the authorization code for tokens? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Exchange the code server-side with `client_secret`, verify `state` and `redirect_uri`, and validate the `nonce`/ID token signature",
+              "next": "ch93-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Exchange the code server-side with `client_secret`, verify `state` and `redirect_uri`, and validate the `nonce`/ID token signature",
+              "why": "Codes must be exchanged server-side; state and signature checks stop code injection and forged identities."
+            },
+            {
+              "text": "Exchange the code in the frontend using `client_secret`",
+              "next": "ch93-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Exchange the code in the frontend using `client_secret`",
+              "why": "`client_secret` ends up in frontend code where anyone can read it."
+            },
+            {
+              "text": "Trust the email claim in the token without verifying the signature",
+              "next": "ch93-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Trust the email claim in the token without verifying the signature",
+              "why": "Anyone can forge a JWT with an admin email and log into the dashboard."
+            }
+          ]
+        },
+        "ch93-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Exchange the code server-side with `client_secret`, verify `state` and `redirect_uri`, and validate the `nonce`/ID token signature.\nThis holds.",
+          "next": "ch93-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch93-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Exchange the code in the frontend using `client_secret`.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch93-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch93-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Trust the email claim in the token without verifying the signature.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch93-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch93-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch93-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch93-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch94",
+      "number": "94",
+      "title": "Missing Authorization",
+      "tagline": "A regular user changes `/users/42/orders` to `/users/43/orders` and sees someone else's orders.",
+      "goal": "Enforce authorization on the server instead of hiding buttons in the frontend.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch94-001",
+      "complete": {
+        "title": "Cleared: Missing Authorization",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch94-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Missing Authorization",
+          "lines": [
+            [
+              "warn",
+              "GET /api/users/43/orders"
+            ],
+            [
+              "err",
+              "200 OK (another user's orders)"
+            ]
+          ]
+        },
+        "ch94-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Missing Authorization",
+          "lines": [
+            [
+              "ok",
+              "SELECT * FROM orders WHERE user_id = $current_user"
+            ],
+            [
+              "dim",
+              "(not the user_id from the URL)"
+            ]
+          ]
+        },
+        "ch94-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Missing Authorization",
+          "lines": [
+            [
+              "err",
+              "403 Forbidden"
+            ],
+            [
+              "dim",
+              "(unauthorized access blocked)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch94-001": {
+          "speaker": "narrator",
+          "text": "A regular user changes `/users/42/orders` to `/users/43/orders` and sees someone else's orders.\nThe problem is right in front of you.",
+          "next": "ch94-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch94-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Enforce authorization on the server instead of hiding buttons in the frontend.",
+          "next": "ch94-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch94-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch94-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch94-004": {
+          "speaker": "narrator",
+          "text": "How does the order endpoint authorize requests? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Take the user identity from the token, compare it to the resource owner, or scope the query with `WHERE user_id = $current_user`",
+              "next": "ch94-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Take the user identity from the token, compare it to the resource owner, or scope the query with `WHERE user_id = $current_user`",
+              "why": "Identity must come from the token, not the URL; putting the user ID in the query makes IDOR impossible."
+            },
+            {
+              "text": "Query orders by the `user_id` in the URL",
+              "next": "ch94-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Query orders by the `user_id` in the URL",
+              "why": "Any logged-in user changes the URL to read others' orders — classic IDOR."
+            },
+            {
+              "text": "Hide the link in the frontend and skip backend checks",
+              "next": "ch94-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Hide the link in the frontend and skip backend checks",
+              "why": "Frontend hiding is cosmetic; attackers call the API with curl and bypass it."
+            }
+          ]
+        },
+        "ch94-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Take the user identity from the token, compare it to the resource owner, or scope the query with `WHERE user_id = $current_user`.\nThis holds.",
+          "next": "ch94-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch94-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Query orders by the `user_id` in the URL.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch94-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch94-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Hide the link in the frontend and skip backend checks.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch94-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch94-007": {
+          "speaker": "narrator",
+          "text": "How do you protect admin endpoints? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Attach middleware or extractors to every protected route, check roles centrally, and write authorization tests",
+              "next": "ch94-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Attach middleware or extractors to every protected route, check roles centrally, and write authorization tests",
+              "why": "Central checks don't get missed, and tests catch forgotten guards as soon as routes are added."
+            },
+            {
+              "text": "Hand-write `if role == 'admin'` per route and forget a few",
+              "next": "ch94-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Hand-write `if role == 'admin'` per route and forget a few",
+              "why": "Eventually one route misses the check and nobody notices."
+            },
+            {
+              "text": "Only guard admin routes in the frontend router",
+              "next": "ch94-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Only guard admin routes in the frontend router",
+              "why": "Calling the backend API directly bypasses the frontend guard entirely."
+            }
+          ]
+        },
+        "ch94-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Attach middleware or extractors to every protected route, check roles centrally, and write authorization tests.\nThis holds.",
+          "next": "ch94-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch94-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Hand-write `if role == 'admin'` per route and forget a few.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch94-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch94-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Only guard admin routes in the frontend router.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch94-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch94-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch94-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch94-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch95",
+      "number": "95",
+      "title": "Audit Logs",
+      "tagline": "Someone deletes production data and all you find is `DELETE /api/users/42 200` with no idea who did it.",
+      "goal": "Write trustworthy, tamper-evident audit logs that answer who did what.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch95-001",
+      "complete": {
+        "title": "Cleared: Audit Logs",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch95-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Audit Logs",
+          "lines": [
+            [
+              "warn",
+              "DELETE /api/users/42 200"
+            ],
+            [
+              "dim",
+              "(who deleted it? no idea)"
+            ]
+          ]
+        },
+        "ch95-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Audit Logs",
+          "lines": [
+            [
+              "ok",
+              "audit: actor=admin@corp, action=user.delete, target=42, ip=203.0.113.7, result=ok"
+            ],
+            [
+              "dim",
+              "(who did what and when)"
+            ]
+          ]
+        },
+        "ch95-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Audit Logs",
+          "lines": [
+            [
+              "ok",
+              "audit_log appended (append-only)"
+            ],
+            [
+              "dim",
+              "(queryable, immutable)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch95-001": {
+          "speaker": "narrator",
+          "text": "Someone deletes production data and all you find is `DELETE /api/users/42 200` with no idea who did it.\nThe problem is right in front of you.",
+          "next": "ch95-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch95-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Write trustworthy, tamper-evident audit logs that answer who did what.",
+          "next": "ch95-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch95-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch95-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch95-004": {
+          "speaker": "narrator",
+          "text": "How do you record admin actions? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Write an audit record for sensitive actions: actor, time, source IP, target, action, result, and request ID, append-only",
+              "next": "ch95-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Write an audit record for sensitive actions: actor, time, source IP, target, action, result, and request ID, append-only",
+              "why": "Audit logs must answer who did what, when, and to what; append-only storage prevents after-the-fact tampering."
+            },
+            {
+              "text": "Mix audit entries into normal app logs and print them when convenient",
+              "next": "ch95-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Mix audit entries into normal app logs and print them when convenient",
+              "why": "App logs rotate away; records may be gone when you need them and are easy to alter."
+            },
+            {
+              "text": "Only record successful operations",
+              "next": "ch95-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Only record successful operations",
+              "why": "Failed attempts and unauthorized requests are key security signals and must not be dropped."
+            }
+          ]
+        },
+        "ch95-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Write an audit record for sensitive actions: actor, time, source IP, target, action, result, and request ID, append-only.\nThis holds.",
+          "next": "ch95-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch95-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Mix audit entries into normal app logs and print them when convenient.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch95-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch95-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Only record successful operations.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch95-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch95-007": {
+          "speaker": "narrator",
+          "text": "Should audit logs include sensitive data? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Never log passwords, tokens, or full ID numbers; record only necessary fields and redacted summaries",
+              "next": "ch95-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Never log passwords, tokens, or full ID numbers; record only necessary fields and redacted summaries",
+              "why": "Audit logs are widely accessed and long-lived; storing secrets creates a new leak source."
+            },
+            {
+              "text": "Store the whole request body for replay",
+              "next": "ch95-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Store the whole request body for replay",
+              "why": "Bodies contain passwords, tokens, and personal data; the audit log becomes a leak."
+            },
+            {
+              "text": "Log the password hash",
+              "next": "ch95-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Log the password hash",
+              "why": "Hashes can be cracked offline, especially weak passwords, and don't belong in logs."
+            }
+          ]
+        },
+        "ch95-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Never log passwords, tokens, or full ID numbers; record only necessary fields and redacted summaries.\nThis holds.",
+          "next": "ch95-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch95-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Store the whole request body for replay.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch95-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch95-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Log the password hash.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch95-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch95-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch95-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch95-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch96",
+      "number": "96",
+      "title": "Supply Chain",
+      "tagline": "You add an obscure crate for time formatting and it exfiltrates environment variables from your build.",
+      "goal": "Manage dependency sources and guard against typosquatting and malicious packages.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch96-001",
+      "complete": {
+        "title": "Cleared: Supply Chain",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch96-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "Supply Chain",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ cargo add time-fmt"
+            ],
+            [
+              "warn",
+              "downloading time-fmt v0.1.2 (12 downloads)"
+            ],
+            [
+              "err",
+              "build.rs: env vars sent to remote host"
+            ]
+          ]
+        },
+        "ch96-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Supply Chain",
+          "lines": [
+            [
+              "ok",
+              "time = '0.3'  # maintained, 50M downloads"
+            ],
+            [
+              "dim",
+              "Cargo.lock committed"
+            ]
+          ]
+        },
+        "ch96-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "Supply Chain",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ cargo audit"
+            ],
+            [
+              "ok",
+              "0 vulnerabilities found"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch96-001": {
+          "speaker": "narrator",
+          "text": "You add an obscure crate for time formatting and it exfiltrates environment variables from your build.\nThe problem is right in front of you.",
+          "next": "ch96-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch96-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Manage dependency sources and guard against typosquatting and malicious packages.",
+          "next": "ch96-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch96-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch96-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch96-004": {
+          "speaker": "narrator",
+          "text": "Before adding a new dependency, you decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Check downloads, maintainers, release history, and source first; prefer the standard library or existing deps, and pin with a lockfile plus `cargo audit`",
+              "next": "ch96-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Check downloads, maintainers, release history, and source first; prefer the standard library or existing deps, and pin with a lockfile plus `cargo audit`",
+              "why": "Malicious crates rely on similar names and anonymous maintainers; pinning stops automatic pickup of tampered releases."
+            },
+            {
+              "text": "Install if the name looks right and downloads are high",
+              "next": "ch96-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Install if the name looks right and downloads are high",
+              "why": "Typosquatted names differ by one letter, and download counts can be faked."
+            },
+            {
+              "text": "Delete `Cargo.lock` so cargo always pulls the newest versions",
+              "next": "ch96-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Delete `Cargo.lock` so cargo always pulls the newest versions",
+              "why": "Every build may use different deps; one malicious upstream release enters production instantly."
+            }
+          ]
+        },
+        "ch96-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Check downloads, maintainers, release history, and source first; prefer the standard library or existing deps, and pin with a lockfile plus `cargo audit`.\nThis holds.",
+          "next": "ch96-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch96-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Install if the name looks right and downloads are high.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch96-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch96-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Delete `Cargo.lock` so cargo always pulls the newest versions.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch96-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch96-007": {
+          "speaker": "narrator",
+          "text": "CI sees dependency updates. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Let `cargo update` open a PR, review the diff and changelog, and run tests and security audits before merging",
+              "next": "ch96-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Let `cargo update` open a PR, review the diff and changelog, and run tests and security audits before merging",
+              "why": "Dependency bumps are code changes and must be reviewed and tested, not silently auto-merged."
+            },
+            {
+              "text": "Auto-merge every dependency update",
+              "next": "ch96-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Auto-merge every dependency update",
+              "why": "Breaking or malicious versions land on main directly, and tests may not cover them."
+            },
+            {
+              "text": "Never upgrade to avoid risk",
+              "next": "ch96-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Never upgrade to avoid risk",
+              "why": "Known vulnerabilities stay unpatched and risk grows over time."
+            }
+          ]
+        },
+        "ch96-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Let `cargo update` open a PR, review the diff and changelog, and run tests and security audits before merging.\nThis holds.",
+          "next": "ch96-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch96-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Auto-merge every dependency update.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch96-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch96-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Never upgrade to avoid risk.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch96-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch96-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch96-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch96-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch97",
+      "number": "97",
+      "title": "Key Rotation",
+      "tagline": "The JWT signing key hasn't changed in three years and a former employee may have taken a copy.",
+      "goal": "Design key rotation so a leak can be replaced quickly without logging everyone out.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch97-001",
+      "complete": {
+        "title": "Cleared: Key Rotation",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch97-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Key Rotation",
+          "lines": [
+            [
+              "ok",
+              "keys: { kid-2026-01: old, kid-2026-12: new }"
+            ],
+            [
+              "dim",
+              "(sign with new, verify with both)"
+            ]
+          ]
+        },
+        "ch97-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Key Rotation",
+          "lines": [
+            [
+              "ok",
+              "key rotation: kid-2026-12 active"
+            ],
+            [
+              "ok",
+              "old key valid until 2026-12-31"
+            ]
+          ]
+        },
+        "ch97-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Key Rotation",
+          "lines": [
+            [
+              "ok",
+              "GET /api/me 200"
+            ],
+            [
+              "dim",
+              "(no user impact)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch97-001": {
+          "speaker": "narrator",
+          "text": "The JWT signing key hasn't changed in three years and a former employee may have taken a copy.\nThe problem is right in front of you.",
+          "next": "ch97-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch97-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Design key rotation so a leak can be replaced quickly without logging everyone out.",
+          "next": "ch97-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch97-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch97-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch97-004": {
+          "speaker": "narrator",
+          "text": "How do you manage signing keys? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Keep keys in a KMS or environment variables with multiple `kid`s: sign new tokens with the new key, verify old ones with the old key until expiry, and rotate on a schedule",
+              "next": "ch97-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Keep keys in a KMS or environment variables with multiple `kid`s: sign new tokens with the new key, verify old ones with the old key until expiry, and rotate on a schedule",
+              "why": "Multiple active keys make rotation seamless without re-login, and scheduled rotation plus KMS lowers long-term leak risk."
+            },
+            {
+              "text": "Hardcode the key in source and change it with each release",
+              "next": "ch97-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Hardcode the key in source and change it with each release",
+              "why": "The key sits in the repo, rotation needs a release, and all old tokens die at once."
+            },
+            {
+              "text": "Rotate silently the moment a key leaks",
+              "next": "ch97-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Rotate silently the moment a key leaks",
+              "why": "Without an overlap window every online user is logged out, and not telling security misses the investigation window."
+            }
+          ]
+        },
+        "ch97-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Keep keys in a KMS or environment variables with multiple `kid`s: sign new tokens with the new key, verify old ones with the old key until expiry, and rotate on a schedule.\nThis holds.",
+          "next": "ch97-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch97-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Hardcode the key in source and change it with each release.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch97-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch97-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Rotate silently the moment a key leaks.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch97-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch97-007": {
+          "speaker": "narrator",
+          "text": "What about old tokens after rotation? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Keep the old key for verification for one token lifetime and log the rotation and key version",
+              "next": "ch97-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Keep the old key for verification for one token lifetime and log the rotation and key version",
+              "why": "Old tokens stay valid for their remaining life for a smooth transition, and logs show which version signed each token."
+            },
+            {
+              "text": "Delete the old key immediately and reject all old tokens",
+              "next": "ch97-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Delete the old key immediately and reject all old tokens",
+              "why": "Every user is kicked offline at once, and the login endpoint gets a traffic spike."
+            },
+            {
+              "text": "Keep old keys forever; they take no space",
+              "next": "ch97-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Keep old keys forever; they take no space",
+              "why": "A leaked old key stays valid forever and can forge tokens indefinitely."
+            }
+          ]
+        },
+        "ch97-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Keep the old key for verification for one token lifetime and log the rotation and key version.\nThis holds.",
+          "next": "ch97-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch97-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Delete the old key immediately and reject all old tokens.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch97-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch97-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Keep old keys forever; they take no space.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch97-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch97-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch97-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch97-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch98",
+      "number": "98",
+      "title": "Postmortem",
+      "tagline": "The outage is over, you write 'fixed', and the same failure happens again the next day.",
+      "goal": "Write a blameless postmortem with action items so the same failure doesn't recur.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch98-001",
+      "complete": {
+        "title": "Cleared: Postmortem",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch98-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Postmortem",
+          "lines": [
+            [
+              "out",
+              "## Postmortem: 2026-12-30 outage"
+            ],
+            [
+              "out",
+              "Root cause: missing index on orders.user_id"
+            ],
+            [
+              "ok",
+              "Action: add index, add slow-query alert (owner: lin, due: 01-05)"
+            ]
+          ]
+        },
+        "ch98-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Postmortem",
+          "lines": [
+            [
+              "ok",
+              "ticket OPS-231 created: slow-query alert"
+            ],
+            [
+              "dim",
+              "(owner and due date set)"
+            ]
+          ]
+        },
+        "ch98-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Postmortem",
+          "lines": [
+            [
+              "ok",
+              "action item verified in next incident: alert fired early"
+            ],
+            [
+              "dim",
+              "(the fix works)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch98-001": {
+          "speaker": "narrator",
+          "text": "The outage is over, you write 'fixed', and the same failure happens again the next day.\nThe problem is right in front of you.",
+          "next": "ch98-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch98-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Write a blameless postmortem with action items so the same failure doesn't recur.",
+          "next": "ch98-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch98-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch98-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch98-004": {
+          "speaker": "narrator",
+          "text": "After the outage you write a postmortem. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Document the timeline, impact, root cause, and triggers; list trackable action items with owners and due dates; focus on process and system fixes, not blame",
+              "next": "ch98-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Document the timeline, impact, root cause, and triggers; list trackable action items with owners and due dates; focus on process and system fixes, not blame",
+              "why": "Blameless postmortems get honest details, owned and dated actions get done, and system issues actually get fixed."
+            },
+            {
+              "text": "Write that someone made a mistake and have them write a self-criticism",
+              "next": "ch98-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Write that someone made a mistake and have them write a self-criticism",
+              "why": "Blame makes people hide details and suppress real process gaps, so it happens again."
+            },
+            {
+              "text": "Write 'rolled back, resolved' with no action items",
+              "next": "ch98-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Write 'rolled back, resolved' with no action items",
+              "why": "Without action items nothing changes and the same trap returns."
+            }
+          ]
+        },
+        "ch98-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Document the timeline, impact, root cause, and triggers; list trackable action items with owners and due dates; focus on process and system fixes, not blame.\nThis holds.",
+          "next": "ch98-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch98-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Write that someone made a mistake and have them write a self-criticism.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch98-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch98-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Write 'rolled back, resolved' with no action items.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch98-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch98-007": {
+          "speaker": "narrator",
+          "text": "How do you track action items? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "File action items as tickets in the sprint, review completion regularly, and check during the next incident whether they worked",
+              "next": "ch98-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: File action items as tickets in the sprint, review completion regularly, and check during the next incident whether they worked",
+              "why": "Untracked action items are just documents; sprint tracking gets them fixed, and reviews verify effectiveness."
+            },
+            {
+              "text": "Write them in a doc and let whoever has time do them",
+              "next": "ch98-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Write them in a doc and let whoever has time do them",
+              "why": "Items without owners never get done and the doc fades away."
+            },
+            {
+              "text": "Mark every action item as fixed to close it early",
+              "next": "ch98-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Mark every action item as fixed to close it early",
+              "why": "Marking unfixed issues as closed leaves monitoring and process gaps in place."
+            }
+          ]
+        },
+        "ch98-008a": {
+          "speaker": "narrator",
+          "text": "You pick: File action items as tickets in the sprint, review completion regularly, and check during the next incident whether they worked.\nThis holds.",
+          "next": "ch98-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch98-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Write them in a doc and let whoever has time do them.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch98-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch98-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Mark every action item as fixed to close it early.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch98-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch98-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch98-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch98-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch99",
+      "number": "99",
+      "title": "Load Testing",
+      "tagline": "The event is announced, traffic grows 5x, and the service dies 10 minutes into the event.",
+      "goal": "Find bottlenecks with load tests and scale ahead of capacity needs.",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch99-001",
+      "complete": {
+        "title": "Cleared: Load Testing",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch99-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Load Testing",
+          "lines": [
+            [
+              "warn",
+              "k6: 500 VUs, p95=120ms, errors=0%"
+            ],
+            [
+              "err",
+              "k6: 2000 VUs, db CPU 100%, p95=4.2s"
+            ]
+          ]
+        },
+        "ch99-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Load Testing",
+          "lines": [
+            [
+              "ok",
+              "read replicas + cache for hot queries"
+            ],
+            [
+              "ok",
+              "peak capacity target: 3x current"
+            ]
+          ]
+        },
+        "ch99-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Load Testing",
+          "lines": [
+            [
+              "ok",
+              "k6: 2000 VUs, p95=85ms, errors=0%"
+            ],
+            [
+              "dim",
+              "(capacity sufficient)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch99-001": {
+          "speaker": "narrator",
+          "text": "The event is announced, traffic grows 5x, and the service dies 10 minutes into the event.\nThe problem is right in front of you.",
+          "next": "ch99-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch99-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Find bottlenecks with load tests and scale ahead of capacity needs.",
+          "next": "ch99-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch99-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch99-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch99-004": {
+          "speaker": "narrator",
+          "text": "How do you assess capacity before the event? You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Load-test with realistic traffic to find the knee in connections, CPU, and latency, keep 2-3x headroom over peak, and prepare degradation plans",
+              "next": "ch99-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Load-test with realistic traffic to find the knee in connections, CPU, and latency, keep 2-3x headroom over peak, and prepare degradation plans",
+              "why": "Load tests reveal bottlenecks beforehand; headroom and degradation keep spikes from killing core features."
+            },
+            {
+              "text": "Traffic is steady, skip testing and ship",
+              "next": "ch99-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Traffic is steady, skip testing and ship",
+              "why": "Event traffic is different; without tests you don't know the bottleneck and firefight live."
+            },
+            {
+              "text": "Only load-test the homepage",
+              "next": "ch99-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Only load-test the homepage",
+              "why": "Bottlenecks hide in write endpoints and the database; cached homepages look fine."
+            }
+          ]
+        },
+        "ch99-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Load-test with realistic traffic to find the knee in connections, CPU, and latency, keep 2-3x headroom over peak, and prepare degradation plans.\nThis holds.",
+          "next": "ch99-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch99-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Traffic is steady, skip testing and ship.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch99-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch99-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Only load-test the homepage.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch99-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch99-007": {
+          "speaker": "narrator",
+          "text": "The load test shows database CPU hits 100% first. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Optimize queries and caching first, add cache or read replicas for read-heavy paths, then consider bigger hardware",
+              "next": "ch99-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Optimize queries and caching first, add cache or read replicas for read-heavy paths, then consider bigger hardware",
+              "why": "Optimization and caching are cheap and fast; reducing database load before scaling gives the best value."
+            },
+            {
+              "text": "Buy the biggest server and call it done",
+              "next": "ch99-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Buy the biggest server and call it done",
+              "why": "Unfixed N+1 queries and slow SQL saturate any machine, and the bill doubles."
+            },
+            {
+              "text": "Lower the test concurrency so results look fine",
+              "next": "ch99-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Lower the test concurrency so results look fine",
+              "why": "Wishful thinking: real event traffic won't shrink because the test did."
+            }
+          ]
+        },
+        "ch99-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Optimize queries and caching first, add cache or read replicas for read-heavy paths, then consider bigger hardware.\nThis holds.",
+          "next": "ch99-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch99-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Buy the biggest server and call it done.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch99-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch99-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Lower the test concurrency so results look fine.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch99-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch99-010": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch99-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch99-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch100",
+      "number": "100",
+      "title": "Finale: v2.0 Launch",
+      "tagline": "A hundred chapters of traps dodged. It's v2.0 launch day and you stand at the final gate.",
+      "goal": "Put everything you've learned to work and ship v2.0 cleanly.",
+      "status": "ready",
+      "minutes": 140,
+      "start": "ch100-001",
+      "complete": {
+        "title": "Cleared: Finale: v2.0 Launch",
+        "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
+      },
+      "screens": {
+        "ch100-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "Finale: v2.0 Launch",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ git tag v2.0.0 && git push --tags"
+            ],
+            [
+              "ok",
+              "v2.0.0 pushed"
+            ]
+          ]
+        },
+        "ch100-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "Finale: v2.0 Launch",
+          "lines": [
+            [
+              "ok",
+              "canary 10% -> 100%: error_rate 0.02%"
+            ],
+            [
+              "ok",
+              "release v2.0.0 complete"
+            ]
+          ]
+        },
+        "ch100-010": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Finale: v2.0 Launch",
+          "lines": [
+            [
+              "ok",
+              "v2.0.0 is live"
+            ],
+            [
+              "dim",
+              "(all 100 chapters cleared)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch100-001": {
+          "speaker": "narrator",
+          "text": "A hundred chapters of traps dodged. It's v2.0 launch day and you stand at the final gate.\nThe problem is right in front of you.",
+          "next": "ch100-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch100-002": {
+          "speaker": "narrator",
+          "text": "The goal of this chapter is simple: Put everything you've learned to work and ship v2.0 cleanly.",
+          "next": "ch100-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch100-003": {
+          "speaker": "you",
+          "text": "\"What's wrong this time?\"",
+          "next": "ch100-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch100-004": {
+          "speaker": "narrator",
+          "text": "Final pre-launch check. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Confirm CI is green, migrations are forward-compatible, rollback and alerts are ready, and the window and on-call are confirmed",
+              "next": "ch100-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Confirm CI is green, migrations are forward-compatible, rollback and alerts are ready, and the window and on-call are confirmed",
+              "why": "A launch isn't the push of a button; it's a calm step taken once every exit is ready."
+            },
+            {
+              "text": "Features are tested; push straight to production",
+              "next": "ch100-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Features are tested; push straight to production",
+              "why": "Staging lacks real traffic and data; skipping checks and canary is gambling."
+            },
+            {
+              "text": "Turn on all new features and see what users say",
+              "next": "ch100-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Turn on all new features and see what users say",
+              "why": "A full launch hits everyone at once and leaves the smallest rollback window."
+            }
+          ]
+        },
+        "ch100-005a": {
+          "speaker": "narrator",
+          "text": "You pick: Confirm CI is green, migrations are forward-compatible, rollback and alerts are ready, and the window and on-call are confirmed.\nThis holds.",
+          "next": "ch100-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch100-005b": {
+          "speaker": "narrator",
+          "text": "You pick: Features are tested; push straight to production.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch100-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch100-005c": {
+          "speaker": "narrator",
+          "text": "You pick: Turn on all new features and see what users say.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch100-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch100-007": {
+          "speaker": "narrator",
+          "text": "At 10% canary traffic the error rate ticks up. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Stop the ramp, compare metrics and logs between versions to find the cause, restart at 1% after fixing, or roll back",
+              "next": "ch100-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Stop the ramp, compare metrics and logs between versions to find the cause, restart at 1% after fixing, or roll back",
+              "why": "Canary exists to catch problems exactly here; stopping to investigate beats pushing on."
+            },
+            {
+              "text": "Error rate is only slightly up; keep ramping to 100%",
+              "next": "ch100-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Error rate is only slightly up; keep ramping to 100%",
+              "why": "Error rates scale with traffic; at 100% everyone is affected and rollback costs more."
+            },
+            {
+              "text": "Mute alerts so the channel stops pinging",
+              "next": "ch100-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Mute alerts so the channel stops pinging",
+              "why": "Muting alerts blinds you while the problem keeps growing."
+            }
+          ]
+        },
+        "ch100-008a": {
+          "speaker": "narrator",
+          "text": "You pick: Stop the ramp, compare metrics and logs between versions to find the cause, restart at 1% after fixing, or roll back.\nThis holds.",
+          "next": "ch100-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch100-008b": {
+          "speaker": "narrator",
+          "text": "You pick: Error rate is only slightly up; keep ramping to 100%.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch100-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch100-008c": {
+          "speaker": "narrator",
+          "text": "You pick: Mute alerts so the channel stops pinging.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch100-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch100-010": {
+          "speaker": "narrator",
+          "text": "The launch is complete and v2.0 is stable. One last thing. You decide —",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Write release notes and a retrospective, turn the lessons into a checklist for the team, then get some sleep",
+              "next": "ch100-011a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "You picked: Write release notes and a retrospective, turn the lessons into a checklist for the team, then get some sleep",
+              "why": "Turning lessons into a shared checklist helps the next person avoid traps, and you've earned the rest."
+            },
+            {
+              "text": "Start the next big rewrite while you're on a roll",
+              "next": "ch100-011b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "You picked: Start the next big rewrite while you're on a roll",
+              "why": "Both the system and you need a buffer after launch; tired rewrites introduce new traps."
+            },
+            {
+              "text": "Record nothing; you'll remember",
+              "next": "ch100-011c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "You picked: Record nothing; you'll remember",
+              "why": "People forget and teams change; unwritten lessons may as well not exist."
+            }
+          ]
+        },
+        "ch100-011a": {
+          "speaker": "narrator",
+          "text": "You pick: Write release notes and a retrospective, turn the lessons into a checklist for the team, then get some sleep.\nThis holds.",
+          "next": "ch100-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch100-011b": {
+          "speaker": "narrator",
+          "text": "You pick: Start the next big rewrite while you're on a roll.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch100-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch100-011c": {
+          "speaker": "narrator",
+          "text": "You pick: Record nothing; you'll remember.\nIt looked reasonable at the time; the bill arrives soon.",
+          "next": "ch100-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch100-013": {
+          "speaker": "narrator",
+          "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
+          "next": "ch100-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch100-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
     }
   ],
   "endings": {
     "good": {
       "title": "CLEARED: The Backend Is Live!",
-      "body": "All fifteen chapters cleared. From installing Git to rewriting your web backend in Rust, it's actually live.\nTotal time: {hours}. You decide to write the docs tomorrow."
+      "body": "All hundred chapters cleared. From installing Git to rewriting your web backend in Rust, it's actually live.\nTotal time: {hours}. You decide to write the docs tomorrow."
     },
     "bad": {
       "title": "BAD ENDING: Not Cleared",

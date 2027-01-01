@@ -5,7 +5,7 @@ window.UNLUCKY_DATA_ZH = {
   "meta": {
     "title": "倒霉 Rust 历险记",
     "subtitle": "装个 Git，再装个 Rust，然后用 Rust 重写自己的后端。",
-    "version": "0.4.0"
+    "version": "1.0.0"
   },
   "ui": {
     "brandSub": "倒霉 Rust 历险记",
@@ -19,7 +19,7 @@ window.UNLUCKY_DATA_ZH = {
     "clearedBadge": "已通关",
     "selectEyebrow": "选关",
     "selectTitle": "今天先折腾哪一章？",
-    "selectSub": "选错会失败，但失败也会解锁下一章。十五章全部通关，游戏才算通关。",
+    "selectSub": "选错会失败，但失败也会解锁下一章。一百章全部通关，游戏才算通关。",
     "progressLabel": "通关进度",
     "overallCleared": "游戏已通关",
     "overallNotCleared": "尚未通关",
@@ -9849,12 +9849,20193 @@ window.UNLUCKY_DATA_ZH = {
           }
         }
       }
+    },
+    {
+      "id": "ch16",
+      "number": "16",
+      "title": "锁文件之争",
+      "tagline": "v1.0.0 上线后你拉了新同事。他 `git pull` 一编译，跑出来的版本和你不一样。",
+      "goal": "搞清楚 Cargo.lock 该不该进版本库，别让依赖版本悄悄漂移。",
+      "status": "ready",
+      "minutes": 140,
+      "start": "ch16-001",
+      "complete": {
+        "title": "锁文件进了仓库，构建终于可复现。",
+        "text": "依赖版本锁死了，新同事拉下来的构建和你的一模一样。\nCargo.lock 这次进了版本库——下一章，特性开关。"
+      },
+      "screens": {
+        "ch16-001": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "git status — backend",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>git status"
+            ],
+            [
+              "warn",
+              "Untracked files: Cargo.lock"
+            ],
+            [
+              "dim",
+              "（被 .gitignore 忽略了？）"
+            ]
+          ]
+        },
+        "ch16-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": ".gitignore — backend — Visual Studio Code",
+          "lines": [
+            [
+              "out",
+              "/target"
+            ],
+            [
+              "err",
+              "Cargo.lock"
+            ],
+            [
+              "dim",
+              "（库项目的规矩，被照搬到了二进制项目）"
+            ]
+          ]
+        },
+        "ch16-010": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "命令提示符",
+          "lines": [
+            [
+              "cmd",
+              "D:\\Rust\\backend>cargo build --release --locked"
+            ],
+            [
+              "err",
+              "error: the lock file Cargo.lock needs to be updated but --locked was passed"
+            ],
+            [
+              "dim",
+              "（问题在合并前被拦住了）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch16-001": {
+          "speaker": "narrator",
+          "text": "新同事克隆了仓库，`cargo build --release` 跑完，启动就 panic：\n`tokio: version mismatch`。\n你看了下他的 `Cargo.lock`——和你的完全不一样。",
+          "next": "ch16-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch16-002": {
+          "speaker": "narrator",
+          "text": "你查了 `.gitignore`，里面赫然写着 `Cargo.lock`。\n原来当初 `cargo new` 之后，有人照着“库项目不提交 lock”的老规矩把它忽略了。",
+          "next": "ch16-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch16-003": {
+          "speaker": "you",
+          "text": "“可这是个要部署的二进制，不是库啊。”",
+          "next": "ch16-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch16-004": {
+          "speaker": "narrator",
+          "text": "Cargo.lock 要不要提交，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "把 `Cargo.lock` 提交进版本库，并从 `.gitignore` 里删掉它",
+              "next": "ch16-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "把 Cargo.lock 提交进了仓库",
+              "why": "二进制/应用项目应该提交 `Cargo.lock`，它锁死了每个依赖的确切版本，保证每个人、每次 CI 构建出来的都是同一份代码。只有库项目才需要斟酌。"
+            },
+            {
+              "text": "把 `Cargo.lock` 加进 `.gitignore`，各人本地留一份就行",
+              "next": "ch16-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "把 Cargo.lock 留在了本地",
+              "why": "本地 lock 不会传给任何人。每个人各自解析“最新兼容版本”，构建结果就会漂移，线上和本地永远对不上。"
+            },
+            {
+              "text": "删掉 `Cargo.lock`，让 Cargo 每次构建自己重新解析",
+              "next": "ch16-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "删掉了 Cargo.lock",
+              "why": "没有 lock，Cargo 会在每次构建时挑选最新的兼容版本。今天能编译，明天同一份源码可能就换了个依赖小版本。"
+            }
+          ]
+        },
+        "ch16-005a": {
+          "speaker": "narrator",
+          "text": "你从 `.gitignore` 里删掉 `Cargo.lock`，`git add Cargo.lock` 提交。\n新同事重新克隆，`cargo build --release` 出来的版本和你一模一样。",
+          "next": "ch16-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch16-005b": {
+          "speaker": "narrator",
+          "text": "你把 `Cargo.lock` 留在 `.gitignore` 里。\n第二天新同事拉下来，依赖又变了一批，接口行为也跟着变了。\n你只好删掉忽略规则，把 lock 提交。",
+          "next": "ch16-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch16-005c": {
+          "speaker": "narrator",
+          "text": "你删掉了 `Cargo.lock`。\n第三次构建时，某个依赖的小版本悄悄升了级，序列化格式变了。\n你这才明白需要把 lock 交进版本库。",
+          "next": "ch16-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch16-007": {
+          "speaker": "narrator",
+          "text": "有依赖需要升级时，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用 `cargo update -p tokio --precise 1.40.0` 只升指定的包，跑完测试再提交 lock",
+              "next": "ch16-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "只精确升级了 tokio 并跑测试",
+              "why": "`--precise` 只动你指定的包，改动范围可控；lock 的变化会体现在 diff 里，测试通过再提交，出问题也知道是谁。"
+            },
+            {
+              "text": "直接 `cargo update` 全部升到最新，锁文件反正会记下来",
+              "next": "ch16-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "一把全量 cargo update",
+              "why": "全量 `cargo update` 会同时改动几十个包，测试失败时你根本不知道是哪个依赖引入的。lock 记下来的是结果，不是原因。"
+            },
+            {
+              "text": "手动改 `Cargo.toml` 的版本号，然后删掉 `Cargo.lock` 让它重新生成",
+              "next": "ch16-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "手改版本号并删了 lock",
+              "why": "删掉 lock 会让所有其他依赖一起重新解析，等于把一次小升级变成全量漂移；而且你改 `Cargo.toml` 的版本号只是改了约束，不是锁定。"
+            }
+          ]
+        },
+        "ch16-008a": {
+          "speaker": "narrator",
+          "text": "你执行 `cargo update -p tokio --precise 1.40.0`，`cargo test` 全绿，提交了 `Cargo.lock` 的 diff。\n一次只动一个包，出了问题一眼就能看出来。",
+          "next": "ch16-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch16-008b": {
+          "speaker": "narrator",
+          "text": "你执行了 `cargo update`，一次升了 47 个包。\n测试红了三条，你花了一下午才定位到是其中一个无关依赖改了默认特性。\n之后你只敢用 `--precise` 逐个升级。",
+          "next": "ch16-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch16-008c": {
+          "speaker": "narrator",
+          "text": "你删掉 `Cargo.lock` 重新生成，diff 里躺着一百多个包的版本变化。\n代码评审的人看了半天也没看懂这次到底想升什么。\n你退回去，改成只升指定的包。",
+          "next": "ch16-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch16-010": {
+          "speaker": "narrator",
+          "text": "怎么保证 CI 和线上用的是同一份依赖，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "CI 里用 `cargo build --locked`，lock 和 `Cargo.toml` 对不上就直接失败",
+              "next": "ch16-011a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "CI 改成 cargo build --locked",
+              "why": "`--locked` 要求 `Cargo.lock` 必须是最新的，如果有人改了依赖却忘了提交 lock，CI 会立刻报错，而不是悄悄替你更新。"
+            },
+            {
+              "text": "CI 里继续用 `cargo build`，让它自己把 lock 更新到最新",
+              "next": "ch16-011b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "CI 继续自动更新 lock",
+              "why": "CI 自动改 lock，意味着每次构建用的依赖可能都和仓库里记录的不一样；线上跑的东西和你以为的版本不一致。"
+            },
+            {
+              "text": "把 `Cargo.lock` 放进 `.gitignore`，只在 CI 缓存里保留",
+              "next": "ch16-011c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "把 lock 只留在了 CI 缓存",
+              "why": "CI 缓存随时可能失效或被清空，缓存一丢 lock 就没了；本地开发者更是永远拿不到锁定的版本。"
+            }
+          ]
+        },
+        "ch16-011a": {
+          "speaker": "narrator",
+          "text": "你在 workflow 里把 `cargo build --release` 改成 `cargo build --release --locked`。\n下一次有人忘提交 lock，CI 直接红了，问题在合并前就被拦住。",
+          "next": "ch16-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch16-011b": {
+          "speaker": "narrator",
+          "text": "CI 每次构建都顺手把 lock 改成最新，构建日志里全是版本漂移。\n直到一次凌晨发布挂了，你才发现 CI 用的依赖早就不是仓库里那份。\n你给构建加上了 `--locked`。",
+          "next": "ch16-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch16-011c": {
+          "speaker": "narrator",
+          "text": "缓存过期后，CI 重新解析了一版全新的依赖，构建直接挂了。\n你把 `Cargo.lock` 从忽略列表里拿出来，老老实实提交进了仓库。",
+          "next": "ch16-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch16-013": {
+          "speaker": "narrator",
+          "text": "lock 文件进了仓库，新同事的构建终于和你一致。\n但下一次构建，另一个陷阱已经在前方等着——特性开关。",
+          "next": "ch16-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch16-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch17",
+      "number": "17",
+      "title": "特性开关",
+      "tagline": "同事顺手写了句 `features = ['full']`，二进制一夜之间从 8MB 涨到 40MB。",
+      "goal": "搞清默认特性与按需启用，别让依赖悄悄拖进一堆用不上的东西。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch17-001",
+      "complete": {
+        "title": "过关：特性开关",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch17-001": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "特性开关",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo build --release"
+            ],
+            [
+              "dim",
+              "（依赖默认开了 full 特性）"
+            ]
+          ]
+        },
+        "ch17-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "特性开关",
+          "lines": [
+            [
+              "out",
+              "serde = { version = '1', features = ['derive'] }"
+            ],
+            [
+              "dim",
+              "（默认特性还在）"
+            ]
+          ]
+        },
+        "ch17-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "特性开关",
+          "lines": [
+            [
+              "err",
+              "error[E0277]: the trait bound `Value: Serialize` is not satisfied"
+            ],
+            [
+              "dim",
+              "（缺一个特性）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch17-001": {
+          "speaker": "narrator",
+          "text": "同事顺手写了句 `features = ['full']`，二进制一夜之间从 8MB 涨到 40MB。\n问题就摆在眼前。",
+          "next": "ch17-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch17-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：搞清默认特性与按需启用，别让依赖悄悄拖进一堆用不上的东西。",
+          "next": "ch17-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch17-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch17-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch17-004": {
+          "speaker": "narrator",
+          "text": "一个依赖默认开了你根本用不到的 feature，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "关掉默认特性，只开需要的：`default-features = false, features = ['json']`",
+              "next": "ch17-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：关掉默认特性，只开需要的：`default-features = false, features = ['json']`",
+              "why": "默认特性常常带着一堆用不上的东西。显式列出需要的特性，依赖树更小、编译更快，行为也更可控。"
+            },
+            {
+              "text": "保留默认特性，反正能跑就行",
+              "next": "ch17-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：保留默认特性，反正能跑就行",
+              "why": "默认特性可能悄悄引入额外依赖，甚至改变行为；体积和编译时间也会一起涨，升级时更容易踩坑。"
+            },
+            {
+              "text": "把 `features = ['full']` 全开，省得以后缺功能",
+              "next": "ch17-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把 `features = ['full']` 全开，省得以后缺功能",
+              "why": "全开会把所有可选依赖都拖进来，二进制膨胀、攻击面变大，版本升级也更难预测。"
+            }
+          ]
+        },
+        "ch17-005a": {
+          "speaker": "narrator",
+          "text": "你选了：关掉默认特性，只开需要的：`default-features = false, features = ['json']`。\n这一步稳住了。",
+          "next": "ch17-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch17-005b": {
+          "speaker": "narrator",
+          "text": "你选了：保留默认特性，反正能跑就行。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch17-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch17-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把 `features = ['full']` 全开，省得以后缺功能。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch17-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch17-007": {
+          "speaker": "narrator",
+          "text": "改完特性后构建报错缺了一个 trait，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "看报错确认缺哪个特性，只把那一个加到 `Cargo.toml`",
+              "next": "ch17-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：看报错确认缺哪个特性，只把那一个加到 `Cargo.toml`",
+              "why": "按需启用，改动最小；也能顺便搞清楚这个特性到底带来了什么。"
+            },
+            {
+              "text": "把所有依赖都改成 `features = ['full']`",
+              "next": "ch17-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把所有依赖都改成 `features = ['full']`",
+              "why": "这是用更大的体积换省事，问题被掩盖了，下次还会遇到。"
+            },
+            {
+              "text": "自己照着源码抄一份那个 trait 的实现",
+              "next": "ch17-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：自己照着源码抄一份那个 trait 的实现",
+              "why": "手抄的实现会和上游版本脱节，升级后行为不一致，还多了维护负担。"
+            }
+          ]
+        },
+        "ch17-008a": {
+          "speaker": "narrator",
+          "text": "你选了：看报错确认缺哪个特性，只把那一个加到 `Cargo.toml`。\n这一步稳住了。",
+          "next": "ch17-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch17-008b": {
+          "speaker": "narrator",
+          "text": "你选了：把所有依赖都改成 `features = ['full']`。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch17-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch17-008c": {
+          "speaker": "narrator",
+          "text": "你选了：自己照着源码抄一份那个 trait 的实现。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch17-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch17-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch17-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch17-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch18",
+      "number": "18",
+      "title": "工作区",
+      "tagline": "你新建了 `shared` crate 想复用模型，结果它依赖了旧版 `axum`，两个版本打了一架。",
+      "goal": "用 workspace 统一管理多个 crate 的依赖与版本。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch18-001",
+      "complete": {
+        "title": "过关：工作区",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch18-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "工作区",
+          "lines": [
+            [
+              "out",
+              "[workspace]"
+            ],
+            [
+              "out",
+              "members = ['backend', 'shared']"
+            ],
+            [
+              "dim",
+              "（根 Cargo.toml）"
+            ]
+          ]
+        },
+        "ch18-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "工作区",
+          "lines": [
+            [
+              "warn",
+              "axum v0.7.5"
+            ],
+            [
+              "warn",
+              "axum v0.6.20"
+            ],
+            [
+              "dim",
+              "（同一个库编译了两份）"
+            ]
+          ]
+        },
+        "ch18-007": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "工作区",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo tree -d"
+            ],
+            [
+              "ok",
+              "workspace members share one Cargo.lock"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch18-001": {
+          "speaker": "narrator",
+          "text": "你新建了 `shared` crate 想复用模型，结果它依赖了旧版 `axum`，两个版本打了一架。\n问题就摆在眼前。",
+          "next": "ch18-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch18-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：用 workspace 统一管理多个 crate 的依赖与版本。",
+          "next": "ch18-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch18-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch18-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch18-004": {
+          "speaker": "narrator",
+          "text": "多出来的 `shared` crate 依赖版本和主项目对不上，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "建一个 workspace，在根 `Cargo.toml` 的 `[workspace.dependencies]` 里统一声明版本，成员用 `workspace = true`",
+              "next": "ch18-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：建一个 workspace，在根 `Cargo.toml` 的 `[workspace.dependencies]` 里统一声明版本，成员用 `workspace = true`",
+              "why": "workspace 让所有成员共用同一份依赖解析和同一个 `Cargo.lock`，版本不会再各装各的。"
+            },
+            {
+              "text": "在每个 crate 里各写各的版本号，反正 Cargo 会自己挑",
+              "next": "ch18-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：在每个 crate 里各写各的版本号，反正 Cargo 会自己挑",
+              "why": "不同成员写不同版本，Cargo 会同时编译多份同库的不同版本，类型不互通，体积和编译时间都翻倍。"
+            },
+            {
+              "text": "把 `shared` 里的依赖复制一份到主项目，删掉 `shared`",
+              "next": "ch18-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把 `shared` 里的依赖复制一份到主项目，删掉 `shared`",
+              "why": "复制代码等于放弃复用，以后每改一次模型就要改两处，迟早不一致。"
+            }
+          ]
+        },
+        "ch18-005a": {
+          "speaker": "narrator",
+          "text": "你选了：建一个 workspace，在根 `Cargo.toml` 的 `[workspace.dependencies]` 里统一声明版本，成员用 `workspace = true`。\n这一步稳住了。",
+          "next": "ch18-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch18-005b": {
+          "speaker": "narrator",
+          "text": "你选了：在每个 crate 里各写各的版本号，反正 Cargo 会自己挑。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch18-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch18-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把 `shared` 里的依赖复制一份到主项目，删掉 `shared`。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch18-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch18-007": {
+          "speaker": "narrator",
+          "text": "workspace 建好后，CI 缓存怎么配，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "缓存 `~/.cargo` 和 `target/`，按 workspace 的 `Cargo.lock` 生成缓存 key",
+              "next": "ch18-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：缓存 `~/.cargo` 和 `target/`，按 workspace 的 `Cargo.lock` 生成缓存 key",
+              "why": "按 lock 生成 key，依赖没变时直接命中缓存；lock 一变自动失效，不会拿旧缓存凑合。"
+            },
+            {
+              "text": "缓存整个仓库目录，key 固定写死",
+              "next": "ch18-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：缓存整个仓库目录，key 固定写死",
+              "why": "固定 key 会让旧缓存永远不失效，依赖升级后 CI 用的还是旧的编译产物。"
+            },
+            {
+              "text": "干脆不缓存，每次全量编译",
+              "next": "ch18-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：干脆不缓存，每次全量编译",
+              "why": "能用，但每次 CI 都要从头编译几十个依赖，反馈时间从两分钟变十分钟。"
+            }
+          ]
+        },
+        "ch18-008a": {
+          "speaker": "narrator",
+          "text": "你选了：缓存 `~/.cargo` 和 `target/`，按 workspace 的 `Cargo.lock` 生成缓存 key。\n这一步稳住了。",
+          "next": "ch18-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch18-008b": {
+          "speaker": "narrator",
+          "text": "你选了：缓存整个仓库目录，key 固定写死。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch18-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch18-008c": {
+          "speaker": "narrator",
+          "text": "你选了：干脆不缓存，每次全量编译。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch18-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch18-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch18-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch18-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch19",
+      "number": "19",
+      "title": "构建脚本",
+      "tagline": "你在 `build.rs` 里读了一个配置文件，改完配置重新编译，发现改动根本没生效。",
+      "goal": "理解 `build.rs` 何时重跑，用 `rerun-if-changed` 控制它。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch19-001",
+      "complete": {
+        "title": "过关：构建脚本",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch19-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "构建脚本",
+          "lines": [
+            [
+              "out",
+              "fn main() {"
+            ],
+            [
+              "out",
+              "    println!(\"cargo:rerun-if-changed=config.toml\");"
+            ],
+            [
+              "dim",
+              "}"
+            ]
+          ]
+        },
+        "ch19-004": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "构建脚本",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo build"
+            ],
+            [
+              "dim",
+              "Compiling backend v1.0.0"
+            ],
+            [
+              "dim",
+              "（build.rs 没有重跑）"
+            ]
+          ]
+        },
+        "ch19-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "构建脚本",
+          "lines": [
+            [
+              "warn",
+              "debug: reading config.toml"
+            ],
+            [
+              "dim",
+              "（不该出现的构建输出）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch19-001": {
+          "speaker": "narrator",
+          "text": "你在 `build.rs` 里读了一个配置文件，改完配置重新编译，发现改动根本没生效。\n问题就摆在眼前。",
+          "next": "ch19-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch19-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：理解 `build.rs` 何时重跑，用 `rerun-if-changed` 控制它。",
+          "next": "ch19-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch19-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch19-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch19-004": {
+          "speaker": "narrator",
+          "text": "`build.rs` 读的配置改了却不触发重跑，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "在 `build.rs` 里打印 `cargo:rerun-if-changed=config.toml`",
+              "next": "ch19-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在 `build.rs` 里打印 `cargo:rerun-if-changed=config.toml`",
+              "why": "Cargo 默认只在 `build.rs` 自身变化时重跑；用 `rerun-if-changed` 明确告诉它还要盯哪些输入文件。"
+            },
+            {
+              "text": "每次手动 `cargo clean` 再编译",
+              "next": "ch19-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：每次手动 `cargo clean` 再编译",
+              "why": "能生效，但每次清空整个 `target/`，等于全量重编译所有依赖。"
+            },
+            {
+              "text": "把配置内容直接 `include_str!` 进源码，省掉 `build.rs`",
+              "next": "ch19-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把配置内容直接 `include_str!` 进源码，省掉 `build.rs`",
+              "why": "编译进二进制后改配置就得重新编译发布，运维在服务器上改配置也不会生效。"
+            }
+          ]
+        },
+        "ch19-005a": {
+          "speaker": "narrator",
+          "text": "你选了：在 `build.rs` 里打印 `cargo:rerun-if-changed=config.toml`。\n这一步稳住了。",
+          "next": "ch19-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch19-005b": {
+          "speaker": "narrator",
+          "text": "你选了：每次手动 `cargo clean` 再编译。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch19-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch19-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把配置内容直接 `include_str!` 进源码，省掉 `build.rs`。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch19-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch19-007": {
+          "speaker": "narrator",
+          "text": "`build.rs` 里还有一处 `println!` 调试输出，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "删掉调试输出，只保留 `cargo:` 指令行",
+              "next": "ch19-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：删掉调试输出，只保留 `cargo:` 指令行",
+              "why": "`build.rs` 的 stdout 会被 Cargo 解析，非 `cargo:` 前缀的杂行会干扰构建输出，甚至让 Cargo 误判。"
+            },
+            {
+              "text": "把调试输出改成 `eprintln!`，反正 stderr 不参与解析",
+              "next": "ch19-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把调试输出改成 `eprintln!`，反正 stderr 不参与解析",
+              "why": "stderr 不参与解析，但每次构建都会把调试信息刷到终端里，CI 日志很快就没法看了。"
+            },
+            {
+              "text": "加个环境变量开关，默认打开调试输出",
+              "next": "ch19-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：加个环境变量开关，默认打开调试输出",
+              "why": "默认打开等于没关，团队里每个人的构建日志都被它污染。"
+            }
+          ]
+        },
+        "ch19-008a": {
+          "speaker": "narrator",
+          "text": "你选了：删掉调试输出，只保留 `cargo:` 指令行。\n这一步稳住了。",
+          "next": "ch19-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch19-008b": {
+          "speaker": "narrator",
+          "text": "你选了：把调试输出改成 `eprintln!`，反正 stderr 不参与解析。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch19-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch19-008c": {
+          "speaker": "narrator",
+          "text": "你选了：加个环境变量开关，默认打开调试输出。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch19-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch19-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch19-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch19-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch20",
+      "number": "20",
+      "title": "交叉编译",
+      "tagline": "你想在 Windows 上编一个给 Linux 服务器用的二进制，结果链接器先罢工了。",
+      "goal": "选对交叉编译的目标与工具链，别让平台差异坑了发布。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch20-001",
+      "complete": {
+        "title": "过关：交叉编译",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch20-001": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "交叉编译",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo build --release --target x86_64-unknown-linux-musl"
+            ],
+            [
+              "err",
+              "error: linker `cc` not found"
+            ]
+          ]
+        },
+        "ch20-004": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "交叉编译",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ ./backend"
+            ],
+            [
+              "err",
+              "bash: ./backend: cannot execute binary file: Exec format error"
+            ]
+          ]
+        },
+        "ch20-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "交叉编译",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ file backend"
+            ],
+            [
+              "ok",
+              "ELF 64-bit LSB static-pie linked, x86-64"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch20-001": {
+          "speaker": "narrator",
+          "text": "你想在 Windows 上编一个给 Linux 服务器用的二进制，结果链接器先罢工了。\n问题就摆在眼前。",
+          "next": "ch20-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch20-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：选对交叉编译的目标与工具链，别让平台差异坑了发布。",
+          "next": "ch20-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch20-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch20-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch20-004": {
+          "speaker": "narrator",
+          "text": "在 Windows 上给 Linux 编后端，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "在 CI 的 Linux runner 上构建，或用 `cross build --target x86_64-unknown-linux-musl`",
+              "next": "ch20-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在 CI 的 Linux runner 上构建，或用 `cross build --target x86_64-unknown-linux-musl`",
+              "why": "目标平台的工具链和系统库最可靠。用 Linux runner 或 `cross` 容器构建，不用手搓链接器。"
+            },
+            {
+              "text": "直接 `cargo build --release`，把 `.exe` 改成无后缀上传",
+              "next": "ch20-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接 `cargo build --release`，把 `.exe` 改成无后缀上传",
+              "why": "Windows 的 PE 文件改个名字也不会变成 Linux 的 ELF，服务器只会回你一句 `Exec format error`。"
+            },
+            {
+              "text": "在本地装一个 gcc，把 `linker` 指过去试试",
+              "next": "ch20-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：在本地装一个 gcc，把 `linker` 指过去试试",
+              "why": "缺目标平台的 libc 和 crt 对象文件，链接必然失败；就算链上了也可能运行时报 glibc 版本不匹配。"
+            }
+          ]
+        },
+        "ch20-005a": {
+          "speaker": "narrator",
+          "text": "你选了：在 CI 的 Linux runner 上构建，或用 `cross build --target x86_64-unknown-linux-musl`。\n这一步稳住了。",
+          "next": "ch20-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch20-005b": {
+          "speaker": "narrator",
+          "text": "你选了：直接 `cargo build --release`，把 `.exe` 改成无后缀上传。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch20-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch20-005c": {
+          "speaker": "narrator",
+          "text": "你选了：在本地装一个 gcc，把 `linker` 指过去试试。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch20-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch20-007": {
+          "speaker": "narrator",
+          "text": "目标选 `musl` 还是 `gnu`，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "要单文件、不依赖服务器 glibc 就选 `x86_64-unknown-linux-musl`",
+              "next": "ch20-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：要单文件、不依赖服务器 glibc 就选 `x86_64-unknown-linux-musl`",
+              "why": "musl 静态链接，拷到任何 Linux 上都能跑；gnu 动态链接，服务器的 glibc 版本可能和你编的不一致。"
+            },
+            {
+              "text": "随便选 `gnu`，反正都是 Linux",
+              "next": "ch20-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：随便选 `gnu`，反正都是 Linux",
+              "why": "gnu 目标依赖目标机的 glibc 版本，编它的机器和跑它的服务器版本不一致时，直接报 `GLIBC_2.xx not found`。"
+            },
+            {
+              "text": "编两个目标都上传，让服务器自己挑",
+              "next": "ch20-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：编两个目标都上传，让服务器自己挑",
+              "why": "发布包体积翻倍，部署脚本还要判断该用哪个，纯属给自己加复杂度。"
+            }
+          ]
+        },
+        "ch20-008a": {
+          "speaker": "narrator",
+          "text": "你选了：要单文件、不依赖服务器 glibc 就选 `x86_64-unknown-linux-musl`。\n这一步稳住了。",
+          "next": "ch20-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch20-008b": {
+          "speaker": "narrator",
+          "text": "你选了：随便选 `gnu`，反正都是 Linux。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch20-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch20-008c": {
+          "speaker": "narrator",
+          "text": "你选了：编两个目标都上传，让服务器自己挑。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch20-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch20-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch20-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch20-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch21",
+      "number": "21",
+      "title": "版本漂移",
+      "tagline": "`Cargo.toml` 里写的是 `serde = '1'`，某天一个依赖小版本升级，JSON 字段名全变了。",
+      "goal": "理解语义化版本约束，管住依赖升级带来的漂移。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch21-001",
+      "complete": {
+        "title": "过关：版本漂移",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch21-001": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "版本漂移",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo update"
+            ],
+            [
+              "warn",
+              "Updating tracing-subscriber v0.3.18 -> v0.3.20"
+            ]
+          ]
+        },
+        "ch21-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "版本漂移",
+          "lines": [
+            [
+              "err",
+              "test result: FAILED. 3 passed; 2 failed"
+            ],
+            [
+              "dim",
+              "（升级后才出现）"
+            ]
+          ]
+        },
+        "ch21-007": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "版本漂移",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo update -p tracing-subscriber --precise 0.3.18"
+            ],
+            [
+              "ok",
+              "test result: ok. 5 passed; 0 failed"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch21-001": {
+          "speaker": "narrator",
+          "text": "`Cargo.toml` 里写的是 `serde = '1'`，某天一个依赖小版本升级，JSON 字段名全变了。\n问题就摆在眼前。",
+          "next": "ch21-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch21-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：理解语义化版本约束，管住依赖升级带来的漂移。",
+          "next": "ch21-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch21-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch21-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch21-004": {
+          "speaker": "narrator",
+          "text": "依赖版本范围写多宽，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "`Cargo.toml` 用默认的兼容范围，`Cargo.lock` 锁死实际版本，升级走显式 PR",
+              "next": "ch21-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：`Cargo.toml` 用默认的兼容范围，`Cargo.lock` 锁死实际版本，升级走显式 PR",
+              "why": "`Cargo.toml` 写的是兼容范围，`Cargo.lock` 写的是实际版本。日常构建用 lock，升级单独评审。"
+            },
+            {
+              "text": "把所有依赖都精确锁成 `=1.0.3`",
+              "next": "ch21-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把所有依赖都精确锁成 `=1.0.3`",
+              "why": "精确锁死会把安全补丁一起挡在门外，想升级得手动改一圈，最后干脆不升。"
+            },
+            {
+              "text": "都写成 `*`，永远用最新",
+              "next": "ch21-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：都写成 `*`，永远用最新",
+              "why": "`*` 会把破坏性变更直接放进来，今天能编译，明天可能直接不兼容。"
+            }
+          ]
+        },
+        "ch21-005a": {
+          "speaker": "narrator",
+          "text": "你选了：`Cargo.toml` 用默认的兼容范围，`Cargo.lock` 锁死实际版本，升级走显式 PR。\n这一步稳住了。",
+          "next": "ch21-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch21-005b": {
+          "speaker": "narrator",
+          "text": "你选了：把所有依赖都精确锁成 `=1.0.3`。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch21-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch21-005c": {
+          "speaker": "narrator",
+          "text": "你选了：都写成 `*`，永远用最新。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch21-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch21-007": {
+          "speaker": "narrator",
+          "text": "一次 `cargo update` 把日志库从 0.4.20 升到 0.4.22，测试挂了，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "先回退到 0.4.20，看 0.4.22 的 changelog，定位具体变更后再升",
+              "next": "ch21-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：先回退到 0.4.20，看 0.4.22 的 changelog，定位具体变更后再升",
+              "why": "小版本也可能有行为变化。回退保证线上稳定，changelog 告诉你改了什么，定位后再升级才不会盲改。"
+            },
+            {
+              "text": "直接改测试去迁就新版本",
+              "next": "ch21-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接改测试去迁就新版本",
+              "why": "你还没搞清楚测试为什么挂，就先把测试改绿，可能把真实的回归一起掩盖了。"
+            },
+            {
+              "text": "把所有测试删掉，CI 就能过了",
+              "next": "ch21-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把所有测试删掉，CI 就能过了",
+              "why": "CI 变绿了，线上却可能继续踩同一个坑，问题只是没人再报告。"
+            }
+          ]
+        },
+        "ch21-008a": {
+          "speaker": "narrator",
+          "text": "你选了：先回退到 0.4.20，看 0.4.22 的 changelog，定位具体变更后再升。\n这一步稳住了。",
+          "next": "ch21-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch21-008b": {
+          "speaker": "narrator",
+          "text": "你选了：直接改测试去迁就新版本。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch21-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch21-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把所有测试删掉，CI 就能过了。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch21-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch21-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch21-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch21-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch22",
+      "number": "22",
+      "title": "测试污染",
+      "tagline": "两个测试单独跑都绿，一起跑就红。你发现它们共用了同一个全局配置。",
+      "goal": "让测试互相隔离，别让全局状态把测试变成玄学。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch22-001",
+      "complete": {
+        "title": "过关：测试污染",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch22-001": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "测试污染",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo test"
+            ],
+            [
+              "ok",
+              "test_a ... ok"
+            ],
+            [
+              "err",
+              "test_b ... FAILED"
+            ]
+          ]
+        },
+        "ch22-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "测试污染",
+          "lines": [
+            [
+              "out",
+              "static CONFIG: OnceLock<Config> = ..."
+            ],
+            [
+              "dim",
+              "（两个测试共用一个全局）"
+            ]
+          ]
+        },
+        "ch22-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "测试污染",
+          "lines": [
+            [
+              "ok",
+              "test_a ... ok"
+            ],
+            [
+              "ok",
+              "test_b ... ok"
+            ],
+            [
+              "dim",
+              "（各自独立的状态）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch22-001": {
+          "speaker": "narrator",
+          "text": "两个测试单独跑都绿，一起跑就红。你发现它们共用了同一个全局配置。\n问题就摆在眼前。",
+          "next": "ch22-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch22-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：让测试互相隔离，别让全局状态把测试变成玄学。",
+          "next": "ch22-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch22-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch22-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch22-004": {
+          "speaker": "narrator",
+          "text": "测试之间互相污染，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "每个测试自己建临时状态或测试专用实例，不依赖共享全局变量",
+              "next": "ch22-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：每个测试自己建临时状态或测试专用实例，不依赖共享全局变量",
+              "why": "测试并行跑时顺序不确定，共享状态就会互相影响。每个测试自带独立状态，才能单独、并行、重复运行。"
+            },
+            {
+              "text": "在测试里加 `--test-threads=1` 串行跑",
+              "next": "ch22-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：在测试里加 `--test-threads=1` 串行跑",
+              "why": "串行能掩盖问题，但测试变慢，而且 CI 上换个顺序照样可能炸；根因还在。"
+            },
+            {
+              "text": "把失败的测试标成 `#[ignore]`",
+              "next": "ch22-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把失败的测试标成 `#[ignore]`",
+              "why": "忽略测试等于删掉保障，这个 bug 以后还是会回来，而且再也没人拦它。"
+            }
+          ]
+        },
+        "ch22-005a": {
+          "speaker": "narrator",
+          "text": "你选了：每个测试自己建临时状态或测试专用实例，不依赖共享全局变量。\n这一步稳住了。",
+          "next": "ch22-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch22-005b": {
+          "speaker": "narrator",
+          "text": "你选了：在测试里加 `--test-threads=1` 串行跑。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch22-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch22-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把失败的测试标成 `#[ignore]`。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch22-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch22-007": {
+          "speaker": "narrator",
+          "text": "测试里要读写数据库，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "每个测试用独立的临时 schema 或事务回滚，结束后清理",
+              "next": "ch22-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：每个测试用独立的临时 schema 或事务回滚，结束后清理",
+              "why": "隔离的数据让测试可重复，也不会把开发库里的真实数据弄乱。"
+            },
+            {
+              "text": "直接连开发库，测试完再手动删数据",
+              "next": "ch22-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接连开发库，测试完再手动删数据",
+              "why": "手动清理一定会忘，而且测试失败时脏数据留在库里，下一次测试被上一次影响。"
+            },
+            {
+              "text": "用生产库的只读账号跑测试",
+              "next": "ch22-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：用生产库的只读账号跑测试",
+              "why": "读写测试根本跑不起来；而且让测试连生产本身就是在赌命。"
+            }
+          ]
+        },
+        "ch22-008a": {
+          "speaker": "narrator",
+          "text": "你选了：每个测试用独立的临时 schema 或事务回滚，结束后清理。\n这一步稳住了。",
+          "next": "ch22-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch22-008b": {
+          "speaker": "narrator",
+          "text": "你选了：直接连开发库，测试完再手动删数据。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch22-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch22-008c": {
+          "speaker": "narrator",
+          "text": "你选了：用生产库的只读账号跑测试。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch22-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch22-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch22-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch22-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch23",
+      "number": "23",
+      "title": "开发依赖",
+      "tagline": "你在 `[dependencies]` 里加了 `fake`，只为写测试，结果生产镜像多了 12MB。",
+      "goal": "分清 `[dependencies]` 与 `[dev-dependencies]`，别让测试工具进生产。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch23-001",
+      "complete": {
+        "title": "过关：开发依赖",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch23-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "开发依赖",
+          "lines": [
+            [
+              "out",
+              "[dependencies]"
+            ],
+            [
+              "err",
+              "fake = '2.9'"
+            ],
+            [
+              "dim",
+              "[dev-dependencies]"
+            ]
+          ]
+        },
+        "ch23-004": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "开发依赖",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo tree -e normal | findstr fake"
+            ],
+            [
+              "dim",
+              "（没有输出 = 生产依赖里没有它）"
+            ]
+          ]
+        },
+        "ch23-007": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "开发依赖",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo build --release"
+            ],
+            [
+              "ok",
+              "Finished release profile 9.1 MB"
+            ],
+            [
+              "dim",
+              "（之前是 21 MB）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch23-001": {
+          "speaker": "narrator",
+          "text": "你在 `[dependencies]` 里加了 `fake`，只为写测试，结果生产镜像多了 12MB。\n问题就摆在眼前。",
+          "next": "ch23-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch23-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：分清 `[dependencies]` 与 `[dev-dependencies]`，别让测试工具进生产。",
+          "next": "ch23-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch23-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch23-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch23-004": {
+          "speaker": "narrator",
+          "text": "测试用的 mock 库被加进了 `[dependencies]`，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "挪到 `[dev-dependencies]`，只给测试和示例使用",
+              "next": "ch23-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：挪到 `[dev-dependencies]`，只给测试和示例使用",
+              "why": "`[dev-dependencies]` 不参与生产构建，既减体积又减少依赖树里的潜在风险。"
+            },
+            {
+              "text": "留在 `[dependencies]`，反正体积还能接受",
+              "next": "ch23-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：留在 `[dependencies]`，反正体积还能接受",
+              "why": "今天 12MB，明天再加几个就 30MB；而且它会把自身的依赖一起拖进生产。"
+            },
+            {
+              "text": "在 `Cargo.toml` 里加条件，按操作系统开关这个依赖",
+              "next": "ch23-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：在 `Cargo.toml` 里加条件，按操作系统开关这个依赖",
+              "why": "按平台开关和“只在测试用”是两件事，生产环境照样会带上它。"
+            }
+          ]
+        },
+        "ch23-005a": {
+          "speaker": "narrator",
+          "text": "你选了：挪到 `[dev-dependencies]`，只给测试和示例使用。\n这一步稳住了。",
+          "next": "ch23-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch23-005b": {
+          "speaker": "narrator",
+          "text": "你选了：留在 `[dependencies]`，反正体积还能接受。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch23-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch23-005c": {
+          "speaker": "narrator",
+          "text": "你选了：在 `Cargo.toml` 里加条件，按操作系统开关这个依赖。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch23-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch23-007": {
+          "speaker": "narrator",
+          "text": "CI 里怎么验证依赖没混进来，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "CI 里跑一次 `cargo tree -e normal`，检查生产依赖树里没有测试库",
+              "next": "ch23-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：CI 里跑一次 `cargo tree -e normal`，检查生产依赖树里没有测试库",
+              "why": "`-e normal` 只看普通依赖，一眼能看出有没有把测试工具带进生产。"
+            },
+            {
+              "text": "人工 code review 时留意一下 `Cargo.toml`",
+              "next": "ch23-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：人工 code review 时留意一下 `Cargo.toml`",
+              "why": "几十个依赖混在一起，人眼根本看不过来，漏一次就进生产了。"
+            },
+            {
+              "text": "构建完用 `du -sh` 看看二进制大小",
+              "next": "ch23-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：构建完用 `du -sh` 看看二进制大小",
+              "why": "体积变化只能提醒你“可能有问题”，不能告诉你具体是哪个依赖混了进来。"
+            }
+          ]
+        },
+        "ch23-008a": {
+          "speaker": "narrator",
+          "text": "你选了：CI 里跑一次 `cargo tree -e normal`，检查生产依赖树里没有测试库。\n这一步稳住了。",
+          "next": "ch23-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch23-008b": {
+          "speaker": "narrator",
+          "text": "你选了：人工 code review 时留意一下 `Cargo.toml`。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch23-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch23-008c": {
+          "speaker": "narrator",
+          "text": "你选了：构建完用 `du -sh` 看看二进制大小。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch23-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch23-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch23-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch23-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch24",
+      "number": "24",
+      "title": "发布配置",
+      "tagline": "你在 `Cargo.toml` 里把 `lto`、`strip`、`panic = 'abort'` 全打开，结果 panic 时日志没了行号。",
+      "goal": "权衡 release profile 的优化选项，别为了体积把排错能力也 strip 掉。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch24-001",
+      "complete": {
+        "title": "过关：发布配置",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch24-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "发布配置",
+          "lines": [
+            [
+              "out",
+              "[profile.release]"
+            ],
+            [
+              "out",
+              "lto = 'thin'"
+            ],
+            [
+              "out",
+              "debug = 1"
+            ]
+          ]
+        },
+        "ch24-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "发布配置",
+          "lines": [
+            [
+              "err",
+              "thread 'main' panicked at 0x7f3a..."
+            ],
+            [
+              "dim",
+              "（strip 之后只剩地址）"
+            ]
+          ]
+        },
+        "ch24-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "发布配置",
+          "lines": [
+            [
+              "err",
+              "thread 'main' panicked at src/handlers.rs:88:42"
+            ],
+            [
+              "dim",
+              "（保留符号后）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch24-001": {
+          "speaker": "narrator",
+          "text": "你在 `Cargo.toml` 里把 `lto`、`strip`、`panic = 'abort'` 全打开，结果 panic 时日志没了行号。\n问题就摆在眼前。",
+          "next": "ch24-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch24-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：权衡 release profile 的优化选项，别为了体积把排错能力也 strip 掉。",
+          "next": "ch24-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch24-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch24-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch24-004": {
+          "speaker": "narrator",
+          "text": "release profile 怎么配，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "先保留默认 `opt-level = 3` 和 debug 符号，只加 `lto = 'thin'`，上线稳定后再按需 strip",
+              "next": "ch24-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：先保留默认 `opt-level = 3` 和 debug 符号，只加 `lto = 'thin'`，上线稳定后再按需 strip",
+              "why": "默认配置排错信息完整；`thin` LTO 能拿到大部分收益，又不会让编译时间爆炸。"
+            },
+            {
+              "text": "一次性全开：`lto = 'fat'`、`strip = true`、`panic = 'abort'`",
+              "next": "ch24-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：一次性全开：`lto = 'fat'`、`strip = true`、`panic = 'abort'`",
+              "why": "`fat` LTO 编译慢，`strip` 去掉符号后线上 panic 只剩地址，`abort` 让 unwind 清理也失效。"
+            },
+            {
+              "text": "把 `opt-level` 改成 `0`，保证行为可预测",
+              "next": "ch24-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把 `opt-level` 改成 `0`，保证行为可预测",
+              "why": "debug 优化级别下性能掉一大截，而且某些未定义行为的暴露方式和 release 不同。"
+            }
+          ]
+        },
+        "ch24-005a": {
+          "speaker": "narrator",
+          "text": "你选了：先保留默认 `opt-level = 3` 和 debug 符号，只加 `lto = 'thin'`，上线稳定后再按需 strip。\n这一步稳住了。",
+          "next": "ch24-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch24-005b": {
+          "speaker": "narrator",
+          "text": "你选了：一次性全开：`lto = 'fat'`、`strip = true`、`panic = 'abort'`。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch24-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch24-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把 `opt-level` 改成 `0`，保证行为可预测。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch24-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch24-007": {
+          "speaker": "narrator",
+          "text": "线上 panic 只剩一串地址，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "在 release 里保留 `debug = 1` 或单独上传带符号的二进制，用于解析堆栈",
+              "next": "ch24-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在 release 里保留 `debug = 1` 或单独上传带符号的二进制，用于解析堆栈",
+              "why": "保留行号信息，panic 时能看到具体文件和行；符号文件不对外分发也不会增加线上包体积。"
+            },
+            {
+              "text": "把 `strip = false` 直接发到生产，顺便当备份",
+              "next": "ch24-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把 `strip = false` 直接发到生产，顺便当备份",
+              "why": "带完整调试符号的二进制体积大，还暴露内部函数名和路径，没必要一起发出去。"
+            },
+            {
+              "text": "让用户复现后截图报错地址，再手动查",
+              "next": "ch24-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：让用户复现后截图报错地址，再手动查",
+              "why": "用户不会配合，地址每次不同，排查全靠猜，线上问题拖成悬案。"
+            }
+          ]
+        },
+        "ch24-008a": {
+          "speaker": "narrator",
+          "text": "你选了：在 release 里保留 `debug = 1` 或单独上传带符号的二进制，用于解析堆栈。\n这一步稳住了。",
+          "next": "ch24-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch24-008b": {
+          "speaker": "narrator",
+          "text": "你选了：把 `strip = false` 直接发到生产，顺便当备份。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch24-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch24-008c": {
+          "speaker": "narrator",
+          "text": "你选了：让用户复现后截图报错地址，再手动查。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch24-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch24-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch24-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch24-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch25",
+      "number": "25",
+      "title": "漏洞依赖",
+      "tagline": "你在 GitHub 上看到一个 advisory：你依赖的某个解析库有内存漏洞，影响所有版本。",
+      "goal": "用 `cargo audit` 发现已知漏洞依赖，并知道该怎么处理。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch25-001",
+      "complete": {
+        "title": "过关：漏洞依赖",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch25-001": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "漏洞依赖",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo audit"
+            ],
+            [
+              "err",
+              "RUSTSEC-2024-0001: memory corruption in parser"
+            ],
+            [
+              "dim",
+              "1 vulnerability found"
+            ]
+          ]
+        },
+        "ch25-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "漏洞依赖",
+          "lines": [
+            [
+              "warn",
+              "advisory: affects versions < 0.9.4"
+            ],
+            [
+              "dim",
+              "（当前锁定 0.9.1）"
+            ]
+          ]
+        },
+        "ch25-007": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "漏洞依赖",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo audit"
+            ],
+            [
+              "ok",
+              "0 vulnerabilities found"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch25-001": {
+          "speaker": "narrator",
+          "text": "你在 GitHub 上看到一个 advisory：你依赖的某个解析库有内存漏洞，影响所有版本。\n问题就摆在眼前。",
+          "next": "ch25-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch25-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：用 `cargo audit` 发现已知漏洞依赖，并知道该怎么处理。",
+          "next": "ch25-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch25-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch25-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch25-004": {
+          "speaker": "narrator",
+          "text": "扫描依赖漏洞，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "在 CI 里加 `cargo audit`，有漏洞就让构建失败",
+              "next": "ch25-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在 CI 里加 `cargo audit`，有漏洞就让构建失败",
+              "why": "`cargo audit` 对照 RustSec 数据库检查 `Cargo.lock`，自动、可重复，不会靠人记。"
+            },
+            {
+              "text": "每月手动打开一次 advisory 列表看看",
+              "next": "ch25-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：每月手动打开一次 advisory 列表看看",
+              "why": "手动检查一定会漏，而且新漏洞随时出现，等月底可能已经被人利用了。"
+            },
+            {
+              "text": "只依赖 GitHub Dependabot 自动提 PR",
+              "next": "ch25-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：只依赖 GitHub Dependabot 自动提 PR",
+              "why": "Dependabot 提了 PR 不代表有人合并；没有人审核的自动 PR 会一直堆着。"
+            }
+          ]
+        },
+        "ch25-005a": {
+          "speaker": "narrator",
+          "text": "你选了：在 CI 里加 `cargo audit`，有漏洞就让构建失败。\n这一步稳住了。",
+          "next": "ch25-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch25-005b": {
+          "speaker": "narrator",
+          "text": "你选了：每月手动打开一次 advisory 列表看看。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch25-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch25-005c": {
+          "speaker": "narrator",
+          "text": "你选了：只依赖 GitHub Dependabot 自动提 PR。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch25-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch25-007": {
+          "speaker": "narrator",
+          "text": "`cargo audit` 报了一个漏洞，但暂时没有修复版本，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "先确认漏洞是否影响你的用法，必要时临时 `deny` 或换库，并记录风险",
+              "next": "ch25-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：先确认漏洞是否影响你的用法，必要时临时 `deny` 或换库，并记录风险",
+              "why": "先评估影响面再决定：不受影响的可以记录后放行，受影响的换库或打补丁，不能装看不见。"
+            },
+            {
+              "text": "把 `cargo audit` 从 CI 里删掉，眼不见为净",
+              "next": "ch25-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把 `cargo audit` 从 CI 里删掉，眼不见为净",
+              "why": "删掉检查不会修好漏洞，只是让你以后再也收不到任何安全提醒。"
+            },
+            {
+              "text": "在 `Cargo.toml` 里随便改一个版本号试试能不能骗过扫描",
+              "next": "ch25-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：在 `Cargo.toml` 里随便改一个版本号试试能不能骗过扫描",
+              "why": "扫描读的是 `Cargo.lock` 里实际解析的版本，改约束骗不过它，反而可能引入不兼容版本。"
+            }
+          ]
+        },
+        "ch25-008a": {
+          "speaker": "narrator",
+          "text": "你选了：先确认漏洞是否影响你的用法，必要时临时 `deny` 或换库，并记录风险。\n这一步稳住了。",
+          "next": "ch25-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch25-008b": {
+          "speaker": "narrator",
+          "text": "你选了：把 `cargo audit` 从 CI 里删掉，眼不见为净。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch25-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch25-008c": {
+          "speaker": "narrator",
+          "text": "你选了：在 `Cargo.toml` 里随便改一个版本号试试能不能骗过扫描。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch25-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch25-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch25-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch25-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch26",
+      "number": "26",
+      "title": "二进制瘦身",
+      "tagline": "部署包 40MB，网速慢的服务器每次都要传半天。有人建议你上 UPX。",
+      "goal": "用安全的方式减小二进制体积，别拿启动速度和杀毒误报换大小。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch26-001",
+      "complete": {
+        "title": "过关：二进制瘦身",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch26-001": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "二进制瘦身",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>dir target/release/backend.exe"
+            ],
+            [
+              "warn",
+              "40,123,392 bytes"
+            ],
+            [
+              "dim",
+              "（部署包太大了）"
+            ]
+          ]
+        },
+        "ch26-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "二进制瘦身",
+          "lines": [
+            [
+              "out",
+              "[profile.release]"
+            ],
+            [
+              "out",
+              "strip = true"
+            ],
+            [
+              "dim",
+              "lto = 'thin'"
+            ]
+          ]
+        },
+        "ch26-007": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "二进制瘦身",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>dir target/release/backend.exe"
+            ],
+            [
+              "ok",
+              "9,802,240 bytes"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch26-001": {
+          "speaker": "narrator",
+          "text": "部署包 40MB，网速慢的服务器每次都要传半天。有人建议你上 UPX。\n问题就摆在眼前。",
+          "next": "ch26-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch26-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：用安全的方式减小二进制体积，别拿启动速度和杀毒误报换大小。",
+          "next": "ch26-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch26-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch26-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch26-004": {
+          "speaker": "narrator",
+          "text": "想把二进制变小，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "先关掉用不到的特性，再加 `strip = true`，最后考虑 `lto` 和 `opt-level = 's'`",
+              "next": "ch26-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：先关掉用不到的特性，再加 `strip = true`，最后考虑 `lto` 和 `opt-level = 's'`",
+              "why": "先砍特性收益最大且无副作用；`strip` 去掉符号表能再小一截；`opt-level = 's'` 是最后的速度换体积。"
+            },
+            {
+              "text": "直接上 UPX 压缩可执行文件",
+              "next": "ch26-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接上 UPX 压缩可执行文件",
+              "why": "UPX 压缩过的程序运行时要先解压，启动变慢，还常被杀毒软件当成恶意软件。"
+            },
+            {
+              "text": "把 `panic = 'abort'` 和 `strip` 一起开，顺便删掉错误处理",
+              "next": "ch26-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把 `panic = 'abort'` 和 `strip` 一起开，顺便删掉错误处理",
+              "why": "去掉错误处理并不会让程序更稳定，只会让 panic 时连原因都看不到。"
+            }
+          ]
+        },
+        "ch26-005a": {
+          "speaker": "narrator",
+          "text": "你选了：先关掉用不到的特性，再加 `strip = true`，最后考虑 `lto` 和 `opt-level = 's'`。\n这一步稳住了。",
+          "next": "ch26-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch26-005b": {
+          "speaker": "narrator",
+          "text": "你选了：直接上 UPX 压缩可执行文件。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch26-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch26-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把 `panic = 'abort'` 和 `strip` 一起开，顺便删掉错误处理。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch26-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch26-007": {
+          "speaker": "narrator",
+          "text": "瘦身完成后，体积和启动怎么验证，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "记录优化前后的二进制大小和启动耗时，压测确认延迟没变差",
+              "next": "ch26-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：记录优化前后的二进制大小和启动耗时，压测确认延迟没变差",
+              "why": "体积变小不等于没问题，`opt-level = 's'` 可能拖慢热路径；用数据确认才算数。"
+            },
+            {
+              "text": "只看文件大小，越小越好",
+              "next": "ch26-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只看文件大小，越小越好",
+              "why": "`opt-level = 'z'` 可能让文件最小但性能最差，线上延迟翻倍没人知道。"
+            },
+            {
+              "text": "压缩后直接上线，用户没反馈就是没问题",
+              "next": "ch26-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：压缩后直接上线，用户没反馈就是没问题",
+              "why": "启动变慢和杀毒误报都要等用户遇到才会反馈，那时已经晚了。"
+            }
+          ]
+        },
+        "ch26-008a": {
+          "speaker": "narrator",
+          "text": "你选了：记录优化前后的二进制大小和启动耗时，压测确认延迟没变差。\n这一步稳住了。",
+          "next": "ch26-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch26-008b": {
+          "speaker": "narrator",
+          "text": "你选了：只看文件大小，越小越好。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch26-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch26-008c": {
+          "speaker": "narrator",
+          "text": "你选了：压缩后直接上线，用户没反馈就是没问题。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch26-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch26-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch26-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch26-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch27",
+      "number": "27",
+      "title": "文档注释",
+      "tagline": "新同事问你某个函数怎么用，你发现自己写的注释还是 `// TODO: figure this out`。",
+      "goal": "写好文档注释并生成 `cargo doc`，让代码能自己解释自己。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch27-001",
+      "complete": {
+        "title": "过关：文档注释",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch27-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "文档注释",
+          "lines": [
+            [
+              "out",
+              "/// Finds a user by name."
+            ],
+            [
+              "out",
+              "/// Returns `None` when no row matches."
+            ],
+            [
+              "dim",
+              "pub async fn find_user(...)"
+            ]
+          ]
+        },
+        "ch27-004": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "文档注释",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo doc --no-deps"
+            ],
+            [
+              "warn",
+              "warning: unresolved link to `User`"
+            ]
+          ]
+        },
+        "ch27-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "文档注释",
+          "lines": [
+            [
+              "out",
+              "Docs.rs — backend"
+            ],
+            [
+              "ok",
+              "find_user: Finds a user by name."
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch27-001": {
+          "speaker": "narrator",
+          "text": "新同事问你某个函数怎么用，你发现自己写的注释还是 `// TODO: figure this out`。\n问题就摆在眼前。",
+          "next": "ch27-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch27-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：写好文档注释并生成 `cargo doc`，让代码能自己解释自己。",
+          "next": "ch27-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch27-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch27-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch27-004": {
+          "speaker": "narrator",
+          "text": "函数的注释怎么写，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用 `///` 写文档注释，说明用途、参数、错误和示例，再跑 `cargo doc` 检查",
+              "next": "ch27-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用 `///` 写文档注释，说明用途、参数、错误和示例，再跑 `cargo doc` 检查",
+              "why": "`///` 会被 `cargo doc` 渲染成 HTML 文档，IDE 悬停也能看到；示例还能当 doctest 跑。"
+            },
+            {
+              "text": "用 `//` 写普通注释，内容和代码逐行重复",
+              "next": "ch27-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：用 `//` 写普通注释，内容和代码逐行重复",
+              "why": "普通注释不会进文档，而且逐行复述代码的注释在改代码后立刻过期，变成误导。"
+            },
+            {
+              "text": "不写注释，靠命名清楚就行",
+              "next": "ch27-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：不写注释，靠命名清楚就行",
+              "why": "命名能说清“是什么”，说不清边界条件、错误含义和使用示例，接手的人还是要猜。"
+            }
+          ]
+        },
+        "ch27-005a": {
+          "speaker": "narrator",
+          "text": "你选了：用 `///` 写文档注释，说明用途、参数、错误和示例，再跑 `cargo doc` 检查。\n这一步稳住了。",
+          "next": "ch27-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch27-005b": {
+          "speaker": "narrator",
+          "text": "你选了：用 `//` 写普通注释，内容和代码逐行重复。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch27-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch27-005c": {
+          "speaker": "narrator",
+          "text": "你选了：不写注释，靠命名清楚就行。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch27-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch27-007": {
+          "speaker": "narrator",
+          "text": "`cargo doc` 生成时出现一堆 broken intra-doc link 警告，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "修好链接路径，并在 CI 里加 `RUSTDOCFLAGS='-D warnings' cargo doc --no-deps`",
+              "next": "ch27-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：修好链接路径，并在 CI 里加 `RUSTDOCFLAGS='-D warnings' cargo doc --no-deps`",
+              "why": "文档链接和代码一样会失效，把警告当错误才能保证文档长期可用。"
+            },
+            {
+              "text": "在 `lib.rs` 顶部加 `#![allow(rustdoc::broken_intra_doc_links)]` 全部屏蔽",
+              "next": "ch27-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：在 `lib.rs` 顶部加 `#![allow(rustdoc::broken_intra_doc_links)]` 全部屏蔽",
+              "why": "屏蔽警告后文档里会留下大量死链接，读者点进去全是 404。"
+            },
+            {
+              "text": "只在本机生成一次，不放进 CI",
+              "next": "ch27-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：只在本机生成一次，不放进 CI",
+              "why": "下一次改代码链接就断了，没人知道，文档很快和代码脱节。"
+            }
+          ]
+        },
+        "ch27-008a": {
+          "speaker": "narrator",
+          "text": "你选了：修好链接路径，并在 CI 里加 `RUSTDOCFLAGS='-D warnings' cargo doc --no-deps`。\n这一步稳住了。",
+          "next": "ch27-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch27-008b": {
+          "speaker": "narrator",
+          "text": "你选了：在 `lib.rs` 顶部加 `#![allow(rustdoc::broken_intra_doc_links)]` 全部屏蔽。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch27-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch27-008c": {
+          "speaker": "narrator",
+          "text": "你选了：只在本机生成一次，不放进 CI。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch27-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch27-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch27-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch27-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch28",
+      "number": "28",
+      "title": "版本号规则",
+      "tagline": "你把一个字段从 API 里删掉，版本号从 1.4.2 升到 1.4.3，然后客户端全炸了。",
+      "goal": "按 SemVer 正确升版本号，让依赖你的人知道什么时候会坏。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch28-001",
+      "complete": {
+        "title": "过关：版本号规则",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch28-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "版本号规则",
+          "lines": [
+            [
+              "out",
+              "version = '1.4.2'"
+            ],
+            [
+              "err",
+              "- id, name, nickname"
+            ],
+            [
+              "dim",
+              "（删掉了 nickname）"
+            ]
+          ]
+        },
+        "ch28-004": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "版本号规则",
+          "lines": [
+            [
+              "err",
+              "TypeError: Cannot read properties of undefined (reading 'nickname')"
+            ],
+            [
+              "dim",
+              "（客户端崩了）"
+            ]
+          ]
+        },
+        "ch28-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "版本号规则",
+          "lines": [
+            [
+              "out",
+              "changelog: v2.0.0"
+            ],
+            [
+              "warn",
+              "BREAKING: removed nickname field"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch28-001": {
+          "speaker": "narrator",
+          "text": "你把一个字段从 API 里删掉，版本号从 1.4.2 升到 1.4.3，然后客户端全炸了。\n问题就摆在眼前。",
+          "next": "ch28-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch28-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：按 SemVer 正确升版本号，让依赖你的人知道什么时候会坏。",
+          "next": "ch28-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch28-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch28-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch28-004": {
+          "speaker": "narrator",
+          "text": "删掉了一个公开的响应字段，版本号怎么升，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "升主版本号 `2.0.0`，并在 changelog 和迁移说明里写清楚",
+              "next": "ch28-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：升主版本号 `2.0.0`，并在 changelog 和迁移说明里写清楚",
+              "why": "删除公开字段是破坏性变更，按 SemVer 必须升主版本，下游才会知道需要适配。"
+            },
+            {
+              "text": "只升修订号 `1.4.3`，改动很小",
+              "next": "ch28-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只升修订号 `1.4.3`，改动很小",
+              "why": "修订号代表向后兼容的修复。下游按规则自动升级，结果解析失败。"
+            },
+            {
+              "text": "升次版本号 `1.5.0`，算新功能",
+              "next": "ch28-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：升次版本号 `1.5.0`，算新功能",
+              "why": "次版本号只能加功能不能破坏已有字段，删字段仍然违反兼容承诺。"
+            }
+          ]
+        },
+        "ch28-005a": {
+          "speaker": "narrator",
+          "text": "你选了：升主版本号 `2.0.0`，并在 changelog 和迁移说明里写清楚。\n这一步稳住了。",
+          "next": "ch28-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch28-005b": {
+          "speaker": "narrator",
+          "text": "你选了：只升修订号 `1.4.3`，改动很小。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch28-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch28-005c": {
+          "speaker": "narrator",
+          "text": "你选了：升次版本号 `1.5.0`，算新功能。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch28-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch28-007": {
+          "speaker": "narrator",
+          "text": "需要加一个必填字段给现有接口，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "新字段给默认值或设为可选，先兼容老客户端，下个大版本再收紧",
+              "next": "ch28-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：新字段给默认值或设为可选，先兼容老客户端，下个大版本再收紧",
+              "why": "老客户端不知道这个字段，立刻变必填会让它们的请求全部失败。渐进式变更才安全。"
+            },
+            {
+              "text": "直接设为必填，让客户端自己升级",
+              "next": "ch28-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接设为必填，让客户端自己升级",
+              "why": "你控制不了所有客户端，老版本会集体报错，线上立刻出现一片 422。"
+            },
+            {
+              "text": "把字段名改成新名字，顺便统一风格",
+              "next": "ch28-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把字段名改成新名字，顺便统一风格",
+              "why": "改名字对客户端来说等于删除旧字段，属于破坏性变更。"
+            }
+          ]
+        },
+        "ch28-008a": {
+          "speaker": "narrator",
+          "text": "你选了：新字段给默认值或设为可选，先兼容老客户端，下个大版本再收紧。\n这一步稳住了。",
+          "next": "ch28-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch28-008b": {
+          "speaker": "narrator",
+          "text": "你选了：直接设为必填，让客户端自己升级。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch28-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch28-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把字段名改成新名字，顺便统一风格。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch28-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch28-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch28-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch28-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch29",
+      "number": "29",
+      "title": "合并冲突",
+      "tagline": "你和同事同时改了 `handlers.rs` 的同一段，`git pull` 之后文件里全是 `<<<<<<<`。",
+      "goal": "安全解决 Git 冲突，别把别人的代码一起删了。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch29-001",
+      "complete": {
+        "title": "过关：合并冲突",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch29-001": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "合并冲突",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>git pull origin main"
+            ],
+            [
+              "err",
+              "CONFLICT (content): Merge conflict in src/handlers.rs"
+            ]
+          ]
+        },
+        "ch29-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "合并冲突",
+          "lines": [
+            [
+              "err",
+              "<<<<<<< HEAD"
+            ],
+            [
+              "warn",
+              "async fn list_users() { ... }"
+            ],
+            [
+              "dim",
+              ">>>>>>> origin/main"
+            ]
+          ]
+        },
+        "ch29-007": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "合并冲突",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo test"
+            ],
+            [
+              "ok",
+              "test result: ok. 6 passed; 0 failed"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch29-001": {
+          "speaker": "narrator",
+          "text": "你和同事同时改了 `handlers.rs` 的同一段，`git pull` 之后文件里全是 `<<<<<<<`。\n问题就摆在眼前。",
+          "next": "ch29-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch29-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：安全解决 Git 冲突，别把别人的代码一起删了。",
+          "next": "ch29-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch29-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch29-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch29-004": {
+          "speaker": "narrator",
+          "text": "拉代码出现冲突，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "先看两边改了什么，手动合并保留双方意图，编译测试通过后再提交",
+              "next": "ch29-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：先看两边改了什么，手动合并保留双方意图，编译测试通过后再提交",
+              "why": "冲突标记里是两个人真实的改动，理解两边意图才能合对；编译和测试是提交前的最后一道保险。"
+            },
+            {
+              "text": "直接 `git checkout --ours` 用自己的版本覆盖",
+              "next": "ch29-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接 `git checkout --ours` 用自己的版本覆盖",
+              "why": "这会悄悄丢掉同事的修改，对方第二天发现代码不见了，排查半天才找到你头上。"
+            },
+            {
+              "text": "在冲突标记里随手删掉一段，能编译就行",
+              "next": "ch29-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：在冲突标记里随手删掉一段，能编译就行",
+              "why": "编译通过不代表逻辑正确，被删掉的分支可能正是对方要修的问题。"
+            }
+          ]
+        },
+        "ch29-005a": {
+          "speaker": "narrator",
+          "text": "你选了：先看两边改了什么，手动合并保留双方意图，编译测试通过后再提交。\n这一步稳住了。",
+          "next": "ch29-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch29-005b": {
+          "speaker": "narrator",
+          "text": "你选了：直接 `git checkout --ours` 用自己的版本覆盖。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch29-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch29-005c": {
+          "speaker": "narrator",
+          "text": "你选了：在冲突标记里随手删掉一段，能编译就行。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch29-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch29-007": {
+          "speaker": "narrator",
+          "text": "冲突解决完，准备提交，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "本地先 `cargo test` 和 `git diff` 复查，再提交并推送到自己的分支",
+              "next": "ch29-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：本地先 `cargo test` 和 `git diff` 复查，再提交并推送到自己的分支",
+              "why": "冲突合并本身就是一次改动，提交前跑测试能拦住合错的代码；推到自己的分支不影响别人。"
+            },
+            {
+              "text": "直接 `git push --force` 推上主分支",
+              "next": "ch29-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接 `git push --force` 推上主分支",
+              "why": "强推会覆盖远端历史，别人基于旧提交的工作全部错位，是团队里最招恨的操作之一。"
+            },
+            {
+              "text": "把冲突文件复制到桌面，删掉仓库里的重新 clone",
+              "next": "ch29-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把冲突文件复制到桌面，删掉仓库里的重新 clone",
+              "why": "重新 clone 只是把问题推迟，你桌面那份手改的文件里可能还带着冲突标记。"
+            }
+          ]
+        },
+        "ch29-008a": {
+          "speaker": "narrator",
+          "text": "你选了：本地先 `cargo test` 和 `git diff` 复查，再提交并推送到自己的分支。\n这一步稳住了。",
+          "next": "ch29-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch29-008b": {
+          "speaker": "narrator",
+          "text": "你选了：直接 `git push --force` 推上主分支。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch29-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch29-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把冲突文件复制到桌面，删掉仓库里的重新 clone。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch29-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch29-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch29-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch29-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch30",
+      "number": "30",
+      "title": "忽略规则",
+      "tagline": "同事不小心把 `.env` 提交了上去，里面是生产数据库密码。",
+      "goal": "配好 `.gitignore`，并知道密钥泄露之后该怎么补救。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch30-001",
+      "complete": {
+        "title": "过关：忽略规则",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch30-001": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "忽略规则",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>git status"
+            ],
+            [
+              "err",
+              "modified: .env"
+            ],
+            [
+              "dim",
+              "（不该出现在这里）"
+            ]
+          ]
+        },
+        "ch30-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "忽略规则",
+          "lines": [
+            [
+              "out",
+              ".env"
+            ],
+            [
+              "err",
+              "DATABASE_URL=postgres://admin:********"
+            ],
+            [
+              "dim",
+              "（被提交进仓库了）"
+            ]
+          ]
+        },
+        "ch30-007": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "忽略规则",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>git rm --cached .env"
+            ],
+            [
+              "ok",
+              "rm '.env'"
+            ],
+            [
+              "dim",
+              "（文件还在，只是不再跟踪）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch30-001": {
+          "speaker": "narrator",
+          "text": "同事不小心把 `.env` 提交了上去，里面是生产数据库密码。\n问题就摆在眼前。",
+          "next": "ch30-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch30-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：配好 `.gitignore`，并知道密钥泄露之后该怎么补救。",
+          "next": "ch30-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch30-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch30-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch30-004": {
+          "speaker": "narrator",
+          "text": "`.env` 被提交进仓库了，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "立刻轮换密码，把 `.env` 加进 `.gitignore`，用 `git rm --cached .env` 移除跟踪，必要时清理历史",
+              "next": "ch30-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：立刻轮换密码，把 `.env` 加进 `.gitignore`，用 `git rm --cached .env` 移除跟踪，必要时清理历史",
+              "why": "密码一旦进了 Git 历史就永远在里面，删文件不等于删历史。先轮换密钥止损，再处理仓库。"
+            },
+            {
+              "text": "删掉文件再提交一次就行",
+              "next": "ch30-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：删掉文件再提交一次就行",
+              "why": "历史里仍然能找到那一版 `.env`，`git log -p` 一看就是明文密码。"
+            },
+            {
+              "text": "把 `.env` 改个名字，假装没发生",
+              "next": "ch30-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把 `.env` 改个名字，假装没发生",
+              "why": "文件名变了，内容还在历史里；已经推送过的仓库可能早被人拉走了。"
+            }
+          ]
+        },
+        "ch30-005a": {
+          "speaker": "narrator",
+          "text": "你选了：立刻轮换密码，把 `.env` 加进 `.gitignore`，用 `git rm --cached .env` 移除跟踪，必要时清理历史。\n这一步稳住了。",
+          "next": "ch30-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch30-005b": {
+          "speaker": "narrator",
+          "text": "你选了：删掉文件再提交一次就行。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch30-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch30-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把 `.env` 改个名字，假装没发生。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch30-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch30-007": {
+          "speaker": "narrator",
+          "text": "`.gitignore` 怎么补，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "忽略 `.env`、`target/`、日志和本地数据库文件，并提交一份 `.env.example` 做模板",
+              "next": "ch30-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：忽略 `.env`、`target/`、日志和本地数据库文件，并提交一份 `.env.example` 做模板",
+              "why": "只忽略真正不该进仓库的文件，同时留模板告诉别人需要哪些变量名，新人照着填即可。"
+            },
+            {
+              "text": "把 `.gitignore` 里所有东西都删了，干脆全提交",
+              "next": "ch30-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把 `.gitignore` 里所有东西都删了，干脆全提交",
+              "why": "`target/` 动辄几百 MB，`git push` 直接超限，历史还会被垃圾文件撑爆。"
+            },
+            {
+              "text": "把 `.env.example` 也填上真实密码方便同事",
+              "next": "ch30-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把 `.env.example` 也填上真实密码方便同事",
+              "why": "模板文件会被所有能看仓库的人看到，等于把密码贴在门口。"
+            }
+          ]
+        },
+        "ch30-008a": {
+          "speaker": "narrator",
+          "text": "你选了：忽略 `.env`、`target/`、日志和本地数据库文件，并提交一份 `.env.example` 做模板。\n这一步稳住了。",
+          "next": "ch30-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch30-008b": {
+          "speaker": "narrator",
+          "text": "你选了：把 `.gitignore` 里所有东西都删了，干脆全提交。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch30-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch30-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把 `.env.example` 也填上真实密码方便同事。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch30-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch30-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch30-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch30-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch31",
+      "number": "31",
+      "title": "别乱 unwrap",
+      "tagline": "凌晨三点服务挂了，日志里只有一行 `called Result::unwrap() on an Err value`。",
+      "goal": "生产代码里正确处理 `Result`，别让 `unwrap()` 变成定时炸弹。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch31-001",
+      "complete": {
+        "title": "过关：别乱 unwrap",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch31-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "别乱 unwrap",
+          "lines": [
+            [
+              "err",
+              "thread 'tokio-runtime-worker' panicked at src/handlers.rs:88:42"
+            ],
+            [
+              "dim",
+              "（凌晨 03:12 的日志）"
+            ]
+          ]
+        },
+        "ch31-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "别乱 unwrap",
+          "lines": [
+            [
+              "err",
+              "let user = row.unwrap();"
+            ],
+            [
+              "dim",
+              "（错误直接炸掉进程）"
+            ]
+          ]
+        },
+        "ch31-007": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "别乱 unwrap",
+          "lines": [
+            [
+              "ok",
+              "let user = row.ok_or(AppError::NotFound)?;"
+            ],
+            [
+              "dim",
+              "（交给调用方处理）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch31-001": {
+          "speaker": "narrator",
+          "text": "凌晨三点服务挂了，日志里只有一行 `called Result::unwrap() on an Err value`。\n问题就摆在眼前。",
+          "next": "ch31-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch31-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：生产代码里正确处理 `Result`，别让 `unwrap()` 变成定时炸弹。",
+          "next": "ch31-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch31-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch31-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch31-004": {
+          "speaker": "narrator",
+          "text": "handler 里大量使用 `unwrap()`，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "返回 `Result<_, AppError>`，用 `?` 传播错误，在统一错误处理里转成 HTTP 响应",
+              "next": "ch31-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：返回 `Result<_, AppError>`，用 `?` 传播错误，在统一错误处理里转成 HTTP 响应",
+              "why": "`?` 把错误交给调用方处理，不会让整个进程崩溃；集中处理还能保证响应格式一致。"
+            },
+            {
+              "text": "把 `unwrap()` 换成 `expect('failed')`，出错时信息更清楚",
+              "next": "ch31-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把 `unwrap()` 换成 `expect('failed')`，出错时信息更清楚",
+              "why": "`expect` 只是换了个 panic 文案，进程照样崩溃，用户照样收不到响应。"
+            },
+            {
+              "text": "把整个服务包进 `catch_unwind`，panic 就重启",
+              "next": "ch31-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把整个服务包进 `catch_unwind`，panic 就重启",
+              "why": "panic 可能发生在已经改动一半的状态上，重启只是掩盖，还可能造成重复写入。"
+            }
+          ]
+        },
+        "ch31-005a": {
+          "speaker": "narrator",
+          "text": "你选了：返回 `Result<_, AppError>`，用 `?` 传播错误，在统一错误处理里转成 HTTP 响应。\n这一步稳住了。",
+          "next": "ch31-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch31-005b": {
+          "speaker": "narrator",
+          "text": "你选了：把 `unwrap()` 换成 `expect('failed')`，出错时信息更清楚。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch31-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch31-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把整个服务包进 `catch_unwind`，panic 就重启。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch31-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch31-007": {
+          "speaker": "narrator",
+          "text": "有些 `unwrap()` 你确认“不可能失败”，比如常量正则，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用 `OnceLock` 在启动时编译一次，失败就 panic 在启动阶段，并写注释说明为什么安全",
+              "next": "ch31-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用 `OnceLock` 在启动时编译一次，失败就 panic 在启动阶段，并写注释说明为什么安全",
+              "why": "启动时失败比请求中途失败好排查得多；注释说明原因，评审的人也知道这是有意的。"
+            },
+            {
+              "text": "留在 handler 里，反正每次都能过",
+              "next": "ch31-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：留在 handler 里，反正每次都能过",
+              "why": "“不可能失败”的假设一旦被一次输入变化打破，就是线上 panic。"
+            },
+            {
+              "text": "把 `unwrap()` 改成 `.unwrap_or_default()`，永不 panic",
+              "next": "ch31-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把 `unwrap()` 改成 `.unwrap_or_default()`，永不 panic",
+              "why": "失败时悄悄返回默认值，问题被藏起来，数据会悄悄变成空的或错的。"
+            }
+          ]
+        },
+        "ch31-008a": {
+          "speaker": "narrator",
+          "text": "你选了：用 `OnceLock` 在启动时编译一次，失败就 panic 在启动阶段，并写注释说明为什么安全。\n这一步稳住了。",
+          "next": "ch31-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch31-008b": {
+          "speaker": "narrator",
+          "text": "你选了：留在 handler 里，反正每次都能过。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch31-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch31-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把 `unwrap()` 改成 `.unwrap_or_default()`，永不 panic。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch31-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch31-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch31-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch31-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch32",
+      "number": "32",
+      "title": "错误类型",
+      "tagline": "你在库代码里到处返回 `anyhow::Error`，调用方想区分“没找到”和“数据库挂了”却无从下手。",
+      "goal": "分清 `anyhow` 和 `thiserror` 的使用场景，让错误既能传播也能被识别。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch32-001",
+      "complete": {
+        "title": "过关：错误类型",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch32-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "错误类型",
+          "lines": [
+            [
+              "out",
+              "#[derive(Debug, thiserror::Error)]"
+            ],
+            [
+              "out",
+              "pub enum AppError {"
+            ],
+            [
+              "dim",
+              "    #[error('user not found')] NotFound,"
+            ]
+          ]
+        },
+        "ch32-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "错误类型",
+          "lines": [
+            [
+              "err",
+              "ERROR internal error"
+            ],
+            [
+              "dim",
+              "（原始错误被吞了）"
+            ]
+          ]
+        },
+        "ch32-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "错误类型",
+          "lines": [
+            [
+              "err",
+              "ERROR failed to query user: connection refused"
+            ],
+            [
+              "dim",
+              "（上下文 + 根因都在）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch32-001": {
+          "speaker": "narrator",
+          "text": "你在库代码里到处返回 `anyhow::Error`，调用方想区分“没找到”和“数据库挂了”却无从下手。\n问题就摆在眼前。",
+          "next": "ch32-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch32-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：分清 `anyhow` 和 `thiserror` 的使用场景，让错误既能传播也能被识别。",
+          "next": "ch32-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch32-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch32-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch32-004": {
+          "speaker": "narrator",
+          "text": "错误类型怎么设计，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "领域层用 `thiserror` 定义具体的 `AppError` 枚举，应用层和 main 用 `anyhow` 加 `context`",
+              "next": "ch32-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：领域层用 `thiserror` 定义具体的 `AppError` 枚举，应用层和 main 用 `anyhow` 加 `context`",
+              "why": "`thiserror` 适合需要被匹配、转成 HTTP 状态码的错误；`anyhow` 适合顶层快速传播并补充上下文。"
+            },
+            {
+              "text": "全部用 `anyhow::Error`，省事",
+              "next": "ch32-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：全部用 `anyhow::Error`，省事",
+              "why": "调用方只能拿到一个字符串，没法区分错误类型，也没法给不同错误返回不同状态码。"
+            },
+            {
+              "text": "全部手写 `impl std::error::Error`，不用任何库",
+              "next": "ch32-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：全部手写 `impl std::error::Error`，不用任何库",
+              "why": "几十个错误类型手写 `Display` 和 `From`，样板代码又长又容易漏。"
+            }
+          ]
+        },
+        "ch32-005a": {
+          "speaker": "narrator",
+          "text": "你选了：领域层用 `thiserror` 定义具体的 `AppError` 枚举，应用层和 main 用 `anyhow` 加 `context`。\n这一步稳住了。",
+          "next": "ch32-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch32-005b": {
+          "speaker": "narrator",
+          "text": "你选了：全部用 `anyhow::Error`，省事。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch32-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch32-005c": {
+          "speaker": "narrator",
+          "text": "你选了：全部手写 `impl std::error::Error`，不用任何库。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch32-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch32-007": {
+          "speaker": "narrator",
+          "text": "`?` 把一个 `sqlx::Error` 直接转成了 `AppError`，日志里看不出是哪个操作失败，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "在 `?` 前加 `.context('查询用户失败')`，记录上下文又保留原始错误链",
+              "next": "ch32-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在 `?` 前加 `.context('查询用户失败')`，记录上下文又保留原始错误链",
+              "why": "`context` 给错误加一层说明，排查时能知道是哪一步；错误链仍然保留根因。"
+            },
+            {
+              "text": "用 `.map_err(|_| AppError::Internal)` 把原始错误吞掉",
+              "next": "ch32-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：用 `.map_err(|_| AppError::Internal)` 把原始错误吞掉",
+              "why": "原始数据库错误没了，日志里只剩“内部错误”，根本不知道哪里出错。"
+            },
+            {
+              "text": "用 `unwrap()` 让程序直接炸，报错信息最详细",
+              "next": "ch32-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：用 `unwrap()` 让程序直接炸，报错信息最详细",
+              "why": "报错详细，但代价是线上进程直接挂掉，所有请求一起失败。"
+            }
+          ]
+        },
+        "ch32-008a": {
+          "speaker": "narrator",
+          "text": "你选了：在 `?` 前加 `.context('查询用户失败')`，记录上下文又保留原始错误链。\n这一步稳住了。",
+          "next": "ch32-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch32-008b": {
+          "speaker": "narrator",
+          "text": "你选了：用 `.map_err(|_| AppError::Internal)` 把原始错误吞掉。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch32-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch32-008c": {
+          "speaker": "narrator",
+          "text": "你选了：用 `unwrap()` 让程序直接炸，报错信息最详细。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch32-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch32-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch32-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch32-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch33",
+      "number": "33",
+      "title": "问号丢上下文",
+      "tagline": "接口突然开始报 `500`，日志里只剩一句 `error: invalid digit found in string`，完全不知道是哪个字段。",
+      "goal": "别让 `?` 的自动转换把上下文吞掉，学会给错误加语义。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch33-001",
+      "complete": {
+        "title": "过关：问号丢上下文",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch33-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "问号丢上下文",
+          "lines": [
+            [
+              "err",
+              "ERROR invalid digit found in string"
+            ],
+            [
+              "dim",
+              "（不知道是哪个字段）"
+            ]
+          ]
+        },
+        "ch33-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "问号丢上下文",
+          "lines": [
+            [
+              "out",
+              "let age = raw.parse::<u32>()"
+            ],
+            [
+              "out",
+              "    .map_err(|e| AppError::BadField { field: 'age', source: e })?;"
+            ]
+          ]
+        },
+        "ch33-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "问号丢上下文",
+          "lines": [
+            [
+              "warn",
+              "400 Bad Request"
+            ],
+            [
+              "out",
+              "{\"error\":\"invalid field: age\"}"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch33-001": {
+          "speaker": "narrator",
+          "text": "接口突然开始报 `500`，日志里只剩一句 `error: invalid digit found in string`，完全不知道是哪个字段。\n问题就摆在眼前。",
+          "next": "ch33-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch33-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：别让 `?` 的自动转换把上下文吞掉，学会给错误加语义。",
+          "next": "ch33-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch33-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch33-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch33-004": {
+          "speaker": "narrator",
+          "text": "解析请求参数时 `?` 丢失了字段信息，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "为参数解析定义带字段名的错误，用 `.map_err` 补上字段信息",
+              "next": "ch33-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：为参数解析定义带字段名的错误，用 `.map_err` 补上字段信息",
+              "why": "错误信息里带上字段名，排查时一眼知道是哪个输入有问题，客户端也能得到准确的 400。"
+            },
+            {
+              "text": "把整个请求体 `Debug` 打印出来",
+              "next": "ch33-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把整个请求体 `Debug` 打印出来",
+              "why": "请求体可能包含密码、令牌等敏感数据，打印出来直接写进日志。"
+            },
+            {
+              "text": "所有解析错误统一返回 `500`",
+              "next": "ch33-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：所有解析错误统一返回 `500`",
+              "why": "客户端输错参数是 400 的错，不是服务器故障；返回 500 还会触发告警，误导排查。"
+            }
+          ]
+        },
+        "ch33-005a": {
+          "speaker": "narrator",
+          "text": "你选了：为参数解析定义带字段名的错误，用 `.map_err` 补上字段信息。\n这一步稳住了。",
+          "next": "ch33-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch33-005b": {
+          "speaker": "narrator",
+          "text": "你选了：把整个请求体 `Debug` 打印出来。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch33-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch33-005c": {
+          "speaker": "narrator",
+          "text": "你选了：所有解析错误统一返回 `500`。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch33-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch33-007": {
+          "speaker": "narrator",
+          "text": "一个 `Option` 转 `Result` 时你总用 `ok_or` 加一句笼统文案，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "写清楚“什么情况下会没有”，比如 `ok_or(AppError::UserNotFound(id))`",
+              "next": "ch33-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：写清楚“什么情况下会没有”，比如 `ok_or(AppError::UserNotFound(id))`",
+              "why": "错误要回答“发生了什么”，而不只是“失败了”；带上 id 还能在日志里直接定位。"
+            },
+            {
+              "text": "统一用 `ok_or(AppError::Internal)`",
+              "next": "ch33-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：统一用 `ok_or(AppError::Internal)`",
+              "why": "所有情况长得一样，日志里分不清是数据缺失还是逻辑 bug。"
+            },
+            {
+              "text": "用 `unwrap()` 图方便",
+              "next": "ch33-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：用 `unwrap()` 图方便",
+              "why": "输入异常时直接 panic，服务挂掉，用户什么也收不到。"
+            }
+          ]
+        },
+        "ch33-008a": {
+          "speaker": "narrator",
+          "text": "你选了：写清楚“什么情况下会没有”，比如 `ok_or(AppError::UserNotFound(id))`。\n这一步稳住了。",
+          "next": "ch33-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch33-008b": {
+          "speaker": "narrator",
+          "text": "你选了：统一用 `ok_or(AppError::Internal)`。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch33-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch33-008c": {
+          "speaker": "narrator",
+          "text": "你选了：用 `unwrap()` 图方便。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch33-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch33-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch33-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch33-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch34",
+      "number": "34",
+      "title": "字符串参数",
+      "tagline": "同事给你写的工具函数传了 `&String`，调用时被迫到处 `clone()`，代码越写越别扭。",
+      "goal": "参数优先用 `&str`，该要所有权时再用 `String`。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch34-001",
+      "complete": {
+        "title": "过关：字符串参数",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch34-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "字符串参数",
+          "lines": [
+            [
+              "out",
+              "fn greet(name: &str) -> String {"
+            ],
+            [
+              "ok",
+              "    format!('Hello, {name}!')"
+            ],
+            [
+              "dim",
+              "}"
+            ]
+          ]
+        },
+        "ch34-004": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "字符串参数",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo check"
+            ],
+            [
+              "err",
+              "error[E0308]: mismatched types expected `&String`, found `&str`"
+            ]
+          ]
+        },
+        "ch34-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "字符串参数",
+          "lines": [
+            [
+              "ok",
+              "greet('Rust') -> Hello, Rust!"
+            ],
+            [
+              "dim",
+              "（不用 clone 了）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch34-001": {
+          "speaker": "narrator",
+          "text": "同事给你写的工具函数传了 `&String`，调用时被迫到处 `clone()`，代码越写越别扭。\n问题就摆在眼前。",
+          "next": "ch34-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch34-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：参数优先用 `&str`，该要所有权时再用 `String`。",
+          "next": "ch34-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch34-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch34-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch34-004": {
+          "speaker": "narrator",
+          "text": "函数参数该用什么类型，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "只读参数用 `&str`，需要保存或转移所有权时才用 `String`",
+              "next": "ch34-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：只读参数用 `&str`，需要保存或转移所有权时才用 `String`",
+              "why": "`&str` 能接受 `String`、`&String` 和字面量，调用方不用为了类型匹配而 clone。"
+            },
+            {
+              "text": "参数统一用 `String`，省得写生命周期",
+              "next": "ch34-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：参数统一用 `String`，省得写生命周期",
+              "why": "调用方每次都得把字符串交出来或 clone 一份，性能白白浪费，API 也变得难用。"
+            },
+            {
+              "text": "参数统一用 `&String`，反正都是字符串",
+              "next": "ch34-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：参数统一用 `&String`，反正都是字符串",
+              "why": "`&String` 不能直接接字面量，调用方还得写 `&String::from(...)`，比 `&str` 更受限。"
+            }
+          ]
+        },
+        "ch34-005a": {
+          "speaker": "narrator",
+          "text": "你选了：只读参数用 `&str`，需要保存或转移所有权时才用 `String`。\n这一步稳住了。",
+          "next": "ch34-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch34-005b": {
+          "speaker": "narrator",
+          "text": "你选了：参数统一用 `String`，省得写生命周期。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch34-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch34-005c": {
+          "speaker": "narrator",
+          "text": "你选了：参数统一用 `&String`，反正都是字符串。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch34-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch34-007": {
+          "speaker": "narrator",
+          "text": "结构体里该存 `&str` 还是 `String`，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "大多数情况存 `String`，除非生命周期关系简单且明确要借用",
+              "next": "ch34-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：大多数情况存 `String`，除非生命周期关系简单且明确要借用",
+              "why": "存 `String` 让结构体自己拥有数据，可以自由返回、跨线程传递，不会把生命周期传染给整个调用链。"
+            },
+            {
+              "text": "全部存 `&'a str`，追求零拷贝",
+              "next": "ch34-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：全部存 `&'a str`，追求零拷贝",
+              "why": "生命周期参数会传染给所有使用这个结构体的函数，稍一改动就编译不过。"
+            },
+            {
+              "text": "全部存 `&'static str`，反正名字不会变",
+              "next": "ch34-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：全部存 `&'static str`，反正名字不会变",
+              "why": "运行时从数据库或请求里读到的字符串不可能是 `'static`，根本用不了。"
+            }
+          ]
+        },
+        "ch34-008a": {
+          "speaker": "narrator",
+          "text": "你选了：大多数情况存 `String`，除非生命周期关系简单且明确要借用。\n这一步稳住了。",
+          "next": "ch34-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch34-008b": {
+          "speaker": "narrator",
+          "text": "你选了：全部存 `&'a str`，追求零拷贝。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch34-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch34-008c": {
+          "speaker": "narrator",
+          "text": "你选了：全部存 `&'static str`，反正名字不会变。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch34-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch34-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch34-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch34-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch35",
+      "number": "35",
+      "title": "迭代器与循环",
+      "tagline": "你为了“性能”把手写索引循环改成 `for`，结果索引越界 panic 了；又有人说迭代器更慢。",
+      "goal": "正确选择迭代器和手写循环，别用错索引也别担心不存在的性能损失。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch35-001",
+      "complete": {
+        "title": "过关：迭代器与循环",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch35-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "迭代器与循环",
+          "lines": [
+            [
+              "out",
+              "let names: Vec<_> = users.iter()"
+            ],
+            [
+              "out",
+              "    .filter(|u| u.active)"
+            ],
+            [
+              "ok",
+              "    .map(|u| u.name.as_str()).collect();"
+            ]
+          ]
+        },
+        "ch35-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "迭代器与循环",
+          "lines": [
+            [
+              "err",
+              "thread 'main' panicked: index out of bounds: the len is 3 but the index is 3"
+            ],
+            [
+              "dim",
+              "（手写索引循环）"
+            ]
+          ]
+        },
+        "ch35-007": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "迭代器与循环",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo run --release"
+            ],
+            [
+              "ok",
+              "processed 10000 rows in 12ms"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch35-001": {
+          "speaker": "narrator",
+          "text": "你为了“性能”把手写索引循环改成 `for`，结果索引越界 panic 了；又有人说迭代器更慢。\n问题就摆在眼前。",
+          "next": "ch35-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch35-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：正确选择迭代器和手写循环，别用错索引也别担心不存在的性能损失。",
+          "next": "ch35-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch35-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch35-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch35-004": {
+          "speaker": "narrator",
+          "text": "遍历集合，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "优先用迭代器（`iter` / `map` / `filter`），需要索引或提前退出时再用 `for (i, x) in xs.iter().enumerate()`",
+              "next": "ch35-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：优先用迭代器（`iter` / `map` / `filter`），需要索引或提前退出时再用 `for (i, x) in xs.iter().enumerate()`",
+              "why": "迭代器不会越界，链式操作可读性好，优化后和手写循环一样快；需要索引时 `enumerate` 就够了。"
+            },
+            {
+              "text": "手写 `for i in 0..xs.len()` 并用 `xs[i]` 访问",
+              "next": "ch35-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：手写 `for i in 0..xs.len()` 并用 `xs[i]` 访问",
+              "why": "索引访问要做边界检查，也更容易写错下标；一旦逻辑改动用错变量就直接 panic。"
+            },
+            {
+              "text": "为了性能全部改成 `while` 循环和 `unsafe` 指针",
+              "next": "ch35-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：为了性能全部改成 `while` 循环和 `unsafe` 指针",
+              "why": "迭代器编译后通常和手写循环一样快，上 `unsafe` 只是给自己增加内存安全风险。"
+            }
+          ]
+        },
+        "ch35-005a": {
+          "speaker": "narrator",
+          "text": "你选了：优先用迭代器（`iter` / `map` / `filter`），需要索引或提前退出时再用 `for (i, x) in xs.iter().enumerate()`。\n这一步稳住了。",
+          "next": "ch35-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch35-005b": {
+          "speaker": "narrator",
+          "text": "你选了：手写 `for i in 0..xs.len()` 并用 `xs[i]` 访问。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch35-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch35-005c": {
+          "speaker": "narrator",
+          "text": "你选了：为了性能全部改成 `while` 循环和 `unsafe` 指针。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch35-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch35-007": {
+          "speaker": "narrator",
+          "text": "循环里要收集处理结果，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用 `.map(...).collect::<Result<Vec<_>, _>>()` 一次收集，错误自动短路",
+              "next": "ch35-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用 `.map(...).collect::<Result<Vec<_>, _>>()` 一次收集，错误自动短路",
+              "why": "`collect` 到 `Result` 遇到第一个错误就返回，代码短、意图清楚，还省掉手动 `match`。"
+            },
+            {
+              "text": "在循环里 `push` 并在每步 `unwrap()`",
+              "next": "ch35-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：在循环里 `push` 并在每步 `unwrap()`",
+              "why": "任何一步失败都会 panic，而不是返回错误给调用方。"
+            },
+            {
+              "text": "用 `filter_map(|x| x.ok())` 悄悄跳过失败项",
+              "next": "ch35-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：用 `filter_map(|x| x.ok())` 悄悄跳过失败项",
+              "why": "出错的数据被无声丢弃，结果少了几条也没人知道。"
+            }
+          ]
+        },
+        "ch35-008a": {
+          "speaker": "narrator",
+          "text": "你选了：用 `.map(...).collect::<Result<Vec<_>, _>>()` 一次收集，错误自动短路。\n这一步稳住了。",
+          "next": "ch35-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch35-008b": {
+          "speaker": "narrator",
+          "text": "你选了：在循环里 `push` 并在每步 `unwrap()`。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch35-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch35-008c": {
+          "speaker": "narrator",
+          "text": "你选了：用 `filter_map(|x| x.ok())` 悄悄跳过失败项。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch35-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch35-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch35-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch35-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch36",
+      "number": "36",
+      "title": "克隆成瘾",
+      "tagline": "为了让借用检查器闭嘴，你在每个函数开头都 `.clone()` 一份参数，内存使用一路飙升。",
+      "goal": "分清什么时候该 clone，什么时候该借用，别拿性能换省事。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch36-001",
+      "complete": {
+        "title": "过关：克隆成瘾",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch36-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "克隆成瘾",
+          "lines": [
+            [
+              "out",
+              "async fn list_users(State(state): State<AppState>) -> Json<Vec<User>> {"
+            ],
+            [
+              "err",
+              "    let users = state.users.clone();"
+            ],
+            [
+              "dim",
+              "（每次请求都复制一份）"
+            ]
+          ]
+        },
+        "ch36-004": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "克隆成瘾",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo check"
+            ],
+            [
+              "err",
+              "error[E0502]: cannot borrow `state` as mutable because it is also borrowed as immutable"
+            ]
+          ]
+        },
+        "ch36-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "克隆成瘾",
+          "lines": [
+            [
+              "ok",
+              "GET /api/users 200 3ms"
+            ],
+            [
+              "dim",
+              "（不再 clone 之后）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch36-001": {
+          "speaker": "narrator",
+          "text": "为了让借用检查器闭嘴，你在每个函数开头都 `.clone()` 一份参数，内存使用一路飙升。\n问题就摆在眼前。",
+          "next": "ch36-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch36-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：分清什么时候该 clone，什么时候该借用，别拿性能换省事。",
+          "next": "ch36-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch36-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch36-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch36-004": {
+          "speaker": "narrator",
+          "text": "借用检查器报错，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "先理解借用关系，用 `&` 借用或调整变量作用域，确实需要所有权再 clone",
+              "next": "ch36-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：先理解借用关系，用 `&` 借用或调整变量作用域，确实需要所有权再 clone",
+              "why": "大多数借用错误是作用域或可变/不可变借用混用，改结构就能解决；clone 只是掩盖问题还浪费内存。"
+            },
+            {
+              "text": "在参数上直接 `.clone()`，先让代码跑起来",
+              "next": "ch36-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：在参数上直接 `.clone()`，先让代码跑起来",
+              "why": "每个请求都复制整份数据，大对象一多内存和延迟都会涨，而且问题会越积越多。"
+            },
+            {
+              "text": "把变量改成 `Rc<RefCell<...>>` 绕过借用检查",
+              "next": "ch36-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把变量改成 `Rc<RefCell<...>>` 绕过借用检查",
+              "why": "借用错误是设计问题，用内部可变性绕过去，运行时可能直接 panic 或引入更复杂的借用关系。"
+            }
+          ]
+        },
+        "ch36-005a": {
+          "speaker": "narrator",
+          "text": "你选了：先理解借用关系，用 `&` 借用或调整变量作用域，确实需要所有权再 clone。\n这一步稳住了。",
+          "next": "ch36-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch36-005b": {
+          "speaker": "narrator",
+          "text": "你选了：在参数上直接 `.clone()`，先让代码跑起来。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch36-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch36-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把变量改成 `Rc<RefCell<...>>` 绕过借用检查。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch36-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch36-007": {
+          "speaker": "narrator",
+          "text": "一个热点函数确实需要返回拥有所有权的数据，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "只 clone 必须独立的那部分字段，其余继续借用",
+              "next": "ch36-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：只 clone 必须独立的那部分字段，其余继续借用",
+              "why": "按需复制，减少不必要的分配；热点路径上的每一次分配都会累加。"
+            },
+            {
+              "text": "整个结构体 clone 一份再改几个字段",
+              "next": "ch36-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：整个结构体 clone 一份再改几个字段",
+              "why": "结构体里可能有大字符串、大 Vec，为了改两个字段复制全部内容太浪费。"
+            },
+            {
+              "text": "在函数里直接 `mem::take` 把调用方的数据搬走",
+              "next": "ch36-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：在函数里直接 `mem::take` 把调用方的数据搬走",
+              "why": "调用方的数据被清空，后续再用就是空的，很容易造成难以发现的 bug。"
+            }
+          ]
+        },
+        "ch36-008a": {
+          "speaker": "narrator",
+          "text": "你选了：只 clone 必须独立的那部分字段，其余继续借用。\n这一步稳住了。",
+          "next": "ch36-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch36-008b": {
+          "speaker": "narrator",
+          "text": "你选了：整个结构体 clone 一份再改几个字段。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch36-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch36-008c": {
+          "speaker": "narrator",
+          "text": "你选了：在函数里直接 `mem::take` 把调用方的数据搬走。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch36-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch36-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch36-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch36-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch37",
+      "number": "37",
+      "title": "共享状态",
+      "tagline": "你把计数器放进 `Rc<RefCell>`，单线程测试没问题，换到多线程 handler 直接编译不过。",
+      "goal": "选对共享状态的容器：单线程用 `Rc<RefCell>`，跨线程用 `Arc<Mutex>`。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch37-001",
+      "complete": {
+        "title": "过关：共享状态",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch37-001": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "共享状态",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo check"
+            ],
+            [
+              "err",
+              "error[E0277]: `Rc<RefCell<u64>>` cannot be sent between threads safely"
+            ]
+          ]
+        },
+        "ch37-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "共享状态",
+          "lines": [
+            [
+              "out",
+              "let counter = Arc::new(Mutex::new(0u64));"
+            ],
+            [
+              "ok",
+              "let mut n = counter.lock().unwrap(); *n += 1;"
+            ]
+          ]
+        },
+        "ch37-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "共享状态",
+          "lines": [
+            [
+              "ok",
+              "counter=1 requests=1"
+            ],
+            [
+              "dim",
+              "（多线程下也安全）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch37-001": {
+          "speaker": "narrator",
+          "text": "你把计数器放进 `Rc<RefCell>`，单线程测试没问题，换到多线程 handler 直接编译不过。\n问题就摆在眼前。",
+          "next": "ch37-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch37-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：选对共享状态的容器：单线程用 `Rc<RefCell>`，跨线程用 `Arc<Mutex>`。",
+          "next": "ch37-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch37-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch37-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch37-004": {
+          "speaker": "narrator",
+          "text": "跨线程共享的计数器该用什么，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用 `Arc<Mutex<T>>`（只读多用 `Arc<RwLock<T>>`），锁住的范围尽量小",
+              "next": "ch37-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用 `Arc<Mutex<T>>`（只读多用 `Arc<RwLock<T>>`），锁住的范围尽量小",
+              "why": "`Arc` 让多线程共享所有权，`Mutex` 保证同一时刻只有一个线程能改数据，编译器也会帮你检查 `Send`。"
+            },
+            {
+              "text": "用 `Rc<RefCell<T>>` 然后上 `unsafe impl Send`",
+              "next": "ch37-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：用 `Rc<RefCell<T>>` 然后上 `unsafe impl Send`",
+              "why": "`Rc` 的引用计数不是原子的，多线程同时改会直接导致内存错误，`unsafe` 只是让编译器闭嘴。"
+            },
+            {
+              "text": "用 `static mut` 全局变量，读写都不加锁",
+              "next": "ch37-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：用 `static mut` 全局变量，读写都不加锁",
+              "why": "多线程同时读写同一个可变全局变量是数据竞争，属于未定义行为，程序可能随机崩溃或读到坏数据。"
+            }
+          ]
+        },
+        "ch37-005a": {
+          "speaker": "narrator",
+          "text": "你选了：用 `Arc<Mutex<T>>`（只读多用 `Arc<RwLock<T>>`），锁住的范围尽量小。\n这一步稳住了。",
+          "next": "ch37-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch37-005b": {
+          "speaker": "narrator",
+          "text": "你选了：用 `Rc<RefCell<T>>` 然后上 `unsafe impl Send`。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch37-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch37-005c": {
+          "speaker": "narrator",
+          "text": "你选了：用 `static mut` 全局变量，读写都不加锁。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch37-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch37-007": {
+          "speaker": "narrator",
+          "text": "handler 里拿锁时发现要 await 数据库，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "不要跨 `.await` 持有 `std::sync::MutexGuard`，先取数据放锁，或改用 `tokio::sync::Mutex` 并缩小范围",
+              "next": "ch37-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：不要跨 `.await` 持有 `std::sync::MutexGuard`，先取数据放锁，或改用 `tokio::sync::Mutex` 并缩小范围",
+              "why": "标准库的锁不能跨 await，编译器会报错；就算用 tokio 的锁，长时间持锁也会把并发请求都堵住。"
+            },
+            {
+              "text": "把锁换成 `tokio::sync::Mutex` 然后跨 await 一直持有",
+              "next": "ch37-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把锁换成 `tokio::sync::Mutex` 然后跨 await 一直持有",
+              "why": "编译能过，但慢查询期间所有请求都排队等这把锁，吞吐直接归零。"
+            },
+            {
+              "text": "在锁里再调一个需要同一把锁的函数",
+              "next": "ch37-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：在锁里再调一个需要同一把锁的函数",
+              "why": "同一线程重复加锁会直接死锁，请求永远卡在那里。"
+            }
+          ]
+        },
+        "ch37-008a": {
+          "speaker": "narrator",
+          "text": "你选了：不要跨 `.await` 持有 `std::sync::MutexGuard`，先取数据放锁，或改用 `tokio::sync::Mutex` 并缩小范围。\n这一步稳住了。",
+          "next": "ch37-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch37-008b": {
+          "speaker": "narrator",
+          "text": "你选了：把锁换成 `tokio::sync::Mutex` 然后跨 await 一直持有。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch37-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch37-008c": {
+          "speaker": "narrator",
+          "text": "你选了：在锁里再调一个需要同一把锁的函数。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch37-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch37-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch37-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch37-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch38",
+      "number": "38",
+      "title": "Send 与 Sync",
+      "tagline": "你把一个带 `Rc` 的结构体丢进 `tokio::spawn`，编译器甩给你一大段 `future cannot be sent between threads safely`。",
+      "goal": "理解 `Send` 与 `Sync`，知道编译器为什么拦你，以及怎么改。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch38-001",
+      "complete": {
+        "title": "过关：Send 与 Sync",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch38-001": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Send 与 Sync",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo check"
+            ],
+            [
+              "err",
+              "error: future cannot be sent between threads safely"
+            ],
+            [
+              "dim",
+              "help: `Rc<u64>` cannot be sent between threads safely"
+            ]
+          ]
+        },
+        "ch38-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Send 与 Sync",
+          "lines": [
+            [
+              "err",
+              "let rc = Rc::new(1);"
+            ],
+            [
+              "ok",
+              "let shared = Arc::new(1);"
+            ],
+            [
+              "dim",
+              "tokio::spawn(async move { ... })"
+            ]
+          ]
+        },
+        "ch38-007": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "Send 与 Sync",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo check"
+            ],
+            [
+              "ok",
+              "Finished dev profile"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch38-001": {
+          "speaker": "narrator",
+          "text": "你把一个带 `Rc` 的结构体丢进 `tokio::spawn`，编译器甩给你一大段 `future cannot be sent between threads safely`。\n问题就摆在眼前。",
+          "next": "ch38-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch38-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：理解 `Send` 与 `Sync`，知道编译器为什么拦你，以及怎么改。",
+          "next": "ch38-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch38-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch38-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch38-004": {
+          "speaker": "narrator",
+          "text": "`tokio::spawn` 报 future 不是 `Send`，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "检查 future 里跨 `.await` 持有了什么：把 `Rc`/`RefCell` 换成 `Arc`/`Mutex`，把锁的作用域缩到 `.await` 之前",
+              "next": "ch38-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：检查 future 里跨 `.await` 持有了什么：把 `Rc`/`RefCell` 换成 `Arc`/`Mutex`，把锁的作用域缩到 `.await` 之前",
+              "why": "`spawn` 的任务会被调度到任意工作线程，跨 await 持有的值必须 `Send`。找到具体是哪个变量，换成线程安全的类型。"
+            },
+            {
+              "text": "把 `tokio::spawn` 换成 `tokio::task::spawn_local`，绕过 `Send`",
+              "next": "ch38-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把 `tokio::spawn` 换成 `tokio::task::spawn_local`，绕过 `Send`",
+              "why": "`spawn_local` 只能在 `LocalSet` 里跑，单线程调度，而且不能用在普通的 `main` 上。"
+            },
+            {
+              "text": "给结构体加 `unsafe impl Send` 强行放行",
+              "next": "ch38-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：给结构体加 `unsafe impl Send` 强行放行",
+              "why": "结构体里真有不安全的东西时，强行标记会让数据竞争在运行时爆发。"
+            }
+          ]
+        },
+        "ch38-005a": {
+          "speaker": "narrator",
+          "text": "你选了：检查 future 里跨 `.await` 持有了什么：把 `Rc`/`RefCell` 换成 `Arc`/`Mutex`，把锁的作用域缩到 `.await` 之前。\n这一步稳住了。",
+          "next": "ch38-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch38-005b": {
+          "speaker": "narrator",
+          "text": "你选了：把 `tokio::spawn` 换成 `tokio::task::spawn_local`，绕过 `Send`。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch38-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch38-005c": {
+          "speaker": "narrator",
+          "text": "你选了：给结构体加 `unsafe impl Send` 强行放行。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch38-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch38-007": {
+          "speaker": "narrator",
+          "text": "一个只读的配置结构体需要在多线程共享，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "放进 `Arc<Config>` 共享，`Config` 只含 `Send + Sync` 的字段，启动后不再修改",
+              "next": "ch38-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：放进 `Arc<Config>` 共享，`Config` 只含 `Send + Sync` 的字段，启动后不再修改",
+              "why": "`Arc<Config>` 让所有线程廉价地共享同一份只读数据，`Sync` 保证多线程同时读取安全。"
+            },
+            {
+              "text": "每个线程各自 clone 一份 `Config`",
+              "next": "ch38-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：每个线程各自 clone 一份 `Config`",
+              "why": "能跑但浪费内存，而且各线程看到的是不同的副本，改配置时行为不一致。"
+            },
+            {
+              "text": "用 `Arc<Mutex<Config>>` 让配置随时可变",
+              "next": "ch38-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：用 `Arc<Mutex<Config>>` 让配置随时可变",
+              "why": "配置只在启动时读，加锁纯属多余，还会让所有读取都去抢同一把锁。"
+            }
+          ]
+        },
+        "ch38-008a": {
+          "speaker": "narrator",
+          "text": "你选了：放进 `Arc<Config>` 共享，`Config` 只含 `Send + Sync` 的字段，启动后不再修改。\n这一步稳住了。",
+          "next": "ch38-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch38-008b": {
+          "speaker": "narrator",
+          "text": "你选了：每个线程各自 clone 一份 `Config`。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch38-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch38-008c": {
+          "speaker": "narrator",
+          "text": "你选了：用 `Arc<Mutex<Config>>` 让配置随时可变。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch38-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch38-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch38-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch38-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch39",
+      "number": "39",
+      "title": "动态与泛型",
+      "tagline": "你想把不同数据库后端统一存进一个列表，发现 `Vec<impl Database>` 根本写不出来。",
+      "goal": "在泛型和 trait object 之间做正确选择。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch39-001",
+      "complete": {
+        "title": "过关：动态与泛型",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch39-001": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "动态与泛型",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo check"
+            ],
+            [
+              "err",
+              "error[E0782]: trait objects must include the `dyn` keyword"
+            ]
+          ]
+        },
+        "ch39-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "动态与泛型",
+          "lines": [
+            [
+              "out",
+              "let backends: Vec<Box<dyn Database>> = vec!["
+            ],
+            [
+              "ok",
+              "    Box::new(Postgres::new()), Box::new(Sqlite::new()),"
+            ],
+            [
+              "dim",
+              "];"
+            ]
+          ]
+        },
+        "ch39-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "动态与泛型",
+          "lines": [
+            [
+              "ok",
+              "backend=postgres ok"
+            ],
+            [
+              "ok",
+              "backend=sqlite ok"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch39-001": {
+          "speaker": "narrator",
+          "text": "你想把不同数据库后端统一存进一个列表，发现 `Vec<impl Database>` 根本写不出来。\n问题就摆在眼前。",
+          "next": "ch39-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch39-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：在泛型和 trait object 之间做正确选择。",
+          "next": "ch39-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch39-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch39-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch39-004": {
+          "speaker": "narrator",
+          "text": "需要在一个容器里放不同实现，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用 `Box<dyn Trait>` 或 `&dyn Trait` 存 trait object，接受一点动态分发开销",
+              "next": "ch39-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用 `Box<dyn Trait>` 或 `&dyn Trait` 存 trait object，接受一点动态分发开销",
+              "why": "不同类型大小不同，不能用泛型放进同一个 `Vec`；trait object 统一了类型，运行时按虚表分发。"
+            },
+            {
+              "text": "用 `Vec<Box<dyn Any>>`，取出来再 `downcast`",
+              "next": "ch39-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：用 `Vec<Box<dyn Any>>`，取出来再 `downcast`",
+              "why": "类型检查被推迟到运行时，取错类型直接 panic，还丢了 trait 的约束。"
+            },
+            {
+              "text": "为每个实现写一个枚举分支，把所有方法都 match 一遍",
+              "next": "ch39-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：为每个实现写一个枚举分支，把所有方法都 match 一遍",
+              "why": "每加一个实现就要改所有 match，枚举会随实现数量膨胀，扩展性差。"
+            }
+          ]
+        },
+        "ch39-005a": {
+          "speaker": "narrator",
+          "text": "你选了：用 `Box<dyn Trait>` 或 `&dyn Trait` 存 trait object，接受一点动态分发开销。\n这一步稳住了。",
+          "next": "ch39-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch39-005b": {
+          "speaker": "narrator",
+          "text": "你选了：用 `Vec<Box<dyn Any>>`，取出来再 `downcast`。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch39-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch39-005c": {
+          "speaker": "narrator",
+          "text": "你选了：为每个实现写一个枚举分支，把所有方法都 match 一遍。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch39-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch39-007": {
+          "speaker": "narrator",
+          "text": "一个工具函数只在编译期决定类型，不需要动态集合，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用泛型 `fn run<D: Database>(db: &D)`，性能好且单态化后没有额外开销",
+              "next": "ch39-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用泛型 `fn run<D: Database>(db: &D)`，性能好且单态化后没有额外开销",
+              "why": "泛型在编译期为每个类型生成专用代码，调用没有虚表开销，类型信息也不会丢。"
+            },
+            {
+              "text": "一律用 `&dyn Trait`，代码更简单",
+              "next": "ch39-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：一律用 `&dyn Trait`，代码更简单",
+              "why": "能用，但热点路径上多一层间接调用，还可能妨碍内联，损失性能。"
+            },
+            {
+              "text": "用宏给每个类型复制一份函数",
+              "next": "ch39-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：用宏给每个类型复制一份函数",
+              "why": "宏复制会让代码膨胀、调试困难，泛型本来就能做到同样的事。"
+            }
+          ]
+        },
+        "ch39-008a": {
+          "speaker": "narrator",
+          "text": "你选了：用泛型 `fn run<D: Database>(db: &D)`，性能好且单态化后没有额外开销。\n这一步稳住了。",
+          "next": "ch39-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch39-008b": {
+          "speaker": "narrator",
+          "text": "你选了：一律用 `&dyn Trait`，代码更简单。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch39-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch39-008c": {
+          "speaker": "narrator",
+          "text": "你选了：用宏给每个类型复制一份函数。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch39-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch39-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch39-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch39-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch40",
+      "number": "40",
+      "title": "生命周期省略",
+      "tagline": "你在结构体里存了一个 `&str`，结果所有用到它的函数都开始要求写 `'a`。",
+      "goal": "理解生命周期省略规则，知道什么时候该省略、什么时候该存所有权。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch40-001",
+      "complete": {
+        "title": "过关：生命周期省略",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch40-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "生命周期省略",
+          "lines": [
+            [
+              "out",
+              "struct User<'a> { name: &'a str }"
+            ],
+            [
+              "err",
+              "fn list_users<'a>(u: &'a User<'a>) -> &'a str"
+            ],
+            [
+              "dim",
+              "（生命周期开始传染）"
+            ]
+          ]
+        },
+        "ch40-004": {
+          "app": "cmd",
+          "badge": "CMD",
+          "title": "生命周期省略",
+          "lines": [
+            [
+              "cmd",
+              "D:/Rust/backend>cargo check"
+            ],
+            [
+              "err",
+              "error[E0106]: missing lifetime specifier"
+            ],
+            [
+              "dim",
+              "help: consider introducing a named lifetime parameter"
+            ]
+          ]
+        },
+        "ch40-007": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "生命周期省略",
+          "lines": [
+            [
+              "ok",
+              "struct User { name: String }"
+            ],
+            [
+              "dim",
+              "（拥有数据，不再传染）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch40-001": {
+          "speaker": "narrator",
+          "text": "你在结构体里存了一个 `&str`，结果所有用到它的函数都开始要求写 `'a`。\n问题就摆在眼前。",
+          "next": "ch40-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch40-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：理解生命周期省略规则，知道什么时候该省略、什么时候该存所有权。",
+          "next": "ch40-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch40-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch40-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch40-004": {
+          "speaker": "narrator",
+          "text": "函数签名里的生命周期要不要全写出来，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "先按省略规则写，编译器提示需要区分时再显式标注 `'a`",
+              "next": "ch40-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：先按省略规则写，编译器提示需要区分时再显式标注 `'a`",
+              "why": "单输入引用的函数通常能自动推断；只在返回引用指向哪个输入不明确时，才需要显式标注。"
+            },
+            {
+              "text": "所有函数都加上 `'a`、`'b`，显得严谨",
+              "next": "ch40-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：所有函数都加上 `'a`、`'b`，显得严谨",
+              "why": "多余的生命周期参数让签名变长、可读性变差，还容易写错关系导致编译错误。"
+            },
+            {
+              "text": "为了避开生命周期，所有参数都改成 `String`",
+              "next": "ch40-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：为了避开生命周期，所有参数都改成 `String`",
+              "why": "调用方被迫 clone 或交出所有权，接口变难用，性能也受影响。"
+            }
+          ]
+        },
+        "ch40-005a": {
+          "speaker": "narrator",
+          "text": "你选了：先按省略规则写，编译器提示需要区分时再显式标注 `'a`。\n这一步稳住了。",
+          "next": "ch40-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch40-005b": {
+          "speaker": "narrator",
+          "text": "你选了：所有函数都加上 `'a`、`'b`，显得严谨。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch40-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch40-005c": {
+          "speaker": "narrator",
+          "text": "你选了：为了避开生命周期，所有参数都改成 `String`。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch40-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch40-007": {
+          "speaker": "narrator",
+          "text": "结构体里存 `&str` 导致生命周期传染，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "数据来自运行时或需要长期保存时，存 `String` 让结构体拥有数据；只有借用关系简单明确时才存 `&'a str`",
+              "next": "ch40-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：数据来自运行时或需要长期保存时，存 `String` 让结构体拥有数据；只有借用关系简单明确时才存 `&'a str`",
+              "why": "拥有数据可以自由返回、跨线程传递，不必把生命周期参数带进每个函数签名。"
+            },
+            {
+              "text": "把结构体的生命周期改成 `'static`",
+              "next": "ch40-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把结构体的生命周期改成 `'static`",
+              "why": "运行时读取的字符串不可能是 `'static`，这只会让代码更编译不过。"
+            },
+            {
+              "text": "给每个用到它的函数都补一个生命周期参数，直到编过",
+              "next": "ch40-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：给每个用到它的函数都补一个生命周期参数，直到编过",
+              "why": "能编过，但复杂度传染到整个调用链，后续维护成本越来越高。"
+            }
+          ]
+        },
+        "ch40-008a": {
+          "speaker": "narrator",
+          "text": "你选了：数据来自运行时或需要长期保存时，存 `String` 让结构体拥有数据；只有借用关系简单明确时才存 `&'a str`。\n这一步稳住了。",
+          "next": "ch40-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch40-008b": {
+          "speaker": "narrator",
+          "text": "你选了：把结构体的生命周期改成 `'static`。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch40-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch40-008c": {
+          "speaker": "narrator",
+          "text": "你选了：给每个用到它的函数都补一个生命周期参数，直到编过。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch40-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch40-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch40-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch40-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch41",
+      "number": "41",
+      "title": "整数溢出",
+      "tagline": "调试版算库存减法直接 panic，发布版却默默回绕成了一个巨大的数字。",
+      "goal": "正确处理整数运算，别让溢出在 release 里悄悄发生。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch41-001",
+      "complete": {
+        "title": "过关：整数溢出",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch41-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "整数溢出",
+          "lines": [
+            [
+              "err",
+              "thread 'main' panicked: attempt to subtract with overflow"
+            ],
+            [
+              "dim",
+              "（debug 构建）"
+            ]
+          ]
+        },
+        "ch41-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "整数溢出",
+          "lines": [
+            [
+              "warn",
+              "stock = 18446744073709551615"
+            ],
+            [
+              "dim",
+              "（release 构建悄悄回绕）"
+            ]
+          ]
+        },
+        "ch41-007": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "整数溢出",
+          "lines": [
+            [
+              "ok",
+              "let left = stock.checked_sub(qty).ok_or(AppError::OutOfStock)?;"
+            ],
+            [
+              "dim",
+              "（显式处理）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch41-001": {
+          "speaker": "narrator",
+          "text": "调试版算库存减法直接 panic，发布版却默默回绕成了一个巨大的数字。\n问题就摆在眼前。",
+          "next": "ch41-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch41-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：正确处理整数运算，别让溢出在 release 里悄悄发生。",
+          "next": "ch41-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch41-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch41-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch41-004": {
+          "speaker": "narrator",
+          "text": "库存计算可能为负，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用 `checked_sub` / `saturating_sub` 显式处理，库存不足时返回业务错误",
+              "next": "ch41-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用 `checked_sub` / `saturating_sub` 显式处理，库存不足时返回业务错误",
+              "why": "`checked_*` 返回 `None` 让你决定怎么处理，`saturating_*` 会停在 0；两者都不会让值悄悄变成天文数字。"
+            },
+            {
+              "text": "用普通减法 `stock - qty`，相信数据不会错",
+              "next": "ch41-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：用普通减法 `stock - qty`，相信数据不会错",
+              "why": "debug 下 panic，release 下回绕成 `u64::MAX` 之类的值，库存和账目全乱。"
+            },
+            {
+              "text": "把类型换成 `i64`，能存负数就行",
+              "next": "ch41-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把类型换成 `i64`，能存负数就行",
+              "why": "负数库存本身就是业务错误，允许它出现只会把问题推到后续计算里。"
+            }
+          ]
+        },
+        "ch41-005a": {
+          "speaker": "narrator",
+          "text": "你选了：用 `checked_sub` / `saturating_sub` 显式处理，库存不足时返回业务错误。\n这一步稳住了。",
+          "next": "ch41-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch41-005b": {
+          "speaker": "narrator",
+          "text": "你选了：用普通减法 `stock - qty`，相信数据不会错。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch41-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch41-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把类型换成 `i64`，能存负数就行。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch41-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch41-007": {
+          "speaker": "narrator",
+          "text": "一个计数字段用户可能狂点，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用 `saturating_add` 或先检查上限，超过限制直接返回错误",
+              "next": "ch41-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用 `saturating_add` 或先检查上限，超过限制直接返回错误",
+              "why": "显式上限让系统行为可预期，也防止溢出后变成 0 导致逻辑反转。"
+            },
+            {
+              "text": "加 `#[allow(arithmetic_overflow)]` 关掉检查",
+              "next": "ch41-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：加 `#[allow(arithmetic_overflow)]` 关掉检查",
+              "why": "关闭检查不改变溢出行为，只是不再提醒你，release 照样回绕。"
+            },
+            {
+              "text": "把计数改成 `f64`，范围大得多",
+              "next": "ch41-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把计数改成 `f64`，范围大得多",
+              "why": "浮点数精度有限，计数到一定值后 `+1` 不再变化，数据悄悄出错。"
+            }
+          ]
+        },
+        "ch41-008a": {
+          "speaker": "narrator",
+          "text": "你选了：用 `saturating_add` 或先检查上限，超过限制直接返回错误。\n这一步稳住了。",
+          "next": "ch41-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch41-008b": {
+          "speaker": "narrator",
+          "text": "你选了：加 `#[allow(arithmetic_overflow)]` 关掉检查。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch41-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch41-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把计数改成 `f64`，范围大得多。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch41-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch41-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch41-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch41-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch42",
+      "number": "42",
+      "title": "浮点存钱",
+      "tagline": "对账时发现 0.1 + 0.2 = 0.30000000000000004，账单差了一分钱。",
+      "goal": "用整数分或十进制类型存金额，别用浮点数算钱。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch42-001",
+      "complete": {
+        "title": "过关：浮点存钱",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch42-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "浮点存钱",
+          "lines": [
+            [
+              "warn",
+              "0.1 + 0.2 = 0.30000000000000004"
+            ],
+            [
+              "dim",
+              "（对账差一分）"
+            ]
+          ]
+        },
+        "ch42-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "浮点存钱",
+          "lines": [
+            [
+              "ok",
+              "let price_cents: i64 = 1999;"
+            ],
+            [
+              "dim",
+              "let total = price_cents * qty;"
+            ]
+          ]
+        },
+        "ch42-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "浮点存钱",
+          "lines": [
+            [
+              "ok",
+              "invoice total: 39.98"
+            ],
+            [
+              "dim",
+              "（整数分换算）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch42-001": {
+          "speaker": "narrator",
+          "text": "对账时发现 0.1 + 0.2 = 0.30000000000000004，账单差了一分钱。\n问题就摆在眼前。",
+          "next": "ch42-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch42-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：用整数分或十进制类型存金额，别用浮点数算钱。",
+          "next": "ch42-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch42-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch42-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch42-004": {
+          "speaker": "narrator",
+          "text": "金额字段该用什么类型，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用整数存最小货币单位（分），或者用 `rust_decimal::Decimal`",
+              "next": "ch42-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用整数存最小货币单位（分），或者用 `rust_decimal::Decimal`",
+              "why": "整数和十进制都能精确表示金额，避免二进制浮点的舍入误差。"
+            },
+            {
+              "text": "用 `f64` 存，最后显示时 `round` 一下就行",
+              "next": "ch42-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：用 `f64` 存，最后显示时 `round` 一下就行",
+              "why": "舍入误差会在多次运算中累积，对账时总差几分钱，越查越乱。"
+            },
+            {
+              "text": "用 `f32` 存，数据库空间更省",
+              "next": "ch42-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：用 `f32` 存，数据库空间更省",
+              "why": "`f32` 精度更差，大额金额直接丢位，误差比 `f64` 更大。"
+            }
+          ]
+        },
+        "ch42-005a": {
+          "speaker": "narrator",
+          "text": "你选了：用整数存最小货币单位（分），或者用 `rust_decimal::Decimal`。\n这一步稳住了。",
+          "next": "ch42-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch42-005b": {
+          "speaker": "narrator",
+          "text": "你选了：用 `f64` 存，最后显示时 `round` 一下就行。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch42-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch42-005c": {
+          "speaker": "narrator",
+          "text": "你选了：用 `f32` 存，数据库空间更省。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch42-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch42-007": {
+          "speaker": "narrator",
+          "text": "数据库里金额列怎么建，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用 `BIGINT` 存分，或者 `NUMERIC(12,2)`，代码里统一换算",
+              "next": "ch42-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用 `BIGINT` 存分，或者 `NUMERIC(12,2)`，代码里统一换算",
+              "why": "数据库和代码用同一种精确表示，读写和计算都不会引入误差。"
+            },
+            {
+              "text": "用 `DOUBLE PRECISION` 存，浮点数通用",
+              "next": "ch42-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：用 `DOUBLE PRECISION` 存，浮点数通用",
+              "why": "数据库的浮点和 Rust 的 `f64` 一样有舍入问题，存进去就已经不精确了。"
+            },
+            {
+              "text": "用 `REAL` 存，省空间",
+              "next": "ch42-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：用 `REAL` 存，省空间",
+              "why": "`REAL` 是单精度，误差比双精度更大，金额这种场景完全不能用。"
+            }
+          ]
+        },
+        "ch42-008a": {
+          "speaker": "narrator",
+          "text": "你选了：用 `BIGINT` 存分，或者 `NUMERIC(12,2)`，代码里统一换算。\n这一步稳住了。",
+          "next": "ch42-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch42-008b": {
+          "speaker": "narrator",
+          "text": "你选了：用 `DOUBLE PRECISION` 存，浮点数通用。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch42-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch42-008c": {
+          "speaker": "narrator",
+          "text": "你选了：用 `REAL` 存，省空间。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch42-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch42-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch42-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch42-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch43",
+      "number": "43",
+      "title": "时区陷阱",
+      "tagline": "用户说“昨天下的单不见了”，你查数据库存的是 UTC，页面却按本地时间过滤。",
+      "goal": "统一用 UTC 存储时间，只在展示时转换到用户时区。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch43-001",
+      "complete": {
+        "title": "过关：时区陷阱",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch43-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "时区陷阱",
+          "lines": [
+            [
+              "out",
+              "created_at TIMESTAMPTZ NOT NULL DEFAULT now()"
+            ],
+            [
+              "ok",
+              "（数据库里统一 UTC）"
+            ]
+          ]
+        },
+        "ch43-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "时区陷阱",
+          "lines": [
+            [
+              "warn",
+              "2026-01-01 00:05:12+08:00"
+            ],
+            [
+              "dim",
+              "（本地时间被直接拿来比）"
+            ]
+          ]
+        },
+        "ch43-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "时区陷阱",
+          "lines": [
+            [
+              "ok",
+              "2025-12-31T16:05:12Z"
+            ],
+            [
+              "dim",
+              "（UTC 时刻一致）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch43-001": {
+          "speaker": "narrator",
+          "text": "用户说“昨天下的单不见了”，你查数据库存的是 UTC，页面却按本地时间过滤。\n问题就摆在眼前。",
+          "next": "ch43-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch43-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：统一用 UTC 存储时间，只在展示时转换到用户时区。",
+          "next": "ch43-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch43-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch43-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch43-004": {
+          "speaker": "narrator",
+          "text": "时间字段怎么存，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "数据库统一存 UTC，用带时区的类型（`TIMESTAMPTZ`），展示时再按用户时区转换",
+              "next": "ch43-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：数据库统一存 UTC，用带时区的类型（`TIMESTAMPTZ`），展示时再按用户时区转换",
+              "why": "UTC 没有夏令时和地域歧义，排序和比较都正确；展示层转换不会丢失原始时刻。"
+            },
+            {
+              "text": "存服务器本地时间，反正服务器就一台",
+              "next": "ch43-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：存服务器本地时间，反正服务器就一台",
+              "why": "服务器换机房或改时区后数据就乱了，多台服务器时更对不上。"
+            },
+            {
+              "text": "存不带时区的字符串，前端自己解析",
+              "next": "ch43-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：存不带时区的字符串，前端自己解析",
+              "why": "字符串没有时区信息，前端会按浏览器时区猜，同一笔订单在不同地区显示不同时间。"
+            }
+          ]
+        },
+        "ch43-005a": {
+          "speaker": "narrator",
+          "text": "你选了：数据库统一存 UTC，用带时区的类型（`TIMESTAMPTZ`），展示时再按用户时区转换。\n这一步稳住了。",
+          "next": "ch43-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch43-005b": {
+          "speaker": "narrator",
+          "text": "你选了：存服务器本地时间，反正服务器就一台。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch43-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch43-005c": {
+          "speaker": "narrator",
+          "text": "你选了：存不带时区的字符串，前端自己解析。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch43-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch43-007": {
+          "speaker": "narrator",
+          "text": "用户查询“今天的订单”，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "把用户时区的“今天”换算成 UTC 时间范围，再在数据库里按范围过滤",
+              "next": "ch43-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：把用户时区的“今天”换算成 UTC 时间范围，再在数据库里按范围过滤",
+              "why": "“今天”是用户本地概念，换算成 UTC 区间才能准确命中数据库里存的时间。"
+            },
+            {
+              "text": "直接在 SQL 里用 `date(created_at)` 取日期比较",
+              "next": "ch43-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接在 SQL 里用 `date(created_at)` 取日期比较",
+              "why": "数据库的 `date()` 按数据库时区算日期，和用户所在时区可能差一天。"
+            },
+            {
+              "text": "把服务器时区改成用户所在城市",
+              "next": "ch43-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把服务器时区改成用户所在城市",
+              "why": "服务全球用户时你没法让服务器同时是所有人的时区，改时区还会影响日志和其他数据。"
+            }
+          ]
+        },
+        "ch43-008a": {
+          "speaker": "narrator",
+          "text": "你选了：把用户时区的“今天”换算成 UTC 时间范围，再在数据库里按范围过滤。\n这一步稳住了。",
+          "next": "ch43-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch43-008b": {
+          "speaker": "narrator",
+          "text": "你选了：直接在 SQL 里用 `date(created_at)` 取日期比较。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch43-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch43-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把服务器时区改成用户所在城市。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch43-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch43-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch43-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch43-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch44",
+      "number": "44",
+      "title": "字符串切片",
+      "tagline": "你按字节截取用户名前 10 个字符，中文用户名直接 panic：`byte index is not a char boundary`。",
+      "goal": "正确按字符处理 UTF-8 字符串，别用字节下标乱切。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch44-001",
+      "complete": {
+        "title": "过关：字符串切片",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch44-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "字符串切片",
+          "lines": [
+            [
+              "err",
+              "thread 'main' panicked: byte index 10 is not a char boundary"
+            ],
+            [
+              "dim",
+              "（中文用户名）"
+            ]
+          ]
+        },
+        "ch44-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "字符串切片",
+          "lines": [
+            [
+              "ok",
+              "let short: String = name.chars().take(10).collect();"
+            ],
+            [
+              "dim",
+              "（按字符切）"
+            ]
+          ]
+        },
+        "ch44-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "字符串切片",
+          "lines": [
+            [
+              "ok",
+              "你好，世界"
+            ],
+            [
+              "dim",
+              "（不再 panic）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch44-001": {
+          "speaker": "narrator",
+          "text": "你按字节截取用户名前 10 个字符，中文用户名直接 panic：`byte index is not a char boundary`。\n问题就摆在眼前。",
+          "next": "ch44-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch44-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：正确按字符处理 UTF-8 字符串，别用字节下标乱切。",
+          "next": "ch44-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch44-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch44-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch44-004": {
+          "speaker": "narrator",
+          "text": "要截取字符串前 N 个字符，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用 `chars().take(n).collect::<String>()`，或按 `char_indices` 找边界",
+              "next": "ch44-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用 `chars().take(n).collect::<String>()`，或按 `char_indices` 找边界",
+              "why": "Rust 的 `String` 是 UTF-8 字节序列，一个中文字符占多个字节，必须按字符边界切。"
+            },
+            {
+              "text": "直接 `&s[..n]`，速度快",
+              "next": "ch44-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接 `&s[..n]`，速度快",
+              "why": "`n` 落在多字节字符中间会直接 panic，服务在中文输入下崩溃。"
+            },
+            {
+              "text": "先转成字节数组再切前 N 个字节",
+              "next": "ch44-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：先转成字节数组再切前 N 个字节",
+              "why": "切出来的字节可能不是合法 UTF-8，再转回字符串要么失败要么乱码。"
+            }
+          ]
+        },
+        "ch44-005a": {
+          "speaker": "narrator",
+          "text": "你选了：用 `chars().take(n).collect::<String>()`，或按 `char_indices` 找边界。\n这一步稳住了。",
+          "next": "ch44-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch44-005b": {
+          "speaker": "narrator",
+          "text": "你选了：直接 `&s[..n]`，速度快。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch44-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch44-005c": {
+          "speaker": "narrator",
+          "text": "你选了：先转成字节数组再切前 N 个字节。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch44-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch44-007": {
+          "speaker": "narrator",
+          "text": "要判断字符串长度是否超限，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "按业务需求明确是字符数还是字节数，分别用 `chars().count()` 或 `len()` 并写进文档",
+              "next": "ch44-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：按业务需求明确是字符数还是字节数，分别用 `chars().count()` 或 `len()` 并写进文档",
+              "why": "数据库 `VARCHAR(20)` 通常限制字符数，而 UTF-8 字节长度可能超出，先明确再校验。"
+            },
+            {
+              "text": "统一用 `len()` 字节长度，简单",
+              "next": "ch44-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：统一用 `len()` 字节长度，简单",
+              "why": "中文用户 10 个字就是 30 字节，按字节限制会把正常名字拦下来。"
+            },
+            {
+              "text": "不做长度校验，靠数据库报错",
+              "next": "ch44-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：不做长度校验，靠数据库报错",
+              "why": "数据库报错变成 500，用户不知道哪里错了，日志里也只有一句约束冲突。"
+            }
+          ]
+        },
+        "ch44-008a": {
+          "speaker": "narrator",
+          "text": "你选了：按业务需求明确是字符数还是字节数，分别用 `chars().count()` 或 `len()` 并写进文档。\n这一步稳住了。",
+          "next": "ch44-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch44-008b": {
+          "speaker": "narrator",
+          "text": "你选了：统一用 `len()` 字节长度，简单。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch44-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch44-008c": {
+          "speaker": "narrator",
+          "text": "你选了：不做长度校验，靠数据库报错。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch44-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch44-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch44-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch44-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch45",
+      "number": "45",
+      "title": "正则回溯",
+      "tagline": "用户输入了一串嵌套邮箱，验证接口卡了 40 秒，CPU 直接打满。",
+      "goal": "写安全的正则和输入校验，别让回溯把服务拖死。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch45-001",
+      "complete": {
+        "title": "过关：正则回溯",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch45-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "正则回溯",
+          "lines": [
+            [
+              "err",
+              "POST /api/register 200 41230ms"
+            ],
+            [
+              "dim",
+              "（CPU 占用 100%）"
+            ]
+          ]
+        },
+        "ch45-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "正则回溯",
+          "lines": [
+            [
+              "err",
+              "let re = Regex::new('^([a-z]+)+@([a-z]+\\.)+[a-z]+$')"
+            ],
+            [
+              "dim",
+              "（嵌套量词）"
+            ]
+          ]
+        },
+        "ch45-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "正则回溯",
+          "lines": [
+            [
+              "warn",
+              "400 Bad Request"
+            ],
+            [
+              "out",
+              "{\"error\":\"invalid email\"}"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch45-001": {
+          "speaker": "narrator",
+          "text": "用户输入了一串嵌套邮箱，验证接口卡了 40 秒，CPU 直接打满。\n问题就摆在眼前。",
+          "next": "ch45-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch45-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：写安全的正则和输入校验，别让回溯把服务拖死。",
+          "next": "ch45-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch45-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch45-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch45-004": {
+          "speaker": "narrator",
+          "text": "邮箱校验正则跑得很慢，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用简单正则加长度上限，或直接用 `validator` 这类成熟校验库",
+              "next": "ch45-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用简单正则加长度上限，或直接用 `validator` 这类成熟校验库",
+              "why": "避免嵌套量词导致的灾难性回溯；输入长度上限也能把恶意输入挡在门外。"
+            },
+            {
+              "text": "用一条超复杂的正则覆盖所有 RFC 规则",
+              "next": "ch45-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：用一条超复杂的正则覆盖所有 RFC 规则",
+              "why": "复杂正则嵌套量词多，恶意输入会让回溯次数指数爆炸，CPU 被一个请求打满。"
+            },
+            {
+              "text": "在 `spawn_blocking` 里跑正则，慢慢算",
+              "next": "ch45-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：在 `spawn_blocking` 里跑正则，慢慢算",
+              "why": "正则回溯是 CPU 密集型，放进线程池只会把线程占满，攻击者并发几次服务就挂了。"
+            }
+          ]
+        },
+        "ch45-005a": {
+          "speaker": "narrator",
+          "text": "你选了：用简单正则加长度上限，或直接用 `validator` 这类成熟校验库。\n这一步稳住了。",
+          "next": "ch45-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch45-005b": {
+          "speaker": "narrator",
+          "text": "你选了：用一条超复杂的正则覆盖所有 RFC 规则。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch45-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch45-005c": {
+          "speaker": "narrator",
+          "text": "你选了：在 `spawn_blocking` 里跑正则，慢慢算。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch45-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch45-007": {
+          "speaker": "narrator",
+          "text": "用户输入里有超长字段，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "在解析前限制请求体大小和字段长度，超限直接返回 400",
+              "next": "ch45-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在解析前限制请求体大小和字段长度，超限直接返回 400",
+              "why": "尽早拒绝能防止内存和 CPU 被大输入拖垮，也符合 API 契约。"
+            },
+            {
+              "text": "先全部读进内存再判断长度",
+              "next": "ch45-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：先全部读进内存再判断长度",
+              "why": "一个 500MB 的请求体在读进来之前就把内存吃光了。"
+            },
+            {
+              "text": "交给数据库唯一约束去限制",
+              "next": "ch45-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：交给数据库唯一约束去限制",
+              "why": "唯一约束管的是重复，不管长度和性能，超大输入照样先被处理一遍。"
+            }
+          ]
+        },
+        "ch45-008a": {
+          "speaker": "narrator",
+          "text": "你选了：在解析前限制请求体大小和字段长度，超限直接返回 400。\n这一步稳住了。",
+          "next": "ch45-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch45-008b": {
+          "speaker": "narrator",
+          "text": "你选了：先全部读进内存再判断长度。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch45-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch45-008c": {
+          "speaker": "narrator",
+          "text": "你选了：交给数据库唯一约束去限制。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch45-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch45-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch45-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch45-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch46",
+      "number": "46",
+      "title": "请求体上限",
+      "tagline": "有人往注册接口 POST 了一个 300MB 的 JSON，服务器内存直接 OOM。",
+      "goal": "给请求体加上合理的大小限制，别让大请求拖垮服务。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch46-001",
+      "complete": {
+        "title": "过关：请求体上限",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch46-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "请求体上限",
+          "lines": [
+            [
+              "err",
+              "500 Internal Server Error"
+            ],
+            [
+              "dim",
+              "（一个 300MB 的 JSON）"
+            ]
+          ]
+        },
+        "ch46-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "请求体上限",
+          "lines": [
+            [
+              "ok",
+              "Router::new().route('/api/register', post(register))"
+            ],
+            [
+              "ok",
+              "    .layer(DefaultBodyLimit::max(64 * 1024));"
+            ]
+          ]
+        },
+        "ch46-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "请求体上限",
+          "lines": [
+            [
+              "warn",
+              "413 Payload Too Large"
+            ],
+            [
+              "dim",
+              "（提前拒绝）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch46-001": {
+          "speaker": "narrator",
+          "text": "有人往注册接口 POST 了一个 300MB 的 JSON，服务器内存直接 OOM。\n问题就摆在眼前。",
+          "next": "ch46-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch46-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：给请求体加上合理的大小限制，别让大请求拖垮服务。",
+          "next": "ch46-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch46-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch46-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch46-004": {
+          "speaker": "narrator",
+          "text": "注册接口该不该限制请求体大小，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用 `DefaultBodyLimit::max(64 * 1024)` 之类的中间件限制大小，超限返回 413",
+              "next": "ch46-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用 `DefaultBodyLimit::max(64 * 1024)` 之类的中间件限制大小，超限返回 413",
+              "why": "注册接口的请求体本来就小，提前限制能挡住超大输入，也减少内存和带宽浪费。"
+            },
+            {
+              "text": "不限制，axum 默认会处理",
+              "next": "ch46-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：不限制，axum 默认会处理",
+              "why": "框架默认的限制很宽松，大请求在解析前就占掉大量内存，几个并发就能把服务拖慢。"
+            },
+            {
+              "text": "把限制设成 1GB，以免误伤上传功能",
+              "next": "ch46-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把限制设成 1GB，以免误伤上传功能",
+              "why": "注册接口根本不需要 1GB，真需要上传应该走单独接口并做流式处理。"
+            }
+          ]
+        },
+        "ch46-005a": {
+          "speaker": "narrator",
+          "text": "你选了：用 `DefaultBodyLimit::max(64 * 1024)` 之类的中间件限制大小，超限返回 413。\n这一步稳住了。",
+          "next": "ch46-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch46-005b": {
+          "speaker": "narrator",
+          "text": "你选了：不限制，axum 默认会处理。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch46-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch46-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把限制设成 1GB，以免误伤上传功能。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch46-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch46-007": {
+          "speaker": "narrator",
+          "text": "图片上传接口也需要传文件，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "单独设一个较宽松的上限，并且流式写入磁盘或对象存储，不在内存里攒整个文件",
+              "next": "ch46-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：单独设一个较宽松的上限，并且流式写入磁盘或对象存储，不在内存里攒整个文件",
+              "why": "流式处理让内存占用和文件大小无关，多个并发上传也不会把内存打满。"
+            },
+            {
+              "text": "上传接口也用默认的小限制",
+              "next": "ch46-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：上传接口也用默认的小限制",
+              "why": "稍微大一点的照片就会被 413 拒绝，功能直接不可用。"
+            },
+            {
+              "text": "允许上传但一次性读进 `Vec<u8>` 再处理",
+              "next": "ch46-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：允许上传但一次性读进 `Vec<u8>` 再处理",
+              "why": "大文件一次性进内存，几个并发就能把服务 OOM。"
+            }
+          ]
+        },
+        "ch46-008a": {
+          "speaker": "narrator",
+          "text": "你选了：单独设一个较宽松的上限，并且流式写入磁盘或对象存储，不在内存里攒整个文件。\n这一步稳住了。",
+          "next": "ch46-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch46-008b": {
+          "speaker": "narrator",
+          "text": "你选了：上传接口也用默认的小限制。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch46-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch46-008c": {
+          "speaker": "narrator",
+          "text": "你选了：允许上传但一次性读进 `Vec<u8>` 再处理。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch46-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch46-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch46-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch46-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch47",
+      "number": "47",
+      "title": "反序列化宽松",
+      "tagline": "客户端多传了一个 `is_admin: true`，你惊讶地发现用户真的变成了管理员。",
+      "goal": "控制反序列化行为，别让多余字段或类型混淆混进业务逻辑。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch47-001",
+      "complete": {
+        "title": "过关：反序列化宽松",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch47-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "反序列化宽松",
+          "lines": [
+            [
+              "out",
+              "struct RegisterInput {"
+            ],
+            [
+              "out",
+              "    name: String,"
+            ],
+            [
+              "err",
+              "    is_admin: Option<bool>,"
+            ]
+          ]
+        },
+        "ch47-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "反序列化宽松",
+          "lines": [
+            [
+              "warn",
+              "user registered: role=admin"
+            ],
+            [
+              "dim",
+              "（谁传的 is_admin？）"
+            ]
+          ]
+        },
+        "ch47-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "反序列化宽松",
+          "lines": [
+            [
+              "warn",
+              "400 Bad Request"
+            ],
+            [
+              "out",
+              "{\"error\":\"unknown field: is_admin\"}"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch47-001": {
+          "speaker": "narrator",
+          "text": "客户端多传了一个 `is_admin: true`，你惊讶地发现用户真的变成了管理员。\n问题就摆在眼前。",
+          "next": "ch47-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch47-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：控制反序列化行为，别让多余字段或类型混淆混进业务逻辑。",
+          "next": "ch47-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch47-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch47-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch47-004": {
+          "speaker": "narrator",
+          "text": "请求体解析出多余的 `is_admin` 字段，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "定义专门的输入结构体只包含允许的字段，敏感字段由服务端决定",
+              "next": "ch47-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：定义专门的输入结构体只包含允许的字段，敏感字段由服务端决定",
+              "why": "输入结构体就是白名单，没写进去的字段不会进入业务逻辑，权限字段永远不该由客户端决定。"
+            },
+            {
+              "text": "直接复用数据库的 `User` 结构体接请求体",
+              "next": "ch47-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接复用数据库的 `User` 结构体接请求体",
+              "why": "数据库模型往往包含 `id`、`role`、`password_hash`，客户端能传的字段比你想象的多。"
+            },
+            {
+              "text": "解析后手动把 `is_admin` 设回 false",
+              "next": "ch47-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：解析后手动把 `is_admin` 设回 false",
+              "why": "逐个字段防漏迟早漏一个，输入白名单结构体才是根本解法。"
+            }
+          ]
+        },
+        "ch47-005a": {
+          "speaker": "narrator",
+          "text": "你选了：定义专门的输入结构体只包含允许的字段，敏感字段由服务端决定。\n这一步稳住了。",
+          "next": "ch47-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch47-005b": {
+          "speaker": "narrator",
+          "text": "你选了：直接复用数据库的 `User` 结构体接请求体。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch47-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch47-005c": {
+          "speaker": "narrator",
+          "text": "你选了：解析后手动把 `is_admin` 设回 false。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch47-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch47-007": {
+          "speaker": "narrator",
+          "text": "`serde` 默认忽略未知字段，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "在输入结构体上加 `#[serde(deny_unknown_fields)]`，客户端拼错字段时立即报错",
+              "next": "ch47-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在输入结构体上加 `#[serde(deny_unknown_fields)]`，客户端拼错字段时立即报错",
+              "why": "拼错的字段如果被静默忽略，客户端以为设置成功了，排查起来非常费劲。"
+            },
+            {
+              "text": "保持默认忽略，接口更兼容",
+              "next": "ch47-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：保持默认忽略，接口更兼容",
+              "why": "字段名写错时请求照样 200，用户以为改好了，实际什么都没变。"
+            },
+            {
+              "text": "改成严格模式但只在生产环境开启",
+              "next": "ch47-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：改成严格模式但只在生产环境开启",
+              "why": "本地测试一路绿灯，上线才炸，正好在最不该出问题的时候出问题。"
+            }
+          ]
+        },
+        "ch47-008a": {
+          "speaker": "narrator",
+          "text": "你选了：在输入结构体上加 `#[serde(deny_unknown_fields)]`，客户端拼错字段时立即报错。\n这一步稳住了。",
+          "next": "ch47-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch47-008b": {
+          "speaker": "narrator",
+          "text": "你选了：保持默认忽略，接口更兼容。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch47-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch47-008c": {
+          "speaker": "narrator",
+          "text": "你选了：改成严格模式但只在生产环境开启。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch47-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch47-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch47-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch47-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch48",
+      "number": "48",
+      "title": "状态码",
+      "tagline": "创建成功你返回了 200，删除成功返回了 200 带空 body，前端分不清到底成没成。",
+      "goal": "用对 HTTP 状态码，让接口语义清楚。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch48-001",
+      "complete": {
+        "title": "过关：状态码",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch48-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "状态码",
+          "lines": [
+            [
+              "out",
+              "HTTP/1.1 200 OK"
+            ],
+            [
+              "dim",
+              "（创建成功却返回 200）"
+            ]
+          ]
+        },
+        "ch48-004": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "状态码",
+          "lines": [
+            [
+              "ok",
+              "HTTP/1.1 201 Created"
+            ],
+            [
+              "ok",
+              "Location: /api/users/42"
+            ]
+          ]
+        },
+        "ch48-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "状态码",
+          "lines": [
+            [
+              "warn",
+              "HTTP/1.1 404 Not Found"
+            ],
+            [
+              "out",
+              "{\"error\":\"user not found\"}"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch48-001": {
+          "speaker": "narrator",
+          "text": "创建成功你返回了 200，删除成功返回了 200 带空 body，前端分不清到底成没成。\n问题就摆在眼前。",
+          "next": "ch48-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch48-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：用对 HTTP 状态码，让接口语义清楚。",
+          "next": "ch48-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch48-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch48-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch48-004": {
+          "speaker": "narrator",
+          "text": "创建资源成功的响应，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "返回 `201 Created`，并在 `Location` 头里给出新资源地址",
+              "next": "ch48-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：返回 `201 Created`，并在 `Location` 头里给出新资源地址",
+              "why": "201 明确表示创建成功，`Location` 让客户端知道去哪里找新资源，符合 REST 约定。"
+            },
+            {
+              "text": "返回 `200 OK`，反正成功了",
+              "next": "ch48-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：返回 `200 OK`，反正成功了",
+              "why": "200 表示“请求成功”但不区分创建还是查询，客户端无法自动处理后续跳转。"
+            },
+            {
+              "text": "返回 `202 Accepted`，以后再说",
+              "next": "ch48-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：返回 `202 Accepted`，以后再说",
+              "why": "202 表示异步处理还没完成，你的接口明明已经写库了，反而误导客户端轮询。"
+            }
+          ]
+        },
+        "ch48-005a": {
+          "speaker": "narrator",
+          "text": "你选了：返回 `201 Created`，并在 `Location` 头里给出新资源地址。\n这一步稳住了。",
+          "next": "ch48-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch48-005b": {
+          "speaker": "narrator",
+          "text": "你选了：返回 `200 OK`，反正成功了。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch48-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch48-005c": {
+          "speaker": "narrator",
+          "text": "你选了：返回 `202 Accepted`，以后再说。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch48-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch48-007": {
+          "speaker": "narrator",
+          "text": "参数校验失败和资源不存在，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "参数格式错误返回 `400`，字段语义错误返回 `422`，资源不存在返回 `404`",
+              "next": "ch48-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：参数格式错误返回 `400`，字段语义错误返回 `422`，资源不存在返回 `404`",
+              "why": "不同错误对应不同状态码，客户端和监控才能区分“请求错了”和“没找到”。"
+            },
+            {
+              "text": "全部返回 `500`，反正都是失败",
+              "next": "ch48-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：全部返回 `500`，反正都是失败",
+              "why": "500 表示服务器故障，会触发告警、误导排查，客户端也不知道该不该重试。"
+            },
+            {
+              "text": "全部返回 `200`，在 body 里放 `success: false`",
+              "next": "ch48-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：全部返回 `200`，在 body 里放 `success: false`",
+              "why": "HTTP 层看起来一切正常，代理、缓存、监控都以为请求成功，错误被埋进 body。"
+            }
+          ]
+        },
+        "ch48-008a": {
+          "speaker": "narrator",
+          "text": "你选了：参数格式错误返回 `400`，字段语义错误返回 `422`，资源不存在返回 `404`。\n这一步稳住了。",
+          "next": "ch48-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch48-008b": {
+          "speaker": "narrator",
+          "text": "你选了：全部返回 `500`，反正都是失败。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch48-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch48-008c": {
+          "speaker": "narrator",
+          "text": "你选了：全部返回 `200`，在 body 里放 `success: false`。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch48-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch48-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch48-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch48-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch49",
+      "number": "49",
+      "title": "错误响应",
+      "tagline": "接口出错时你把数据库报错原文返回给了客户端，里面带着表名和 SQL 片段。",
+      "goal": "统一错误响应格式，对外不泄露内部细节。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch49-001",
+      "complete": {
+        "title": "过关：错误响应",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch49-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "错误响应",
+          "lines": [
+            [
+              "err",
+              "relation \"users\" does not exist at character 42"
+            ],
+            [
+              "dim",
+              "（表名泄露了）"
+            ]
+          ]
+        },
+        "ch49-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "错误响应",
+          "lines": [
+            [
+              "out",
+              "#[derive(Serialize)]"
+            ],
+            [
+              "out",
+              "struct ErrorBody { code: String, message: String }"
+            ]
+          ]
+        },
+        "ch49-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "错误响应",
+          "lines": [
+            [
+              "ok",
+              "{\"error\":{\"code\":\"user_not_found\",\"message\":\"user not found\"}}"
+            ],
+            [
+              "dim",
+              "（对外只给错误码）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch49-001": {
+          "speaker": "narrator",
+          "text": "接口出错时你把数据库报错原文返回给了客户端，里面带着表名和 SQL 片段。\n问题就摆在眼前。",
+          "next": "ch49-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch49-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：统一错误响应格式，对外不泄露内部细节。",
+          "next": "ch49-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch49-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch49-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch49-004": {
+          "speaker": "narrator",
+          "text": "错误响应怎么设计，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "统一 JSON 结构 `{\"error\":{\"code\":\"...\",\"message\":\"...\"}}`，内部细节只写日志",
+              "next": "ch49-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：统一 JSON 结构 `{\"error\":{\"code\":\"...\",\"message\":\"...\"}}`，内部细节只写日志",
+              "why": "统一结构让客户端好处理；内部细节写日志既方便排查，又不会把表结构、SQL 暴露给攻击者。"
+            },
+            {
+              "text": "直接把 `sqlx::Error` 的 `Display` 返回给客户端",
+              "next": "ch49-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接把 `sqlx::Error` 的 `Display` 返回给客户端",
+              "why": "错误信息里常有表名、列名、约束名，等于把数据库结构送给攻击者。"
+            },
+            {
+              "text": "把堆栈信息也一起返回，方便调试",
+              "next": "ch49-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把堆栈信息也一起返回，方便调试",
+              "why": "堆栈暴露代码路径、依赖版本和服务器路径，是攻击者最喜欢的情报。"
+            }
+          ]
+        },
+        "ch49-005a": {
+          "speaker": "narrator",
+          "text": "你选了：统一 JSON 结构 `{\"error\":{\"code\":\"...\",\"message\":\"...\"}}`，内部细节只写日志。\n这一步稳住了。",
+          "next": "ch49-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch49-005b": {
+          "speaker": "narrator",
+          "text": "你选了：直接把 `sqlx::Error` 的 `Display` 返回给客户端。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch49-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch49-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把堆栈信息也一起返回，方便调试。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch49-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch49-007": {
+          "speaker": "narrator",
+          "text": "客户端要能区分错误类型，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "在错误体里给稳定的错误码（如 `user_not_found`），文案可读但不依赖它做判断",
+              "next": "ch49-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在错误体里给稳定的错误码（如 `user_not_found`），文案可读但不依赖它做判断",
+              "why": "错误码是稳定契约，文案以后改字不会破坏客户端逻辑；人读文案、程序读错误码。"
+            },
+            {
+              "text": "让客户端匹配错误文案字符串",
+              "next": "ch49-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：让客户端匹配错误文案字符串",
+              "why": "改一个标点就会让客户端判断失效，而且多语言文案根本没法匹配。"
+            },
+            {
+              "text": "用 HTTP 状态码区分所有错误",
+              "next": "ch49-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：用 HTTP 状态码区分所有错误",
+              "why": "状态码只有几十个，业务错误有几百种，根本装不下。"
+            }
+          ]
+        },
+        "ch49-008a": {
+          "speaker": "narrator",
+          "text": "你选了：在错误体里给稳定的错误码（如 `user_not_found`），文案可读但不依赖它做判断。\n这一步稳住了。",
+          "next": "ch49-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch49-008b": {
+          "speaker": "narrator",
+          "text": "你选了：让客户端匹配错误文案字符串。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch49-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch49-008c": {
+          "speaker": "narrator",
+          "text": "你选了：用 HTTP 状态码区分所有错误。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch49-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch49-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch49-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch49-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch50",
+      "number": "50",
+      "title": "跨域配置",
+      "tagline": "前端调接口被浏览器拦下，你在 `Access-Control-Allow-Origin` 里随手写了 `*`，Cookie 却带不上。",
+      "goal": "正确配置 CORS，别用通配符把安全边界抹平。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch50-001",
+      "complete": {
+        "title": "过关：跨域配置",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch50-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "跨域配置",
+          "lines": [
+            [
+              "err",
+              "Access to fetch has been blocked by CORS policy"
+            ],
+            [
+              "dim",
+              "（Origin 不匹配）"
+            ]
+          ]
+        },
+        "ch50-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "跨域配置",
+          "lines": [
+            [
+              "ok",
+              "CorsLayer::new()"
+            ],
+            [
+              "ok",
+              "    .allow_origin('https://app.example.com')"
+            ],
+            [
+              "dim",
+              "    .allow_credentials(true)"
+            ]
+          ]
+        },
+        "ch50-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "跨域配置",
+          "lines": [
+            [
+              "ok",
+              "Access-Control-Allow-Origin: https://app.example.com"
+            ],
+            [
+              "dim",
+              "（精确匹配）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch50-001": {
+          "speaker": "narrator",
+          "text": "前端调接口被浏览器拦下，你在 `Access-Control-Allow-Origin` 里随手写了 `*`，Cookie 却带不上。\n问题就摆在眼前。",
+          "next": "ch50-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch50-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：正确配置 CORS，别用通配符把安全边界抹平。",
+          "next": "ch50-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch50-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch50-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch50-004": {
+          "speaker": "narrator",
+          "text": "前端域名要访问后端，CORS 怎么配，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "只允许明确列出的前端域名，允许的方法和头也逐个列出",
+              "next": "ch50-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：只允许明确列出的前端域名，允许的方法和头也逐个列出",
+              "why": "白名单让只有你自己的站点能跨域调用，攻击者从别的域名发请求会被浏览器拦下。"
+            },
+            {
+              "text": "`allow_origin(Any)` 全部放行，开发方便",
+              "next": "ch50-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：`allow_origin(Any)` 全部放行，开发方便",
+              "why": "任何网站都能带着用户的 Cookie 调用你的接口，等于把 CSRF 的大门敞开。"
+            },
+            {
+              "text": "把前端也部署到后端同一个域名下就省事了",
+              "next": "ch50-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把前端也部署到后端同一个域名下就省事了",
+              "why": "同源能省掉 CORS，但往往做不到；前端在 CDN、后端在 API 域名是常态。"
+            }
+          ]
+        },
+        "ch50-005a": {
+          "speaker": "narrator",
+          "text": "你选了：只允许明确列出的前端域名，允许的方法和头也逐个列出。\n这一步稳住了。",
+          "next": "ch50-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch50-005b": {
+          "speaker": "narrator",
+          "text": "你选了：`allow_origin(Any)` 全部放行，开发方便。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch50-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch50-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把前端也部署到后端同一个域名下就省事了。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch50-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch50-007": {
+          "speaker": "narrator",
+          "text": "登录态用 Cookie，跨域请求却带不上，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "后端设 `credentials` 为 true 并返回明确的 `Access-Control-Allow-Origin`，前端 `fetch` 带 `credentials: 'include'`",
+              "next": "ch50-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：后端设 `credentials` 为 true 并返回明确的 `Access-Control-Allow-Origin`，前端 `fetch` 带 `credentials: 'include'`",
+              "why": "浏览器规定带凭证的跨域请求不能用通配符 Origin，必须精确匹配；两端同时声明才会发送 Cookie。"
+            },
+            {
+              "text": "保留 `*` 同时打开 `allow_credentials(true)`，看看能不能过",
+              "next": "ch50-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：保留 `*` 同时打开 `allow_credentials(true)`，看看能不能过",
+              "why": "浏览器会直接拒绝这种组合，响应头根本不会被接受，调试半天还以为代码错了。"
+            },
+            {
+              "text": "把 Token 放 URL 参数里绕过 Cookie 限制",
+              "next": "ch50-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把 Token 放 URL 参数里绕过 Cookie 限制",
+              "why": "URL 里的令牌会进日志、历史记录和 Referer 头，泄露面比 Cookie 大得多。"
+            }
+          ]
+        },
+        "ch50-008a": {
+          "speaker": "narrator",
+          "text": "你选了：后端设 `credentials` 为 true 并返回明确的 `Access-Control-Allow-Origin`，前端 `fetch` 带 `credentials: 'include'`。\n这一步稳住了。",
+          "next": "ch50-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch50-008b": {
+          "speaker": "narrator",
+          "text": "你选了：保留 `*` 同时打开 `allow_credentials(true)`，看看能不能过。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch50-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch50-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把 Token 放 URL 参数里绕过 Cookie 限制。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch50-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch50-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch50-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch50-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch51",
+      "number": "51",
+      "title": "Cookie 属性",
+      "tagline": "安全扫描提示你的会话 Cookie 少了三个属性，XSS 一打就能把登录态偷走。",
+      "goal": "给会话 Cookie 配好 HttpOnly、Secure 和 SameSite。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch51-001",
+      "complete": {
+        "title": "过关：Cookie 属性",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch51-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Cookie 属性",
+          "lines": [
+            [
+              "warn",
+              "Set-Cookie: session=abc123; Path=/"
+            ],
+            [
+              "dim",
+              "（少了三个属性）"
+            ]
+          ]
+        },
+        "ch51-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Cookie 属性",
+          "lines": [
+            [
+              "ok",
+              "Set-Cookie: session=abc123; HttpOnly; Secure; SameSite=Lax; Path=/"
+            ],
+            [
+              "dim",
+              "（三个属性都齐了）"
+            ]
+          ]
+        },
+        "ch51-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Cookie 属性",
+          "lines": [
+            [
+              "ok",
+              "Set-Cookie: session=; Max-Age=0; HttpOnly; Secure; SameSite=Lax"
+            ],
+            [
+              "dim",
+              "（退出时清理）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch51-001": {
+          "speaker": "narrator",
+          "text": "安全扫描提示你的会话 Cookie 少了三个属性，XSS 一打就能把登录态偷走。\n问题就摆在眼前。",
+          "next": "ch51-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch51-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：给会话 Cookie 配好 HttpOnly、Secure 和 SameSite。",
+          "next": "ch51-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch51-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch51-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch51-004": {
+          "speaker": "narrator",
+          "text": "会话 Cookie 怎么设，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "设 `HttpOnly; Secure; SameSite=Lax`（或 Strict），Path 限定到需要的范围",
+              "next": "ch51-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：设 `HttpOnly; Secure; SameSite=Lax`（或 Strict），Path 限定到需要的范围",
+              "why": "HttpOnly 让脚本读不到 Cookie，Secure 只走 HTTPS，SameSite 减少跨站请求携带，三层一起才安全。"
+            },
+            {
+              "text": "只设 `Secure`，其他先不管",
+              "next": "ch51-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只设 `Secure`，其他先不管",
+              "why": "XSS 仍然能通过 `document.cookie` 读到会话，跨站请求也照样带上它。"
+            },
+            {
+              "text": "把会话数据存进 `localStorage`，用起来更方便",
+              "next": "ch51-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把会话数据存进 `localStorage`，用起来更方便",
+              "why": "`localStorage` 任何脚本都能读，一次 XSS 就全泄露，而且不会随请求自动过期。"
+            }
+          ]
+        },
+        "ch51-005a": {
+          "speaker": "narrator",
+          "text": "你选了：设 `HttpOnly; Secure; SameSite=Lax`（或 Strict），Path 限定到需要的范围。\n这一步稳住了。",
+          "next": "ch51-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch51-005b": {
+          "speaker": "narrator",
+          "text": "你选了：只设 `Secure`，其他先不管。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch51-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch51-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把会话数据存进 `localStorage`，用起来更方便。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch51-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch51-007": {
+          "speaker": "narrator",
+          "text": "用户点了“退出登录”，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "服务端失效会话，并用同样的属性清掉 Cookie（`Max-Age=0`）",
+              "next": "ch51-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：服务端失效会话，并用同样的属性清掉 Cookie（`Max-Age=0`）",
+              "why": "只删浏览器里的 Cookie 不够，令牌可能已被复制；服务端失效才是真退出。"
+            },
+            {
+              "text": "前端直接 `localStorage.clear()` 就行",
+              "next": "ch51-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：前端直接 `localStorage.clear()` 就行",
+              "why": "服务端会话还活着，攻击者手里的令牌仍然有效。"
+            },
+            {
+              "text": "让 Cookie 自然过期，反正有 Max-Age",
+              "next": "ch51-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：让 Cookie 自然过期，反正有 Max-Age",
+              "why": "用户点了退出却还能用旧令牌访问，共享电脑上尤其危险。"
+            }
+          ]
+        },
+        "ch51-008a": {
+          "speaker": "narrator",
+          "text": "你选了：服务端失效会话，并用同样的属性清掉 Cookie（`Max-Age=0`）。\n这一步稳住了。",
+          "next": "ch51-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch51-008b": {
+          "speaker": "narrator",
+          "text": "你选了：前端直接 `localStorage.clear()` 就行。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch51-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch51-008c": {
+          "speaker": "narrator",
+          "text": "你选了：让 Cookie 自然过期，反正有 Max-Age。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch51-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch51-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch51-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch51-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch52",
+      "number": "52",
+      "title": "跨站请求伪造",
+      "tagline": "用户点开一封邮件里的链接，就莫名其妙转走了一笔钱——你的接口只认 Cookie。",
+      "goal": "防止跨站请求伪造，别让别人的网页替你发请求。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch52-001",
+      "complete": {
+        "title": "过关：跨站请求伪造",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch52-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "跨站请求伪造",
+          "lines": [
+            [
+              "warn",
+              "POST /api/transfer 200"
+            ],
+            [
+              "dim",
+              "（来自一个陌生网页）"
+            ]
+          ]
+        },
+        "ch52-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "跨站请求伪造",
+          "lines": [
+            [
+              "ok",
+              "SameSite=Lax"
+            ],
+            [
+              "ok",
+              "X-CSRF-Token: 8f3a..."
+            ]
+          ]
+        },
+        "ch52-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "跨站请求伪造",
+          "lines": [
+            [
+              "err",
+              "403 Forbidden"
+            ],
+            [
+              "out",
+              "{\"error\":\"csrf token missing\"}"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch52-001": {
+          "speaker": "narrator",
+          "text": "用户点开一封邮件里的链接，就莫名其妙转走了一笔钱——你的接口只认 Cookie。\n问题就摆在眼前。",
+          "next": "ch52-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch52-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：防止跨站请求伪造，别让别人的网页替你发请求。",
+          "next": "ch52-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch52-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch52-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch52-004": {
+          "speaker": "narrator",
+          "text": "Cookie 会话的写接口怎么防 CSRF，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用 `SameSite=Lax/Strict`，并对写操作校验 CSRF Token 或要求自定义请求头",
+              "next": "ch52-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用 `SameSite=Lax/Strict`，并对写操作校验 CSRF Token 或要求自定义请求头",
+              "why": "跨站表单无法携带自定义头和未知 Token，两层校验让伪造请求无法通过。"
+            },
+            {
+              "text": "只检查 `Origin` 头，其他不管",
+              "next": "ch52-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只检查 `Origin` 头，其他不管",
+              "why": "老浏览器或某些客户端可能不发 Origin，单靠它会有漏网之鱼。"
+            },
+            {
+              "text": "接口只接受 POST 就够了",
+              "next": "ch52-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：接口只接受 POST 就够了",
+              "why": "跨站表单照样能 POST，方法不是防护。"
+            }
+          ]
+        },
+        "ch52-005a": {
+          "speaker": "narrator",
+          "text": "你选了：用 `SameSite=Lax/Strict`，并对写操作校验 CSRF Token 或要求自定义请求头。\n这一步稳住了。",
+          "next": "ch52-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch52-005b": {
+          "speaker": "narrator",
+          "text": "你选了：只检查 `Origin` 头，其他不管。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch52-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch52-005c": {
+          "speaker": "narrator",
+          "text": "你选了：接口只接受 POST 就够了。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch52-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch52-007": {
+          "speaker": "narrator",
+          "text": "用 Bearer Token 的 API 需要 CSRF 防护吗，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "Token 放 `Authorization` 头，不依赖 Cookie，天然不受 CSRF 影响，但仍要防 XSS",
+              "next": "ch52-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：Token 放 `Authorization` 头，不依赖 Cookie，天然不受 CSRF 影响，但仍要防 XSS",
+              "why": "CSRF 利用的是浏览器自动携带 Cookie，`Authorization` 头必须由脚本显式设置，跨站页面做不到。"
+            },
+            {
+              "text": "也把 Token 存进 Cookie，方便前后端共用",
+              "next": "ch52-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：也把 Token 存进 Cookie，方便前后端共用",
+              "why": "存进 Cookie 又把 CSRF 风险带了回来，还失去了 Bearer 的优势。"
+            },
+            {
+              "text": "Token 放在 `localStorage` 里，绝对安全",
+              "next": "ch52-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：Token 放在 `localStorage` 里，绝对安全",
+              "why": "`localStorage` 不防 XSS，脚本一注入就能把令牌读走。"
+            }
+          ]
+        },
+        "ch52-008a": {
+          "speaker": "narrator",
+          "text": "你选了：Token 放 `Authorization` 头，不依赖 Cookie，天然不受 CSRF 影响，但仍要防 XSS。\n这一步稳住了。",
+          "next": "ch52-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch52-008b": {
+          "speaker": "narrator",
+          "text": "你选了：也把 Token 存进 Cookie，方便前后端共用。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch52-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch52-008c": {
+          "speaker": "narrator",
+          "text": "你选了：Token 放在 `localStorage` 里，绝对安全。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch52-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch52-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch52-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch52-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch53",
+      "number": "53",
+      "title": "输出转义",
+      "tagline": "用户把昵称改成 `<img src=x onerror=alert(1)>`，你的评论页开始弹窗。",
+      "goal": "按输出上下文转义，别把用户输入原样拼进 HTML。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch53-001",
+      "complete": {
+        "title": "过关：输出转义",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch53-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "输出转义",
+          "lines": [
+            [
+              "warn",
+              "评论: <img src=x onerror=alert(1)>"
+            ],
+            [
+              "dim",
+              "（页面开始弹窗）"
+            ]
+          ]
+        },
+        "ch53-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "输出转义",
+          "lines": [
+            [
+              "ok",
+              "el.textContent = comment;"
+            ],
+            [
+              "dim",
+              "（不解析标签）"
+            ]
+          ]
+        },
+        "ch53-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "输出转义",
+          "lines": [
+            [
+              "ok",
+              "评论: &lt;img src=x onerror=alert(1)&gt;"
+            ],
+            [
+              "dim",
+              "（原样显示为文本）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch53-001": {
+          "speaker": "narrator",
+          "text": "用户把昵称改成 `<img src=x onerror=alert(1)>`，你的评论页开始弹窗。\n问题就摆在眼前。",
+          "next": "ch53-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch53-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：按输出上下文转义，别把用户输入原样拼进 HTML。",
+          "next": "ch53-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch53-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch53-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch53-004": {
+          "speaker": "narrator",
+          "text": "页面渲染用户输入的内容，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "模板默认开启自动转义，需要富文本时用白名单过滤（如 `ammonia`）",
+              "next": "ch53-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：模板默认开启自动转义，需要富文本时用白名单过滤（如 `ammonia`）",
+              "why": "不同上下文（HTML、属性、JS）转义规则不同，模板自动转义覆盖大多数场景，富文本再用白名单过滤。"
+            },
+            {
+              "text": "把用户输入用 `|safe` 原样输出，省得显示不对",
+              "next": "ch53-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把用户输入用 `|safe` 原样输出，省得显示不对",
+              "why": "`|safe` 关掉了转义，用户输入里的脚本会在所有访问者浏览器里执行。"
+            },
+            {
+              "text": "手动把 `<` 和 `>` 替换成实体，其他不管",
+              "next": "ch53-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：手动把 `<` 和 `>` 替换成实体，其他不管",
+              "why": "属性上下文里的引号、JS 上下文里的闭合标签照样能注入，手动替换很容易漏。"
+            }
+          ]
+        },
+        "ch53-005a": {
+          "speaker": "narrator",
+          "text": "你选了：模板默认开启自动转义，需要富文本时用白名单过滤（如 `ammonia`）。\n这一步稳住了。",
+          "next": "ch53-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch53-005b": {
+          "speaker": "narrator",
+          "text": "你选了：把用户输入用 `|safe` 原样输出，省得显示不对。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch53-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch53-005c": {
+          "speaker": "narrator",
+          "text": "你选了：手动把 `<` 和 `>` 替换成实体，其他不管。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch53-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch53-007": {
+          "speaker": "narrator",
+          "text": "API 返回 JSON 给前端，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "设置 `Content-Type: application/json`，前端用 `textContent` 而不是 `innerHTML` 渲染",
+              "next": "ch53-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：设置 `Content-Type: application/json`，前端用 `textContent` 而不是 `innerHTML` 渲染",
+              "why": "JSON 响应头防止浏览器把它当 HTML 解析；`textContent` 天然不解析标签。"
+            },
+            {
+              "text": "前端用 `innerHTML` 拼接，方便显示富文本",
+              "next": "ch53-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：前端用 `innerHTML` 拼接，方便显示富文本",
+              "why": "`innerHTML` 会解析标签和事件属性，用户输入直接变成可执行 HTML。"
+            },
+            {
+              "text": "给 API 加 CORS 允许所有来源，防止出问题",
+              "next": "ch53-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：给 API 加 CORS 允许所有来源，防止出问题",
+              "why": "CORS 管的是跨域读取，和 XSS 是两回事，放开来源反而扩大风险。"
+            }
+          ]
+        },
+        "ch53-008a": {
+          "speaker": "narrator",
+          "text": "你选了：设置 `Content-Type: application/json`，前端用 `textContent` 而不是 `innerHTML` 渲染。\n这一步稳住了。",
+          "next": "ch53-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch53-008b": {
+          "speaker": "narrator",
+          "text": "你选了：前端用 `innerHTML` 拼接，方便显示富文本。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch53-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch53-008c": {
+          "speaker": "narrator",
+          "text": "你选了：给 API 加 CORS 允许所有来源，防止出问题。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch53-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch53-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch53-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch53-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch54",
+      "number": "54",
+      "title": "路径穿越",
+      "tagline": "下载接口 `/files?name=../../etc/passwd` 居然把系统文件读出来了。",
+      "goal": "安全地按文件名提供文件，别让 `../` 跑出目录。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch54-001",
+      "complete": {
+        "title": "过关：路径穿越",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch54-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "路径穿越",
+          "lines": [
+            [
+              "warn",
+              "GET /files?name=../../etc/passwd"
+            ],
+            [
+              "err",
+              "root:x:0:0:root:/root:/bin/bash"
+            ]
+          ]
+        },
+        "ch54-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "路径穿越",
+          "lines": [
+            [
+              "ok",
+              "let path = root.join(name);"
+            ],
+            [
+              "ok",
+              "if !path.starts_with(&root) { return Err(Forbidden); }"
+            ]
+          ]
+        },
+        "ch54-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "路径穿越",
+          "lines": [
+            [
+              "warn",
+              "403 Forbidden"
+            ],
+            [
+              "dim",
+              "（越界被拦住）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch54-001": {
+          "speaker": "narrator",
+          "text": "下载接口 `/files?name=../../etc/passwd` 居然把系统文件读出来了。\n问题就摆在眼前。",
+          "next": "ch54-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch54-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：安全地按文件名提供文件，别让 `../` 跑出目录。",
+          "next": "ch54-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch54-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch54-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch54-004": {
+          "speaker": "narrator",
+          "text": "根据文件名读文件，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "规范化路径后确认仍在允许的根目录内，或者只允许文件名不含路径分隔符",
+              "next": "ch54-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：规范化路径后确认仍在允许的根目录内，或者只允许文件名不含路径分隔符",
+              "why": "`../` 可以跳出目录，必须解析真实路径再校验前缀；更简单的做法是只接受纯文件名。"
+            },
+            {
+              "text": "用字符串 `replace(\"../\", \"\")` 过滤一下就行",
+              "next": "ch54-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：用字符串 `replace(\"../\", \"\")` 过滤一下就行",
+              "why": "`....//` 之类的变形过滤后又会拼出 `../`，字符串黑名单永远有绕过方法。"
+            },
+            {
+              "text": "直接把用户传的路径拼到根目录后面读",
+              "next": "ch54-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：直接把用户传的路径拼到根目录后面读",
+              "why": "没有任何校验，任何能构造路径的人都能读服务器上任意文件。"
+            }
+          ]
+        },
+        "ch54-005a": {
+          "speaker": "narrator",
+          "text": "你选了：规范化路径后确认仍在允许的根目录内，或者只允许文件名不含路径分隔符。\n这一步稳住了。",
+          "next": "ch54-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch54-005b": {
+          "speaker": "narrator",
+          "text": "你选了：用字符串 `replace(\"../\", \"\")` 过滤一下就行。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch54-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch54-005c": {
+          "speaker": "narrator",
+          "text": "你选了：直接把用户传的路径拼到根目录后面读。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch54-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch54-007": {
+          "speaker": "narrator",
+          "text": "文件下载还要防目录列表，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "把文件存在数据库或对象存储里，用 ID 下载，而不是暴露真实文件系统路径",
+              "next": "ch54-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：把文件存在数据库或对象存储里，用 ID 下载，而不是暴露真实文件系统路径",
+              "why": "用 ID 查找文件天然不受路径穿越影响，还能做权限校验和访问日志。"
+            },
+            {
+              "text": "在目录里放一个 `.htaccess` 禁止列表",
+              "next": "ch54-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：在目录里放一个 `.htaccess` 禁止列表",
+              "why": "这只防列目录，不防知道文件名的路径穿越，换个框架就失效。"
+            },
+            {
+              "text": "把文件名做 MD5 当真实文件名，用户传啥都不影响",
+              "next": "ch54-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把文件名做 MD5 当真实文件名，用户传啥都不影响",
+              "why": "如果还是用用户传的原始路径去拼，MD5 根本用不上；而且哈希不解决路径拼接问题。"
+            }
+          ]
+        },
+        "ch54-008a": {
+          "speaker": "narrator",
+          "text": "你选了：把文件存在数据库或对象存储里，用 ID 下载，而不是暴露真实文件系统路径。\n这一步稳住了。",
+          "next": "ch54-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch54-008b": {
+          "speaker": "narrator",
+          "text": "你选了：在目录里放一个 `.htaccess` 禁止列表。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch54-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch54-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把文件名做 MD5 当真实文件名，用户传啥都不影响。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch54-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch54-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch54-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch54-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch55",
+      "number": "55",
+      "title": "服务端请求伪造",
+      "tagline": "你的“导入远程图片”功能，被用户填了 `http://169.254.169.254/latest/meta-data/`，云服务器凭据被读走了。",
+      "goal": "限制服务端发起的请求，别让服务器替你访问内网。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch55-001",
+      "complete": {
+        "title": "过关：服务端请求伪造",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch55-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "服务端请求伪造",
+          "lines": [
+            [
+              "warn",
+              "POST /api/import {url: 'http://169.254.169.254/...'}"
+            ],
+            [
+              "err",
+              "ami-id: i-0a1b2c3d"
+            ]
+          ]
+        },
+        "ch55-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "服务端请求伪造",
+          "lines": [
+            [
+              "ok",
+              "let addrs = lookup_host(host).await?;"
+            ],
+            [
+              "ok",
+              "if addrs.any(is_private) { return Err(Forbidden); }"
+            ]
+          ]
+        },
+        "ch55-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "服务端请求伪造",
+          "lines": [
+            [
+              "warn",
+              "403 Forbidden"
+            ],
+            [
+              "dim",
+              "（内网地址被拒绝）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch55-001": {
+          "speaker": "narrator",
+          "text": "你的“导入远程图片”功能，被用户填了 `http://169.254.169.254/latest/meta-data/`，云服务器凭据被读走了。\n问题就摆在眼前。",
+          "next": "ch55-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch55-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：限制服务端发起的请求，别让服务器替你访问内网。",
+          "next": "ch55-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch55-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch55-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch55-004": {
+          "speaker": "narrator",
+          "text": "让服务器去抓取用户给的 URL，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "只允许 `https` 和预置的域名白名单，解析 DNS 后拒绝内网/回环/链路本地地址，并禁止重定向",
+              "next": "ch55-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：只允许 `https` 和预置的域名白名单，解析 DNS 后拒绝内网/回环/链路本地地址，并禁止重定向",
+              "why": "SSRF 利用服务器能访问内网，协议、域名、IP 和重定向四层限制才能封住常见绕过。"
+            },
+            {
+              "text": "检查 URL 字符串里不含 `127.0.0.1` 就行",
+              "next": "ch55-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：检查 URL 字符串里不含 `127.0.0.1` 就行",
+              "why": "`0x7f000001`、十进制 IP、DNS 重绑定、302 跳转都能绕过字符串检查。"
+            },
+            {
+              "text": "用内网代理转发，服务器不直接请求",
+              "next": "ch55-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：用内网代理转发，服务器不直接请求",
+              "why": "代理仍在你的内网里，只是多一跳，代理能访问的地址照样能被打。"
+            }
+          ]
+        },
+        "ch55-005a": {
+          "speaker": "narrator",
+          "text": "你选了：只允许 `https` 和预置的域名白名单，解析 DNS 后拒绝内网/回环/链路本地地址，并禁止重定向。\n这一步稳住了。",
+          "next": "ch55-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch55-005b": {
+          "speaker": "narrator",
+          "text": "你选了：检查 URL 字符串里不含 `127.0.0.1` 就行。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch55-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch55-005c": {
+          "speaker": "narrator",
+          "text": "你选了：用内网代理转发，服务器不直接请求。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch55-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch55-007": {
+          "speaker": "narrator",
+          "text": "导入功能实际需要下载图片，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "改为先上传到对象存储，再让服务端从受控的存储读取，不在线抓任意 URL",
+              "next": "ch55-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：改为先上传到对象存储，再让服务端从受控的存储读取，不在线抓任意 URL",
+              "why": "把“服务器去抓外部 URL”改成“用户上传到受控存储”，从源头消除了任意请求能力。"
+            },
+            {
+              "text": "让前端下载好图片再传给后端",
+              "next": "ch55-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：让前端下载好图片再传给后端",
+              "why": "前端下载受浏览器 CORS 限制，体验差；后端仍要校验上传内容，否则等于把 SSRF 换成文件上传漏洞。"
+            },
+            {
+              "text": "允许 `http` 和 `https` 都行，方便用户",
+              "next": "ch55-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：允许 `http` 和 `https` 都行，方便用户",
+              "why": "`http` 不加密，内网地址也常是 http，放行等于扩大攻击面。"
+            }
+          ]
+        },
+        "ch55-008a": {
+          "speaker": "narrator",
+          "text": "你选了：改为先上传到对象存储，再让服务端从受控的存储读取，不在线抓任意 URL。\n这一步稳住了。",
+          "next": "ch55-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch55-008b": {
+          "speaker": "narrator",
+          "text": "你选了：让前端下载好图片再传给后端。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch55-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch55-008c": {
+          "speaker": "narrator",
+          "text": "你选了：允许 `http` 和 `https` 都行，方便用户。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch55-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch55-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch55-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch55-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch56",
+      "number": "56",
+      "title": "开放重定向",
+      "tagline": "登录成功跳回 `redirect=https://evil.example.com`，用户在你的域名下被带去了钓鱼站。",
+      "goal": "安全处理跳转参数，别让登录页变成钓鱼跳板。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch56-001",
+      "complete": {
+        "title": "过关：开放重定向",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch56-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "开放重定向",
+          "lines": [
+            [
+              "warn",
+              "https://yourapp.com/login?redirect=https://evil.example.com"
+            ],
+            [
+              "dim",
+              "（登录成功后跳走）"
+            ]
+          ]
+        },
+        "ch56-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "开放重定向",
+          "lines": [
+            [
+              "ok",
+              "fn is_safe_redirect(p: &str) -> bool {"
+            ],
+            [
+              "ok",
+              "    p.starts_with('/') && !p.starts_with(\"//\")"
+            ],
+            [
+              "dim",
+              "}"
+            ]
+          ]
+        },
+        "ch56-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "开放重定向",
+          "lines": [
+            [
+              "ok",
+              "https://yourapp.com/dashboard"
+            ],
+            [
+              "dim",
+              "（外部地址被丢弃）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch56-001": {
+          "speaker": "narrator",
+          "text": "登录成功跳回 `redirect=https://evil.example.com`，用户在你的域名下被带去了钓鱼站。\n问题就摆在眼前。",
+          "next": "ch56-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch56-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：安全处理跳转参数，别让登录页变成钓鱼跳板。",
+          "next": "ch56-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch56-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch56-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch56-004": {
+          "speaker": "narrator",
+          "text": "登录后要跳回原页面，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "只允许站内相对路径（以 `/` 开头且不以 `//` 开头），或用白名单校验完整 URL",
+              "next": "ch56-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：只允许站内相对路径（以 `/` 开头且不以 `//` 开头），或用白名单校验完整 URL",
+              "why": "限制跳转目标在站内，攻击者就没法把用户带到外部钓鱼站。"
+            },
+            {
+              "text": "直接 `Redirect::to(&query.redirect)`，用户想跳哪就跳哪",
+              "next": "ch56-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接 `Redirect::to(&query.redirect)`，用户想跳哪就跳哪",
+              "why": "任何人都能构造带钓鱼地址的登录链接，受害者只看到你域名的登录页，防不胜防。"
+            },
+            {
+              "text": "检查 `redirect` 包含你的域名就行",
+              "next": "ch56-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：检查 `redirect` 包含你的域名就行",
+              "why": "`https://evil.com/?your-domain.com` 这样的字符串也“包含域名”，用 `starts_with` 前必须完整解析。"
+            }
+          ]
+        },
+        "ch56-005a": {
+          "speaker": "narrator",
+          "text": "你选了：只允许站内相对路径（以 `/` 开头且不以 `//` 开头），或用白名单校验完整 URL。\n这一步稳住了。",
+          "next": "ch56-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch56-005b": {
+          "speaker": "narrator",
+          "text": "你选了：直接 `Redirect::to(&query.redirect)`，用户想跳哪就跳哪。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch56-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch56-005c": {
+          "speaker": "narrator",
+          "text": "你选了：检查 `redirect` 包含你的域名就行。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch56-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch56-007": {
+          "speaker": "narrator",
+          "text": "页面有跳转参数但用户已登录，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "直接跳转到默认首页或站内路径，并丢弃可疑的外部参数",
+              "next": "ch56-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：直接跳转到默认首页或站内路径，并丢弃可疑的外部参数",
+              "why": "已登录时无需跳转，忽略外部参数能消除钓鱼链接的利用点。"
+            },
+            {
+              "text": "照样跳，反正用户已经登录了",
+              "next": "ch56-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：照样跳，反正用户已经登录了",
+              "why": "登录后跳外部站更容易让人放松警惕，用户刚输完密码就被带去钓鱼页。"
+            },
+            {
+              "text": "弹个确认框问用户要不要离开",
+              "next": "ch56-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：弹个确认框问用户要不要离开",
+              "why": "用户习惯性点确定，确认框不是安全边界，还影响体验。"
+            }
+          ]
+        },
+        "ch56-008a": {
+          "speaker": "narrator",
+          "text": "你选了：直接跳转到默认首页或站内路径，并丢弃可疑的外部参数。\n这一步稳住了。",
+          "next": "ch56-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch56-008b": {
+          "speaker": "narrator",
+          "text": "你选了：照样跳，反正用户已经登录了。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch56-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch56-008c": {
+          "speaker": "narrator",
+          "text": "你选了：弹个确认框问用户要不要离开。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch56-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch56-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch56-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch56-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch57",
+      "number": "57",
+      "title": "超时设置",
+      "tagline": "上游支付接口偶尔卡住，你的请求跟着挂 60 秒，连接池被占满，整站不可用。",
+      "goal": "给每个外部调用设超时，别让慢依赖拖死整个服务。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch57-001",
+      "complete": {
+        "title": "过关：超时设置",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch57-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "超时设置",
+          "lines": [
+            [
+              "warn",
+              "POST /api/pay waiting 60000ms"
+            ],
+            [
+              "err",
+              "pool exhausted"
+            ]
+          ]
+        },
+        "ch57-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "超时设置",
+          "lines": [
+            [
+              "ok",
+              "let client = reqwest::Client::builder()"
+            ],
+            [
+              "ok",
+              "    .timeout(Duration::from_secs(5))"
+            ],
+            [
+              "dim",
+              "    .build()?;"
+            ]
+          ]
+        },
+        "ch57-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "超时设置",
+          "lines": [
+            [
+              "warn",
+              "POST /api/pay 504 upstream timeout 5002ms"
+            ],
+            [
+              "dim",
+              "（快速失败）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch57-001": {
+          "speaker": "narrator",
+          "text": "上游支付接口偶尔卡住，你的请求跟着挂 60 秒，连接池被占满，整站不可用。\n问题就摆在眼前。",
+          "next": "ch57-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch57-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：给每个外部调用设超时，别让慢依赖拖死整个服务。",
+          "next": "ch57-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch57-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch57-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch57-004": {
+          "speaker": "narrator",
+          "text": "调用外部 HTTP 接口，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "给 HTTP 客户端设连接超时和总请求超时，超时后返回明确错误并释放资源",
+              "next": "ch57-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：给 HTTP 客户端设连接超时和总请求超时，超时后返回明确错误并释放资源",
+              "why": "没有超时的请求可能永远占着连接和任务；显式超时让失败快速发生，调用方可以降级或重试。"
+            },
+            {
+              "text": "用默认客户端配置，等它自己返回",
+              "next": "ch57-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：用默认客户端配置，等它自己返回",
+              "why": "很多客户端默认不设总超时，上游卡住时你的请求也一起卡住。"
+            },
+            {
+              "text": "把超时设成 5 分钟，防止误判慢请求",
+              "next": "ch57-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把超时设成 5 分钟，防止误判慢请求",
+              "why": "5 分钟足够把连接池和线程占满，少量慢请求就能让整站不可用。"
+            }
+          ]
+        },
+        "ch57-005a": {
+          "speaker": "narrator",
+          "text": "你选了：给 HTTP 客户端设连接超时和总请求超时，超时后返回明确错误并释放资源。\n这一步稳住了。",
+          "next": "ch57-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch57-005b": {
+          "speaker": "narrator",
+          "text": "你选了：用默认客户端配置，等它自己返回。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch57-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch57-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把超时设成 5 分钟，防止误判慢请求。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch57-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch57-007": {
+          "speaker": "narrator",
+          "text": "数据库查询偶尔也很慢，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用 `statement_timeout` 或 `tokio::time::timeout` 给查询设上限，并记录慢查询日志",
+              "next": "ch57-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用 `statement_timeout` 或 `tokio::time::timeout` 给查询设上限，并记录慢查询日志",
+              "why": "查询超时既保护服务，也能通过慢查询日志发现缺失的索引或有问题的 SQL。"
+            },
+            {
+              "text": "交给数据库自己处理，不加超时",
+              "next": "ch57-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：交给数据库自己处理，不加超时",
+              "why": "一条失控的查询能锁住行、拖慢全表，连带所有请求一起变慢。"
+            },
+            {
+              "text": "给所有查询设 1 秒超时，简单粗暴",
+              "next": "ch57-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：给所有查询设 1 秒超时，简单粗暴",
+              "why": "报表和批量任务正常就需要更久，一刀切会把合法请求也砍掉。"
+            }
+          ]
+        },
+        "ch57-008a": {
+          "speaker": "narrator",
+          "text": "你选了：用 `statement_timeout` 或 `tokio::time::timeout` 给查询设上限，并记录慢查询日志。\n这一步稳住了。",
+          "next": "ch57-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch57-008b": {
+          "speaker": "narrator",
+          "text": "你选了：交给数据库自己处理，不加超时。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch57-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch57-008c": {
+          "speaker": "narrator",
+          "text": "你选了：给所有查询设 1 秒超时，简单粗暴。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch57-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch57-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch57-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch57-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch58",
+      "number": "58",
+      "title": "重试与退避",
+      "tagline": "上游 500 之后你立刻重试，同一秒打了一万次，把对方服务彻底打挂。",
+      "goal": "正确实现重试：只重试可重试错误，带退避和抖动。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch58-001",
+      "complete": {
+        "title": "过关：重试与退避",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch58-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "重试与退避",
+          "lines": [
+            [
+              "err",
+              "upstream 500"
+            ],
+            [
+              "warn",
+              "retry 1/3 after 0ms"
+            ],
+            [
+              "warn",
+              "retry 2/3 after 0ms"
+            ]
+          ]
+        },
+        "ch58-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "重试与退避",
+          "lines": [
+            [
+              "ok",
+              "for attempt in 1..=3 {"
+            ],
+            [
+              "ok",
+              "    let delay = base * 2u64.pow(attempt) + jitter();"
+            ],
+            [
+              "dim",
+              "}"
+            ]
+          ]
+        },
+        "ch58-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "重试与退避",
+          "lines": [
+            [
+              "ok",
+              "upstream 200 after retry 2 (delay 800ms)"
+            ],
+            [
+              "dim",
+              "（退避后恢复）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch58-001": {
+          "speaker": "narrator",
+          "text": "上游 500 之后你立刻重试，同一秒打了一万次，把对方服务彻底打挂。\n问题就摆在眼前。",
+          "next": "ch58-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch58-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：正确实现重试：只重试可重试错误，带退避和抖动。",
+          "next": "ch58-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch58-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch58-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch58-004": {
+          "speaker": "narrator",
+          "text": "上游偶尔超时，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "只对超时、429、5xx 重试，最多几次，每次间隔指数增长并加随机抖动",
+              "next": "ch58-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：只对超时、429、5xx 重试，最多几次，每次间隔指数增长并加随机抖动",
+              "why": "可重试错误才值得重试；退避给上游恢复时间，抖动避免所有客户端同一时刻一起重试。"
+            },
+            {
+              "text": "任何失败都立刻重试三次",
+              "next": "ch58-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：任何失败都立刻重试三次",
+              "why": "400 之类的错误重试也没用，立刻重试还会放大故障，雪崩就是这么来的。"
+            },
+            {
+              "text": "失败就无限重试直到成功",
+              "next": "ch58-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：失败就无限重试直到成功",
+              "why": "上游真挂了，重试会把请求和连接堆在手里，最终把自己也拖垮。"
+            }
+          ]
+        },
+        "ch58-005a": {
+          "speaker": "narrator",
+          "text": "你选了：只对超时、429、5xx 重试，最多几次，每次间隔指数增长并加随机抖动。\n这一步稳住了。",
+          "next": "ch58-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch58-005b": {
+          "speaker": "narrator",
+          "text": "你选了：任何失败都立刻重试三次。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch58-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch58-005c": {
+          "speaker": "narrator",
+          "text": "你选了：失败就无限重试直到成功。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch58-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch58-007": {
+          "speaker": "narrator",
+          "text": "重试一个 POST 请求时，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "只有接口支持幂等键才重试，或者先确认请求确实没被处理",
+              "next": "ch58-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：只有接口支持幂等键才重试，或者先确认请求确实没被处理",
+              "why": "POST 超时可能是对方已经处理成功只是响应丢了，盲目重试会重复扣款或重复下单。"
+            },
+            {
+              "text": "POST 也照常重试，反正概率很低",
+              "next": "ch58-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：POST 也照常重试，反正概率很低",
+              "why": "重复扣款一旦发生就是真实损失，概率低不代表不会发生。"
+            },
+            {
+              "text": "先把请求改成 GET 再重试，GET 是幂等的",
+              "next": "ch58-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：先把请求改成 GET 再重试，GET 是幂等的",
+              "why": "GET 不应该修改数据，改成 GET 只是绕开语义，副作用还在。"
+            }
+          ]
+        },
+        "ch58-008a": {
+          "speaker": "narrator",
+          "text": "你选了：只有接口支持幂等键才重试，或者先确认请求确实没被处理。\n这一步稳住了。",
+          "next": "ch58-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch58-008b": {
+          "speaker": "narrator",
+          "text": "你选了：POST 也照常重试，反正概率很低。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch58-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch58-008c": {
+          "speaker": "narrator",
+          "text": "你选了：先把请求改成 GET 再重试，GET 是幂等的。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch58-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch58-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch58-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch58-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch59",
+      "number": "59",
+      "title": "幂等性",
+      "tagline": "用户手抖点了两次“支付”，订单被扣了两次款。",
+      "goal": "让写接口支持幂等，重试和重复点击都不会产生重复副作用。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch59-001",
+      "complete": {
+        "title": "过关：幂等性",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch59-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "幂等性",
+          "lines": [
+            [
+              "warn",
+              "POST /api/pay key=abc-123"
+            ],
+            [
+              "warn",
+              "POST /api/pay key=abc-123"
+            ],
+            [
+              "err",
+              "charged twice"
+            ]
+          ]
+        },
+        "ch59-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "幂等性",
+          "lines": [
+            [
+              "ok",
+              "INSERT INTO idempotency_keys (key, request_hash, status)"
+            ],
+            [
+              "ok",
+              "VALUES ($1, $2, 'processing')"
+            ]
+          ]
+        },
+        "ch59-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "幂等性",
+          "lines": [
+            [
+              "ok",
+              "POST /api/pay key=abc-123 200 (replayed)"
+            ],
+            [
+              "dim",
+              "（没有重复扣款）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch59-001": {
+          "speaker": "narrator",
+          "text": "用户手抖点了两次“支付”，订单被扣了两次款。\n问题就摆在眼前。",
+          "next": "ch59-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch59-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：让写接口支持幂等，重试和重复点击都不会产生重复副作用。",
+          "next": "ch59-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch59-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch59-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch59-004": {
+          "speaker": "narrator",
+          "text": "支付接口可能被重复调用，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "要求客户端带 `Idempotency-Key`，服务端在事务里记录 key 和结果，重复请求直接返回原结果",
+              "next": "ch59-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：要求客户端带 `Idempotency-Key`，服务端在事务里记录 key 和结果，重复请求直接返回原结果",
+              "why": "幂等键把“同一次操作”绑定起来，重试拿到的仍是第一次的结果，不会重复扣款。"
+            },
+            {
+              "text": "前端把按钮禁用 2 秒，防止连点",
+              "next": "ch59-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：前端把按钮禁用 2 秒，防止连点",
+              "why": "前端防不了网络重试、用户刷新或直接调接口，后端必须自己保证幂等。"
+            },
+            {
+              "text": "在数据库里靠“订单号唯一”兜底，重复就报错",
+              "next": "ch59-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：在数据库里靠“订单号唯一”兜底，重复就报错",
+              "why": "能防重复插入，但用户拿到的是报错而不是原来的成功结果，体验差且容易重试风暴。"
+            }
+          ]
+        },
+        "ch59-005a": {
+          "speaker": "narrator",
+          "text": "你选了：要求客户端带 `Idempotency-Key`，服务端在事务里记录 key 和结果，重复请求直接返回原结果。\n这一步稳住了。",
+          "next": "ch59-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch59-005b": {
+          "speaker": "narrator",
+          "text": "你选了：前端把按钮禁用 2 秒，防止连点。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch59-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch59-005c": {
+          "speaker": "narrator",
+          "text": "你选了：在数据库里靠“订单号唯一”兜底，重复就报错。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch59-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch59-007": {
+          "speaker": "narrator",
+          "text": "幂等键的记录怎么存，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "和业务数据放在同一个数据库事务里，保存 key、请求摘要、响应状态和过期时间",
+              "next": "ch59-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：和业务数据放在同一个数据库事务里，保存 key、请求摘要、响应状态和过期时间",
+              "why": "同一事务保证“扣款成功”和“记录幂等键”要么都成功要么都失败，不会出现扣了款没记 key。"
+            },
+            {
+              "text": "把幂等键放在内存的 `HashMap` 里",
+              "next": "ch59-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把幂等键放在内存的 `HashMap` 里",
+              "why": "服务重启或多实例部署后内存丢失，重试照样重复扣款。"
+            },
+            {
+              "text": "先扣款，成功后再写幂等记录",
+              "next": "ch59-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：先扣款，成功后再写幂等记录",
+              "why": "两步之间进程挂掉，钱扣了但没有记录，重试还会再扣一次。"
+            }
+          ]
+        },
+        "ch59-008a": {
+          "speaker": "narrator",
+          "text": "你选了：和业务数据放在同一个数据库事务里，保存 key、请求摘要、响应状态和过期时间。\n这一步稳住了。",
+          "next": "ch59-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch59-008b": {
+          "speaker": "narrator",
+          "text": "你选了：把幂等键放在内存的 `HashMap` 里。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch59-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch59-008c": {
+          "speaker": "narrator",
+          "text": "你选了：先扣款，成功后再写幂等记录。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch59-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch59-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch59-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch59-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch60",
+      "number": "60",
+      "title": "分页陷阱",
+      "tagline": "列表接口第 1000 页开始要等 3 秒，翻页时还有新数据插入导致重复和漏行。",
+      "goal": "选对分页方式，深分页和翻页错位都要处理。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch60-001",
+      "complete": {
+        "title": "过关：分页陷阱",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch60-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "分页陷阱",
+          "lines": [
+            [
+              "warn",
+              "GET /api/orders?page=1000 3120ms"
+            ],
+            [
+              "dim",
+              "（OFFSET 十万）"
+            ]
+          ]
+        },
+        "ch60-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "分页陷阱",
+          "lines": [
+            [
+              "ok",
+              "SELECT id, total FROM orders"
+            ],
+            [
+              "ok",
+              "WHERE (created_at, id) < ($1, $2)"
+            ],
+            [
+              "ok",
+              "ORDER BY created_at DESC, id DESC LIMIT 20"
+            ]
+          ]
+        },
+        "ch60-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "分页陷阱",
+          "lines": [
+            [
+              "ok",
+              "GET /api/orders?cursor=eyJpZCI6NDJ9 8ms"
+            ],
+            [
+              "dim",
+              "（深页也一样快）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch60-001": {
+          "speaker": "narrator",
+          "text": "列表接口第 1000 页开始要等 3 秒，翻页时还有新数据插入导致重复和漏行。\n问题就摆在眼前。",
+          "next": "ch60-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch60-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：选对分页方式，深分页和翻页错位都要处理。",
+          "next": "ch60-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch60-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch60-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch60-004": {
+          "speaker": "narrator",
+          "text": "列表数据有几十万行，分页怎么做，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用游标分页（按 `(created_at, id)` 排序，`WHERE (created_at, id) < ($1, $2)`），返回下一页游标",
+              "next": "ch60-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用游标分页（按 `(created_at, id)` 排序，`WHERE (created_at, id) < ($1, $2)`），返回下一页游标",
+              "why": "游标分页每页都走索引，翻到多深都一样快；排序键稳定，新数据插入也不会让结果错位。"
+            },
+            {
+              "text": "继续用 `LIMIT 20 OFFSET 100000`，简单",
+              "next": "ch60-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：继续用 `LIMIT 20 OFFSET 100000`，简单",
+              "why": "数据库要先数过前面十万行才能跳过，越翻越慢，深分页还容易把 CPU 打满。"
+            },
+            {
+              "text": "把 `OFFSET` 上限设成 100，用户别翻那么深",
+              "next": "ch60-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把 `OFFSET` 上限设成 100，用户别翻那么深",
+              "why": "用户想看历史数据时直接翻不了，这是用体验换实现，问题还在。"
+            }
+          ]
+        },
+        "ch60-005a": {
+          "speaker": "narrator",
+          "text": "你选了：用游标分页（按 `(created_at, id)` 排序，`WHERE (created_at, id) < ($1, $2)`），返回下一页游标。\n这一步稳住了。",
+          "next": "ch60-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch60-005b": {
+          "speaker": "narrator",
+          "text": "你选了：继续用 `LIMIT 20 OFFSET 100000`，简单。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch60-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch60-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把 `OFFSET` 上限设成 100，用户别翻那么深。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch60-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch60-007": {
+          "speaker": "narrator",
+          "text": "用户翻页时数据还在变化，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "游标里带上排序值和 ID 做稳定的“小于”条件，并明确每页固定排序",
+              "next": "ch60-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：游标里带上排序值和 ID 做稳定的“小于”条件，并明确每页固定排序",
+              "why": "固定排序加唯一键让分页边界唯一，不会出现同一条记录在相邻页重复或消失。"
+            },
+            {
+              "text": "按 `created_at` 排序但不加 ID，时间相同也不管",
+              "next": "ch60-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：按 `created_at` 排序但不加 ID，时间相同也不管",
+              "why": "同一时间戳的多条记录顺序不确定，翻页时可能被重复返回或跳过。"
+            },
+            {
+              "text": "每次请求随机排序，避免用户翻到最后一页",
+              "next": "ch60-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：每次请求随机排序，避免用户翻到最后一页",
+              "why": "用户永远找不到自己要的那条数据，接口结果也没法复现。"
+            }
+          ]
+        },
+        "ch60-008a": {
+          "speaker": "narrator",
+          "text": "你选了：游标里带上排序值和 ID 做稳定的“小于”条件，并明确每页固定排序。\n这一步稳住了。",
+          "next": "ch60-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch60-008b": {
+          "speaker": "narrator",
+          "text": "你选了：按 `created_at` 排序但不加 ID，时间相同也不管。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch60-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch60-008c": {
+          "speaker": "narrator",
+          "text": "你选了：每次请求随机排序，避免用户翻到最后一页。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch60-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch60-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch60-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch60-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch61",
+      "number": "61",
+      "title": "迁移回滚",
+      "tagline": "新迁移删掉了一列，发布后回滚版本，代码又去查那一列——全站报错。",
+      "goal": "写可回滚、向前兼容的数据库迁移，发布和回滚都不出事。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch61-001",
+      "complete": {
+        "title": "过关：迁移回滚",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch61-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "迁移回滚",
+          "lines": [
+            [
+              "err",
+              "ERROR column \"nickname\" does not exist"
+            ],
+            [
+              "dim",
+              "（回滚后旧代码）"
+            ]
+          ]
+        },
+        "ch61-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "迁移回滚",
+          "lines": [
+            [
+              "ok",
+              "-- up"
+            ],
+            [
+              "ok",
+              "ALTER TABLE users DROP COLUMN nickname;"
+            ],
+            [
+              "dim",
+              "-- down: 需先备份数据"
+            ]
+          ]
+        },
+        "ch61-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "迁移回滚",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ sqlx migrate run"
+            ],
+            [
+              "ok",
+              "applied 20260101_drop_nickname"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch61-001": {
+          "speaker": "narrator",
+          "text": "新迁移删掉了一列，发布后回滚版本，代码又去查那一列——全站报错。\n问题就摆在眼前。",
+          "next": "ch61-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch61-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：写可回滚、向前兼容的数据库迁移，发布和回滚都不出事。",
+          "next": "ch61-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch61-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch61-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch61-004": {
+          "speaker": "narrator",
+          "text": "要删除一个旧字段，迁移怎么写，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "分两步：先发布不再读写该字段的代码，确认稳定后再单独发一个迁移删除它",
+              "next": "ch61-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：分两步：先发布不再读写该字段的代码，确认稳定后再单独发一个迁移删除它",
+              "why": "代码和数据库不能同时切换，分步发布让任何一步回滚都有兼容版本可用。"
+            },
+            {
+              "text": "在同一个发布里改代码又删列，一步到位",
+              "next": "ch61-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：在同一个发布里改代码又删列，一步到位",
+              "why": "只要需要回滚代码，旧版本就会查一个不存在的列，服务直接不可用。"
+            },
+            {
+              "text": "先删列，代码以后再改",
+              "next": "ch61-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：先删列，代码以后再改",
+              "why": "线上代码还在读写这一列，删除后立刻报错。"
+            }
+          ]
+        },
+        "ch61-005a": {
+          "speaker": "narrator",
+          "text": "你选了：分两步：先发布不再读写该字段的代码，确认稳定后再单独发一个迁移删除它。\n这一步稳住了。",
+          "next": "ch61-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch61-005b": {
+          "speaker": "narrator",
+          "text": "你选了：在同一个发布里改代码又删列，一步到位。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch61-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch61-005c": {
+          "speaker": "narrator",
+          "text": "你选了：先删列，代码以后再改。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch61-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch61-007": {
+          "speaker": "narrator",
+          "text": "迁移文件怎么写，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "每个迁移都写 `down`（或保证可逆），并在发布前在备份库上演练一次回滚",
+              "next": "ch61-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：每个迁移都写 `down`（或保证可逆），并在发布前在备份库上演练一次回滚",
+              "why": "回滚能力是上线前的保险，演练能提前发现约束、数据丢失等不可逆问题。"
+            },
+            {
+              "text": "只写 `up`，反正上线后不会回滚",
+              "next": "ch61-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只写 `up`，反正上线后不会回滚",
+              "why": "每个上线的人都这么想，真出事时只能手写 SQL 救火，越急越容易错。"
+            },
+            {
+              "text": "迁移里直接 `DROP TABLE` 重建，简单干净",
+              "next": "ch61-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：迁移里直接 `DROP TABLE` 重建，简单干净",
+              "why": "重建会丢光历史数据，回滚也找不回来。"
+            }
+          ]
+        },
+        "ch61-008a": {
+          "speaker": "narrator",
+          "text": "你选了：每个迁移都写 `down`（或保证可逆），并在发布前在备份库上演练一次回滚。\n这一步稳住了。",
+          "next": "ch61-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch61-008b": {
+          "speaker": "narrator",
+          "text": "你选了：只写 `up`，反正上线后不会回滚。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch61-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch61-008c": {
+          "speaker": "narrator",
+          "text": "你选了：迁移里直接 `DROP TABLE` 重建，简单干净。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch61-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch61-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch61-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch61-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch62",
+      "number": "62",
+      "title": "索引设计",
+      "tagline": "你给 `users` 表的每个字段都建了索引，查询没快多少，写入却越来越慢。",
+      "goal": "按查询模式设计索引，别盲目建、也别漏掉联合索引顺序。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch62-001",
+      "complete": {
+        "title": "过关：索引设计",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch62-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "索引设计",
+          "lines": [
+            [
+              "ok",
+              "CREATE INDEX idx_users_status_created"
+            ],
+            [
+              "ok",
+              "ON users (status, created_at DESC);"
+            ]
+          ]
+        },
+        "ch62-004": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "索引设计",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ psql -c \"EXPLAIN ANALYZE SELECT * FROM users WHERE status='active' ORDER BY created_at DESC LIMIT 20\""
+            ],
+            [
+              "ok",
+              "Index Scan using idx_users_status_created 0.4ms"
+            ]
+          ]
+        },
+        "ch62-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "索引设计",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ psql -c \"SELECT indexrelname, idx_scan FROM pg_stat_user_indexes\""
+            ],
+            [
+              "warn",
+              "idx_users_email_unused | 0"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch62-001": {
+          "speaker": "narrator",
+          "text": "你给 `users` 表的每个字段都建了索引，查询没快多少，写入却越来越慢。\n问题就摆在眼前。",
+          "next": "ch62-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch62-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：按查询模式设计索引，别盲目建、也别漏掉联合索引顺序。",
+          "next": "ch62-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch62-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch62-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch62-004": {
+          "speaker": "narrator",
+          "text": "列表查询按 `status` 过滤、按 `created_at` 排序，索引怎么建，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "建联合索引 `(status, created_at)`，等值列在前、排序列在后",
+              "next": "ch62-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：建联合索引 `(status, created_at)`，等值列在前、排序列在后",
+              "why": "联合索引按最左前缀匹配，等值过滤在前、排序在后，数据库一次索引扫描就能出结果，不用额外排序。"
+            },
+            {
+              "text": "分别建 `(status)` 和 `(created_at)` 两个单列索引",
+              "next": "ch62-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：分别建 `(status)` 和 `(created_at)` 两个单列索引",
+              "why": "两个索引只能选一个用，或者合并结果再排序，多出来的索引还拖慢写入。"
+            },
+            {
+              "text": "按 `(created_at, status)` 建，顺序无所谓",
+              "next": "ch62-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：按 `(created_at, status)` 建，顺序无所谓",
+              "why": "顺序很重要：排序字段在前会让等值过滤无法用上最左前缀，效果大打折扣。"
+            }
+          ]
+        },
+        "ch62-005a": {
+          "speaker": "narrator",
+          "text": "你选了：建联合索引 `(status, created_at)`，等值列在前、排序列在后。\n这一步稳住了。",
+          "next": "ch62-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch62-005b": {
+          "speaker": "narrator",
+          "text": "你选了：分别建 `(status)` 和 `(created_at)` 两个单列索引。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch62-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch62-005c": {
+          "speaker": "narrator",
+          "text": "你选了：按 `(created_at, status)` 建，顺序无所谓。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch62-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch62-007": {
+          "speaker": "narrator",
+          "text": "有人说“每个字段都建索引总没错”，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "按实际查询建索引，用 `pg_stat_user_indexes` 找出从未使用的索引并删除",
+              "next": "ch62-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：按实际查询建索引，用 `pg_stat_user_indexes` 找出从未使用的索引并删除",
+              "why": "每个索引都会让写入和存储付出代价，没被用到的索引纯属负担。"
+            },
+            {
+              "text": "每个字段都建，查询肯定快",
+              "next": "ch62-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：每个字段都建，查询肯定快",
+              "why": "写入时要维护所有索引，表越大越慢，存储也翻倍，查询优化器反而更难选。"
+            },
+            {
+              "text": "等用户投诉慢的时候再临时加索引",
+              "next": "ch62-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：等用户投诉慢的时候再临时加索引",
+              "why": "大表上临时建索引会锁表或长时间占资源，而且问题已经影响到用户了。"
+            }
+          ]
+        },
+        "ch62-008a": {
+          "speaker": "narrator",
+          "text": "你选了：按实际查询建索引，用 `pg_stat_user_indexes` 找出从未使用的索引并删除。\n这一步稳住了。",
+          "next": "ch62-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch62-008b": {
+          "speaker": "narrator",
+          "text": "你选了：每个字段都建，查询肯定快。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch62-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch62-008c": {
+          "speaker": "narrator",
+          "text": "你选了：等用户投诉慢的时候再临时加索引。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch62-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch62-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch62-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch62-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch63",
+      "number": "63",
+      "title": "慢查询分析",
+      "tagline": "订单列表越来越慢，你盯着 SQL 猜了半天，改完还是慢。",
+      "goal": "用 `EXPLAIN ANALYZE` 找到真正的慢因，别凭感觉改 SQL。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch63-001",
+      "complete": {
+        "title": "过关：慢查询分析",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch63-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "慢查询分析",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ psql -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM orders WHERE user_id=42\""
+            ],
+            [
+              "warn",
+              "Seq Scan on orders  (rows=10 width=64) (actual rows=1000000 loops=1)"
+            ],
+            [
+              "err",
+              "Planning Time: 0.1ms  Execution Time: 1840ms"
+            ]
+          ]
+        },
+        "ch63-004": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "慢查询分析",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ psql -c \"ANALYZE orders\""
+            ],
+            [
+              "ok",
+              "ANALYZE"
+            ]
+          ]
+        },
+        "ch63-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "慢查询分析",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ psql -c \"EXPLAIN ANALYZE SELECT * FROM orders WHERE user_id=42\""
+            ],
+            [
+              "ok",
+              "Index Scan using idx_orders_user_id 1.2ms"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch63-001": {
+          "speaker": "narrator",
+          "text": "订单列表越来越慢，你盯着 SQL 猜了半天，改完还是慢。\n问题就摆在眼前。",
+          "next": "ch63-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch63-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：用 `EXPLAIN ANALYZE` 找到真正的慢因，别凭感觉改 SQL。",
+          "next": "ch63-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch63-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch63-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch63-004": {
+          "speaker": "narrator",
+          "text": "一条查询变慢，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "对这条 SQL 跑 `EXPLAIN (ANALYZE, BUFFERS)`，看实际行数、扫描方式和耗时",
+              "next": "ch63-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：对这条 SQL 跑 `EXPLAIN (ANALYZE, BUFFERS)`，看实际行数、扫描方式和耗时",
+              "why": "`ANALYZE` 给的是真实执行数据，能直接看出是全表扫描、行数估计错误还是排序溢出。"
+            },
+            {
+              "text": "凭经验把 `SELECT *` 改成字段列表试试",
+              "next": "ch63-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：凭经验把 `SELECT *` 改成字段列表试试",
+              "why": "`SELECT *` 有时确实慢，但慢因可能是缺索引或排序溢出，盲改只能碰运气。"
+            },
+            {
+              "text": "直接给每个 `WHERE` 字段加索引",
+              "next": "ch63-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：直接给每个 `WHERE` 字段加索引",
+              "why": "不看执行计划就加索引，可能加了用不上的索引，写入成本反而上升。"
+            }
+          ]
+        },
+        "ch63-005a": {
+          "speaker": "narrator",
+          "text": "你选了：对这条 SQL 跑 `EXPLAIN (ANALYZE, BUFFERS)`，看实际行数、扫描方式和耗时。\n这一步稳住了。",
+          "next": "ch63-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch63-005b": {
+          "speaker": "narrator",
+          "text": "你选了：凭经验把 `SELECT *` 改成字段列表试试。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch63-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch63-005c": {
+          "speaker": "narrator",
+          "text": "你选了：直接给每个 `WHERE` 字段加索引。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch63-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch63-007": {
+          "speaker": "narrator",
+          "text": "执行计划显示“估计 10 行，实际 100 万行”，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "更新统计信息 `ANALYZE`，再检查数据类型和条件是否能走索引",
+              "next": "ch63-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：更新统计信息 `ANALYZE`，再检查数据类型和条件是否能走索引",
+              "why": "行数估计严重偏差通常来自统计信息过期或类型不匹配，导致优化器选错连接方式。"
+            },
+            {
+              "text": "在查询里加 `SET enable_seqscan = off` 强制走索引",
+              "next": "ch63-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：在查询里加 `SET enable_seqscan = off` 强制走索引",
+              "why": "强行禁用顺序扫描可能让优化器选到更差的计划，而且掩盖了统计信息的问题。"
+            },
+            {
+              "text": "把查询拆成多次小查询，绕开优化器",
+              "next": "ch63-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把查询拆成多次小查询，绕开优化器",
+              "why": "拆成多次往返会引入 N+1 问题，整体只会更慢。"
+            }
+          ]
+        },
+        "ch63-008a": {
+          "speaker": "narrator",
+          "text": "你选了：更新统计信息 `ANALYZE`，再检查数据类型和条件是否能走索引。\n这一步稳住了。",
+          "next": "ch63-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch63-008b": {
+          "speaker": "narrator",
+          "text": "你选了：在查询里加 `SET enable_seqscan = off` 强制走索引。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch63-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch63-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把查询拆成多次小查询，绕开优化器。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch63-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch63-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch63-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch63-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch64",
+      "number": "64",
+      "title": "连接池容量",
+      "tagline": "你把 `max_connections` 从 5 调到 200，压测没快多少，数据库却先报了连接数超限。",
+      "goal": "正确设置连接池大小，别把并发压力全转嫁给数据库。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch64-001",
+      "complete": {
+        "title": "过关：连接池容量",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch64-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "连接池容量",
+          "lines": [
+            [
+              "err",
+              "PgPoolOptions::new().max_connections(200)"
+            ],
+            [
+              "dim",
+              "（数据库上限 100）"
+            ]
+          ]
+        },
+        "ch64-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "连接池容量",
+          "lines": [
+            [
+              "err",
+              "ERROR pool timed out while waiting for an open connection"
+            ],
+            [
+              "dim",
+              "（压测 200 并发）"
+            ]
+          ]
+        },
+        "ch64-007": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "连接池容量",
+          "lines": [
+            [
+              "ok",
+              "PgPoolOptions::new().max_connections(20)"
+            ],
+            [
+              "dim",
+              "（留出管理余量）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch64-001": {
+          "speaker": "narrator",
+          "text": "你把 `max_connections` 从 5 调到 200，压测没快多少，数据库却先报了连接数超限。\n问题就摆在眼前。",
+          "next": "ch64-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch64-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：正确设置连接池大小，别把并发压力全转嫁给数据库。",
+          "next": "ch64-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch64-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch64-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch64-004": {
+          "speaker": "narrator",
+          "text": "连接池大小怎么定，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "根据数据库最大连接数和 CPU 核数估算（如每核 2-4 个连接），应用池上限留出余量",
+              "next": "ch64-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：根据数据库最大连接数和 CPU 核数估算（如每核 2-4 个连接），应用池上限留出余量",
+              "why": "连接数不是越多越好，数据库能并行执行的查询受 CPU 限制，多余连接只会排队抢内存。"
+            },
+            {
+              "text": "把池子调到数据库 `max_connections` 上限",
+              "next": "ch64-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把池子调到数据库 `max_connections` 上限",
+              "why": "应用占满连接后，迁移工具、监控、管理员登录都连不上，数据库彻底失控。"
+            },
+            {
+              "text": "池子越小越省资源，设成 1 就行",
+              "next": "ch64-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：池子越小越省资源，设成 1 就行",
+              "why": "一个连接串行处理所有请求，并发一高全部排队，接口延迟直接爆表。"
+            }
+          ]
+        },
+        "ch64-005a": {
+          "speaker": "narrator",
+          "text": "你选了：根据数据库最大连接数和 CPU 核数估算（如每核 2-4 个连接），应用池上限留出余量。\n这一步稳住了。",
+          "next": "ch64-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch64-005b": {
+          "speaker": "narrator",
+          "text": "你选了：把池子调到数据库 `max_connections` 上限。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch64-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch64-005c": {
+          "speaker": "narrator",
+          "text": "你选了：池子越小越省资源，设成 1 就行。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch64-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch64-007": {
+          "speaker": "narrator",
+          "text": "压测时应用报 `pool timed out while waiting for an open connection`，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "检查是不是有查询占着连接不放（慢查询、缺索引、事务没提交），先优化查询再调池大小",
+              "next": "ch64-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：检查是不是有查询占着连接不放（慢查询、缺索引、事务没提交），先优化查询再调池大小",
+              "why": "池超时通常是连接被慢查询占满，根因在查询效率，不在池子大小。"
+            },
+            {
+              "text": "直接加大池子，让它慢慢等",
+              "next": "ch64-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接加大池子，让它慢慢等",
+              "why": "把压力全推给数据库，慢查询更多，连接数更高，形成恶性循环。"
+            },
+            {
+              "text": "把等待超时调成 0，立即失败",
+              "next": "ch64-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把等待超时调成 0，立即失败",
+              "why": "正常高峰期的排队也会被直接拒绝，用户看到大量 500。"
+            }
+          ]
+        },
+        "ch64-008a": {
+          "speaker": "narrator",
+          "text": "你选了：检查是不是有查询占着连接不放（慢查询、缺索引、事务没提交），先优化查询再调池大小。\n这一步稳住了。",
+          "next": "ch64-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch64-008b": {
+          "speaker": "narrator",
+          "text": "你选了：直接加大池子，让它慢慢等。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch64-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch64-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把等待超时调成 0，立即失败。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch64-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch64-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch64-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch64-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch65",
+      "number": "65",
+      "title": "循环查库",
+      "tagline": "用户列表接口慢得像蜗牛，日志里每请求 101 条 SQL，老毛病又回来了。",
+      "goal": "识别并消除 N+1 查询，合并成批量查询。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch65-001",
+      "complete": {
+        "title": "过关：循环查库",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch65-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "循环查库",
+          "lines": [
+            [
+              "warn",
+              "GET /api/users/with-orders"
+            ],
+            [
+              "err",
+              "101 queries · 1.8s"
+            ]
+          ]
+        },
+        "ch65-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "循环查库",
+          "lines": [
+            [
+              "ok",
+              "SELECT id, user_id, total FROM orders"
+            ],
+            [
+              "ok",
+              "WHERE user_id = ANY($1)"
+            ]
+          ]
+        },
+        "ch65-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "循环查库",
+          "lines": [
+            [
+              "ok",
+              "GET /api/users/with-orders 200 40ms"
+            ],
+            [
+              "dim",
+              "（2 条查询）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch65-001": {
+          "speaker": "narrator",
+          "text": "用户列表接口慢得像蜗牛，日志里每请求 101 条 SQL，老毛病又回来了。\n问题就摆在眼前。",
+          "next": "ch65-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch65-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：识别并消除 N+1 查询，合并成批量查询。",
+          "next": "ch65-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch65-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch65-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch65-004": {
+          "speaker": "narrator",
+          "text": "列表页要显示每个用户的最新订单，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "先一次查出当前页的用户，再用 `WHERE user_id = ANY($1)` 一次查出所有订单，内存里按 `user_id` 分组",
+              "next": "ch65-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：先一次查出当前页的用户，再用 `WHERE user_id = ANY($1)` 一次查出所有订单，内存里按 `user_id` 分组",
+              "why": "两次查询代替 N+1 次往返，延迟从秒级降到毫秒级，数据库压力也小得多。"
+            },
+            {
+              "text": "在循环里为每个用户查一次订单，代码最直观",
+              "next": "ch65-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：在循环里为每个用户查一次订单，代码最直观",
+              "why": "100 个用户就是 101 次数据库往返，数据一多接口必然慢。"
+            },
+            {
+              "text": "加个内存缓存，把每个用户的订单结果缓存 10 分钟",
+              "next": "ch65-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：加个内存缓存，把每个用户的订单结果缓存 10 分钟",
+              "why": "缓存只是把慢推迟到过期那一刻，查询次数没少，还多了一层一致性问题。"
+            }
+          ]
+        },
+        "ch65-005a": {
+          "speaker": "narrator",
+          "text": "你选了：先一次查出当前页的用户，再用 `WHERE user_id = ANY($1)` 一次查出所有订单，内存里按 `user_id` 分组。\n这一步稳住了。",
+          "next": "ch65-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch65-005b": {
+          "speaker": "narrator",
+          "text": "你选了：在循环里为每个用户查一次订单，代码最直观。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch65-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch65-005c": {
+          "speaker": "narrator",
+          "text": "你选了：加个内存缓存，把每个用户的订单结果缓存 10 分钟。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch65-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch65-007": {
+          "speaker": "narrator",
+          "text": "有些关联数据来自另一个微服务，没法 JOIN，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "批量调用对方接口（传一组 ID），或用 `futures::future::join_all` 并发请求并限制并发数",
+              "next": "ch65-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：批量调用对方接口（传一组 ID），或用 `futures::future::join_all` 并发请求并限制并发数",
+              "why": "一次批量请求把 N 次网络往返降为 1 次；并发请求则能把总耗时压到最慢那个请求。"
+            },
+            {
+              "text": "循环里逐个调用对方接口",
+              "next": "ch65-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：循环里逐个调用对方接口",
+              "why": "网络往返比数据库还慢，循环调用 100 次就是 100 次延迟叠加。"
+            },
+            {
+              "text": "把所有用户的关联数据全量拉回来再过滤",
+              "next": "ch65-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把所有用户的关联数据全量拉回来再过滤",
+              "why": "数据量一大就把内存和带宽吃光，延迟反而更高。"
+            }
+          ]
+        },
+        "ch65-008a": {
+          "speaker": "narrator",
+          "text": "你选了：批量调用对方接口（传一组 ID），或用 `futures::future::join_all` 并发请求并限制并发数。\n这一步稳住了。",
+          "next": "ch65-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch65-008b": {
+          "speaker": "narrator",
+          "text": "你选了：循环里逐个调用对方接口。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch65-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch65-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把所有用户的关联数据全量拉回来再过滤。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch65-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch65-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch65-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch65-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch66",
+      "number": "66",
+      "title": "事务隔离",
+      "tagline": "两个用户同时下单，库存明明只剩 1 件，却都买到了。",
+      "goal": "理解事务隔离级别和并发读写，别让“先查后改”翻车。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch66-001",
+      "complete": {
+        "title": "过关：事务隔离",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch66-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "事务隔离",
+          "lines": [
+            [
+              "warn",
+              "tx A: SELECT qty -> 1"
+            ],
+            [
+              "warn",
+              "tx B: SELECT qty -> 1"
+            ],
+            [
+              "err",
+              "both UPDATE -> qty = 0"
+            ]
+          ]
+        },
+        "ch66-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "事务隔离",
+          "lines": [
+            [
+              "ok",
+              "UPDATE stock SET qty = qty - $1"
+            ],
+            [
+              "ok",
+              "WHERE id = $2 AND qty >= $1"
+            ],
+            [
+              "dim",
+              "rows_affected == 1"
+            ]
+          ]
+        },
+        "ch66-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "事务隔离",
+          "lines": [
+            [
+              "ok",
+              "tx A: rows_affected=1"
+            ],
+            [
+              "err",
+              "tx B: rows_affected=0 -> 409 out of stock"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch66-001": {
+          "speaker": "narrator",
+          "text": "两个用户同时下单，库存明明只剩 1 件，却都买到了。\n问题就摆在眼前。",
+          "next": "ch66-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch66-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：理解事务隔离级别和并发读写，别让“先查后改”翻车。",
+          "next": "ch66-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch66-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch66-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch66-004": {
+          "speaker": "narrator",
+          "text": "库存扣减的“先查再减”并发下出错，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "在事务里用原子更新 `UPDATE stock SET qty = qty - $1 WHERE id = $2 AND qty >= $1`，检查受影响行数",
+              "next": "ch66-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在事务里用原子更新 `UPDATE stock SET qty = qty - $1 WHERE id = $2 AND qty >= $1`，检查受影响行数",
+              "why": "把判断和修改合并成一条带条件的原子语句，数据库的行锁保证不会超卖。"
+            },
+            {
+              "text": "先 `SELECT qty`，在 Rust 里判断够不够，再 `UPDATE`",
+              "next": "ch66-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：先 `SELECT qty`，在 Rust 里判断够不够，再 `UPDATE`",
+              "why": "查询和更新之间有窗口，两个请求都可能读到 1 然后各自减成 0，超卖。"
+            },
+            {
+              "text": "把隔离级别调成 `SERIALIZABLE`，其他都不改",
+              "next": "ch66-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把隔离级别调成 `SERIALIZABLE`，其他都不改",
+              "why": "`SERIALIZABLE` 会让并发事务冲突时报错或重试，你的“先查后改”逻辑没处理重试，照样出错。"
+            }
+          ]
+        },
+        "ch66-005a": {
+          "speaker": "narrator",
+          "text": "你选了：在事务里用原子更新 `UPDATE stock SET qty = qty - $1 WHERE id = $2 AND qty >= $1`，检查受影响行数。\n这一步稳住了。",
+          "next": "ch66-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch66-005b": {
+          "speaker": "narrator",
+          "text": "你选了：先 `SELECT qty`，在 Rust 里判断够不够，再 `UPDATE`。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch66-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch66-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把隔离级别调成 `SERIALIZABLE`，其他都不改。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch66-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch66-007": {
+          "speaker": "narrator",
+          "text": "转账操作需要两个账户一起改，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "在同一个事务里完成两条更新，按固定顺序加锁（如先小 ID 后大 ID），失败整体回滚",
+              "next": "ch66-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：在同一个事务里完成两条更新，按固定顺序加锁（如先小 ID 后大 ID），失败整体回滚",
+              "why": "同一事务保证原子性，固定加锁顺序避免两个转账互相等锁造成死锁。"
+            },
+            {
+              "text": "两条 `UPDATE` 分开执行，失败就再补一条",
+              "next": "ch66-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：两条 `UPDATE` 分开执行，失败就再补一条",
+              "why": "中间失败时钱已经从一边扣了，补语句也可能失败，账对不上。"
+            },
+            {
+              "text": "按用户 ID 顺序不固定，谁先到先锁谁",
+              "next": "ch66-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：按用户 ID 顺序不固定，谁先到先锁谁",
+              "why": "两个相反方向的转账各锁一边再等另一边，直接死锁。"
+            }
+          ]
+        },
+        "ch66-008a": {
+          "speaker": "narrator",
+          "text": "你选了：在同一个事务里完成两条更新，按固定顺序加锁（如先小 ID 后大 ID），失败整体回滚。\n这一步稳住了。",
+          "next": "ch66-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch66-008b": {
+          "speaker": "narrator",
+          "text": "你选了：两条 `UPDATE` 分开执行，失败就再补一条。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch66-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch66-008c": {
+          "speaker": "narrator",
+          "text": "你选了：按用户 ID 顺序不固定，谁先到先锁谁。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch66-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch66-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch66-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch66-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch67",
+      "number": "67",
+      "title": "死锁",
+      "tagline": "两个转账请求同时执行，数据库日志里出现 `deadlock detected`，两个请求都挂了。",
+      "goal": "避免行锁死锁：固定加锁顺序、缩短事务、处理重试。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch67-001",
+      "complete": {
+        "title": "过关：死锁",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch67-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "死锁",
+          "lines": [
+            [
+              "err",
+              "ERROR deadlock detected"
+            ],
+            [
+              "dim",
+              "（两个转账同时发生）"
+            ]
+          ]
+        },
+        "ch67-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "死锁",
+          "lines": [
+            [
+              "ok",
+              "UPDATE accounts SET balance = balance - $1 WHERE id = $2"
+            ],
+            [
+              "dim",
+              "-- 按 id 升序执行两条 UPDATE"
+            ]
+          ]
+        },
+        "ch67-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "死锁",
+          "lines": [
+            [
+              "ok",
+              "tx committed 12ms"
+            ],
+            [
+              "ok",
+              "tx committed 14ms"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch67-001": {
+          "speaker": "narrator",
+          "text": "两个转账请求同时执行，数据库日志里出现 `deadlock detected`，两个请求都挂了。\n问题就摆在眼前。",
+          "next": "ch67-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch67-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：避免行锁死锁：固定加锁顺序、缩短事务、处理重试。",
+          "next": "ch67-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch67-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch67-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch67-004": {
+          "speaker": "narrator",
+          "text": "两条转账互相死锁，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "统一按主键升序更新两行，让所有事务以相同顺序拿锁，并把死锁错误识别出来重试",
+              "next": "ch67-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：统一按主键升序更新两行，让所有事务以相同顺序拿锁，并把死锁错误识别出来重试",
+              "why": "所有人按同一顺序拿锁就不会形成环路等待；数据库返回死锁错误时自动重试能提升成功率。"
+            },
+            {
+              "text": "在应用层给每个用户加一把锁，排队执行",
+              "next": "ch67-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：在应用层给每个用户加一把锁，排队执行",
+              "why": "应用层的锁只在单实例有效，多实例部署照样死锁，还降低了并发。"
+            },
+            {
+              "text": "遇到死锁就返回 500，让用户自己重试",
+              "next": "ch67-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：遇到死锁就返回 500，让用户自己重试",
+              "why": "用户不知道发生了什么，重试时机也不对，还会制造更多冲突。"
+            }
+          ]
+        },
+        "ch67-005a": {
+          "speaker": "narrator",
+          "text": "你选了：统一按主键升序更新两行，让所有事务以相同顺序拿锁，并把死锁错误识别出来重试。\n这一步稳住了。",
+          "next": "ch67-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch67-005b": {
+          "speaker": "narrator",
+          "text": "你选了：在应用层给每个用户加一把锁，排队执行。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch67-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch67-005c": {
+          "speaker": "narrator",
+          "text": "你选了：遇到死锁就返回 500，让用户自己重试。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch67-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch67-007": {
+          "speaker": "narrator",
+          "text": "一个事务里既要查又要更新，还调用了外部接口，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "把外部调用移到事务外，事务里只保留数据库操作并尽快提交",
+              "next": "ch67-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：把外部调用移到事务外，事务里只保留数据库操作并尽快提交",
+              "why": "事务时间越长，锁持有越久，冲突和死锁概率越高；外部调用还会让事务不可控地变慢。"
+            },
+            {
+              "text": "外部接口慢就慢，反正都在事务里方便回滚",
+              "next": "ch67-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：外部接口慢就慢，反正都在事务里方便回滚",
+              "why": "外部接口卡 30 秒，锁就占 30 秒，其他请求全堵在这行上。"
+            },
+            {
+              "text": "把整个请求处理都放进一个事务",
+              "next": "ch67-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把整个请求处理都放进一个事务",
+              "why": "一个事务跨越所有操作，锁范围大、时间长，死锁概率成倍增加。"
+            }
+          ]
+        },
+        "ch67-008a": {
+          "speaker": "narrator",
+          "text": "你选了：把外部调用移到事务外，事务里只保留数据库操作并尽快提交。\n这一步稳住了。",
+          "next": "ch67-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch67-008b": {
+          "speaker": "narrator",
+          "text": "你选了：外部接口慢就慢，反正都在事务里方便回滚。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch67-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch67-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把整个请求处理都放进一个事务。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch67-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch67-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch67-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch67-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch68",
+      "number": "68",
+      "title": "乐观锁",
+      "tagline": "两个管理员同时编辑同一篇文章，后保存的人把前一个人的修改悄悄覆盖了。",
+      "goal": "用版本号实现乐观锁，防止并发更新互相覆盖。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch68-001",
+      "complete": {
+        "title": "过关：乐观锁",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch68-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "乐观锁",
+          "lines": [
+            [
+              "warn",
+              "UPDATE articles SET body=... WHERE id=7"
+            ],
+            [
+              "err",
+              "rows_affected=0 (version mismatch)"
+            ]
+          ]
+        },
+        "ch68-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "乐观锁",
+          "lines": [
+            [
+              "ok",
+              "UPDATE articles SET body=$1, version=version+1"
+            ],
+            [
+              "ok",
+              "WHERE id=$2 AND version=$3"
+            ]
+          ]
+        },
+        "ch68-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "乐观锁",
+          "lines": [
+            [
+              "warn",
+              "409 Conflict"
+            ],
+            [
+              "out",
+              "{\"error\":\"content changed, refresh and retry\"}"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch68-001": {
+          "speaker": "narrator",
+          "text": "两个管理员同时编辑同一篇文章，后保存的人把前一个人的修改悄悄覆盖了。\n问题就摆在眼前。",
+          "next": "ch68-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch68-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：用版本号实现乐观锁，防止并发更新互相覆盖。",
+          "next": "ch68-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch68-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch68-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch68-004": {
+          "speaker": "narrator",
+          "text": "防止编辑覆盖，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "表里加 `version` 字段，更新时带 `WHERE id = $1 AND version = $2`，成功后版本 +1，影响 0 行就提示冲突",
+              "next": "ch68-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：表里加 `version` 字段，更新时带 `WHERE id = $1 AND version = $2`，成功后版本 +1，影响 0 行就提示冲突",
+              "why": "版本号不匹配说明数据已被别人改过，更新会失败，让用户刷新后重新合并，而不是静默覆盖。"
+            },
+            {
+              "text": "更新前先查一次 `updated_at` 比较一下",
+              "next": "ch68-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：更新前先查一次 `updated_at` 比较一下",
+              "why": "查询和更新之间仍有窗口，而且 `updated_at` 可能精度不够或相同，不能替代原子条件。"
+            },
+            {
+              "text": "用悲观锁 `SELECT ... FOR UPDATE` 把行锁住，编辑时一直持有",
+              "next": "ch68-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：用悲观锁 `SELECT ... FOR UPDATE` 把行锁住，编辑时一直持有",
+              "why": "编辑页可能开十分钟，锁一直占着，其他人只能等或者超时。"
+            }
+          ]
+        },
+        "ch68-005a": {
+          "speaker": "narrator",
+          "text": "你选了：表里加 `version` 字段，更新时带 `WHERE id = $1 AND version = $2`，成功后版本 +1，影响 0 行就提示冲突。\n这一步稳住了。",
+          "next": "ch68-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch68-005b": {
+          "speaker": "narrator",
+          "text": "你选了：更新前先查一次 `updated_at` 比较一下。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch68-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch68-005c": {
+          "speaker": "narrator",
+          "text": "你选了：用悲观锁 `SELECT ... FOR UPDATE` 把行锁住，编辑时一直持有。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch68-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch68-007": {
+          "speaker": "narrator",
+          "text": "更新返回 0 行时，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "返回 `409 Conflict`，让客户端提示“内容已被修改，请刷新后重试”",
+              "next": "ch68-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：返回 `409 Conflict`，让客户端提示“内容已被修改，请刷新后重试”",
+              "why": "冲突是正常业务状态，明确告诉用户并让其重新加载，避免数据被静默覆盖。"
+            },
+            {
+              "text": "返回 500，说明服务器出错",
+              "next": "ch68-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：返回 500，说明服务器出错",
+              "why": "这不是服务器故障，返回 500 会触发告警，还让用户以为系统挂了。"
+            },
+            {
+              "text": "直接忽略，返回 200 假装成功",
+              "next": "ch68-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：直接忽略，返回 200 假装成功",
+              "why": "用户的修改根本没保存，却看到“成功”，数据不一致还查不出来。"
+            }
+          ]
+        },
+        "ch68-008a": {
+          "speaker": "narrator",
+          "text": "你选了：返回 `409 Conflict`，让客户端提示“内容已被修改，请刷新后重试”。\n这一步稳住了。",
+          "next": "ch68-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch68-008b": {
+          "speaker": "narrator",
+          "text": "你选了：返回 500，说明服务器出错。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch68-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch68-008c": {
+          "speaker": "narrator",
+          "text": "你选了：直接忽略，返回 200 假装成功。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch68-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch68-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch68-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch68-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch69",
+      "number": "69",
+      "title": "软删除",
+      "tagline": "删除用户时你只设了 `deleted_at`，结果同一个邮箱还能重复注册，登录也串了。",
+      "goal": "正确实现软删除：查询过滤、唯一约束、恢复都要考虑。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch69-001",
+      "complete": {
+        "title": "过关：软删除",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch69-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "软删除",
+          "lines": [
+            [
+              "err",
+              "duplicate key value violates unique constraint users_email_key"
+            ],
+            [
+              "dim",
+              "（软删除的旧行还占着邮箱）"
+            ]
+          ]
+        },
+        "ch69-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "软删除",
+          "lines": [
+            [
+              "ok",
+              "CREATE UNIQUE INDEX users_email_live"
+            ],
+            [
+              "ok",
+              "ON users (email) WHERE deleted_at IS NULL;"
+            ]
+          ]
+        },
+        "ch69-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "软删除",
+          "lines": [
+            [
+              "ok",
+              "201 Created"
+            ],
+            [
+              "dim",
+              "（同一个邮箱重新注册成功）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch69-001": {
+          "speaker": "narrator",
+          "text": "删除用户时你只设了 `deleted_at`，结果同一个邮箱还能重复注册，登录也串了。\n问题就摆在眼前。",
+          "next": "ch69-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch69-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：正确实现软删除：查询过滤、唯一约束、恢复都要考虑。",
+          "next": "ch69-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch69-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch69-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch69-004": {
+          "speaker": "narrator",
+          "text": "软删除后邮箱唯一约束冲突，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "把唯一索引改成部分唯一索引 `WHERE deleted_at IS NULL`，或删除时改写邮箱为带后缀的占位值",
+              "next": "ch69-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：把唯一索引改成部分唯一索引 `WHERE deleted_at IS NULL`，或删除时改写邮箱为带后缀的占位值",
+              "why": "软删除的行还占着唯一值，部分索引只约束未删除的记录，已删除邮箱就能重新使用。"
+            },
+            {
+              "text": "删除时直接把邮箱改成空字符串",
+              "next": "ch69-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：删除时直接把邮箱改成空字符串",
+              "why": "多个已删除用户都变成空字符串，唯一约束照样冲突，还丢了原始数据。"
+            },
+            {
+              "text": "干脆不做软删除，直接物理删除",
+              "next": "ch69-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：干脆不做软删除，直接物理删除",
+              "why": "物理删除丢失审计和恢复能力，用户误删就无法找回。"
+            }
+          ]
+        },
+        "ch69-005a": {
+          "speaker": "narrator",
+          "text": "你选了：把唯一索引改成部分唯一索引 `WHERE deleted_at IS NULL`，或删除时改写邮箱为带后缀的占位值。\n这一步稳住了。",
+          "next": "ch69-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch69-005b": {
+          "speaker": "narrator",
+          "text": "你选了：删除时直接把邮箱改成空字符串。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch69-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch69-005c": {
+          "speaker": "narrator",
+          "text": "你选了：干脆不做软删除，直接物理删除。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch69-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch69-007": {
+          "speaker": "narrator",
+          "text": "查询和登录怎么对待软删除的数据，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "所有查询默认加 `deleted_at IS NULL`，登录也校验未删除，并提供显式的恢复接口",
+              "next": "ch69-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：所有查询默认加 `deleted_at IS NULL`，登录也校验未删除，并提供显式的恢复接口",
+              "why": "统一过滤才能保证已删除用户不会出现在列表、统计或登录结果里。"
+            },
+            {
+              "text": "只在用户列表接口过滤，其他接口不管",
+              "next": "ch69-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只在用户列表接口过滤，其他接口不管",
+              "why": "搜索、登录、统计接口照样能查到已删除用户，出现“幽灵账号”。"
+            },
+            {
+              "text": "查询不过滤，靠前端隐藏",
+              "next": "ch69-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：查询不过滤，靠前端隐藏",
+              "why": "前端隐藏不是安全措施，直接调接口照样能看到已删除用户的数据。"
+            }
+          ]
+        },
+        "ch69-008a": {
+          "speaker": "narrator",
+          "text": "你选了：所有查询默认加 `deleted_at IS NULL`，登录也校验未删除，并提供显式的恢复接口。\n这一步稳住了。",
+          "next": "ch69-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch69-008b": {
+          "speaker": "narrator",
+          "text": "你选了：只在用户列表接口过滤，其他接口不管。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch69-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch69-008c": {
+          "speaker": "narrator",
+          "text": "你选了：查询不过滤，靠前端隐藏。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch69-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch69-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch69-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch69-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch70",
+      "number": "70",
+      "title": "批量导入",
+      "tagline": "导入 10 万行 CSV，你每行单独 INSERT，跑了 40 分钟还没跑完。",
+      "goal": "用批量插入和分批事务加速导入，同时保证失败可恢复。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch70-001",
+      "complete": {
+        "title": "过关：批量导入",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch70-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "批量导入",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ time ./import.sh users.csv"
+            ],
+            [
+              "err",
+              "real 40m12s"
+            ],
+            [
+              "dim",
+              "（逐行 INSERT）"
+            ]
+          ]
+        },
+        "ch70-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "批量导入",
+          "lines": [
+            [
+              "ok",
+              "COPY users (name, email) FROM STDIN"
+            ],
+            [
+              "dim",
+              "（1000 行一批）"
+            ]
+          ]
+        },
+        "ch70-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "批量导入",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ time ./import.sh users.csv"
+            ],
+            [
+              "ok",
+              "real 0m14s"
+            ],
+            [
+              "warn",
+              "skipped 3 bad rows -> import_errors"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch70-001": {
+          "speaker": "narrator",
+          "text": "导入 10 万行 CSV，你每行单独 INSERT，跑了 40 分钟还没跑完。\n问题就摆在眼前。",
+          "next": "ch70-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch70-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：用批量插入和分批事务加速导入，同时保证失败可恢复。",
+          "next": "ch70-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch70-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch70-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch70-004": {
+          "speaker": "narrator",
+          "text": "导入 10 万行数据，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用 `COPY` 或批量 `INSERT ... VALUES (...), (...)`，每 1000 行一个事务提交",
+              "next": "ch70-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用 `COPY` 或批量 `INSERT ... VALUES (...), (...)`，每 1000 行一个事务提交",
+              "why": "批量写入把往返次数降到千分之一；分批提交避免一个超大事务长时间锁表或回滚全部。"
+            },
+            {
+              "text": "在循环里逐行 `INSERT` 并自动提交",
+              "next": "ch70-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：在循环里逐行 `INSERT` 并自动提交",
+              "why": "每行一次网络往返和一次提交，10 万行就是 10 万次磁盘同步，慢得离谱。"
+            },
+            {
+              "text": "把 10 万行全部塞进一个事务，一次提交",
+              "next": "ch70-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把 10 万行全部塞进一个事务，一次提交",
+              "why": "单个事务太大，中途失败全部回滚，日志和锁压力也很大。"
+            }
+          ]
+        },
+        "ch70-005a": {
+          "speaker": "narrator",
+          "text": "你选了：用 `COPY` 或批量 `INSERT ... VALUES (...), (...)`，每 1000 行一个事务提交。\n这一步稳住了。",
+          "next": "ch70-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch70-005b": {
+          "speaker": "narrator",
+          "text": "你选了：在循环里逐行 `INSERT` 并自动提交。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch70-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch70-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把 10 万行全部塞进一个事务，一次提交。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch70-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch70-007": {
+          "speaker": "narrator",
+          "text": "导入到第 5000 行时有一行格式错误，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "记录错误行号到错误表，跳过继续导入其余数据，最后汇总报告",
+              "next": "ch70-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：记录错误行号到错误表，跳过继续导入其余数据，最后汇总报告",
+              "why": "部分失败不该让整个导入作废；记录错误行让用户能修正后重试。"
+            },
+            {
+              "text": "整批回滚，告诉用户导入失败",
+              "next": "ch70-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：整批回滚，告诉用户导入失败",
+              "why": "用户不知道哪一行错了，重试还是失败，永远导不进去。"
+            },
+            {
+              "text": "忽略错误行继续，什么也不记",
+              "next": "ch70-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：忽略错误行继续，什么也不记",
+              "why": "用户以为全部导入成功，实际少了几百条数据，事后很难发现。"
+            }
+          ]
+        },
+        "ch70-008a": {
+          "speaker": "narrator",
+          "text": "你选了：记录错误行号到错误表，跳过继续导入其余数据，最后汇总报告。\n这一步稳住了。",
+          "next": "ch70-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch70-008b": {
+          "speaker": "narrator",
+          "text": "你选了：整批回滚，告诉用户导入失败。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch70-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch70-008c": {
+          "speaker": "narrator",
+          "text": "你选了：忽略错误行继续，什么也不记。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch70-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch70-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch70-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch70-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch71",
+      "number": "71",
+      "title": "缓存击穿",
+      "tagline": "首页缓存过期的瞬间，5000 个请求同时打到数据库，数据库直接跪了。",
+      "goal": "防止缓存击穿：过期瞬间的并发重建要合并。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch71-001",
+      "complete": {
+        "title": "过关：缓存击穿",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch71-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "缓存击穿",
+          "lines": [
+            [
+              "warn",
+              "cache miss: home:feed"
+            ],
+            [
+              "err",
+              "5000 concurrent queries to db"
+            ]
+          ]
+        },
+        "ch71-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "缓存击穿",
+          "lines": [
+            [
+              "ok",
+              "let cell = cache.entry(key).or_insert_with(OnceCell::new);"
+            ],
+            [
+              "ok",
+              "let data = cell.get_or_try_init(|| load_from_db()).await?;"
+            ]
+          ]
+        },
+        "ch71-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "缓存击穿",
+          "lines": [
+            [
+              "ok",
+              "db queries for home:feed = 1"
+            ],
+            [
+              "ok",
+              "GET /home 200 12ms"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch71-001": {
+          "speaker": "narrator",
+          "text": "首页缓存过期的瞬间，5000 个请求同时打到数据库，数据库直接跪了。\n问题就摆在眼前。",
+          "next": "ch71-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch71-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：防止缓存击穿：过期瞬间的并发重建要合并。",
+          "next": "ch71-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch71-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch71-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch71-004": {
+          "speaker": "narrator",
+          "text": "热点数据缓存过期时并发回源，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用互斥锁或 `tokio::sync::OnceCell` 保证同一 key 只有一个请求回源，其余等待结果",
+              "next": "ch71-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用互斥锁或 `tokio::sync::OnceCell` 保证同一 key 只有一个请求回源，其余等待结果",
+              "why": "只让一个请求查数据库并写回缓存，其他请求等待复用结果，避免瞬间打垮数据库。"
+            },
+            {
+              "text": "把过期时间调成 24 小时，尽量不失效",
+              "next": "ch71-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把过期时间调成 24 小时，尽量不失效",
+              "why": "过期问题被推迟到 24 小时后，那一刻照样击穿，而且数据陈旧一整天。"
+            },
+            {
+              "text": "每个请求自己查库并写缓存，谁快谁写",
+              "next": "ch71-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：每个请求自己查库并写缓存，谁快谁写",
+              "why": "并发回源正是击穿本身，数据库承受的正是你本来想避免的流量。"
+            }
+          ]
+        },
+        "ch71-005a": {
+          "speaker": "narrator",
+          "text": "你选了：用互斥锁或 `tokio::sync::OnceCell` 保证同一 key 只有一个请求回源，其余等待结果。\n这一步稳住了。",
+          "next": "ch71-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch71-005b": {
+          "speaker": "narrator",
+          "text": "你选了：把过期时间调成 24 小时，尽量不失效。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch71-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch71-005c": {
+          "speaker": "narrator",
+          "text": "你选了：每个请求自己查库并写缓存，谁快谁写。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch71-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch71-007": {
+          "speaker": "narrator",
+          "text": "缓存 key 过期前想提前刷新，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "后台任务定时刷新热点 key，或使用逻辑过期：先返回旧值，异步刷新",
+              "next": "ch71-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：后台任务定时刷新热点 key，或使用逻辑过期：先返回旧值，异步刷新",
+              "why": "提前异步刷新让用户永远读到可用数据，回源不再集中爆发。"
+            },
+            {
+              "text": "每次请求都顺便刷新缓存",
+              "next": "ch71-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：每次请求都顺便刷新缓存",
+              "why": "每个请求都回源，缓存形同虚设，数据库压力反而更大。"
+            },
+            {
+              "text": "干脆不缓存，直接查库最简单",
+              "next": "ch71-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：干脆不缓存，直接查库最简单",
+              "why": "热点数据每次查库，数据库 CPU 很快打满，延迟也上不去。"
+            }
+          ]
+        },
+        "ch71-008a": {
+          "speaker": "narrator",
+          "text": "你选了：后台任务定时刷新热点 key，或使用逻辑过期：先返回旧值，异步刷新。\n这一步稳住了。",
+          "next": "ch71-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch71-008b": {
+          "speaker": "narrator",
+          "text": "你选了：每次请求都顺便刷新缓存。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch71-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch71-008c": {
+          "speaker": "narrator",
+          "text": "你选了：干脆不缓存，直接查库最简单。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch71-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch71-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch71-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch71-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch72",
+      "number": "72",
+      "title": "缓存穿透",
+      "tagline": "有人用不存在的 ID 狂刷接口，每次缓存都不命中，数据库被不存在的查询打满。",
+      "goal": "处理缓存穿透和雪崩：空值缓存、布隆过滤器、过期时间错开。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch72-001",
+      "complete": {
+        "title": "过关：缓存穿透",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch72-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "缓存穿透",
+          "lines": [
+            [
+              "warn",
+              "GET /api/users/999999 404"
+            ],
+            [
+              "warn",
+              "GET /api/users/999998 404"
+            ],
+            [
+              "err",
+              "db QPS 4000"
+            ]
+          ]
+        },
+        "ch72-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "缓存穿透",
+          "lines": [
+            [
+              "ok",
+              "cache.set(key, NULL, 60s + jitter)"
+            ],
+            [
+              "dim",
+              "（不存在的 key 也缓存）"
+            ]
+          ]
+        },
+        "ch72-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "缓存穿透",
+          "lines": [
+            [
+              "ok",
+              "cache hit: null"
+            ],
+            [
+              "dim",
+              "（数据库 QPS 回落）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch72-001": {
+          "speaker": "narrator",
+          "text": "有人用不存在的 ID 狂刷接口，每次缓存都不命中，数据库被不存在的查询打满。\n问题就摆在眼前。",
+          "next": "ch72-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch72-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：处理缓存穿透和雪崩：空值缓存、布隆过滤器、过期时间错开。",
+          "next": "ch72-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch72-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch72-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch72-004": {
+          "speaker": "narrator",
+          "text": "大量查询不存在的 key，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "对不存在的 key 也缓存一个短 TTL 的空值，或前置布隆过滤器挡住非法 ID",
+              "next": "ch72-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：对不存在的 key 也缓存一个短 TTL 的空值，或前置布隆过滤器挡住非法 ID",
+              "why": "空值缓存让重复的无效查询不再回源；布隆过滤器能在缓存之前就挡掉绝大多数不存在的 key。"
+            },
+            {
+              "text": "不存在的 key 就不缓存，每次回源查库",
+              "next": "ch72-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：不存在的 key 就不缓存，每次回源查库",
+              "why": "攻击者正好利用这一点，每次无效请求都落到数据库上。"
+            },
+            {
+              "text": "给所有缓存加同样的 1 小时过期，简单",
+              "next": "ch72-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：给所有缓存加同样的 1 小时过期，简单",
+              "why": "批量写入的缓存会在同一时刻一起过期，形成缓存雪崩，数据库瞬间压力翻倍。"
+            }
+          ]
+        },
+        "ch72-005a": {
+          "speaker": "narrator",
+          "text": "你选了：对不存在的 key 也缓存一个短 TTL 的空值，或前置布隆过滤器挡住非法 ID。\n这一步稳住了。",
+          "next": "ch72-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch72-005b": {
+          "speaker": "narrator",
+          "text": "你选了：不存在的 key 就不缓存，每次回源查库。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch72-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch72-005c": {
+          "speaker": "narrator",
+          "text": "你选了：给所有缓存加同样的 1 小时过期，简单。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch72-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch72-007": {
+          "speaker": "narrator",
+          "text": "缓存过期时间怎么设，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "给 TTL 加随机抖动（如基础值 ±20%），并让热 key 错峰过期",
+              "next": "ch72-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：给 TTL 加随机抖动（如基础值 ±20%），并让热 key 错峰过期",
+              "why": "抖动把过期时间打散，不会出现大量 key 同时失效的雪崩。"
+            },
+            {
+              "text": "统一固定 60 秒，好计算",
+              "next": "ch72-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：统一固定 60 秒，好计算",
+              "why": "定时批量刷新会让大量 key 在同一秒集体过期，请求全部回源。"
+            },
+            {
+              "text": "永不过期，靠内存扛着",
+              "next": "ch72-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：永不过期，靠内存扛着",
+              "why": "内存会被慢慢撑爆，而且数据永远不更新，用户看到过期内容。"
+            }
+          ]
+        },
+        "ch72-008a": {
+          "speaker": "narrator",
+          "text": "你选了：给 TTL 加随机抖动（如基础值 ±20%），并让热 key 错峰过期。\n这一步稳住了。",
+          "next": "ch72-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch72-008b": {
+          "speaker": "narrator",
+          "text": "你选了：统一固定 60 秒，好计算。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch72-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch72-008c": {
+          "speaker": "narrator",
+          "text": "你选了：永不过期，靠内存扛着。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch72-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch72-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch72-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch72-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch73",
+      "number": "73",
+      "title": "备份与恢复",
+      "tagline": "你一直以为每天有备份，直到真需要恢复时才发现备份任务早就失败了。",
+      "goal": "备份不是目的，能恢复才是；定期演练恢复流程。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch73-001",
+      "complete": {
+        "title": "过关：备份与恢复",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch73-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "备份与恢复",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ systemctl status backup.timer"
+            ],
+            [
+              "err",
+              "Active: failed (Result: exit-code) since 2025-11-02"
+            ]
+          ]
+        },
+        "ch73-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "备份与恢复",
+          "lines": [
+            [
+              "ok",
+              "0 3 * * * pg_dump -Fc app | aws s3 cp - s3://backups/app.dump"
+            ],
+            [
+              "dim",
+              "（异地 + 每日）"
+            ]
+          ]
+        },
+        "ch73-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "备份与恢复",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ pg_restore --list /tmp/app.dump | head -3"
+            ],
+            [
+              "ok",
+              "1; 2615 1259 TABLE public users postgres"
+            ],
+            [
+              "ok",
+              "restore drill OK in 6m"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch73-001": {
+          "speaker": "narrator",
+          "text": "你一直以为每天有备份，直到真需要恢复时才发现备份任务早就失败了。\n问题就摆在眼前。",
+          "next": "ch73-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch73-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：备份不是目的，能恢复才是；定期演练恢复流程。",
+          "next": "ch73-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch73-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch73-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch73-004": {
+          "speaker": "narrator",
+          "text": "数据库备份怎么做，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "每天 `pg_dump` 全量备份到异地存储，保留多份，并定期做恢复演练",
+              "next": "ch73-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：每天 `pg_dump` 全量备份到异地存储，保留多份，并定期做恢复演练",
+              "why": "异地保存防主机损坏，多份保留防误删，恢复演练才能证明备份真的能用。"
+            },
+            {
+              "text": "备份存在同一台服务器上，省得传",
+              "next": "ch73-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：备份存在同一台服务器上，省得传",
+              "why": "服务器磁盘坏了或被人删库，备份一起没了，等于没备。"
+            },
+            {
+              "text": "只做逻辑备份，从不演练恢复",
+              "next": "ch73-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：只做逻辑备份，从不演练恢复",
+              "why": "备份文件可能损坏、权限不对或恢复命令不熟，真出事时才发现救不回来。"
+            }
+          ]
+        },
+        "ch73-005a": {
+          "speaker": "narrator",
+          "text": "你选了：每天 `pg_dump` 全量备份到异地存储，保留多份，并定期做恢复演练。\n这一步稳住了。",
+          "next": "ch73-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch73-005b": {
+          "speaker": "narrator",
+          "text": "你选了：备份存在同一台服务器上，省得传。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch73-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch73-005c": {
+          "speaker": "narrator",
+          "text": "你选了：只做逻辑备份，从不演练恢复。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch73-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch73-007": {
+          "speaker": "narrator",
+          "text": "恢复演练时你发现恢复耗时 4 小时，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "记录恢复时间目标，优化备份方式（如 WAL 归档或增量备份），并定期实测",
+              "next": "ch73-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：记录恢复时间目标，优化备份方式（如 WAL 归档或增量备份），并定期实测",
+              "why": "知道 RTO 才能判断 4 小时是否可接受，优化后把恢复时间压到可承诺的范围。"
+            },
+            {
+              "text": "4 小时就 4 小时，反正备份有就行",
+              "next": "ch73-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：4 小时就 4 小时，反正备份有就行",
+              "why": "真出事时业务中断 4 小时，用户和收入都在流失，这个成本不能接受。"
+            },
+            {
+              "text": "改成每小时全量备份，越频繁越安全",
+              "next": "ch73-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：改成每小时全量备份，越频繁越安全",
+              "why": "全量备份很耗 IO 和存储，每小时一次会把数据库和磁盘拖垮。"
+            }
+          ]
+        },
+        "ch73-008a": {
+          "speaker": "narrator",
+          "text": "你选了：记录恢复时间目标，优化备份方式（如 WAL 归档或增量备份），并定期实测。\n这一步稳住了。",
+          "next": "ch73-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch73-008b": {
+          "speaker": "narrator",
+          "text": "你选了：4 小时就 4 小时，反正备份有就行。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch73-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch73-008c": {
+          "speaker": "narrator",
+          "text": "你选了：改成每小时全量备份，越频繁越安全。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch73-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch73-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch73-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch73-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch74",
+      "number": "74",
+      "title": "字段加密",
+      "tagline": "数据库里手机号是明文，运维导出表发给同事排查，几千个用户的号码就这么散了出去。",
+      "goal": "加密敏感字段和传输，控制谁能看到明文。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch74-001",
+      "complete": {
+        "title": "过关：字段加密",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch74-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "字段加密",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ psql -c \"SELECT phone FROM users LIMIT 3\""
+            ],
+            [
+              "err",
+              "13800138000"
+            ],
+            [
+              "err",
+              "13900139000"
+            ]
+          ]
+        },
+        "ch74-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "字段加密",
+          "lines": [
+            [
+              "ok",
+              "let ct = aes_gcm.encrypt(phone.as_bytes())?;"
+            ],
+            [
+              "ok",
+              "let idx = hmac_sha256(salt, phone);"
+            ]
+          ]
+        },
+        "ch74-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "字段加密",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ psql -c \"SELECT phone_enc FROM users LIMIT 2\""
+            ],
+            [
+              "ok",
+              "\\x9f3a...  \\x71c2..."
+            ],
+            [
+              "dim",
+              "（数据库里只有密文）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch74-001": {
+          "speaker": "narrator",
+          "text": "数据库里手机号是明文，运维导出表发给同事排查，几千个用户的号码就这么散了出去。\n问题就摆在眼前。",
+          "next": "ch74-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch74-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：加密敏感字段和传输，控制谁能看到明文。",
+          "next": "ch74-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch74-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch74-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch74-004": {
+          "speaker": "narrator",
+          "text": "手机号这类敏感字段怎么存，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用应用层字段级加密（如 `AES-GCM`）存密文，密钥放密钥管理服务，数据库只存密文和不可逆索引",
+              "next": "ch74-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用应用层字段级加密（如 `AES-GCM`）存密文，密钥放密钥管理服务，数据库只存密文和不可逆索引",
+              "why": "字段级加密让数据库和备份泄露也看不到明文，密钥单独管理，访问可以审计。"
+            },
+            {
+              "text": "只靠数据库账号密码保护，不需要字段加密",
+              "next": "ch74-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只靠数据库账号密码保护，不需要字段加密",
+              "why": "任何能查库的人（DBA、运维、泄露的备份）都能看到全部明文。"
+            },
+            {
+              "text": "把密钥和密文存在同一张表里，方便解密",
+              "next": "ch74-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把密钥和密文存在同一张表里，方便解密",
+              "why": "拿到表就拿到密钥，加密等于没做。"
+            }
+          ]
+        },
+        "ch74-005a": {
+          "speaker": "narrator",
+          "text": "你选了：用应用层字段级加密（如 `AES-GCM`）存密文，密钥放密钥管理服务，数据库只存密文和不可逆索引。\n这一步稳住了。",
+          "next": "ch74-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch74-005b": {
+          "speaker": "narrator",
+          "text": "你选了：只靠数据库账号密码保护，不需要字段加密。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch74-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch74-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把密钥和密文存在同一张表里，方便解密。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch74-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch74-007": {
+          "speaker": "narrator",
+          "text": "加密后要按手机号查找用户，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "存一个带盐的 HMAC 索引用于精确查找，明文只在内存中短暂存在",
+              "next": "ch74-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：存一个带盐的 HMAC 索引用于精确查找，明文只在内存中短暂存在",
+              "why": "HMAC 不可逆且能精确匹配，不需要解密就能定位记录。"
+            },
+            {
+              "text": "解密全表在内存里比对",
+              "next": "ch74-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：解密全表在内存里比对",
+              "why": "用户一多就要全表解密，慢得不可用，还把明文全拉进内存。"
+            },
+            {
+              "text": "把密文当普通字符串用 `LIKE` 模糊查",
+              "next": "ch74-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把密文当普通字符串用 `LIKE` 模糊查",
+              "why": "加密后的密文是随机的，模糊查询根本查不到任何东西。"
+            }
+          ]
+        },
+        "ch74-008a": {
+          "speaker": "narrator",
+          "text": "你选了：存一个带盐的 HMAC 索引用于精确查找，明文只在内存中短暂存在。\n这一步稳住了。",
+          "next": "ch74-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch74-008b": {
+          "speaker": "narrator",
+          "text": "你选了：解密全表在内存里比对。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch74-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch74-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把密文当普通字符串用 `LIKE` 模糊查。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch74-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch74-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch74-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch74-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch75",
+      "number": "75",
+      "title": "数据删除请求",
+      "tagline": "用户要求删除账号，你删了 `users` 表那一行，发现日志、备份、订单里到处还留着个人信息。",
+      "goal": "正确处理数据删除请求，兼顾合规和业务数据。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch75-001",
+      "complete": {
+        "title": "过关：数据删除请求",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch75-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "数据删除请求",
+          "lines": [
+            [
+              "warn",
+              "delete request #1024 user=alice"
+            ],
+            [
+              "warn",
+              "users row deleted"
+            ],
+            [
+              "err",
+              "orders still contain alice@example.com"
+            ]
+          ]
+        },
+        "ch75-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "数据删除请求",
+          "lines": [
+            [
+              "ok",
+              "UPDATE orders SET email = NULL, name = 'deleted-user'"
+            ],
+            [
+              "ok",
+              "WHERE user_id = $1;"
+            ]
+          ]
+        },
+        "ch75-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "数据删除请求",
+          "lines": [
+            [
+              "ok",
+              "request #1024 completed in 2h"
+            ],
+            [
+              "dim",
+              "（审计记录已保存）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch75-001": {
+          "speaker": "narrator",
+          "text": "用户要求删除账号，你删了 `users` 表那一行，发现日志、备份、订单里到处还留着个人信息。\n问题就摆在眼前。",
+          "next": "ch75-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch75-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：正确处理数据删除请求，兼顾合规和业务数据。",
+          "next": "ch75-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch75-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch75-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch75-004": {
+          "speaker": "narrator",
+          "text": "用户要求删除个人数据，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "梳理所有存有个人信息的表（用户、日志、审计、备份），按保留期限匿名化或删除，并记录处理结果",
+              "next": "ch75-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：梳理所有存有个人信息的表（用户、日志、审计、备份），按保留期限匿名化或删除，并记录处理结果",
+              "why": "个人信息散落各处，只删主表不彻底；匿名化保留业务统计又满足删除要求。"
+            },
+            {
+              "text": "只删 `users` 表那一行，其他不管",
+              "next": "ch75-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只删 `users` 表那一行，其他不管",
+              "why": "订单、日志、审计表里的姓名邮箱还在，数据删除并没有真正完成。"
+            },
+            {
+              "text": "直接物理删除所有相关记录，包括订单",
+              "next": "ch75-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：直接物理删除所有相关记录，包括订单",
+              "why": "订单删除会破坏财务报表和审计合规，该保留的要匿名化而不是删掉。"
+            }
+          ]
+        },
+        "ch75-005a": {
+          "speaker": "narrator",
+          "text": "你选了：梳理所有存有个人信息的表（用户、日志、审计、备份），按保留期限匿名化或删除，并记录处理结果。\n这一步稳住了。",
+          "next": "ch75-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch75-005b": {
+          "speaker": "narrator",
+          "text": "你选了：只删 `users` 表那一行，其他不管。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch75-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch75-005c": {
+          "speaker": "narrator",
+          "text": "你选了：直接物理删除所有相关记录，包括订单。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch75-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch75-007": {
+          "speaker": "narrator",
+          "text": "删除请求的处理时限怎么保证，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "记录请求工单和处理状态，设定期限提醒，并定期检查遗漏",
+              "next": "ch75-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：记录请求工单和处理状态，设定期限提醒，并定期检查遗漏",
+              "why": "合规要求有明确时限和可证明的处理记录，靠记忆和邮件迟早会漏。"
+            },
+            {
+              "text": "用户邮件来了就随手删，不做记录",
+              "next": "ch75-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：用户邮件来了就随手删，不做记录",
+              "why": "没人知道哪些处理过、哪些漏了，合规审计时拿不出证据。"
+            },
+            {
+              "text": "等月底集中处理，反正用户会等",
+              "next": "ch75-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：等月底集中处理，反正用户会等",
+              "why": "可能超过法定期限，而且集中处理容易漏单。"
+            }
+          ]
+        },
+        "ch75-008a": {
+          "speaker": "narrator",
+          "text": "你选了：记录请求工单和处理状态，设定期限提醒，并定期检查遗漏。\n这一步稳住了。",
+          "next": "ch75-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch75-008b": {
+          "speaker": "narrator",
+          "text": "你选了：用户邮件来了就随手删，不做记录。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch75-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch75-008c": {
+          "speaker": "narrator",
+          "text": "你选了：等月底集中处理，反正用户会等。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch75-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch75-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch75-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch75-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch76",
+      "number": "76",
+      "title": "配置校验",
+      "tagline": "服务启动成功，第一笔请求才报错：`DATABASE_URL` 拼错了，因为启动时根本没检查。",
+      "goal": "启动时校验配置，配置有问题就立刻失败。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch76-001",
+      "complete": {
+        "title": "过关：配置校验",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch76-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "配置校验",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ PORT=abc ./backend"
+            ],
+            [
+              "err",
+              "config error: PORT must be a number, got 'abc'"
+            ],
+            [
+              "err",
+              "exit code 1"
+            ]
+          ]
+        },
+        "ch76-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "配置校验",
+          "lines": [
+            [
+              "ok",
+              "#[derive(Deserialize)]"
+            ],
+            [
+              "ok",
+              "struct Config { database_url: String, port: u16 }"
+            ]
+          ]
+        },
+        "ch76-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "配置校验",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ PORT=3000 ./backend"
+            ],
+            [
+              "ok",
+              "listening on 0.0.0.0:3000"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch76-001": {
+          "speaker": "narrator",
+          "text": "服务启动成功，第一笔请求才报错：`DATABASE_URL` 拼错了，因为启动时根本没检查。\n问题就摆在眼前。",
+          "next": "ch76-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch76-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：启动时校验配置，配置有问题就立刻失败。",
+          "next": "ch76-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch76-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch76-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch76-004": {
+          "speaker": "narrator",
+          "text": "读取环境变量配置，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用 `serde` 结构体集中读取，启动时全部校验，缺失或格式错误直接退出并打印清晰错误",
+              "next": "ch76-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用 `serde` 结构体集中读取，启动时全部校验，缺失或格式错误直接退出并打印清晰错误",
+              "why": "启动时失败（fail fast）让部署立刻发现配置错误，而不是等线上请求才炸。"
+            },
+            {
+              "text": "用 `std::env::var().unwrap()` 到处现读现用",
+              "next": "ch76-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：用 `std::env::var().unwrap()` 到处现读现用",
+              "why": "散落在各处的读取无法统一校验，错误出现在请求路径里，进程直接 panic。"
+            },
+            {
+              "text": "给缺失的配置填默认值，先跑起来",
+              "next": "ch76-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：给缺失的配置填默认值，先跑起来",
+              "why": "默认值可能指向错误的数据库或关闭安全选项，问题被藏到运行时才爆发。"
+            }
+          ]
+        },
+        "ch76-005a": {
+          "speaker": "narrator",
+          "text": "你选了：用 `serde` 结构体集中读取，启动时全部校验，缺失或格式错误直接退出并打印清晰错误。\n这一步稳住了。",
+          "next": "ch76-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch76-005b": {
+          "speaker": "narrator",
+          "text": "你选了：用 `std::env::var().unwrap()` 到处现读现用。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch76-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch76-005c": {
+          "speaker": "narrator",
+          "text": "你选了：给缺失的配置填默认值，先跑起来。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch76-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch76-007": {
+          "speaker": "narrator",
+          "text": "配置里有个 `PORT` 字段，部署时写成了非数字，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用 `serde` 解析成 `u16`，解析失败时输出变量名和期望格式，退出码非零",
+              "next": "ch76-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用 `serde` 解析成 `u16`，解析失败时输出变量名和期望格式，退出码非零",
+              "why": "类型校验在启动阶段完成，错误信息直接告诉运维哪个变量写错了，修起来很快。"
+            },
+            {
+              "text": "`parse().unwrap_or(3000)`，写错就用默认端口",
+              "next": "ch76-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：`parse().unwrap_or(3000)`，写错就用默认端口",
+              "why": "服务能起来，但监听端口和预期不一致，健康检查打不到，排障反而更难。"
+            },
+            {
+              "text": "改成字符串，运行时再转数字",
+              "next": "ch76-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：改成字符串，运行时再转数字",
+              "why": "错误被推迟到请求路径里，可能每个请求都失败一次。"
+            }
+          ]
+        },
+        "ch76-008a": {
+          "speaker": "narrator",
+          "text": "你选了：用 `serde` 解析成 `u16`，解析失败时输出变量名和期望格式，退出码非零。\n这一步稳住了。",
+          "next": "ch76-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch76-008b": {
+          "speaker": "narrator",
+          "text": "你选了：`parse().unwrap_or(3000)`，写错就用默认端口。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch76-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch76-008c": {
+          "speaker": "narrator",
+          "text": "你选了：改成字符串，运行时再转数字。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch76-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch76-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch76-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch76-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch77",
+      "number": "77",
+      "title": "配置分离",
+      "tagline": "你在代码里写死了测试环境的数据库地址，上线后忘了改，服务连着测试库跑了三天。",
+      "goal": "把配置从代码里彻底分离，按环境注入，绝不在仓库里放密钥。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch77-001",
+      "complete": {
+        "title": "过关：配置分离",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch77-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "配置分离",
+          "lines": [
+            [
+              "err",
+              "const DB_URL: &str = 'postgres://localhost:5432/test';"
+            ],
+            [
+              "dim",
+              "（写死在代码里）"
+            ]
+          ]
+        },
+        "ch77-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "配置分离",
+          "lines": [
+            [
+              "out",
+              "DATABASE_URL="
+            ],
+            [
+              "out",
+              "JWT_SECRET="
+            ],
+            [
+              "dim",
+              "（.env.example 模板）"
+            ]
+          ]
+        },
+        "ch77-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "配置分离",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ sudo systemctl cat backend | grep Environment"
+            ],
+            [
+              "ok",
+              "EnvironmentFile=/etc/backend.env"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch77-001": {
+          "speaker": "narrator",
+          "text": "你在代码里写死了测试环境的数据库地址，上线后忘了改，服务连着测试库跑了三天。\n问题就摆在眼前。",
+          "next": "ch77-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch77-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：把配置从代码里彻底分离，按环境注入，绝不在仓库里放密钥。",
+          "next": "ch77-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch77-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch77-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch77-004": {
+          "speaker": "narrator",
+          "text": "不同环境的配置怎么管理，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "代码只读环境变量，部署时由 systemd 的 `EnvironmentFile` 或容器配置注入，仓库里只放 `.env.example`",
+              "next": "ch77-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：代码只读环境变量，部署时由 systemd 的 `EnvironmentFile` 或容器配置注入，仓库里只放 `.env.example`",
+              "why": "同一份构建产物在不同环境用不同配置，不会出现“忘了改地址”的部署事故。"
+            },
+            {
+              "text": "在代码里用 `if cfg!(debug_assertions)` 区分测试和生产地址",
+              "next": "ch77-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：在代码里用 `if cfg!(debug_assertions)` 区分测试和生产地址",
+              "why": "release 构建就是生产，测试和预发没法区分，地址写死还会泄露内部域名。"
+            },
+            {
+              "text": "在仓库里维护 `config.prod.toml` 和 `config.dev.toml` 两个文件",
+              "next": "ch77-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：在仓库里维护 `config.prod.toml` 和 `config.dev.toml` 两个文件",
+              "why": "生产配置进了仓库，里面的密码和地址对所有能看代码的人可见。"
+            }
+          ]
+        },
+        "ch77-005a": {
+          "speaker": "narrator",
+          "text": "你选了：代码只读环境变量，部署时由 systemd 的 `EnvironmentFile` 或容器配置注入，仓库里只放 `.env.example`。\n这一步稳住了。",
+          "next": "ch77-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch77-005b": {
+          "speaker": "narrator",
+          "text": "你选了：在代码里用 `if cfg!(debug_assertions)` 区分测试和生产地址。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch77-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch77-005c": {
+          "speaker": "narrator",
+          "text": "你选了：在仓库里维护 `config.prod.toml` 和 `config.dev.toml` 两个文件。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch77-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch77-007": {
+          "speaker": "narrator",
+          "text": "本地开发需要连数据库，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "提交 `.env.example` 列出变量名，开发者复制成 `.env` 本地填写，`.env` 被 `.gitignore` 忽略",
+              "next": "ch77-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：提交 `.env.example` 列出变量名，开发者复制成 `.env` 本地填写，`.env` 被 `.gitignore` 忽略",
+              "why": "新人一眼就知道需要哪些配置，又不会把真实密钥带进仓库。"
+            },
+            {
+              "text": "直接提交一份填好本地密码的 `.env`",
+              "next": "ch77-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接提交一份填好本地密码的 `.env`",
+              "why": "本地密码经常和线上相似，一旦泄露影响面很大，而且每个人都会被覆盖。"
+            },
+            {
+              "text": "不写示例文件，让新人自己看代码找环境变量",
+              "next": "ch77-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：不写示例文件，让新人自己看代码找环境变量",
+              "why": "新人漏配一个变量，服务起不来还要猜半天，文档也不一定更新。"
+            }
+          ]
+        },
+        "ch77-008a": {
+          "speaker": "narrator",
+          "text": "你选了：提交 `.env.example` 列出变量名，开发者复制成 `.env` 本地填写，`.env` 被 `.gitignore` 忽略。\n这一步稳住了。",
+          "next": "ch77-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch77-008b": {
+          "speaker": "narrator",
+          "text": "你选了：直接提交一份填好本地密码的 `.env`。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch77-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch77-008c": {
+          "speaker": "narrator",
+          "text": "你选了：不写示例文件，让新人自己看代码找环境变量。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch77-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch77-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch77-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch77-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch78",
+      "number": "78",
+      "title": "服务托管",
+      "tagline": "你用 `nohup ./backend &` 启动服务，机器重启后服务再也没起来，用户投诉了两天才发现。",
+      "goal": "用 systemd 托管服务，配好重启策略和日志。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch78-001",
+      "complete": {
+        "title": "过关：服务托管",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch78-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "服务托管",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ ps aux | grep backend"
+            ],
+            [
+              "dim",
+              "（重启后没有进程）"
+            ]
+          ]
+        },
+        "ch78-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "服务托管",
+          "lines": [
+            [
+              "out",
+              "[Service]"
+            ],
+            [
+              "out",
+              "ExecStart=/opt/backend/backend"
+            ],
+            [
+              "ok",
+              "Restart=on-failure"
+            ]
+          ]
+        },
+        "ch78-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "服务托管",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ systemctl status backend"
+            ],
+            [
+              "ok",
+              "Active: active (running)"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch78-001": {
+          "speaker": "narrator",
+          "text": "你用 `nohup ./backend &` 启动服务，机器重启后服务再也没起来，用户投诉了两天才发现。\n问题就摆在眼前。",
+          "next": "ch78-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch78-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：用 systemd 托管服务，配好重启策略和日志。",
+          "next": "ch78-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch78-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch78-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch78-004": {
+          "speaker": "narrator",
+          "text": "后端进程怎么托管，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "写 systemd unit：`Restart=on-failure`、`RestartSec=3`、`WantedBy=multi-user.target`，用 `journalctl` 看日志",
+              "next": "ch78-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：写 systemd unit：`Restart=on-failure`、`RestartSec=3`、`WantedBy=multi-user.target`，用 `journalctl` 看日志",
+              "why": "systemd 负责开机自启、进程崩溃自动重启和日志收集，比 `nohup` 和 `&` 可靠得多。"
+            },
+            {
+              "text": "继续用 `nohup` 加 `&`，再写个 cron 每分钟检查进程",
+              "next": "ch78-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：继续用 `nohup` 加 `&`，再写个 cron 每分钟检查进程",
+              "why": "cron 检查有延迟，进程崩了要等一分钟才拉起；机器重启也不会自动启动。"
+            },
+            {
+              "text": "用 `screen` 或 `tmux` 挂着进程",
+              "next": "ch78-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：用 `screen` 或 `tmux` 挂着进程",
+              "why": "终端会话崩溃或机器重启后进程就没了，没人知道，也不方便管理。"
+            }
+          ]
+        },
+        "ch78-005a": {
+          "speaker": "narrator",
+          "text": "你选了：写 systemd unit：`Restart=on-failure`、`RestartSec=3`、`WantedBy=multi-user.target`，用 `journalctl` 看日志。\n这一步稳住了。",
+          "next": "ch78-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch78-005b": {
+          "speaker": "narrator",
+          "text": "你选了：继续用 `nohup` 加 `&`，再写个 cron 每分钟检查进程。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch78-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch78-005c": {
+          "speaker": "narrator",
+          "text": "你选了：用 `screen` 或 `tmux` 挂着进程。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch78-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch78-007": {
+          "speaker": "narrator",
+          "text": "systemd 自动重启太频繁，5 分钟重启了 200 次，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "加 `RestartSec` 限制重启频率，必要时用 `StartLimitBurst` 和 `StartLimitIntervalSec` 熔断，先看日志修根因",
+              "next": "ch78-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：加 `RestartSec` 限制重启频率，必要时用 `StartLimitBurst` 和 `StartLimitIntervalSec` 熔断，先看日志修根因",
+              "why": "频繁重启说明启动就失败，限速能防止刷屏和资源浪费，日志里才有真正原因。"
+            },
+            {
+              "text": "把 `Restart` 改成 `no`，让它别重启了",
+              "next": "ch78-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把 `Restart` 改成 `no`，让它别重启了",
+              "why": "偶发的崩溃也不会恢复，服务挂了就永久挂着。"
+            },
+            {
+              "text": "重启次数多就把日志关掉，眼不见为净",
+              "next": "ch78-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：重启次数多就把日志关掉，眼不见为净",
+              "why": "日志正是排查根因的唯一线索，关掉之后只能盲猜。"
+            }
+          ]
+        },
+        "ch78-008a": {
+          "speaker": "narrator",
+          "text": "你选了：加 `RestartSec` 限制重启频率，必要时用 `StartLimitBurst` 和 `StartLimitIntervalSec` 熔断，先看日志修根因。\n这一步稳住了。",
+          "next": "ch78-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch78-008b": {
+          "speaker": "narrator",
+          "text": "你选了：把 `Restart` 改成 `no`，让它别重启了。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch78-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch78-008c": {
+          "speaker": "narrator",
+          "text": "你选了：重启次数多就把日志关掉，眼不见为净。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch78-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch78-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch78-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch78-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch79",
+      "number": "79",
+      "title": "优雅停机",
+      "tagline": "发布时 `systemctl restart backend`，正在处理的 30 个请求全部被硬切断，用户看到 502。",
+      "goal": "实现优雅停机：收到 SIGTERM 后停止接新请求，等处理中的请求完成。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch79-001",
+      "complete": {
+        "title": "过关：优雅停机",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch79-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "优雅停机",
+          "lines": [
+            [
+              "warn",
+              "SIGTERM received"
+            ],
+            [
+              "err",
+              "30 requests aborted"
+            ]
+          ]
+        },
+        "ch79-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "优雅停机",
+          "lines": [
+            [
+              "ok",
+              "axum::serve(listener, app)"
+            ],
+            [
+              "ok",
+              "    .with_graceful_shutdown(shutdown_signal())"
+            ],
+            [
+              "dim",
+              "    .await?;"
+            ]
+          ]
+        },
+        "ch79-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "优雅停机",
+          "lines": [
+            [
+              "ok",
+              "shutdown: waiting for 2 active requests"
+            ],
+            [
+              "ok",
+              "pool closed, bye"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch79-001": {
+          "speaker": "narrator",
+          "text": "发布时 `systemctl restart backend`，正在处理的 30 个请求全部被硬切断，用户看到 502。\n问题就摆在眼前。",
+          "next": "ch79-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch79-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：实现优雅停机：收到 SIGTERM 后停止接新请求，等处理中的请求完成。",
+          "next": "ch79-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch79-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch79-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch79-004": {
+          "speaker": "narrator",
+          "text": "发布时如何避免请求被切断，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "监听 `SIGTERM`，用 `axum::serve(...).with_graceful_shutdown(signal)` 等现有连接处理完再退出",
+              "next": "ch79-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：监听 `SIGTERM`，用 `axum::serve(...).with_graceful_shutdown(signal)` 等现有连接处理完再退出",
+              "why": "systemd 先发 SIGTERM，优雅停机让处理中的请求自然结束，新请求由代理转给其他实例或稍后重试。"
+            },
+            {
+              "text": "直接 `kill -9` 或让进程被立即杀死",
+              "next": "ch79-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接 `kill -9` 或让进程被立即杀死",
+              "why": "连接被硬断开，客户端收不到响应，还可能留下写了一半的数据库状态。"
+            },
+            {
+              "text": "停机时先睡 10 秒再退出，假装优雅",
+              "next": "ch79-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：停机时先睡 10 秒再退出，假装优雅",
+              "why": "睡眠期间新请求还在进来，10 秒后照样被切断，问题没解决。"
+            }
+          ]
+        },
+        "ch79-005a": {
+          "speaker": "narrator",
+          "text": "你选了：监听 `SIGTERM`，用 `axum::serve(...).with_graceful_shutdown(signal)` 等现有连接处理完再退出。\n这一步稳住了。",
+          "next": "ch79-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch79-005b": {
+          "speaker": "narrator",
+          "text": "你选了：直接 `kill -9` 或让进程被立即杀死。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch79-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch79-005c": {
+          "speaker": "narrator",
+          "text": "你选了：停机时先睡 10 秒再退出，假装优雅。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch79-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch79-007": {
+          "speaker": "narrator",
+          "text": "停机信号发出后，数据库连接和后台任务怎么处理，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "给停机设总超时（如 15 秒），超时后强制退出；关闭前 `pool.close().await` 并等待后台任务结束",
+              "next": "ch79-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：给停机设总超时（如 15 秒），超时后强制退出；关闭前 `pool.close().await` 并等待后台任务结束",
+              "why": "总超时保证进程最终能退出，`pool.close()` 等待借出的连接归还，后台任务不会被半路杀掉。"
+            },
+            {
+              "text": "收到信号立刻 `process::exit(0)`",
+              "next": "ch79-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：收到信号立刻 `process::exit(0)`",
+              "why": "所有正在写的操作被强制中断，数据可能只写了一半。"
+            },
+            {
+              "text": "无限等待所有请求结束，不设超时",
+              "next": "ch79-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：无限等待所有请求结束，不设超时",
+              "why": "一个卡死的连接会让进程永远退不出去，systemd 最后只能强杀。"
+            }
+          ]
+        },
+        "ch79-008a": {
+          "speaker": "narrator",
+          "text": "你选了：给停机设总超时（如 15 秒），超时后强制退出；关闭前 `pool.close().await` 并等待后台任务结束。\n这一步稳住了。",
+          "next": "ch79-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch79-008b": {
+          "speaker": "narrator",
+          "text": "你选了：收到信号立刻 `process::exit(0)`。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch79-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch79-008c": {
+          "speaker": "narrator",
+          "text": "你选了：无限等待所有请求结束，不设超时。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch79-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch79-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch79-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch79-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch80",
+      "number": "80",
+      "title": "健康检查",
+      "tagline": "你的 `/health` 永远返回 200，数据库挂了、依赖全断，负载均衡还是把流量往里送。",
+      "goal": "区分 liveness 与 readiness，让健康检查真正反映服务状态。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch80-001",
+      "complete": {
+        "title": "过关：健康检查",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch80-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "健康检查",
+          "lines": [
+            [
+              "ok",
+              "GET /health 200 {\"status\":\"ok\"}"
+            ],
+            [
+              "dim",
+              "（数据库其实已经挂了）"
+            ]
+          ]
+        },
+        "ch80-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "健康检查",
+          "lines": [
+            [
+              "ok",
+              "async fn ready(State(state): State<AppState>) -> StatusCode {"
+            ],
+            [
+              "ok",
+              "    sqlx::query(\"SELECT 1\").execute(&state.pool).await"
+            ],
+            [
+              "dim",
+              "}"
+            ]
+          ]
+        },
+        "ch80-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "健康检查",
+          "lines": [
+            [
+              "warn",
+              "GET /health/ready 503"
+            ],
+            [
+              "out",
+              "{\"status\":\"degraded\"}"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch80-001": {
+          "speaker": "narrator",
+          "text": "你的 `/health` 永远返回 200，数据库挂了、依赖全断，负载均衡还是把流量往里送。\n问题就摆在眼前。",
+          "next": "ch80-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch80-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：区分 liveness 与 readiness，让健康检查真正反映服务状态。",
+          "next": "ch80-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch80-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch80-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch80-004": {
+          "speaker": "narrator",
+          "text": "`/health` 检查什么，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "拆成 `/health/live`（进程活着就 200）和 `/health/ready`（检查数据库连接、关键依赖可达才 200）",
+              "next": "ch80-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：拆成 `/health/live`（进程活着就 200）和 `/health/ready`（检查数据库连接、关键依赖可达才 200）",
+              "why": "liveness 用来判断要不要重启进程，readiness 用来判断能不能接流量；混在一起会导致依赖抖动时把正常进程反复重启。"
+            },
+            {
+              "text": "一个 `/health` 里检查所有依赖，任何一项失败都返回 500",
+              "next": "ch80-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：一个 `/health` 里检查所有依赖，任何一项失败都返回 500",
+              "why": "数据库短暂抖动会让编排系统以为进程挂了而反复重启，雪上加霜。"
+            },
+            {
+              "text": "`/health` 固定返回 200，不做检查",
+              "next": "ch80-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：`/health` 固定返回 200，不做检查",
+              "why": "负载均衡和监控都被骗过，服务不可用却没人知道。"
+            }
+          ]
+        },
+        "ch80-005a": {
+          "speaker": "narrator",
+          "text": "你选了：拆成 `/health/live`（进程活着就 200）和 `/health/ready`（检查数据库连接、关键依赖可达才 200）。\n这一步稳住了。",
+          "next": "ch80-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch80-005b": {
+          "speaker": "narrator",
+          "text": "你选了：一个 `/health` 里检查所有依赖，任何一项失败都返回 500。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch80-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch80-005c": {
+          "speaker": "narrator",
+          "text": "你选了：`/health` 固定返回 200，不做检查。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch80-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch80-007": {
+          "speaker": "narrator",
+          "text": "readiness 检查数据库时要不要做真实查询，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "做一次带超时的轻量查询（如 `SELECT 1`），缓存结果几秒，避免健康检查本身压垮数据库",
+              "next": "ch80-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：做一次带超时的轻量查询（如 `SELECT 1`），缓存结果几秒，避免健康检查本身压垮数据库",
+              "why": "真实查询能发现连接断开；缓存几秒防止探测频率太高，健康检查自己变成负载。"
+            },
+            {
+              "text": "只检查连接池句柄是否存在",
+              "next": "ch80-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只检查连接池句柄是否存在",
+              "why": "连接池对象一直在内存里，数据库挂了它也不会消失，检查毫无意义。"
+            },
+            {
+              "text": "每次探测都跑一条 `SELECT * FROM users` 全表查询",
+              "next": "ch80-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：每次探测都跑一条 `SELECT * FROM users` 全表查询",
+              "why": "探测本身就成了重查询，高频率下直接把数据库拖慢。"
+            }
+          ]
+        },
+        "ch80-008a": {
+          "speaker": "narrator",
+          "text": "你选了：做一次带超时的轻量查询（如 `SELECT 1`），缓存结果几秒，避免健康检查本身压垮数据库。\n这一步稳住了。",
+          "next": "ch80-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch80-008b": {
+          "speaker": "narrator",
+          "text": "你选了：只检查连接池句柄是否存在。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch80-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch80-008c": {
+          "speaker": "narrator",
+          "text": "你选了：每次探测都跑一条 `SELECT * FROM users` 全表查询。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch80-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch80-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch80-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch80-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch81",
+      "number": "81",
+      "title": "指标标签",
+      "tagline": "你在 Prometheus 指标里把用户 ID 当标签，内存一周涨了 8GB。",
+      "goal": "正确使用指标标签，避免高基数把监控系统拖垮。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch81-001",
+      "complete": {
+        "title": "过关：指标标签",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch81-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "指标标签",
+          "lines": [
+            [
+              "err",
+              "http_requests_total{user_id='42', request_id='7f3a'}"
+            ],
+            [
+              "dim",
+              "（基数爆炸）"
+            ]
+          ]
+        },
+        "ch81-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "指标标签",
+          "lines": [
+            [
+              "ok",
+              "http_requests_total{method='GET', route='/api/users/:id', status='200'}"
+            ],
+            [
+              "dim",
+              "（低基数标签）"
+            ]
+          ]
+        },
+        "ch81-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "指标标签",
+          "lines": [
+            [
+              "ok",
+              "series count: 120"
+            ],
+            [
+              "dim",
+              "（之前 40 万）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch81-001": {
+          "speaker": "narrator",
+          "text": "你在 Prometheus 指标里把用户 ID 当标签，内存一周涨了 8GB。\n问题就摆在眼前。",
+          "next": "ch81-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch81-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：正确使用指标标签，避免高基数把监控系统拖垮。",
+          "next": "ch81-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch81-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch81-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch81-004": {
+          "speaker": "narrator",
+          "text": "请求计数指标怎么打标签，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "只打低基数标签：方法、路由模板、状态码，例如 `http_requests_total{method='GET',route='/api/users/:id',status='200'}`",
+              "next": "ch81-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：只打低基数标签：方法、路由模板、状态码，例如 `http_requests_total{method='GET',route='/api/users/:id',status='200'}`",
+              "why": "每个标签组合都会生成一条时间序列，标签基数低才可控；用户 ID 这类高基数字段会让序列爆炸。"
+            },
+            {
+              "text": "把用户 ID、请求 ID 都作为标签，方便精确排查",
+              "next": "ch81-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把用户 ID、请求 ID 都作为标签，方便精确排查",
+              "why": "用户有几十万，时间序列数量瞬间爆炸，Prometheus 内存和查询都会崩。"
+            },
+            {
+              "text": "把完整 URL 带查询参数当标签",
+              "next": "ch81-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把完整 URL 带查询参数当标签",
+              "why": "每个不同的查询参数都算新序列，基数同样失控。"
+            }
+          ]
+        },
+        "ch81-005a": {
+          "speaker": "narrator",
+          "text": "你选了：只打低基数标签：方法、路由模板、状态码，例如 `http_requests_total{method='GET',route='/api/users/:id',status='200'}`。\n这一步稳住了。",
+          "next": "ch81-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch81-005b": {
+          "speaker": "narrator",
+          "text": "你选了：把用户 ID、请求 ID 都作为标签，方便精确排查。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch81-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch81-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把完整 URL 带查询参数当标签。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch81-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch81-007": {
+          "speaker": "narrator",
+          "text": "想按用户排查单次请求，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用 `request_id` 和日志 / tracing 链路关联，指标只做聚合统计",
+              "next": "ch81-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用 `request_id` 和日志 / tracing 链路关联，指标只做聚合统计",
+              "why": "日志和链路适合记录个体事件，指标适合聚合趋势，各司其职。"
+            },
+            {
+              "text": "把用户信息写进指标标签里",
+              "next": "ch81-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把用户信息写进指标标签里",
+              "why": "高基数问题，还会把用户数据暴露在监控系统里。"
+            },
+            {
+              "text": "关掉指标，只靠日志",
+              "next": "ch81-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：关掉指标，只靠日志",
+              "why": "日志成本高、不适合做趋势和告警，监控面板会变得很慢。"
+            }
+          ]
+        },
+        "ch81-008a": {
+          "speaker": "narrator",
+          "text": "你选了：用 `request_id` 和日志 / tracing 链路关联，指标只做聚合统计。\n这一步稳住了。",
+          "next": "ch81-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch81-008b": {
+          "speaker": "narrator",
+          "text": "你选了：把用户信息写进指标标签里。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch81-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch81-008c": {
+          "speaker": "narrator",
+          "text": "你选了：关掉指标，只靠日志。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch81-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch81-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch81-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch81-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch82",
+      "number": "82",
+      "title": "日志级别",
+      "tagline": "生产环境开着 `RUST_LOG=debug`，一天写了 80GB 日志，磁盘满了服务跟着挂了。",
+      "goal": "正确设置日志级别和采样，既看得清问题又不把磁盘写爆。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch82-001",
+      "complete": {
+        "title": "过关：日志级别",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch82-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "日志级别",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ df -h /"
+            ],
+            [
+              "err",
+              "/dev/vda1 100% /"
+            ],
+            [
+              "dim",
+              "（日志写了 80GB）"
+            ]
+          ]
+        },
+        "ch82-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "日志级别",
+          "lines": [
+            [
+              "ok",
+              "RUST_LOG=info"
+            ],
+            [
+              "dim",
+              "（需要时 RUST_LOG=backend=debug）"
+            ]
+          ]
+        },
+        "ch82-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "日志级别",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ df -h /"
+            ],
+            [
+              "ok",
+              "/dev/vda1 42% /"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch82-001": {
+          "speaker": "narrator",
+          "text": "生产环境开着 `RUST_LOG=debug`，一天写了 80GB 日志，磁盘满了服务跟着挂了。\n问题就摆在眼前。",
+          "next": "ch82-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch82-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：正确设置日志级别和采样，既看得清问题又不把磁盘写爆。",
+          "next": "ch82-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch82-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch82-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch82-004": {
+          "speaker": "narrator",
+          "text": "生产环境的日志级别怎么设，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "默认 `info`，排查时临时调成 `debug` 或按模块开启，用完调回，并配置日志轮转",
+              "next": "ch82-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：默认 `info`，排查时临时调成 `debug` 或按模块开启，用完调回，并配置日志轮转",
+              "why": "`info` 记录关键业务和错误，量可控；`debug` 留给排查，日志轮转防止磁盘被写满。"
+            },
+            {
+              "text": "生产一直开 `trace`，出问题时信息最全",
+              "next": "ch82-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：生产一直开 `trace`，出问题时信息最全",
+              "why": "每个请求几百行日志，磁盘和 IO 很快被写满，真正有用的信息被淹没。"
+            },
+            {
+              "text": "只保留 `error`，其他全部丢掉",
+              "next": "ch82-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：只保留 `error`，其他全部丢掉",
+              "why": "出问题时看不到请求路径和上下文，只能靠猜，排查效率极低。"
+            }
+          ]
+        },
+        "ch82-005a": {
+          "speaker": "narrator",
+          "text": "你选了：默认 `info`，排查时临时调成 `debug` 或按模块开启，用完调回，并配置日志轮转。\n这一步稳住了。",
+          "next": "ch82-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch82-005b": {
+          "speaker": "narrator",
+          "text": "你选了：生产一直开 `trace`，出问题时信息最全。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch82-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch82-005c": {
+          "speaker": "narrator",
+          "text": "你选了：只保留 `error`，其他全部丢掉。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch82-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch82-007": {
+          "speaker": "narrator",
+          "text": "高频请求日志刷屏，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "对正常请求做采样或只记录慢请求和错误，保留 `request_id` 便于关联",
+              "next": "ch82-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：对正常请求做采样或只记录慢请求和错误，保留 `request_id` 便于关联",
+              "why": "采样把日志量降下来，慢请求和错误全量保留，不影响排查。"
+            },
+            {
+              "text": "每个请求的完整请求体和响应体都打出来",
+              "next": "ch82-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：每个请求的完整请求体和响应体都打出来",
+              "why": "日志体积暴涨，还可能把密码、令牌等敏感信息写进日志。"
+            },
+            {
+              "text": "把正常请求的日志全部删掉",
+              "next": "ch82-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把正常请求的日志全部删掉",
+              "why": "流量突增或异常行为就看不出来了，问题出现时没有基线可对比。"
+            }
+          ]
+        },
+        "ch82-008a": {
+          "speaker": "narrator",
+          "text": "你选了：对正常请求做采样或只记录慢请求和错误，保留 `request_id` 便于关联。\n这一步稳住了。",
+          "next": "ch82-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch82-008b": {
+          "speaker": "narrator",
+          "text": "你选了：每个请求的完整请求体和响应体都打出来。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch82-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch82-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把正常请求的日志全部删掉。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch82-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch82-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch82-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch82-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch83",
+      "number": "83",
+      "title": "告警阈值",
+      "tagline": "你的告警群每天响 300 次，大家早就开了免打扰，真正出事那次没人看。",
+      "goal": "设置合理的告警阈值和分级，避免告警疲劳。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch83-001",
+      "complete": {
+        "title": "过关：告警阈值",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch83-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "告警阈值",
+          "lines": [
+            [
+              "warn",
+              "[ALERT] CPU 51% (daily x280)"
+            ],
+            [
+              "dim",
+              "（没人看了）"
+            ]
+          ]
+        },
+        "ch83-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "告警阈值",
+          "lines": [
+            [
+              "ok",
+              "alert: error_rate > 5% for 5m"
+            ],
+            [
+              "ok",
+              "severity: critical"
+            ]
+          ]
+        },
+        "ch83-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "告警阈值",
+          "lines": [
+            [
+              "err",
+              "[CRITICAL] error_rate 12% since 03:12"
+            ],
+            [
+              "ok",
+              "runbook: /docs/runbooks/5xx.md"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch83-001": {
+          "speaker": "narrator",
+          "text": "你的告警群每天响 300 次，大家早就开了免打扰，真正出事那次没人看。\n问题就摆在眼前。",
+          "next": "ch83-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch83-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：设置合理的告警阈值和分级，避免告警疲劳。",
+          "next": "ch83-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch83-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch83-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch83-004": {
+          "speaker": "narrator",
+          "text": "CPU 告警怎么设，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "按“持续一段时间超过阈值”告警（如 5 分钟 CPU > 90%），并结合错误率和延迟等用户体验指标",
+              "next": "ch83-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：按“持续一段时间超过阈值”告警（如 5 分钟 CPU > 90%），并结合错误率和延迟等用户体验指标",
+              "why": "瞬时尖峰是正常现象，持续超标才说明有问题；用户能感知的错误率和延迟才是关键指标。"
+            },
+            {
+              "text": "CPU 超过 50% 就立刻告警",
+              "next": "ch83-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：CPU 超过 50% 就立刻告警",
+              "why": "正常流量就能触发，告警天天响，很快就没人看了。"
+            },
+            {
+              "text": "只监控服务器指标，不看业务错误率",
+              "next": "ch83-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：只监控服务器指标，不看业务错误率",
+              "why": "CPU 正常但接口全返回 500 的情况很常见，只看机器指标会漏掉真正的故障。"
+            }
+          ]
+        },
+        "ch83-005a": {
+          "speaker": "narrator",
+          "text": "你选了：按“持续一段时间超过阈值”告警（如 5 分钟 CPU > 90%），并结合错误率和延迟等用户体验指标。\n这一步稳住了。",
+          "next": "ch83-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch83-005b": {
+          "speaker": "narrator",
+          "text": "你选了：CPU 超过 50% 就立刻告警。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch83-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch83-005c": {
+          "speaker": "narrator",
+          "text": "你选了：只监控服务器指标，不看业务错误率。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch83-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch83-007": {
+          "speaker": "narrator",
+          "text": "告警消息发到哪里，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "按严重程度分级：严重故障电话/短信，一般问题进工单或次日处理，并在告警里附带排查链接和运行手册",
+              "next": "ch83-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：按严重程度分级：严重故障电话/短信，一般问题进工单或次日处理，并在告警里附带排查链接和运行手册",
+              "why": "分级让紧急问题被立刻看到，非紧急问题不打扰人；排查信息齐全能缩短处理时间。"
+            },
+            {
+              "text": "所有告警都发到同一个群，响铃 + @所有人",
+              "next": "ch83-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：所有告警都发到同一个群，响铃 + @所有人",
+              "why": "噪音太大，所有人都会习惯性忽略，包括真正的严重告警。"
+            },
+            {
+              "text": "只记录日志不设告警，等用户投诉",
+              "next": "ch83-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：只记录日志不设告警，等用户投诉",
+              "why": "用户投诉时故障已经影响业务，损失已经发生。"
+            }
+          ]
+        },
+        "ch83-008a": {
+          "speaker": "narrator",
+          "text": "你选了：按严重程度分级：严重故障电话/短信，一般问题进工单或次日处理，并在告警里附带排查链接和运行手册。\n这一步稳住了。",
+          "next": "ch83-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch83-008b": {
+          "speaker": "narrator",
+          "text": "你选了：所有告警都发到同一个群，响铃 + @所有人。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch83-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch83-008c": {
+          "speaker": "narrator",
+          "text": "你选了：只记录日志不设告警，等用户投诉。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch83-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch83-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch83-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch83-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch84",
+      "number": "84",
+      "title": "灰度发布",
+      "tagline": "新版本全量上线 5 分钟，错误率飙升，所有用户同时受影响。",
+      "goal": "用灰度发布逐步放量，出问题及时止损。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch84-001",
+      "complete": {
+        "title": "过关：灰度发布",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch84-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "灰度发布",
+          "lines": [
+            [
+              "warn",
+              "canary 1% -> 10%"
+            ],
+            [
+              "err",
+              "p99 latency 30ms -> 210ms"
+            ]
+          ]
+        },
+        "ch84-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "灰度发布",
+          "lines": [
+            [
+              "ok",
+              "if canary_error_rate > 2% { rollback(); }"
+            ],
+            [
+              "dim",
+              "（异常立即回滚）"
+            ]
+          ]
+        },
+        "ch84-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "灰度发布",
+          "lines": [
+            [
+              "ok",
+              "rollback complete: 100% traffic on v1.0.0"
+            ],
+            [
+              "dim",
+              "（问题被挡在 1% 用户内）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch84-001": {
+          "speaker": "narrator",
+          "text": "新版本全量上线 5 分钟，错误率飙升，所有用户同时受影响。\n问题就摆在眼前。",
+          "next": "ch84-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch84-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：用灰度发布逐步放量，出问题及时止损。",
+          "next": "ch84-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch84-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch84-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch84-004": {
+          "speaker": "narrator",
+          "text": "新版本上线怎么放量，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "先放 1% 流量观察错误率和延迟，指标正常再逐步加到 10%、50%、100%，异常立即回滚",
+              "next": "ch84-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：先放 1% 流量观察错误率和延迟，指标正常再逐步加到 10%、50%、100%，异常立即回滚",
+              "why": "小流量暴露问题时影响面很小，指标驱动放量比“感觉没问题”可靠得多。"
+            },
+            {
+              "text": "测试通过就直接全量发布",
+              "next": "ch84-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：测试通过就直接全量发布",
+              "why": "测试覆盖不了真实流量和数据，一旦有问题所有用户一起受影响。"
+            },
+            {
+              "text": "灰度只看有没有用户投诉",
+              "next": "ch84-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：灰度只看有没有用户投诉",
+              "why": "用户很少主动投诉，等投诉来了错误率可能已经很高了。"
+            }
+          ]
+        },
+        "ch84-005a": {
+          "speaker": "narrator",
+          "text": "你选了：先放 1% 流量观察错误率和延迟，指标正常再逐步加到 10%、50%、100%，异常立即回滚。\n这一步稳住了。",
+          "next": "ch84-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch84-005b": {
+          "speaker": "narrator",
+          "text": "你选了：测试通过就直接全量发布。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch84-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch84-005c": {
+          "speaker": "narrator",
+          "text": "你选了：灰度只看有没有用户投诉。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch84-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch84-007": {
+          "speaker": "narrator",
+          "text": "灰度期间发现新版本延迟升高，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "立刻把流量切回旧版本，保留现场日志和指标，定位原因后再放量",
+              "next": "ch84-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：立刻把流量切回旧版本，保留现场日志和指标，定位原因后再放量",
+              "why": "止损优先，回滚比现场调试快；保留现场才能找到真正原因。"
+            },
+            {
+              "text": "继续观察一会儿，说不定延迟会自己降下来",
+              "next": "ch84-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：继续观察一会儿，说不定延迟会自己降下来",
+              "why": "问题通常不会自己消失，继续放量只会让更多用户受影响。"
+            },
+            {
+              "text": "关掉新版本的日志，避免暴露问题",
+              "next": "ch84-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：关掉新版本的日志，避免暴露问题",
+              "why": "日志正是排查问题的依据，关掉之后回滚了也不知道为什么慢。"
+            }
+          ]
+        },
+        "ch84-008a": {
+          "speaker": "narrator",
+          "text": "你选了：立刻把流量切回旧版本，保留现场日志和指标，定位原因后再放量。\n这一步稳住了。",
+          "next": "ch84-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch84-008b": {
+          "speaker": "narrator",
+          "text": "你选了：继续观察一会儿，说不定延迟会自己降下来。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch84-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch84-008c": {
+          "speaker": "narrator",
+          "text": "你选了：关掉新版本的日志，避免暴露问题。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch84-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch84-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch84-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch84-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch85",
+      "number": "85",
+      "title": "回滚策略",
+      "tagline": "新版本上线出 bug，你想回滚，却发现数据库迁移已经把旧代码依赖的字段删了。",
+      "goal": "确保每次发布都能回滚：代码回滚和数据库迁移都要向前兼容。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch85-001",
+      "complete": {
+        "title": "过关：回滚策略",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch85-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "回滚策略",
+          "lines": [
+            [
+              "err",
+              "rollback failed: column \"nickname\" does not exist"
+            ],
+            [
+              "dim",
+              "（迁移已删除旧列）"
+            ]
+          ]
+        },
+        "ch85-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "回滚策略",
+          "lines": [
+            [
+              "ok",
+              "ALTER TABLE users ADD COLUMN display_name TEXT;"
+            ],
+            [
+              "dim",
+              "-- 双写一段时间后再删除旧列"
+            ]
+          ]
+        },
+        "ch85-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "回滚策略",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ systemctl restart backend"
+            ],
+            [
+              "ok",
+              "rollback to v1.0.0 succeeded in 4s"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch85-001": {
+          "speaker": "narrator",
+          "text": "新版本上线出 bug，你想回滚，却发现数据库迁移已经把旧代码依赖的字段删了。\n问题就摆在眼前。",
+          "next": "ch85-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch85-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：确保每次发布都能回滚：代码回滚和数据库迁移都要向前兼容。",
+          "next": "ch85-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch85-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch85-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch85-004": {
+          "speaker": "narrator",
+          "text": "发布前怎么保证能回滚，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "保留上一版二进制，迁移采用扩展-收缩：先加新列并双写，旧代码仍能工作，确认后再删旧列",
+              "next": "ch85-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：保留上一版二进制，迁移采用扩展-收缩：先加新列并双写，旧代码仍能工作，确认后再删旧列",
+              "why": "代码回滚只需要换二进制，只要数据库还兼容旧代码，回滚就是几秒钟的事。"
+            },
+            {
+              "text": "迁移里直接改列名、删列，一次到位",
+              "next": "ch85-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：迁移里直接改列名、删列，一次到位",
+              "why": "旧代码立刻无法工作，回滚旧版本时查询直接报错，恢复时间被拉长。"
+            },
+            {
+              "text": "不做迁移，代码里直接兼容两种表结构",
+              "next": "ch85-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：不做迁移，代码里直接兼容两种表结构",
+              "why": "代码会越来越乱，而且总有一版表结构和代码不匹配，迟早出问题。"
+            }
+          ]
+        },
+        "ch85-005a": {
+          "speaker": "narrator",
+          "text": "你选了：保留上一版二进制，迁移采用扩展-收缩：先加新列并双写，旧代码仍能工作，确认后再删旧列。\n这一步稳住了。",
+          "next": "ch85-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch85-005b": {
+          "speaker": "narrator",
+          "text": "你选了：迁移里直接改列名、删列，一次到位。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch85-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch85-005c": {
+          "speaker": "narrator",
+          "text": "你选了：不做迁移，代码里直接兼容两种表结构。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch85-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch85-007": {
+          "speaker": "narrator",
+          "text": "回滚之后数据库里已经有新版本写入的数据，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "设计变更时就保证旧代码能读取新数据（新字段可空、有默认值），回滚后不丢数据",
+              "next": "ch85-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：设计变更时就保证旧代码能读取新数据（新字段可空、有默认值），回滚后不丢数据",
+              "why": "向前兼容的数据格式让新旧代码可以共存，回滚不需要清理数据。"
+            },
+            {
+              "text": "回滚时顺便把新字段的数据全部删掉",
+              "next": "ch85-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：回滚时顺便把新字段的数据全部删掉",
+              "why": "新版本已经写入了用户数据，删掉就是真实数据丢失，而且不可恢复。"
+            },
+            {
+              "text": "回滚前先手动改库，把新数据迁回旧格式",
+              "next": "ch85-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：回滚前先手动改库，把新数据迁回旧格式",
+              "why": "紧急情况下手动改库风险极高，容易改错或漏数据。"
+            }
+          ]
+        },
+        "ch85-008a": {
+          "speaker": "narrator",
+          "text": "你选了：设计变更时就保证旧代码能读取新数据（新字段可空、有默认值），回滚后不丢数据。\n这一步稳住了。",
+          "next": "ch85-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch85-008b": {
+          "speaker": "narrator",
+          "text": "你选了：回滚时顺便把新字段的数据全部删掉。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch85-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch85-008c": {
+          "speaker": "narrator",
+          "text": "你选了：回滚前先手动改库，把新数据迁回旧格式。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch85-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch85-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch85-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch85-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch86",
+      "number": "86",
+      "title": "零停机部署",
+      "tagline": "每次发布 `systemctl restart` 都要断 3 秒，用户总能刷到 502。",
+      "goal": "用蓝绿或滚动部署实现零停机发布。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch86-001",
+      "complete": {
+        "title": "过关：零停机部署",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch86-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "零停机部署",
+          "lines": [
+            [
+              "err",
+              "restarting backend: 502 for 3s"
+            ],
+            [
+              "dim",
+              "（每次发布都断几秒）"
+            ]
+          ]
+        },
+        "ch86-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "零停机部署",
+          "lines": [
+            [
+              "out",
+              "upstream backend {"
+            ],
+            [
+              "ok",
+              "    server 127.0.0.1:3000;"
+            ],
+            [
+              "dim",
+              "    server 127.0.0.1:3001 backup;"
+            ]
+          ]
+        },
+        "ch86-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "零停机部署",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ nginx -s reload"
+            ],
+            [
+              "ok",
+              "new version serving 0 errors"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch86-001": {
+          "speaker": "narrator",
+          "text": "每次发布 `systemctl restart` 都要断 3 秒，用户总能刷到 502。\n问题就摆在眼前。",
+          "next": "ch86-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch86-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：用蓝绿或滚动部署实现零停机发布。",
+          "next": "ch86-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch86-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch86-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch86-004": {
+          "speaker": "narrator",
+          "text": "只有一台服务器，怎么做到零停机发布，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用反向代理切流：旧版本继续服务，新版本在另一个端口启动并通过健康检查后切换 upstream，再停旧版本",
+              "next": "ch86-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用反向代理切流：旧版本继续服务，新版本在另一个端口启动并通过健康检查后切换 upstream，再停旧版本",
+              "why": "新旧版本并存，代理只在健康检查通过后切流，用户不会碰到连接被拒绝的瞬间。"
+            },
+            {
+              "text": "停掉旧服务，启动新服务，中间几秒断了就断了",
+              "next": "ch86-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：停掉旧服务，启动新服务，中间几秒断了就断了",
+              "why": "每次发布都产生错误和投诉，频繁发布时用户体感极差。"
+            },
+            {
+              "text": "用 `kill -9` 后再起新进程，快一点",
+              "next": "ch86-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：用 `kill -9` 后再起新进程，快一点",
+              "why": "强杀会切断正在处理的请求，还可能留下损坏的数据和文件。"
+            }
+          ]
+        },
+        "ch86-005a": {
+          "speaker": "narrator",
+          "text": "你选了：用反向代理切流：旧版本继续服务，新版本在另一个端口启动并通过健康检查后切换 upstream，再停旧版本。\n这一步稳住了。",
+          "next": "ch86-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch86-005b": {
+          "speaker": "narrator",
+          "text": "你选了：停掉旧服务，启动新服务，中间几秒断了就断了。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch86-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch86-005c": {
+          "speaker": "narrator",
+          "text": "你选了：用 `kill -9` 后再起新进程，快一点。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch86-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch86-007": {
+          "speaker": "narrator",
+          "text": "新版本启动失败了，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "代理保持旧版本 upstream 不变，部署脚本报错退出，旧版本继续服务",
+              "next": "ch86-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：代理保持旧版本 upstream 不变，部署脚本报错退出，旧版本继续服务",
+              "why": "健康检查没通过就不切流，故障被挡在发布阶段，用户完全无感。"
+            },
+            {
+              "text": "先停旧版本再启动新版本，反正回滚也一样",
+              "next": "ch86-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：先停旧版本再启动新版本，反正回滚也一样",
+              "why": "新版本起不来时旧版本已经停了，直接变成全站不可用。"
+            },
+            {
+              "text": "新版本启动失败就自动重试 10 次，不管旧版本",
+              "next": "ch86-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：新版本启动失败就自动重试 10 次，不管旧版本",
+              "why": "重试期间没有服务在跑，用户已经看到错误，问题只会更久。"
+            }
+          ]
+        },
+        "ch86-008a": {
+          "speaker": "narrator",
+          "text": "你选了：代理保持旧版本 upstream 不变，部署脚本报错退出，旧版本继续服务。\n这一步稳住了。",
+          "next": "ch86-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch86-008b": {
+          "speaker": "narrator",
+          "text": "你选了：先停旧版本再启动新版本，反正回滚也一样。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch86-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch86-008c": {
+          "speaker": "narrator",
+          "text": "你选了：新版本启动失败就自动重试 10 次，不管旧版本。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch86-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch86-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch86-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch86-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch87",
+      "number": "87",
+      "title": "容器构建",
+      "tagline": "你的 Dockerfile 把整个源码和 `target/` 一起 COPY 进去，镜像 1.8GB，每次构建还要重新下载依赖。",
+      "goal": "用多阶段构建和正确的层顺序减小镜像、加速构建。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch87-001",
+      "complete": {
+        "title": "过关：容器构建",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch87-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "容器构建",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ docker images backend"
+            ],
+            [
+              "err",
+              "backend latest 1.82GB"
+            ]
+          ]
+        },
+        "ch87-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "容器构建",
+          "lines": [
+            [
+              "out",
+              "FROM rust:1.80 AS builder"
+            ],
+            [
+              "out",
+              "FROM debian:bookworm-slim"
+            ],
+            [
+              "ok",
+              "COPY --from=builder /app/target/release/backend /usr/local/bin/backend"
+            ]
+          ]
+        },
+        "ch87-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "容器构建",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ docker images backend"
+            ],
+            [
+              "ok",
+              "backend latest 48MB"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch87-001": {
+          "speaker": "narrator",
+          "text": "你的 Dockerfile 把整个源码和 `target/` 一起 COPY 进去，镜像 1.8GB，每次构建还要重新下载依赖。\n问题就摆在眼前。",
+          "next": "ch87-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch87-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：用多阶段构建和正确的层顺序减小镜像、加速构建。",
+          "next": "ch87-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch87-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch87-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch87-004": {
+          "speaker": "narrator",
+          "text": "Rust 服务的镜像怎么构建，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "多阶段构建：builder 阶段编译，运行时阶段只 COPY 二进制和必要文件，基于精简基础镜像",
+              "next": "ch87-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：多阶段构建：builder 阶段编译，运行时阶段只 COPY 二进制和必要文件，基于精简基础镜像",
+              "why": "最终镜像不含编译器、源码和缓存，体积从 GB 级降到几十 MB，攻击面也小得多。"
+            },
+            {
+              "text": "直接 `FROM rust:latest` 然后 COPY 整个项目",
+              "next": "ch87-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接 `FROM rust:latest` 然后 COPY 整个项目",
+              "why": "镜像里带着整个工具链和源码，体积巨大，拉取和部署都慢。"
+            },
+            {
+              "text": "构建完把 `target/` 留在镜像里方便调试",
+              "next": "ch87-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：构建完把 `target/` 留在镜像里方便调试",
+              "why": "`target/` 动辄几个 GB，镜像传输和启动都会受影响。"
+            }
+          ]
+        },
+        "ch87-005a": {
+          "speaker": "narrator",
+          "text": "你选了：多阶段构建：builder 阶段编译，运行时阶段只 COPY 二进制和必要文件，基于精简基础镜像。\n这一步稳住了。",
+          "next": "ch87-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch87-005b": {
+          "speaker": "narrator",
+          "text": "你选了：直接 `FROM rust:latest` 然后 COPY 整个项目。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch87-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch87-005c": {
+          "speaker": "narrator",
+          "text": "你选了：构建完把 `target/` 留在镜像里方便调试。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch87-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch87-007": {
+          "speaker": "narrator",
+          "text": "每次改一行代码都要重新下载所有依赖，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "先 COPY `Cargo.toml` 和 `Cargo.lock` 并构建依赖层，再 COPY 源码，利用层缓存",
+              "next": "ch87-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：先 COPY `Cargo.toml` 和 `Cargo.lock` 并构建依赖层，再 COPY 源码，利用层缓存",
+              "why": "依赖层只在 `Cargo.lock` 变化时重建，日常改代码时大部分构建直接命中缓存。"
+            },
+            {
+              "text": "每次构建前先 `docker build --no-cache` 保证干净",
+              "next": "ch87-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：每次构建前先 `docker build --no-cache` 保证干净",
+              "why": "每次都从零下载依赖和编译，构建时间从几十秒变成十几分钟。"
+            },
+            {
+              "text": "把所有内容 COPY 成一层，减少层数",
+              "next": "ch87-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把所有内容 COPY 成一层，减少层数",
+              "why": "任何文件变化都会让整层缓存失效，依赖层每次都重建。"
+            }
+          ]
+        },
+        "ch87-008a": {
+          "speaker": "narrator",
+          "text": "你选了：先 COPY `Cargo.toml` 和 `Cargo.lock` 并构建依赖层，再 COPY 源码，利用层缓存。\n这一步稳住了。",
+          "next": "ch87-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch87-008b": {
+          "speaker": "narrator",
+          "text": "你选了：每次构建前先 `docker build --no-cache` 保证干净。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch87-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch87-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把所有内容 COPY 成一层，减少层数。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch87-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch87-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch87-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch87-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch88",
+      "number": "88",
+      "title": "容器运行",
+      "tagline": "容器里服务以 root 跑，日志时间全是 UTC，`docker stop` 要等 10 秒才退出。",
+      "goal": "正确配置容器：非 root、信号处理、时区。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch88-001",
+      "complete": {
+        "title": "过关：容器运行",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch88-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "容器运行",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ docker inspect -f '{{.Config.User}}' backend"
+            ],
+            [
+              "err",
+              "User = root"
+            ],
+            [
+              "dim",
+              "（空 = root）"
+            ]
+          ]
+        },
+        "ch88-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "容器运行",
+          "lines": [
+            [
+              "ok",
+              "USER app"
+            ],
+            [
+              "ok",
+              "ENTRYPOINT ['/usr/local/bin/backend']"
+            ]
+          ]
+        },
+        "ch88-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "容器运行",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ docker stop backend"
+            ],
+            [
+              "ok",
+              "backend (exit 0) in 0.4s"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch88-001": {
+          "speaker": "narrator",
+          "text": "容器里服务以 root 跑，日志时间全是 UTC，`docker stop` 要等 10 秒才退出。\n问题就摆在眼前。",
+          "next": "ch88-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch88-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：正确配置容器：非 root、信号处理、时区。",
+          "next": "ch88-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch88-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch88-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch88-004": {
+          "speaker": "narrator",
+          "text": "容器里的进程用什么用户运行，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "创建非 root 用户运行服务，文件权限只给需要的目录",
+              "next": "ch88-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：创建非 root 用户运行服务，文件权限只给需要的目录",
+              "why": "容器逃逸时非 root 权限受限，攻击者拿到容器也拿不到宿主机 root。"
+            },
+            {
+              "text": "用默认 root 运行，省得配权限",
+              "next": "ch88-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：用默认 root 运行，省得配权限",
+              "why": "容器内的 root 在逃逸或挂载宿主目录时风险极大，安全扫描也会报警。"
+            },
+            {
+              "text": "用宿主机的 root 账号映射进去",
+              "next": "ch88-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：用宿主机的 root 账号映射进去",
+              "why": "这等于把宿主权限直接给了容器，隔离形同虚设。"
+            }
+          ]
+        },
+        "ch88-005a": {
+          "speaker": "narrator",
+          "text": "你选了：创建非 root 用户运行服务，文件权限只给需要的目录。\n这一步稳住了。",
+          "next": "ch88-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch88-005b": {
+          "speaker": "narrator",
+          "text": "你选了：用默认 root 运行，省得配权限。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch88-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch88-005c": {
+          "speaker": "narrator",
+          "text": "你选了：用宿主机的 root 账号映射进去。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch88-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch88-007": {
+          "speaker": "narrator",
+          "text": "`docker stop` 每次都要等 10 秒才退出，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用 exec 形式启动二进制（`ENTRYPOINT ['/usr/local/bin/backend']`），让进程能直接收到 SIGTERM 并优雅退出",
+              "next": "ch88-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用 exec 形式启动二进制（`ENTRYPOINT ['/usr/local/bin/backend']`），让进程能直接收到 SIGTERM 并优雅退出",
+              "why": "shell 形式启动会让 PID 1 是 shell，SIGTERM 传不到 Rust 进程，只能等超时被强杀。"
+            },
+            {
+              "text": "把 stop timeout 调到 1 秒，快速退出",
+              "next": "ch88-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把 stop timeout 调到 1 秒，快速退出",
+              "why": "请求被硬切断，优雅停机逻辑根本没机会执行。"
+            },
+            {
+              "text": "用 `CMD backend` 启动，反正效果一样",
+              "next": "ch88-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：用 `CMD backend` 启动，反正效果一样",
+              "why": "`CMD backend` 在镜像里会走 shell 形式，同样收不到 SIGTERM。"
+            }
+          ]
+        },
+        "ch88-008a": {
+          "speaker": "narrator",
+          "text": "你选了：用 exec 形式启动二进制（`ENTRYPOINT ['/usr/local/bin/backend']`），让进程能直接收到 SIGTERM 并优雅退出。\n这一步稳住了。",
+          "next": "ch88-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch88-008b": {
+          "speaker": "narrator",
+          "text": "你选了：把 stop timeout 调到 1 秒，快速退出。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch88-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch88-008c": {
+          "speaker": "narrator",
+          "text": "你选了：用 `CMD backend` 启动，反正效果一样。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch88-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch88-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch88-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch88-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch89",
+      "number": "89",
+      "title": "真实客户端 IP",
+      "tagline": "上线 nginx 之后，日志里所有请求的 IP 都变成了 `127.0.0.1`，限流和封禁全失效了。",
+      "goal": "让后端拿到真实客户端 IP，同时别被伪造的头骗了。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch89-001",
+      "complete": {
+        "title": "过关：真实客户端 IP",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch89-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "真实客户端 IP",
+          "lines": [
+            [
+              "warn",
+              "POST /api/login ip=127.0.0.1"
+            ],
+            [
+              "warn",
+              "POST /api/login ip=127.0.0.1"
+            ],
+            [
+              "dim",
+              "（真实 IP 全丢了）"
+            ]
+          ]
+        },
+        "ch89-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "真实客户端 IP",
+          "lines": [
+            [
+              "ok",
+              "proxy_set_header X-Real-IP $remote_addr;"
+            ],
+            [
+              "ok",
+              "proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;"
+            ]
+          ]
+        },
+        "ch89-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "真实客户端 IP",
+          "lines": [
+            [
+              "ok",
+              "POST /api/login ip=203.0.113.7"
+            ],
+            [
+              "dim",
+              "（来自可信代理的一跳）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch89-001": {
+          "speaker": "narrator",
+          "text": "上线 nginx 之后，日志里所有请求的 IP 都变成了 `127.0.0.1`，限流和封禁全失效了。\n问题就摆在眼前。",
+          "next": "ch89-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch89-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：让后端拿到真实客户端 IP，同时别被伪造的头骗了。",
+          "next": "ch89-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch89-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch89-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch89-004": {
+          "speaker": "narrator",
+          "text": "后端拿不到真实客户端 IP，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "nginx 用 `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for` 传递，后端只信任来自本机代理的 `X-Forwarded-For` 最后一跳",
+              "next": "ch89-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：nginx 用 `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for` 传递，后端只信任来自本机代理的 `X-Forwarded-For` 最后一跳",
+              "why": "代理会追加自己的地址，客户端伪造的 `X-Forwarded-For` 在前面，只取可信代理写入的那一跳才安全。"
+            },
+            {
+              "text": "直接把客户端传来的 `X-Forwarded-For` 整个信了",
+              "next": "ch89-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接把客户端传来的 `X-Forwarded-For` 整个信了",
+              "why": "任何人都能带一个 `X-Forwarded-For: 1.2.3.4` 来绕过限流和封禁。"
+            },
+            {
+              "text": "后端监听 `0.0.0.0` 并且不走代理，让客户端直连",
+              "next": "ch89-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：后端监听 `0.0.0.0` 并且不走代理，让客户端直连",
+              "why": "这样确实能看到真实 IP，但失去了 HTTPS、缓存和限流，还暴露了后端端口。"
+            }
+          ]
+        },
+        "ch89-005a": {
+          "speaker": "narrator",
+          "text": "你选了：nginx 用 `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for` 传递，后端只信任来自本机代理的 `X-Forwarded-For` 最后一跳。\n这一步稳住了。",
+          "next": "ch89-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch89-005b": {
+          "speaker": "narrator",
+          "text": "你选了：直接把客户端传来的 `X-Forwarded-For` 整个信了。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch89-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch89-005c": {
+          "speaker": "narrator",
+          "text": "你选了：后端监听 `0.0.0.0` 并且不走代理，让客户端直连。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch89-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch89-007": {
+          "speaker": "narrator",
+          "text": "限流要用真实 IP，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用 nginx 的 `$binary_remote_addr` 或后端解析后的可信 IP 做限流键，并在应用里记录同样的值",
+              "next": "ch89-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用 nginx 的 `$binary_remote_addr` 或后端解析后的可信 IP 做限流键，并在应用里记录同样的值",
+              "why": "前后端用同一个 IP 值，限流、封禁和日志才能对得上，排查时不会互相矛盾。"
+            },
+            {
+              "text": "用 `X-Forwarded-For` 整个字符串当限流键",
+              "next": "ch89-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：用 `X-Forwarded-For` 整个字符串当限流键",
+              "why": "攻击者每次换一个伪造值就能换一个限流桶，限流形同虚设。"
+            },
+            {
+              "text": "只靠 IP 限流，不看账号和令牌",
+              "next": "ch89-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：只靠 IP 限流，不看账号和令牌",
+              "why": "NAT 后面的很多正常用户共用一个 IP 会被误伤，攻击者用代理池又能绕过。"
+            }
+          ]
+        },
+        "ch89-008a": {
+          "speaker": "narrator",
+          "text": "你选了：用 nginx 的 `$binary_remote_addr` 或后端解析后的可信 IP 做限流键，并在应用里记录同样的值。\n这一步稳住了。",
+          "next": "ch89-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch89-008b": {
+          "speaker": "narrator",
+          "text": "你选了：用 `X-Forwarded-For` 整个字符串当限流键。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch89-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch89-008c": {
+          "speaker": "narrator",
+          "text": "你选了：只靠 IP 限流，不看账号和令牌。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch89-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch89-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch89-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch89-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch90",
+      "number": "90",
+      "title": "证书与 HTTPS",
+      "tagline": "周日凌晨 3 点，Let's Encrypt 证书过期，所有浏览器都弹出了红色警告。",
+      "goal": "自动续期证书，并让 HTTPS 和 HSTS 配置正确。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch90-001",
+      "complete": {
+        "title": "过关：证书与 HTTPS",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch90-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "证书与 HTTPS",
+          "lines": [
+            [
+              "err",
+              "NET::ERR_CERT_DATE_INVALID"
+            ],
+            [
+              "dim",
+              "（证书过期）"
+            ]
+          ]
+        },
+        "ch90-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "证书与 HTTPS",
+          "lines": [
+            [
+              "ok",
+              "return 301 https://$host$request_uri;"
+            ],
+            [
+              "ok",
+              "add_header Strict-Transport-Security 'max-age=31536000' always;"
+            ]
+          ]
+        },
+        "ch90-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "证书与 HTTPS",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ certbot renew --dry-run"
+            ],
+            [
+              "ok",
+              "Congratulations, all simulated renewals succeeded"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch90-001": {
+          "speaker": "narrator",
+          "text": "周日凌晨 3 点，Let's Encrypt 证书过期，所有浏览器都弹出了红色警告。\n问题就摆在眼前。",
+          "next": "ch90-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch90-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：自动续期证书，并让 HTTPS 和 HSTS 配置正确。",
+          "next": "ch90-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch90-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch90-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch90-004": {
+          "speaker": "narrator",
+          "text": "证书怎么续期，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用 certbot 或 acme.sh 的定时任务自动续期，续期后自动 reload nginx，并加证书过期监控",
+              "next": "ch90-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用 certbot 或 acme.sh 的定时任务自动续期，续期后自动 reload nginx，并加证书过期监控",
+              "why": "自动续期从根上避免过期；过期监控是第二道保险，防止续期脚本静默失败。"
+            },
+            {
+              "text": "手动买一年证书，到期前在日历上记一笔",
+              "next": "ch90-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：手动买一年证书，到期前在日历上记一笔",
+              "why": "人总会忘，或者记了但那天在休假，到期当天才发现全站报警。"
+            },
+            {
+              "text": "续期脚本失败也不管，反正证书还没过期",
+              "next": "ch90-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：续期脚本失败也不管，反正证书还没过期",
+              "why": "脚本可能已经失败了好几天，直到过期那一刻才爆发，那时已经来不及。"
+            }
+          ]
+        },
+        "ch90-005a": {
+          "speaker": "narrator",
+          "text": "你选了：用 certbot 或 acme.sh 的定时任务自动续期，续期后自动 reload nginx，并加证书过期监控。\n这一步稳住了。",
+          "next": "ch90-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch90-005b": {
+          "speaker": "narrator",
+          "text": "你选了：手动买一年证书，到期前在日历上记一笔。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch90-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch90-005c": {
+          "speaker": "narrator",
+          "text": "你选了：续期脚本失败也不管，反正证书还没过期。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch90-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch90-007": {
+          "speaker": "narrator",
+          "text": "HTTP 访问怎么处理，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "80 端口 301 重定向到 HTTPS，并加 `Strict-Transport-Security`（先短 `max-age` 再逐步加长），同时保留 ACME 验证路径",
+              "next": "ch90-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：80 端口 301 重定向到 HTTPS，并加 `Strict-Transport-Security`（先短 `max-age` 再逐步加长），同时保留 ACME 验证路径",
+              "why": "跳转保证用户始终走加密连接；HSTS 防止被降级攻击；保留验证路径续期才能成功。"
+            },
+            {
+              "text": "HTTP 和 HTTPS 都直接提供内容，不跳转",
+              "next": "ch90-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：HTTP 和 HTTPS 都直接提供内容，不跳转",
+              "why": "用户可能一直用明文访问，密码和 Cookie 在公共网络上被截获。"
+            },
+            {
+              "text": "一上来就设 `max-age=63072000; includeSubDomains; preload`",
+              "next": "ch90-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：一上来就设 `max-age=63072000; includeSubDomains; preload`",
+              "why": "一旦配置有误或某个子域还不支持 HTTPS，浏览器会长期拒绝访问，回滚都很难。"
+            }
+          ]
+        },
+        "ch90-008a": {
+          "speaker": "narrator",
+          "text": "你选了：80 端口 301 重定向到 HTTPS，并加 `Strict-Transport-Security`（先短 `max-age` 再逐步加长），同时保留 ACME 验证路径。\n这一步稳住了。",
+          "next": "ch90-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch90-008b": {
+          "speaker": "narrator",
+          "text": "你选了：HTTP 和 HTTPS 都直接提供内容，不跳转。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch90-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch90-008c": {
+          "speaker": "narrator",
+          "text": "你选了：一上来就设 `max-age=63072000; includeSubDomains; preload`。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch90-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch90-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch90-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch90-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch91",
+      "number": "91",
+      "title": "重置密码令牌",
+      "tagline": "你发现重置密码的令牌是 `user_id + 时间戳`，改一下就能重置别人的密码。",
+      "goal": "生成安全的重置令牌，并正确使用和失效。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch91-001",
+      "complete": {
+        "title": "过关：重置密码令牌",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch91-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "重置密码令牌",
+          "lines": [
+            [
+              "err",
+              "token = format!('{}-{}', user_id, now.timestamp())"
+            ],
+            [
+              "dim",
+              "（可预测）"
+            ]
+          ]
+        },
+        "ch91-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "重置密码令牌",
+          "lines": [
+            [
+              "ok",
+              "let token = rand::rngs::OsRng.gen::<[u8; 32]>();"
+            ],
+            [
+              "ok",
+              "store_hash(sha256(token), expires_in = 20 min)"
+            ]
+          ]
+        },
+        "ch91-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "重置密码令牌",
+          "lines": [
+            [
+              "ok",
+              "密码已重置，所有设备已退出登录"
+            ],
+            [
+              "dim",
+              "（令牌已失效）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch91-001": {
+          "speaker": "narrator",
+          "text": "你发现重置密码的令牌是 `user_id + 时间戳`，改一下就能重置别人的密码。\n问题就摆在眼前。",
+          "next": "ch91-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch91-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：生成安全的重置令牌，并正确使用和失效。",
+          "next": "ch91-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch91-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch91-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch91-004": {
+          "speaker": "narrator",
+          "text": "重置密码令牌怎么生成，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用 CSPRNG 生成 32 字节随机数，数据库只存它的哈希，有效期 15-30 分钟，用一次即失效",
+              "next": "ch91-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用 CSPRNG 生成 32 字节随机数，数据库只存它的哈希，有效期 15-30 分钟，用一次即失效",
+              "why": "随机令牌猜不到；只存哈希，数据库泄露也拿不到可用令牌；短有效期和一次性降低被滥用的机会。"
+            },
+            {
+              "text": "用 `user_id + 当前时间戳` 拼成令牌",
+              "next": "ch91-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：用 `user_id + 当前时间戳` 拼成令牌",
+              "why": "可预测，攻击者试几个时间就能重置任何人的密码。"
+            },
+            {
+              "text": "用 UUID v1 或自增 ID 当令牌",
+              "next": "ch91-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：用 UUID v1 或自增 ID 当令牌",
+              "why": "UUID v1 带时间和 MAC，可预测；自增 ID 更容易枚举。"
+            }
+          ]
+        },
+        "ch91-005a": {
+          "speaker": "narrator",
+          "text": "你选了：用 CSPRNG 生成 32 字节随机数，数据库只存它的哈希，有效期 15-30 分钟，用一次即失效。\n这一步稳住了。",
+          "next": "ch91-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch91-005b": {
+          "speaker": "narrator",
+          "text": "你选了：用 `user_id + 当前时间戳` 拼成令牌。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch91-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch91-005c": {
+          "speaker": "narrator",
+          "text": "你选了：用 UUID v1 或自增 ID 当令牌。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch91-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch91-007": {
+          "speaker": "narrator",
+          "text": "重置密码成功后，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "把该用户的所有会话失效，通知用户邮箱，并让这个令牌立刻作废",
+              "next": "ch91-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：把该用户的所有会话失效，通知用户邮箱，并让这个令牌立刻作废",
+              "why": "攻击者如果已经登录，改密码后旧会话仍在；失效所有会话才是真夺回账号。"
+            },
+            {
+              "text": "只改密码，不管已登录的会话",
+              "next": "ch91-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只改密码，不管已登录的会话",
+              "why": "被冒用的账号改完密码还是被攻击者留着后门。"
+            },
+            {
+              "text": "令牌留 7 天有效，方便用户慢慢改",
+              "next": "ch91-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：令牌留 7 天有效，方便用户慢慢改",
+              "why": "邮箱被入侵时，攻击者有整整一周时间重置密码。"
+            }
+          ]
+        },
+        "ch91-008a": {
+          "speaker": "narrator",
+          "text": "你选了：把该用户的所有会话失效，通知用户邮箱，并让这个令牌立刻作废。\n这一步稳住了。",
+          "next": "ch91-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch91-008b": {
+          "speaker": "narrator",
+          "text": "你选了：只改密码，不管已登录的会话。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch91-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch91-008c": {
+          "speaker": "narrator",
+          "text": "你选了：令牌留 7 天有效，方便用户慢慢改。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch91-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch91-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch91-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch91-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch92",
+      "number": "92",
+      "title": "刷新令牌",
+      "tagline": "用户改了密码、封了号，手里的 JWT 还能用 24 小时，因为令牌无法撤销。",
+      "goal": "用短期访问令牌 + 可撤销的刷新令牌，兼顾安全和体验。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch92-001",
+      "complete": {
+        "title": "过关：刷新令牌",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch92-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "刷新令牌",
+          "lines": [
+            [
+              "ok",
+              "access_ttl = 15 min"
+            ],
+            [
+              "ok",
+              "refresh_token: stored in db, rotated on use"
+            ]
+          ]
+        },
+        "ch92-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "刷新令牌",
+          "lines": [
+            [
+              "warn",
+              "refresh token reused -> all sessions revoked"
+            ],
+            [
+              "dim",
+              "（疑似被盗）"
+            ]
+          ]
+        },
+        "ch92-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "刷新令牌",
+          "lines": [
+            [
+              "ok",
+              "POST /api/logout 204"
+            ],
+            [
+              "ok",
+              "refresh token deleted"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch92-001": {
+          "speaker": "narrator",
+          "text": "用户改了密码、封了号，手里的 JWT 还能用 24 小时，因为令牌无法撤销。\n问题就摆在眼前。",
+          "next": "ch92-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch92-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：用短期访问令牌 + 可撤销的刷新令牌，兼顾安全和体验。",
+          "next": "ch92-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch92-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch92-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch92-004": {
+          "speaker": "narrator",
+          "text": "登录令牌怎么设计，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "访问令牌短期有效（15 分钟），刷新令牌长期但存数据库、可撤销，刷新时轮换并检测重复使用",
+              "next": "ch92-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：访问令牌短期有效（15 分钟），刷新令牌长期但存数据库、可撤销，刷新时轮换并检测重复使用",
+              "why": "短访问令牌让泄露窗口小，刷新令牌可撤销让封号、改密立即生效，轮换能发现令牌被盗。"
+            },
+            {
+              "text": "签发 7 天有效的 JWT，不存数据库",
+              "next": "ch92-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：签发 7 天有效的 JWT，不存数据库",
+              "why": "无状态 JWT 无法撤销，封号或改密后令牌还能用好几天。"
+            },
+            {
+              "text": "刷新令牌永不过期，省得用户重新登录",
+              "next": "ch92-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：刷新令牌永不过期，省得用户重新登录",
+              "why": "令牌一旦泄露就是永久访问权，而且没有机会在长期不活跃后收回。"
+            }
+          ]
+        },
+        "ch92-005a": {
+          "speaker": "narrator",
+          "text": "你选了：访问令牌短期有效（15 分钟），刷新令牌长期但存数据库、可撤销，刷新时轮换并检测重复使用。\n这一步稳住了。",
+          "next": "ch92-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch92-005b": {
+          "speaker": "narrator",
+          "text": "你选了：签发 7 天有效的 JWT，不存数据库。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch92-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch92-005c": {
+          "speaker": "narrator",
+          "text": "你选了：刷新令牌永不过期，省得用户重新登录。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch92-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch92-007": {
+          "speaker": "narrator",
+          "text": "用户点击退出登录，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "删除服务端的刷新令牌记录，并把当前访问令牌加入短期黑名单直到过期",
+              "next": "ch92-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：删除服务端的刷新令牌记录，并把当前访问令牌加入短期黑名单直到过期",
+              "why": "刷新令牌删除后无法再换新令牌，访问令牌最多 15 分钟也失效，退出才算完整。"
+            },
+            {
+              "text": "只让前端把令牌从 localStorage 删掉",
+              "next": "ch92-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：只让前端把令牌从 localStorage 删掉",
+              "why": "服务端不知道用户退出，令牌如果被复制仍然有效。"
+            },
+            {
+              "text": "什么都不做，等令牌自然过期",
+              "next": "ch92-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：什么都不做，等令牌自然过期",
+              "why": "共享设备上退出后别人仍能用你的账号，直到过期。"
+            }
+          ]
+        },
+        "ch92-008a": {
+          "speaker": "narrator",
+          "text": "你选了：删除服务端的刷新令牌记录，并把当前访问令牌加入短期黑名单直到过期。\n这一步稳住了。",
+          "next": "ch92-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch92-008b": {
+          "speaker": "narrator",
+          "text": "你选了：只让前端把令牌从 localStorage 删掉。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch92-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch92-008c": {
+          "speaker": "narrator",
+          "text": "你选了：什么都不做，等令牌自然过期。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch92-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch92-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch92-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch92-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch93",
+      "number": "93",
+      "title": "OAuth 回调",
+      "tagline": "你在 `state` 参数里直接塞了用户 ID，结果被人用来把别人的账号绑到了自己名下。",
+      "goal": "正确实现 OAuth 授权码流程，防 CSRF 和授权码泄露。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch93-001",
+      "complete": {
+        "title": "过关：OAuth 回调",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch93-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "OAuth 回调",
+          "lines": [
+            [
+              "warn",
+              "GET /auth/callback?code=abc&state=42"
+            ],
+            [
+              "dim",
+              "（state 就是用户 ID）"
+            ]
+          ]
+        },
+        "ch93-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "OAuth 回调",
+          "lines": [
+            [
+              "ok",
+              "let state = random_token(32);"
+            ],
+            [
+              "ok",
+              "cookies.set('oauth_state', state, HttpOnly)"
+            ]
+          ]
+        },
+        "ch93-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "OAuth 回调",
+          "lines": [
+            [
+              "err",
+              "400 Bad Request: state mismatch"
+            ],
+            [
+              "dim",
+              "（被拦住）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch93-001": {
+          "speaker": "narrator",
+          "text": "你在 `state` 参数里直接塞了用户 ID，结果被人用来把别人的账号绑到了自己名下。\n问题就摆在眼前。",
+          "next": "ch93-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch93-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：正确实现 OAuth 授权码流程，防 CSRF 和授权码泄露。",
+          "next": "ch93-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch93-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch93-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch93-004": {
+          "speaker": "narrator",
+          "text": "第三方登录的 `state` 参数怎么用，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "生成不可预测的随机 `state`，存进会话 Cookie，回调时比对一致才继续",
+              "next": "ch93-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：生成不可预测的随机 `state`，存进会话 Cookie，回调时比对一致才继续",
+              "why": "`state` 用来把回调和发起登录的浏览器绑定，防止攻击者诱导你完成他的授权。"
+            },
+            {
+              "text": "`state` 放用户 ID 或固定字符串",
+              "next": "ch93-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：`state` 放用户 ID 或固定字符串",
+              "why": "可预测或被固定，攻击者能自己构造回调地址，完成 CSRF 式的账号绑定。"
+            },
+            {
+              "text": "不传 `state`，回调直接换 token",
+              "next": "ch93-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：不传 `state`，回调直接换 token",
+              "why": "回调与发起登录的会话没有绑定，攻击者能用别人的授权码登录你的账号。"
+            }
+          ]
+        },
+        "ch93-005a": {
+          "speaker": "narrator",
+          "text": "你选了：生成不可预测的随机 `state`，存进会话 Cookie，回调时比对一致才继续。\n这一步稳住了。",
+          "next": "ch93-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch93-005b": {
+          "speaker": "narrator",
+          "text": "你选了：`state` 放用户 ID 或固定字符串。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch93-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch93-005c": {
+          "speaker": "narrator",
+          "text": "你选了：不传 `state`，回调直接换 token。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch93-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch93-007": {
+          "speaker": "narrator",
+          "text": "收到授权码后怎么换取令牌，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "服务端用授权码 + `client_secret` 换 token，校验 `state` 和 `redirect_uri`，并校验返回的 `nonce`/ID Token 签名",
+              "next": "ch93-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：服务端用授权码 + `client_secret` 换 token，校验 `state` 和 `redirect_uri`，并校验返回的 `nonce`/ID Token 签名",
+              "why": "授权码必须在服务端换取；校验 state 和签名能防止授权码注入和伪造身份。"
+            },
+            {
+              "text": "前端拿到授权码后直接用 `client_secret` 换 token",
+              "next": "ch93-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：前端拿到授权码后直接用 `client_secret` 换 token",
+              "why": "`client_secret` 会被打包进前端代码，任何人打开浏览器都能看到。"
+            },
+            {
+              "text": "拿到 token 后直接信任邮箱字段，不验证签名",
+              "next": "ch93-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：拿到 token 后直接信任邮箱字段，不验证签名",
+              "why": "任何人都能伪造一个 JWT，把邮箱写成管理员，直接登录后台。"
+            }
+          ]
+        },
+        "ch93-008a": {
+          "speaker": "narrator",
+          "text": "你选了：服务端用授权码 + `client_secret` 换 token，校验 `state` 和 `redirect_uri`，并校验返回的 `nonce`/ID Token 签名。\n这一步稳住了。",
+          "next": "ch93-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch93-008b": {
+          "speaker": "narrator",
+          "text": "你选了：前端拿到授权码后直接用 `client_secret` 换 token。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch93-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch93-008c": {
+          "speaker": "narrator",
+          "text": "你选了：拿到 token 后直接信任邮箱字段，不验证签名。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch93-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch93-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch93-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch93-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch94",
+      "number": "94",
+      "title": "权限漏检",
+      "tagline": "普通用户把 URL 里的 `/users/42/orders` 改成 `/users/43/orders`，看到了别人的订单。",
+      "goal": "在服务端做授权检查，别只靠前端隐藏按钮。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch94-001",
+      "complete": {
+        "title": "过关：权限漏检",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch94-001": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "权限漏检",
+          "lines": [
+            [
+              "warn",
+              "GET /api/users/43/orders"
+            ],
+            [
+              "err",
+              "200 OK (another user's orders)"
+            ]
+          ]
+        },
+        "ch94-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "权限漏检",
+          "lines": [
+            [
+              "ok",
+              "SELECT * FROM orders WHERE user_id = $current_user"
+            ],
+            [
+              "dim",
+              "（不是 URL 里的 user_id）"
+            ]
+          ]
+        },
+        "ch94-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "权限漏检",
+          "lines": [
+            [
+              "err",
+              "403 Forbidden"
+            ],
+            [
+              "dim",
+              "（越权被拦住）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch94-001": {
+          "speaker": "narrator",
+          "text": "普通用户把 URL 里的 `/users/42/orders` 改成 `/users/43/orders`，看到了别人的订单。\n问题就摆在眼前。",
+          "next": "ch94-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch94-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：在服务端做授权检查，别只靠前端隐藏按钮。",
+          "next": "ch94-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch94-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch94-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch94-004": {
+          "speaker": "narrator",
+          "text": "查看订单接口怎么鉴权，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "从登录令牌里取用户身份，和资源所属用户比对，或用 `WHERE user_id = $current_user` 把范围限定在当前用户",
+              "next": "ch94-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：从登录令牌里取用户身份，和资源所属用户比对，或用 `WHERE user_id = $current_user` 把范围限定在当前用户",
+              "why": "身份必须来自令牌而不是 URL 参数；把用户 ID 写进查询条件，越权访问从根上不可能。"
+            },
+            {
+              "text": "直接按 URL 里的 `user_id` 查订单",
+              "next": "ch94-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接按 URL 里的 `user_id` 查订单",
+              "why": "任何登录用户改一下 URL 就能看别人的订单，这是典型的 IDOR。"
+            },
+            {
+              "text": "前端页面隐藏入口，后端不检查",
+              "next": "ch94-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：前端页面隐藏入口，后端不检查",
+              "why": "前端只是展示，攻击者用 curl 直接调接口，照样越权。"
+            }
+          ]
+        },
+        "ch94-005a": {
+          "speaker": "narrator",
+          "text": "你选了：从登录令牌里取用户身份，和资源所属用户比对，或用 `WHERE user_id = $current_user` 把范围限定在当前用户。\n这一步稳住了。",
+          "next": "ch94-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch94-005b": {
+          "speaker": "narrator",
+          "text": "你选了：直接按 URL 里的 `user_id` 查订单。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch94-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch94-005c": {
+          "speaker": "narrator",
+          "text": "你选了：前端页面隐藏入口，后端不检查。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch94-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch94-007": {
+          "speaker": "narrator",
+          "text": "管理员接口怎么保护，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "每个需要权限的路由挂中间件或提取器，统一检查角色，并写越权测试用例",
+              "next": "ch94-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：每个需要权限的路由挂中间件或提取器，统一检查角色，并写越权测试用例",
+              "why": "集中检查不会漏，测试用例能在新增接口时第一时间发现忘记加权限。"
+            },
+            {
+              "text": "在路由里手写 `if role == 'admin'`，有的接口忘了写",
+              "next": "ch94-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：在路由里手写 `if role == 'admin'`，有的接口忘了写",
+              "why": "迟早有一个接口漏掉检查，而且没人会注意到。"
+            },
+            {
+              "text": "只在前端路由守卫里判断管理员",
+              "next": "ch94-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：只在前端路由守卫里判断管理员",
+              "why": "直接请求后端 API 就绕过了前端守卫。"
+            }
+          ]
+        },
+        "ch94-008a": {
+          "speaker": "narrator",
+          "text": "你选了：每个需要权限的路由挂中间件或提取器，统一检查角色，并写越权测试用例。\n这一步稳住了。",
+          "next": "ch94-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch94-008b": {
+          "speaker": "narrator",
+          "text": "你选了：在路由里手写 `if role == 'admin'`，有的接口忘了写。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch94-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch94-008c": {
+          "speaker": "narrator",
+          "text": "你选了：只在前端路由守卫里判断管理员。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch94-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch94-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch94-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch94-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch95",
+      "number": "95",
+      "title": "审计日志",
+      "tagline": "有人删了生产数据，你翻遍应用日志只看到 `DELETE /api/users/42 200`，不知道是谁删的。",
+      "goal": "记录可信、不可篡改、能查清的审计日志。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch95-001",
+      "complete": {
+        "title": "过关：审计日志",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch95-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "审计日志",
+          "lines": [
+            [
+              "warn",
+              "DELETE /api/users/42 200"
+            ],
+            [
+              "dim",
+              "（谁删的？不知道）"
+            ]
+          ]
+        },
+        "ch95-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "审计日志",
+          "lines": [
+            [
+              "ok",
+              "audit: actor=admin@corp, action=user.delete, target=42, ip=203.0.113.7, result=ok"
+            ],
+            [
+              "dim",
+              "（谁在何时做了什么）"
+            ]
+          ]
+        },
+        "ch95-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "审计日志",
+          "lines": [
+            [
+              "ok",
+              "audit_log appended (append-only)"
+            ],
+            [
+              "dim",
+              "（可查、不可改）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch95-001": {
+          "speaker": "narrator",
+          "text": "有人删了生产数据，你翻遍应用日志只看到 `DELETE /api/users/42 200`，不知道是谁删的。\n问题就摆在眼前。",
+          "next": "ch95-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch95-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：记录可信、不可篡改、能查清的审计日志。",
+          "next": "ch95-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch95-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch95-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch95-004": {
+          "speaker": "narrator",
+          "text": "管理操作怎么留痕，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "对敏感操作记录审计日志：操作者、时间、来源 IP、对象、动作、结果和请求 ID，日志只追加不可改",
+              "next": "ch95-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：对敏感操作记录审计日志：操作者、时间、来源 IP、对象、动作、结果和请求 ID，日志只追加不可改",
+              "why": "审计日志要回答谁在什么时候对什么做了什么；只追加存储能防止事后被删除或修改。"
+            },
+            {
+              "text": "把审计日志和应用日志混在一起，按需打印",
+              "next": "ch95-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把审计日志和应用日志混在一起，按需打印",
+              "why": "应用日志会轮转删除，出问题时记录可能已经没了，也容易被篡改。"
+            },
+            {
+              "text": "只在操作成功时记录",
+              "next": "ch95-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：只在操作成功时记录",
+              "why": "失败的尝试和越权请求正是安全事件的关键线索，不能漏。"
+            }
+          ]
+        },
+        "ch95-005a": {
+          "speaker": "narrator",
+          "text": "你选了：对敏感操作记录审计日志：操作者、时间、来源 IP、对象、动作、结果和请求 ID，日志只追加不可改。\n这一步稳住了。",
+          "next": "ch95-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch95-005b": {
+          "speaker": "narrator",
+          "text": "你选了：把审计日志和应用日志混在一起，按需打印。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch95-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch95-005c": {
+          "speaker": "narrator",
+          "text": "你选了：只在操作成功时记录。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch95-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch95-007": {
+          "speaker": "narrator",
+          "text": "审计日志里要不要记录敏感数据，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "不记录密码、令牌、完整身份证号等敏感值，只记录必要的字段和脱敏后的摘要",
+              "next": "ch95-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：不记录密码、令牌、完整身份证号等敏感值，只记录必要的字段和脱敏后的摘要",
+              "why": "审计日志访问范围广、保存时间长，写入敏感值等于制造新的泄露源。"
+            },
+            {
+              "text": "把整个请求体存进审计日志，方便回放",
+              "next": "ch95-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：把整个请求体存进审计日志，方便回放",
+              "why": "请求体里有密码、令牌、个人信息，审计日志本身就变成泄密点。"
+            },
+            {
+              "text": "记录用户密码的哈希值",
+              "next": "ch95-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：记录用户密码的哈希值",
+              "why": "哈希也能被离线破解，尤其弱密码，不应该出现在日志里。"
+            }
+          ]
+        },
+        "ch95-008a": {
+          "speaker": "narrator",
+          "text": "你选了：不记录密码、令牌、完整身份证号等敏感值，只记录必要的字段和脱敏后的摘要。\n这一步稳住了。",
+          "next": "ch95-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch95-008b": {
+          "speaker": "narrator",
+          "text": "你选了：把整个请求体存进审计日志，方便回放。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch95-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch95-008c": {
+          "speaker": "narrator",
+          "text": "你选了：记录用户密码的哈希值。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch95-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch95-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch95-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch95-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch96",
+      "number": "96",
+      "title": "依赖投毒",
+      "tagline": "你为了一个时间格式化函数加了个陌生 crate，结果它把 `Cargo.toml` 里的环境变量都发到了外网。",
+      "goal": "管理依赖来源，防范 typosquatting 和恶意包。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch96-001",
+      "complete": {
+        "title": "过关：依赖投毒",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch96-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "依赖投毒",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ cargo add time-fmt"
+            ],
+            [
+              "warn",
+              "downloading time-fmt v0.1.2 (12 downloads)"
+            ],
+            [
+              "err",
+              "build.rs: env vars sent to remote host"
+            ]
+          ]
+        },
+        "ch96-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "依赖投毒",
+          "lines": [
+            [
+              "ok",
+              "time = '0.3'  # maintained, 50M downloads"
+            ],
+            [
+              "dim",
+              "Cargo.lock committed"
+            ]
+          ]
+        },
+        "ch96-007": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "依赖投毒",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ cargo audit"
+            ],
+            [
+              "ok",
+              "0 vulnerabilities found"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch96-001": {
+          "speaker": "narrator",
+          "text": "你为了一个时间格式化函数加了个陌生 crate，结果它把 `Cargo.toml` 里的环境变量都发到了外网。\n问题就摆在眼前。",
+          "next": "ch96-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch96-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：管理依赖来源，防范 typosquatting 和恶意包。",
+          "next": "ch96-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch96-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch96-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch96-004": {
+          "speaker": "narrator",
+          "text": "引入新依赖前，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "先查下载量、维护者、更新历史和源码，能用标准库或已有依赖解决就不加；用 `cargo audit` 和锁文件固定版本",
+              "next": "ch96-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：先查下载量、维护者、更新历史和源码，能用标准库或已有依赖解决就不加；用 `cargo audit` 和锁文件固定版本",
+              "why": "恶意包常靠名字相近、维护者匿名来骗安装；锁定版本能防止自动拉取被篡改的新版本。"
+            },
+            {
+              "text": "看名字差不多就装，下载量高就行",
+              "next": "ch96-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：看名字差不多就装，下载量高就行",
+              "why": "typosquatting 包名只差一个字母，下载量也可能是刷出来的。"
+            },
+            {
+              "text": "把 `Cargo.lock` 删掉，让 cargo 每次拉最新版本",
+              "next": "ch96-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把 `Cargo.lock` 删掉，让 cargo 每次拉最新版本",
+              "why": "每次构建的依赖都可能不同，上游发一个恶意版本就会立刻进入你的生产。"
+            }
+          ]
+        },
+        "ch96-005a": {
+          "speaker": "narrator",
+          "text": "你选了：先查下载量、维护者、更新历史和源码，能用标准库或已有依赖解决就不加；用 `cargo audit` 和锁文件固定版本。\n这一步稳住了。",
+          "next": "ch96-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch96-005b": {
+          "speaker": "narrator",
+          "text": "你选了：看名字差不多就装，下载量高就行。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch96-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch96-005c": {
+          "speaker": "narrator",
+          "text": "你选了：把 `Cargo.lock` 删掉，让 cargo 每次拉最新版本。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch96-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch96-007": {
+          "speaker": "narrator",
+          "text": "CI 构建时发现依赖更新了，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "通过 `cargo update` 生成 PR，人工审阅 diff 和变更日志，合并前跑测试和安全审计",
+              "next": "ch96-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：通过 `cargo update` 生成 PR，人工审阅 diff 和变更日志，合并前跑测试和安全审计",
+              "why": "依赖升级也是代码变更，必须经过审查和测试，不能悄悄自动合入。"
+            },
+            {
+              "text": "设置自动合并所有依赖更新",
+              "next": "ch96-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：设置自动合并所有依赖更新",
+              "why": "破坏性变更或恶意版本会直接进主分支，测试也不一定覆盖到。"
+            },
+            {
+              "text": "永远不升级，避免风险",
+              "next": "ch96-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：永远不升级，避免风险",
+              "why": "已知漏洞一直不修，风险只会越来越大。"
+            }
+          ]
+        },
+        "ch96-008a": {
+          "speaker": "narrator",
+          "text": "你选了：通过 `cargo update` 生成 PR，人工审阅 diff 和变更日志，合并前跑测试和安全审计。\n这一步稳住了。",
+          "next": "ch96-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch96-008b": {
+          "speaker": "narrator",
+          "text": "你选了：设置自动合并所有依赖更新。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch96-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch96-008c": {
+          "speaker": "narrator",
+          "text": "你选了：永远不升级，避免风险。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch96-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch96-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch96-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch96-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch97",
+      "number": "97",
+      "title": "密钥轮换",
+      "tagline": "JWT 签名密钥三年没换过，一个离职员工可能带走了它。",
+      "goal": "设计可轮换的密钥机制，泄露时能快速更换而不让所有用户掉线。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch97-001",
+      "complete": {
+        "title": "过关：密钥轮换",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch97-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "密钥轮换",
+          "lines": [
+            [
+              "ok",
+              "keys: { kid-2026-01: old, kid-2026-12: new }"
+            ],
+            [
+              "dim",
+              "（签发用 new，验证两者都认）"
+            ]
+          ]
+        },
+        "ch97-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "密钥轮换",
+          "lines": [
+            [
+              "ok",
+              "key rotation: kid-2026-12 active"
+            ],
+            [
+              "ok",
+              "old key valid until 2026-12-31"
+            ]
+          ]
+        },
+        "ch97-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "密钥轮换",
+          "lines": [
+            [
+              "ok",
+              "GET /api/me 200"
+            ],
+            [
+              "dim",
+              "（用户无感）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch97-001": {
+          "speaker": "narrator",
+          "text": "JWT 签名密钥三年没换过，一个离职员工可能带走了它。\n问题就摆在眼前。",
+          "next": "ch97-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch97-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：设计可轮换的密钥机制，泄露时能快速更换而不让所有用户掉线。",
+          "next": "ch97-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch97-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch97-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch97-004": {
+          "speaker": "narrator",
+          "text": "签名密钥怎么管理，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "密钥放密钥管理服务或环境变量，支持多个 `kid`：新令牌用新密钥签，旧令牌用旧密钥验直到过期，定期轮换",
+              "next": "ch97-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：密钥放密钥管理服务或环境变量，支持多个 `kid`：新令牌用新密钥签，旧令牌用旧密钥验直到过期，定期轮换",
+              "why": "多密钥并存让轮换无感，用户不用重新登录；定期轮换和 KMS 降低长期泄露风险。"
+            },
+            {
+              "text": "密钥写死在代码里，发布新版本时一起换",
+              "next": "ch97-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：密钥写死在代码里，发布新版本时一起换",
+              "why": "代码仓库里就有密钥，换密钥要发版，旧令牌全部失效，用户集体掉线。"
+            },
+            {
+              "text": "密钥泄露后立刻换掉，不通知任何人",
+              "next": "ch97-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：密钥泄露后立刻换掉，不通知任何人",
+              "why": "没留旧密钥验证期，所有在线用户被登出；而且不通知安全团队就错过了排查窗口。"
+            }
+          ]
+        },
+        "ch97-005a": {
+          "speaker": "narrator",
+          "text": "你选了：密钥放密钥管理服务或环境变量，支持多个 `kid`：新令牌用新密钥签，旧令牌用旧密钥验直到过期，定期轮换。\n这一步稳住了。",
+          "next": "ch97-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch97-005b": {
+          "speaker": "narrator",
+          "text": "你选了：密钥写死在代码里，发布新版本时一起换。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch97-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch97-005c": {
+          "speaker": "narrator",
+          "text": "你选了：密钥泄露后立刻换掉，不通知任何人。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch97-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch97-007": {
+          "speaker": "narrator",
+          "text": "轮换后旧令牌怎么办，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "保留旧密钥一个令牌有效期用于验证，同时记录轮换日志和密钥版本",
+              "next": "ch97-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：保留旧密钥一个令牌有效期用于验证，同时记录轮换日志和密钥版本",
+              "why": "旧令牌在剩余有效期内继续可用，平滑过渡；日志让排查时知道哪个版本签的。"
+            },
+            {
+              "text": "旧密钥立刻删除，旧令牌全部拒绝",
+              "next": "ch97-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：旧密钥立刻删除，旧令牌全部拒绝",
+              "why": "所有用户突然被踢下线，体验极差，还会引发登录接口的流量洪峰。"
+            },
+            {
+              "text": "旧密钥永久保留，反正也不占地方",
+              "next": "ch97-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：旧密钥永久保留，反正也不占地方",
+              "why": "泄露的旧密钥永远有效，可以一直伪造令牌。"
+            }
+          ]
+        },
+        "ch97-008a": {
+          "speaker": "narrator",
+          "text": "你选了：保留旧密钥一个令牌有效期用于验证，同时记录轮换日志和密钥版本。\n这一步稳住了。",
+          "next": "ch97-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch97-008b": {
+          "speaker": "narrator",
+          "text": "你选了：旧密钥立刻删除，旧令牌全部拒绝。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch97-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch97-008c": {
+          "speaker": "narrator",
+          "text": "你选了：旧密钥永久保留，反正也不占地方。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch97-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch97-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch97-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch97-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch98",
+      "number": "98",
+      "title": "故障复盘",
+      "tagline": "故障恢复了，你写了一句“已修复”，第二天同一个坑又踩了一遍。",
+      "goal": "写一份无指责、有行动项的复盘，让同样的问题不再发生。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch98-001",
+      "complete": {
+        "title": "过关：故障复盘",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch98-001": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "故障复盘",
+          "lines": [
+            [
+              "out",
+              "## Postmortem: 2026-12-30 outage"
+            ],
+            [
+              "out",
+              "Root cause: missing index on orders.user_id"
+            ],
+            [
+              "ok",
+              "Action: add index, add slow-query alert (owner: lin, due: 01-05)"
+            ]
+          ]
+        },
+        "ch98-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "故障复盘",
+          "lines": [
+            [
+              "ok",
+              "ticket OPS-231 created: slow-query alert"
+            ],
+            [
+              "dim",
+              "（有负责人和截止日期）"
+            ]
+          ]
+        },
+        "ch98-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "故障复盘",
+          "lines": [
+            [
+              "ok",
+              "action item verified in next incident: alert fired early"
+            ],
+            [
+              "dim",
+              "（措施有效）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch98-001": {
+          "speaker": "narrator",
+          "text": "故障恢复了，你写了一句“已修复”，第二天同一个坑又踩了一遍。\n问题就摆在眼前。",
+          "next": "ch98-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch98-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：写一份无指责、有行动项的复盘，让同样的问题不再发生。",
+          "next": "ch98-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch98-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch98-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch98-004": {
+          "speaker": "narrator",
+          "text": "故障之后要写复盘，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "写清时间线、影响范围、根因和触发条件，列可追踪的行动项（负责人和截止日期），并关注流程和系统问题而不是追责个人",
+              "next": "ch98-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：写清时间线、影响范围、根因和触发条件，列可追踪的行动项（负责人和截止日期），并关注流程和系统问题而不是追责个人",
+              "why": "无指责复盘让人敢说真话，行动项有主有期才能落地，系统问题才真正被修掉。"
+            },
+            {
+              "text": "写“某某操作失误导致”，让当事人写检讨",
+              "next": "ch98-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：写“某某操作失误导致”，让当事人写检讨",
+              "why": "追责让人隐瞒细节，真正的流程漏洞没人敢提，下次还会发生。"
+            },
+            {
+              "text": "只写一句“已回滚，问题解决”，不列行动项",
+              "next": "ch98-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：只写一句“已回滚，问题解决”，不列行动项",
+              "why": "没有行动项就没有任何改变，同样的坑迟早再踩。"
+            }
+          ]
+        },
+        "ch98-005a": {
+          "speaker": "narrator",
+          "text": "你选了：写清时间线、影响范围、根因和触发条件，列可追踪的行动项（负责人和截止日期），并关注流程和系统问题而不是追责个人。\n这一步稳住了。",
+          "next": "ch98-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch98-005b": {
+          "speaker": "narrator",
+          "text": "你选了：写“某某操作失误导致”，让当事人写检讨。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch98-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch98-005c": {
+          "speaker": "narrator",
+          "text": "你选了：只写一句“已回滚，问题解决”，不列行动项。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch98-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch98-007": {
+          "speaker": "narrator",
+          "text": "行动项怎么跟进，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "把行动项建成工单纳入迭代，定期检查完成情况，并在下一次故障时回顾是否生效",
+              "next": "ch98-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：把行动项建成工单纳入迭代，定期检查完成情况，并在下一次故障时回顾是否生效",
+              "why": "不跟进的复盘只是文档，纳入迭代才有真正修复，回顾能验证措施有效。"
+            },
+            {
+              "text": "写在文档里，谁有空谁做",
+              "next": "ch98-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：写在文档里，谁有空谁做",
+              "why": "没人负责的行动项永远不会做，文档慢慢就没人看了。"
+            },
+            {
+              "text": "把所有行动项都标成“已修复”，早点结案",
+              "next": "ch98-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把所有行动项都标成“已修复”，早点结案",
+              "why": "问题没真修却显示关闭，监控和流程漏洞继续留着。"
+            }
+          ]
+        },
+        "ch98-008a": {
+          "speaker": "narrator",
+          "text": "你选了：把行动项建成工单纳入迭代，定期检查完成情况，并在下一次故障时回顾是否生效。\n这一步稳住了。",
+          "next": "ch98-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch98-008b": {
+          "speaker": "narrator",
+          "text": "你选了：写在文档里，谁有空谁做。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch98-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch98-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把所有行动项都标成“已修复”，早点结案。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch98-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch98-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch98-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch98-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch99",
+      "number": "99",
+      "title": "压测与容量",
+      "tagline": "活动预告发出去，流量涨了 5 倍，服务在活动开始 10 分钟后挂了。",
+      "goal": "通过压测找出瓶颈，按容量规划提前扩容。",
+      "status": "ready",
+      "minutes": 110,
+      "start": "ch99-001",
+      "complete": {
+        "title": "过关：压测与容量",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch99-001": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "压测与容量",
+          "lines": [
+            [
+              "warn",
+              "k6: 500 VUs, p95=120ms, errors=0%"
+            ],
+            [
+              "err",
+              "k6: 2000 VUs, db CPU 100%, p95=4.2s"
+            ]
+          ]
+        },
+        "ch99-004": {
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "压测与容量",
+          "lines": [
+            [
+              "ok",
+              "read replicas + cache for hot queries"
+            ],
+            [
+              "ok",
+              "peak capacity target: 3x current"
+            ]
+          ]
+        },
+        "ch99-007": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "压测与容量",
+          "lines": [
+            [
+              "ok",
+              "k6: 2000 VUs, p95=85ms, errors=0%"
+            ],
+            [
+              "dim",
+              "（容量足够）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch99-001": {
+          "speaker": "narrator",
+          "text": "活动预告发出去，流量涨了 5 倍，服务在活动开始 10 分钟后挂了。\n问题就摆在眼前。",
+          "next": "ch99-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch99-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：通过压测找出瓶颈，按容量规划提前扩容。",
+          "next": "ch99-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch99-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch99-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch99-004": {
+          "speaker": "narrator",
+          "text": "活动前怎么做容量评估，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "用接近真实的流量做压测，找出数据库连接、CPU、延迟的拐点，按峰值留出 2-3 倍余量并准备降级方案",
+              "next": "ch99-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：用接近真实的流量做压测，找出数据库连接、CPU、延迟的拐点，按峰值留出 2-3 倍余量并准备降级方案",
+              "why": "压测能在上线前发现瓶颈；留余量和降级方案让突发流量不会直接压垮核心功能。"
+            },
+            {
+              "text": "平时流量稳定，不用压测，直接上",
+              "next": "ch99-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：平时流量稳定，不用压测，直接上",
+              "why": "活动流量完全不同，没压测根本不知道瓶颈在哪，出事只能临场救火。"
+            },
+            {
+              "text": "压测只测首页，接口不用测",
+              "next": "ch99-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：压测只测首页，接口不用测",
+              "why": "瓶颈常在写接口和数据库，首页缓存命中率高，测了也发现不了问题。"
+            }
+          ]
+        },
+        "ch99-005a": {
+          "speaker": "narrator",
+          "text": "你选了：用接近真实的流量做压测，找出数据库连接、CPU、延迟的拐点，按峰值留出 2-3 倍余量并准备降级方案。\n这一步稳住了。",
+          "next": "ch99-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch99-005b": {
+          "speaker": "narrator",
+          "text": "你选了：平时流量稳定，不用压测，直接上。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch99-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch99-005c": {
+          "speaker": "narrator",
+          "text": "你选了：压测只测首页，接口不用测。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch99-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch99-007": {
+          "speaker": "narrator",
+          "text": "压测时发现数据库 CPU 先到 100%，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "先优化查询和缓存，读多写少的部分加缓存或只读副本，再考虑升级硬件",
+              "next": "ch99-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：先优化查询和缓存，读多写少的部分加缓存或只读副本，再考虑升级硬件",
+              "why": "优化和缓存成本低、见效快，把数据库压力降下来再扩容性价比最高。"
+            },
+            {
+              "text": "直接升级到最贵的服务器，一劳永逸",
+              "next": "ch99-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接升级到最贵的服务器，一劳永逸",
+              "why": "代码里的 N+1 和慢查询不修，再大的机器也会被吃满，成本还翻倍。"
+            },
+            {
+              "text": "把压测并发调小，让结果看起来没问题",
+              "next": "ch99-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：把压测并发调小，让结果看起来没问题",
+              "why": "这是自欺欺人，真实活动流量不会因为你调小压测而变小。"
+            }
+          ]
+        },
+        "ch99-008a": {
+          "speaker": "narrator",
+          "text": "你选了：先优化查询和缓存，读多写少的部分加缓存或只读副本，再考虑升级硬件。\n这一步稳住了。",
+          "next": "ch99-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch99-008b": {
+          "speaker": "narrator",
+          "text": "你选了：直接升级到最贵的服务器，一劳永逸。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch99-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch99-008c": {
+          "speaker": "narrator",
+          "text": "你选了：把压测并发调小，让结果看起来没问题。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch99-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch99-010": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch99-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch99-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "ch100",
+      "number": "100",
+      "title": "终章：v2.0 发布",
+      "tagline": "一百章的坑都绕过来了。今天是 v2.0 发布日，你站在发布前最后一道关口。",
+      "goal": "把学到的一切用上，稳稳把 v2.0 发出去。",
+      "status": "ready",
+      "minutes": 140,
+      "start": "ch100-001",
+      "complete": {
+        "title": "过关：终章：v2.0 发布",
+        "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
+      },
+      "screens": {
+        "ch100-001": {
+          "app": "bash",
+          "badge": "SH",
+          "title": "终章：v2.0 发布",
+          "lines": [
+            [
+              "cmd",
+              "ubuntu@server:~$ git tag v2.0.0 && git push --tags"
+            ],
+            [
+              "ok",
+              "v2.0.0 pushed"
+            ]
+          ]
+        },
+        "ch100-004": {
+          "app": "log",
+          "badge": "LOG",
+          "title": "终章：v2.0 发布",
+          "lines": [
+            [
+              "ok",
+              "canary 10% -> 100%: error_rate 0.02%"
+            ],
+            [
+              "ok",
+              "release v2.0.0 complete"
+            ]
+          ]
+        },
+        "ch100-010": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "终章：v2.0 发布",
+          "lines": [
+            [
+              "ok",
+              "v2.0.0 is live"
+            ],
+            [
+              "dim",
+              "（100 章全部通关）"
+            ]
+          ]
+        }
+      },
+      "nodes": {
+        "ch100-001": {
+          "speaker": "narrator",
+          "text": "一百章的坑都绕过来了。今天是 v2.0 发布日，你站在发布前最后一道关口。\n问题就摆在眼前。",
+          "next": "ch100-002",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch100-002": {
+          "speaker": "narrator",
+          "text": "这一章的目标很简单：把学到的一切用上，稳稳把 v2.0 发出去。",
+          "next": "ch100-003",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch100-003": {
+          "speaker": "you",
+          "text": "“这次又是哪里不对？”",
+          "next": "ch100-004",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch100-004": {
+          "speaker": "narrator",
+          "text": "发布前最后检查，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "确认 CI 全绿、迁移向前兼容、回滚方案和监控告警就绪、发布窗口和值班人确认",
+              "next": "ch100-005a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：确认 CI 全绿、迁移向前兼容、回滚方案和监控告警就绪、发布窗口和值班人确认",
+              "why": "发布不是按下按钮那一刻，而是所有退路都准备好之后的从容一步。"
+            },
+            {
+              "text": "功能都测过了，直接全量推上生产",
+              "next": "ch100-005b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：功能都测过了，直接全量推上生产",
+              "why": "测试环境没有真实流量和数据，跳过检查和灰度就是在赌运气。"
+            },
+            {
+              "text": "先把新功能全打开，用户反馈不好再说",
+              "next": "ch100-005c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：先把新功能全打开，用户反馈不好再说",
+              "why": "全量上线出问题时影响所有人，回滚窗口也被压缩到最小。"
+            }
+          ]
+        },
+        "ch100-005a": {
+          "speaker": "narrator",
+          "text": "你选了：确认 CI 全绿、迁移向前兼容、回滚方案和监控告警就绪、发布窗口和值班人确认。\n这一步稳住了。",
+          "next": "ch100-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch100-005b": {
+          "speaker": "narrator",
+          "text": "你选了：功能都测过了，直接全量推上生产。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch100-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch100-005c": {
+          "speaker": "narrator",
+          "text": "你选了：先把新功能全打开，用户反馈不好再说。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch100-007",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch100-007": {
+          "speaker": "narrator",
+          "text": "v2.0 灰度到 10% 流量时，错误率略微升高，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "停止放量，对比新旧版本指标和日志定位原因，修复后从 1% 重新开始，不行就回滚",
+              "next": "ch100-008a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：停止放量，对比新旧版本指标和日志定位原因，修复后从 1% 重新开始，不行就回滚",
+              "why": "灰度就是为了在这一刻拦住问题，停下来查清楚比硬着头皮推下去安全得多。"
+            },
+            {
+              "text": "错误率才高了一点，继续放量到 100%",
+              "next": "ch100-008b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：错误率才高了一点，继续放量到 100%",
+              "why": "错误率随流量放大，等 100% 时已经影响所有用户，回滚也更贵。"
+            },
+            {
+              "text": "先关掉监控告警，避免群里一直响",
+              "next": "ch100-008c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：先关掉监控告警，避免群里一直响",
+              "why": "关掉告警等于蒙上眼睛，问题会继续恶化到你无法收拾。"
+            }
+          ]
+        },
+        "ch100-008a": {
+          "speaker": "narrator",
+          "text": "你选了：停止放量，对比新旧版本指标和日志定位原因，修复后从 1% 重新开始，不行就回滚。\n这一步稳住了。",
+          "next": "ch100-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch100-008b": {
+          "speaker": "narrator",
+          "text": "你选了：错误率才高了一点，继续放量到 100%。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch100-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch100-008c": {
+          "speaker": "narrator",
+          "text": "你选了：先关掉监控告警，避免群里一直响。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch100-010",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch100-010": {
+          "speaker": "narrator",
+          "text": "发布完成，v2.0 稳定运行。最后一件事，你决定——",
+          "effects": {
+            "time": 10
+          },
+          "choices": [
+            {
+              "text": "写发布说明和复盘记录，把这次的经验整理成清单留给团队，然后好好睡一觉",
+              "next": "ch100-011a",
+              "correct": true,
+              "effects": {
+                "sanity": 2,
+                "time": 10
+              },
+              "log": "你选了：写发布说明和复盘记录，把这次的经验整理成清单留给团队，然后好好睡一觉",
+              "why": "把经验变成团队共享的清单，下一个新人才能少踩坑；而你也确实该休息了。"
+            },
+            {
+              "text": "直接开始下一个大重构，趁热打铁",
+              "next": "ch100-011b",
+              "correct": false,
+              "effects": {
+                "sanity": -5,
+                "time": 10
+              },
+              "log": "你选了：直接开始下一个大重构，趁热打铁",
+              "why": "刚发布完的系统和人都需要缓冲，疲劳状态下做重构最容易引入新坑。"
+            },
+            {
+              "text": "什么都不记录，反正自己记得",
+              "next": "ch100-011c",
+              "correct": false,
+              "effects": {
+                "sanity": -6,
+                "time": 10
+              },
+              "log": "你选了：什么都不记录，反正自己记得",
+              "why": "人总会忘，团队也会变动，不写下来的经验等于没发生过。"
+            }
+          ]
+        },
+        "ch100-011a": {
+          "speaker": "narrator",
+          "text": "你选了：写发布说明和复盘记录，把这次的经验整理成清单留给团队，然后好好睡一觉。\n这一步稳住了。",
+          "next": "ch100-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch100-011b": {
+          "speaker": "narrator",
+          "text": "你选了：直接开始下一个大重构，趁热打铁。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch100-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch100-011c": {
+          "speaker": "narrator",
+          "text": "你选了：什么都不记录，反正自己记得。\n当时看着挺合理，代价很快就来了。",
+          "next": "ch100-013",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch100-013": {
+          "speaker": "narrator",
+          "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
+          "next": "ch100-end",
+          "effects": {
+            "time": 10
+          }
+        },
+        "ch100-end": {
+          "type": "chapterEnd",
+          "effects": {
+            "time": 10
+          }
+        }
+      }
     }
   ],
   "endings": {
     "good": {
       "title": "通关：后端上线了！",
-      "body": "十五章全部通关。从装 Git 到用 Rust 重写自己的 Web 后端，它真的上线了。\n总耗时：{hours}。你决定明天再写文档。"
+      "body": "一百章全部通关。从装 Git 到用 Rust 重写自己的 Web 后端，它真的上线了。\n总耗时：{hours}。你决定明天再写文档。"
     },
     "bad": {
       "title": "坏结局：未通关",

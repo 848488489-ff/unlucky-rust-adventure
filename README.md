@@ -4,7 +4,7 @@
 
 A bilingual, browser-only dialogue game about a brand-new computer, a very small task ("install Git"), and the unreasonable amount of time it takes to get from there to rewriting your own web backend in Rust.
 
-Fifteen chapters: install Git → install Rust → `cargo new` → configure the editor → fight the borrow checker → survive dependencies → find `link.exe` → tame async → ship it → go live → logs and monitoring → database trouble → login and secrets → the performance wall → release on autopilot.
+Hundred chapters: install Git → install Rust → `cargo new` → configure the editor → fight the borrow checker → survive dependencies → find `link.exe` → tame async → ship it → go live → logs and monitoring → database trouble → login and secrets → the performance wall → release on autopilot, followed by 85 more chapters of production pitfalls (Cargo, Rust, HTTP, databases, ops, security) full of tempting traps that are easy to fall into.
 
 No install, no build step, no dependencies. Open `index.html` and play.
 
@@ -63,7 +63,7 @@ The game opens in the **pure white** theme. Click the moon / sun button next to 
 
 ## Game rules
 
-- There are **15 chapters**:
+- There are **100 chapters** (chapters 01–15 as listed below, then 16–99 at 1h 50m each and chapter 100 at 2h 20m):
 
   | # | Chapter | About | Canonical time |
   |---|---------|-------|----------------|
@@ -83,14 +83,14 @@ The game opens in the **pure white** theme. Click the moon / sun button next to 
   | 14 | `The Performance Wall` | blocking IO, clones, profiling | 2h 40m |
   | 15 | `Release on Autopilot` | GitHub Actions, tests, atomic deploy | 2h 40m |
 
-  Total: **6020 minutes ≈ 100 hours**.
+  Total: **15430 minutes ≈ 257h 10m**.
 - **Chapter Select** lets you start any unlocked chapter at any time. Each chapter unlocks as soon as you reach the end of the previous one, even if you failed it.
 - Choice points have exactly **one correct option** and one or more wrong options.
 - **One wrong choice fails the chapter.** A failed chapter can never clear in that run.
   - A failed chapter still **unlocks the next chapter**, so you can keep reading and finish the story.
   - The run ends in the **Bad Ending**, and the clear status is `NOT CLEARED`.
-- A chapter is **cleared** only when every choice in it was correct. The **Good Ending** (`CLEARED`) requires **all fifteen chapters cleared**.
-- The start screen shows a `CLEARED` badge once all fifteen chapters are cleared.
+- A chapter is **cleared** only when every choice in it was correct. The **Good Ending** (`CLEARED`) requires **all hundred chapters cleared**.
+- The start screen shows a `CLEARED` badge once all hundred chapters are cleared.
 - Wrong choices add small detours and change your **Sanity**; they do not block the story.
 - Progress is stored in your browser's `localStorage`: the current run (`unlucky-rust-save-v1`), per-chapter results and unlocks (`unlucky-rust-progress-v1`), the language preference (`unlucky-rust-lang-v2`), and the theme (`unlucky-rust-theme-v1`). Use **Start Over** to reset the run, or **Settings → Reset All Progress** to clear unlocks, clear records and the current save (language and theme are kept).
 
@@ -199,7 +199,7 @@ Useful details:
 - `effects.sanity` is clamped to `0–100`.
 - Inline formatting in text: `` `code` `` and `**bold**`; new lines use `\n`.
 - Every choice node must have exactly one `correct: true` option. Every option (correct or wrong) must have a bilingual `why`; it is shown in the chapter result and at the ending. The validator below checks both.
-- Every chapter is tuned so that every path takes the same total time (see its `minutes`). The fifteen chapters add up to `6020` minutes (≈ 100 hours).
+- Every chapter is tuned so that every path takes the same total time (see its `minutes`). The hundred chapters add up to `15430` minutes (≈ 257h 10m).
 - Endings are in `endings.good` and `endings.bad`. The good ending body supports `{hours}` (total cleared time); the bad ending body supports `{reason}`, which is filled with the mistakes made in the run and/or the chapters not cleared yet.
 
 A quick structural check (Node.js, optional):
