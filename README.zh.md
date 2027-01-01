@@ -17,18 +17,26 @@
 3. 在选关界面挑一章开始。打完第一章后第二章就会解锁，就算第一章失败也一样。
 4. 读剧情、做选择，尽量把每个选择都选对。
 
-整个游戏只有这几个文件：
+游玩过程中，游戏会用一块 **模拟画面** 显示当前显示器上的内容——PowerShell、命令提示符、VS Code、浏览器、安装程序、杀毒扫描等等。它会一直停留到后面的场景把它换掉，所以终端输出和代码显示在模拟画面里，对白只负责反应和吐槽。
+
+整个游戏只有这些文件：
 
 ```text
-index.html      页面骨架
-styles.css      视觉样式（白色主题 + 深色主题）
-story.js        全部剧情、选项、正确答案、结局
-game.js         运行 story.js 的小引擎
-icon.svg        SVG 应用图标（favicon、品牌标志）
-README.md       英文说明
-README.zh.md    本文件
-LICENSE         The Unlicense
+index.html          页面骨架
+css/                tokens.css · base.css · screens.css · responsive.css
+data/               story.zh.js · story.en.js（中英两份 JSON 数据）
+js/core/            state.js · dom.js · i18n.js · theme.js · storage.js
+js/ui/              render.js · sim.js（模拟画面）
+js/story.js         把两份数据合并成一个剧情对象
+js/flow.js          游戏流程：选项、章节、结局
+js/main.js          启动与事件绑定
+icon.svg            SVG 应用图标（favicon、品牌标志）
+README.md           英文说明
+README.zh.md        本文件
+LICENSE             The Unlicense
 ```
+
+所有脚本都是普通的 `<script>`（共享 `window.UR` 命名空间），不需要 ES module，也不需要 `fetch`，所以双击 `index.html` 就能直接运行。
 
 ---
 
@@ -39,15 +47,15 @@ LICENSE         The Unlicense
 - 浏览器语言以 `zh` 开头 → 中文
 - 其他情况 → 英文
 
-任何时候都可以点 `Auto · Chinese · EN` 按钮（开始界面、选关界面、游戏顶栏、结局界面都有）立刻切换到中文或英文。你的选择会保存在 `localStorage` 里；再点 `Auto` 就会重新跟随浏览器语言。
+任何时候都可以点 `Auto · Chinese · English` 按钮（开始界面、选关界面、游戏顶栏、结局界面都有）立刻切换到中文或英文。你的选择会保存在 `localStorage` 里；再点 `Auto` 就会重新跟随浏览器语言。
 
-所有界面文字和剧情文本都同时提供中文和英文。
+所有界面文字、剧情文本和模拟画面里的文字都同时提供中文和英文。
 
 ---
 
 ## 主题：默认白色
 
-游戏打开就是 **纯白** 主题。点语言切换旁边的月亮 / 太阳按钮（每个界面都有）即可切换 **深色** 主题，选择会记在 `localStorage`（`unlucky-rust-theme-v1`）。两套主题共用一份样式表：颜色全部是 CSS 变量，白色在 `:root`，深色在 `[data-theme="dark"]`。
+游戏打开就是 **纯白** 主题。点语言切换旁边的月亮 / 太阳按钮（每个界面都有）即可切换 **深色** 主题，选择会记在 `localStorage`（`unlucky-rust-theme-v1`）。两套主题共用一组样式表：颜色全部是 `css/tokens.css` 里的 CSS 变量，白色在 `:root`，深色在 `[data-theme="dark"]`。
 
 ---
 
@@ -98,46 +106,51 @@ LICENSE         The Unlicense
 
 ## 怎么改剧情
 
-所有内容都在 `story.js` 里。加对话、改正确答案都不需要动引擎。
+所有内容都在两个数据文件里：
 
-双语辅助函数：
+- `data/story.zh.js` —— 中文文本（以及 id、`next`、`correct`、`minutes` 这类结构字段）
+- `data/story.en.js` —— 同一套键下面的英文文本
+
+每个文件都是 **一段用单条 JavaScript 赋值包起来的纯 JSON 数据**：
 
 ```js
-const L = (zh, en) => ({ zh, en });
+window.UNLUCKY_DATA_ZH = { ... };
 ```
+
+加这层包装是因为浏览器在 `file://` 下会拦截 `fetch()` 和 ES module；`js/story.js` 读取这两个全局变量，把它们合并成一个双语的 `window.UR.story` 对象。改的时候只动两个文件里的 JSON，并且保持键和结构一致——每一个中文文本字段都要在英文文件里同一路径下有一条英文。
 
 普通对话节点：
 
-```js
+```json
 "ch2-001": {
-  speaker: "narrator",              // 对应 story.cast 里的键
-  text: L("中文文本", "English text"),
-  next: "ch2-002"
+  "speaker": "narrator",
+  "text": "中文文本",
+  "next": "ch2-002"
 }
 ```
 
 选择节点：
 
-```js
+```json
 "ch2-009": {
-  speaker: "narrator",
-  text: L("……", "……"),
-  choices: [
+  "speaker": "narrator",
+  "text": "……",
+  "choices": [
     {
-      text: L("正确选项", "Correct option"),
-      next: "ch2-010a",
-      correct: true,
-      effects: { sanity: 3 },
-      log: L("记录到折腾记录里的文字", "Text for the Chaos Log"),
-      why: L("为什么这样做是对的", "Why this is the right move")
+      "text": "正确选项",
+      "next": "ch2-010a",
+      "correct": true,
+      "effects": { "sanity": 3 },
+      "log": "记录到折腾记录里的文字",
+      "why": "为什么这样做是对的"
     },
     {
-      text: L("错误选项", "Wrong option"),
-      next: "ch2-010b",
-      correct: false,
-      effects: { sanity: -6 },
-      log: L("……", "……"),
-      why: L("为什么这样是错的", "Why this is wrong")
+      "text": "错误选项",
+      "next": "ch2-010b",
+      "correct": false,
+      "effects": { "sanity": -6 },
+      "log": "……",
+      "why": "为什么这样是错的"
     }
   ]
 }
@@ -145,24 +158,47 @@ const L = (zh, en) => ({ zh, en });
 
 章节结束标记：
 
-```js
-"ch2-end": { type: "chapterEnd" }
+```json
+"ch2-end": { "type": "chapterEnd" }
 ```
+
+模拟画面（写在章节的 `screens` 里，键是这个画面出现的节点 id）：
+
+```json
+"screens": {
+  "ch2-003": {
+    "app": "claude",
+    "badge": "CLI",
+    "title": "Claude Code",
+    "url": "",
+    "lines": [
+      ["cmd", "> 帮我装 Rust。要能跑 cargo 的那种。"],
+      ["out", "模型: claude-legacy-2y"],
+      ["warn", "claude-next   ★ 最新"]
+    ]
+  }
+}
+```
+
+- 行的类型：`cmd`、`out`、`ok`、`err`、`warn`、`dim`、`bar`。
+- `cmd` 行会在第一个 `>` 或 `$ ` 处拆成提示符和命令；`bar` 行以 `NN% 文字` 开头，渲染成进度条。
+- `app` 决定终端配色（`powershell`、`cmd`、`bash`、`vscode`、`browser`、`claude`、`installer`、`uac`、`security`、`explorer`、`log` 等）。
+- 一个画面会一直留在显示器上，直到后面的节点定义了自己的画面；当前画面会随存档一起保存。
 
 几个要点：
 
-- `speaker` 是 `story.cast` 里的键（`narrator`、`you`、`system`、`claude`、`kaspersky`、`fake`），也可以直接写 `{ zh, en, tone }`。
+- `speaker` 是 `cast` 里的键（`narrator`、`you`、`system`、`claude`、`kaspersky`、`fake`），也可以直接写 `{ "zh", "en", "tone" }`。
 - `effects.time` 单位是 **分钟**，进入该节点时只结算一次。
 - `effects.sanity` 会被限制在 `0–100`。
 - 文本里的行内格式：`` `code` `` 和 `**加粗**`；换行用 `\n`。
 - 每个选择节点必须恰好有一个 `correct: true` 的选项。每个选项（正确或错误）都必须带双语的 `why`：它会显示在章节结算和结局页里。下面的检查命令会验证这两点。
 - 每一章都调成“所有路线耗时相同”（见该章的 `minutes`）。十章合计 `5095` 分钟（约 85 小时）。
-- 结局在 `story.endings.good` 和 `story.endings.bad`。好结局正文支持 `{hours}`（已通关章节的总耗时）；坏结局正文支持 `{reason}`，会自动填入本局失误次数和 / 或还没通关的章节。
+- 结局在 `endings.good` 和 `endings.bad`。好结局正文支持 `{hours}`（已通关章节的总耗时）；坏结局正文支持 `{reason}`，会自动填入本局失误次数和 / 或还没通关的章节。
 
 可选的结构检查（需要 Node.js）：
 
 ```bash
-node -e "const fs=require('fs'),vm=require('vm');const c={window:{}};vm.createContext(c);vm.runInContext(fs.readFileSync('story.js','utf8'),c);const s=c.window.UNLUCKY_STORY;console.log(s.chapters.length,'chapters',s.chapters.map(x=>Object.keys(x.nodes).length),'nodes');"
+node -e "const fs=require('fs'),vm=require('vm');const c={window:{}};vm.createContext(c);for(const f of ['data/story.zh.js','data/story.en.js','js/story.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c);const s=c.window.UR.story;console.log(s.chapters.length,'chapters',s.chapters.map(x=>Object.keys(x.nodes).length),'nodes');"
 ```
 
 ---
@@ -172,7 +208,7 @@ node -e "const fs=require('fs'),vm=require('vm');const c={window:{}};vm.createCo
 - 直接双击 `index.html` 就能运行（`file://`），不需要服务器。如果浏览器限制本地文件的 `localStorage`，游戏仍能玩，只是不会保存进度；清除浏览器站点数据也会重置进度。
 - 游戏完全离线：没有外部字体、图片、统计或网络请求。
 - 这是一个喜剧。“正确选项”是能让这条倒霉但标准的路线继续走下去的选项；错误选项是看起来很诱人、但会让本次冒险无法通关的岔路——不过后面的章节仍然会解锁，而且每个错误都会告诉你错在哪。
-- 所有画面都是 SVG：背景是写在 `index.html` 里的内联 SVG（颜色由 CSS 变量控制），应用图标是 `icon.svg`（同时用作 favicon 和品牌标志）。没有位图，也没有网络请求。
+- 页面背景是纯白（或深色），由 CSS 变量控制，没有背景图片。应用图标是 `icon.svg`（favicon 和品牌标志）。没有位图，也没有网络请求。
 - 英文说明：[README.md](README.md)
 
 ## 许可

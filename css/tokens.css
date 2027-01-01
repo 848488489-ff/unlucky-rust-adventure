@@ -1,0 +1,93 @@
+/* ==========================================================================
+   UNLUCKY RUST — design tokens
+   Default theme: pure white paper, chunky cartoon-arcade edges, Ferris orange.
+   Dark theme: [data-theme="dark"] on <html> (toggled by the moon / sun button).
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --panel-2: #f6f7fb;
+  --panel-3: #eceff7;
+
+  --ink: #14161f;
+  --ink-soft: #454b60;
+  --muted: #767c93;
+
+  --edge: #14161f;
+  --line: #e1e5ef;
+  --shadow: #14161f;
+
+  --accent-text: #c2410c;
+  --ferris: #f74c00;
+  --ferris-2: #ff8a3d;
+  --sun: #ffc53d;
+  --sea: #0e9f9a;
+  --green: #15803d;
+  --green-solid: #1a9a52;
+  --red: #d92d43;
+  --red-solid: #e0364a;
+
+  --red-soft: #fdecee;
+  --orange-soft: #fff1e8;
+  --sea-soft: #e6f6f5;
+  --green-soft: #e8f7ee;
+
+  --code-bg: #f1f3f9;
+  --code-ink: #b83400;
+  --scrim: rgba(20, 22, 31, 0.55);
+
+  --term-bg: #14161f;
+  --term-bar: #23273a;
+  --term-ink: #e9edf8;
+  --term-muted: #9aa3c0;
+  --term-prompt: #5eead4;
+  --term-yellow: #ffc53d;
+  --term-red: #ff8a94;
+  --term-red-bg: rgba(255, 93, 108, 0.14);
+
+  --mono: "Cascadia Mono", "Cascadia Code", Consolas, "Liberation Mono", monospace;
+  --sans: "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  --drop: 0 5px 0 var(--shadow);
+  --drop-sm: 0 4px 0 var(--shadow);
+  --radius: 18px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0f1124;
+  --panel: #181c3a;
+  --panel-2: #1e2347;
+  --panel-3: #262c57;
+
+  --ink: #f3f5ff;
+  --ink-soft: #c8d0ef;
+  --muted: #909dc7;
+
+  --edge: #05060f;
+  --line: #2f3768;
+  --shadow: #05060f;
+
+  --accent-text: #ffb02e;
+  --sea: #2fc9c2;
+  --green: #58e08b;
+  --green-solid: #1f9d55;
+  --red: #ff5d6c;
+  --red-solid: #d93b4b;
+
+  --red-soft: rgba(255, 93, 108, 0.14);
+  --orange-soft: rgba(247, 76, 0, 0.18);
+  --sea-soft: rgba(47, 201, 194, 0.14);
+  --green-soft: rgba(88, 224, 139, 0.14);
+
+  --code-bg: #0d0f24;
+  --code-ink: #ffb37a;
+  --scrim: rgba(4, 6, 16, 0.74);
+
+  --term-bg: #0b0d1c;
+  --term-bar: #1c2042;
+  --term-muted: #8f97bd;
+}

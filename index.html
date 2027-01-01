@@ -8,58 +8,12 @@
   <meta name="description" content="UNLUCKY RUST — a bilingual dialogue game about rewriting your web backend in Rust.">
   <title>倒霉 Rust 历险记 · UNLUCKY RUST</title>
   <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/screens.css">
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
-  <div class="ambient" aria-hidden="true"></div>
-
-  <div class="bg-art" aria-hidden="true">
-    <svg class="bg-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <pattern id="bg-dots" width="46" height="46" patternUnits="userSpaceOnUse">
-          <circle cx="3" cy="3" r="1.5" class="bg-dot"></circle>
-        </pattern>
-      </defs>
-      <rect width="1440" height="900" fill="url(#bg-dots)"></rect>
-
-      <g transform="translate(1180 190)" opacity="0.75">
-        <circle r="176" class="bg-ring-a" stroke-width="46" stroke-dasharray="30 36"></circle>
-        <circle r="138" class="bg-ring-b" stroke-width="18"></circle>
-        <circle r="96" class="bg-ring-a" stroke-width="14"></circle>
-        <circle r="40" class="bg-ring-fill"></circle>
-      </g>
-
-      <g class="bg-trace" transform="translate(0 120)" opacity="0.8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M-20 780 H240 L320 700 H520"></path>
-        <path d="M-20 840 H160 L240 760 H420 L470 710"></path>
-        <path d="M320 700 V620 H470"></path>
-      </g>
-      <g class="bg-node" transform="translate(0 120)" opacity="0.8">
-        <circle cx="520" cy="700" r="7"></circle>
-        <circle cx="470" cy="710" r="7"></circle>
-        <circle cx="470" cy="620" r="7"></circle>
-      </g>
-
-      <g transform="translate(980 610)">
-        <rect x="0" y="0" width="330" height="200" rx="18" class="bg-win-body" stroke-width="5"></rect>
-        <path d="M18 0 H312 A18 18 0 0 1 330 18 V40 H0 V18 A18 18 0 0 1 18 0 Z" class="bg-win-bar"></path>
-        <circle cx="30" cy="20" r="7" fill="#ff5d6c"></circle>
-        <circle cx="54" cy="20" r="7" fill="#ffc53d"></circle>
-        <circle cx="78" cy="20" r="7" fill="#58e08b"></circle>
-        <rect x="28" y="66" width="180" height="12" rx="6" class="bg-win-line"></rect>
-        <rect x="28" y="96" width="240" height="12" rx="6" class="bg-win-line"></rect>
-        <rect x="28" y="126" width="120" height="12" rx="6" class="bg-win-accent"></rect>
-        <rect x="28" y="156" width="60" height="12" rx="6" class="bg-win-sea"></rect>
-      </g>
-
-      <g transform="translate(700 30)" opacity="0.7">
-        <path d="M70 0 L140 122 H0 Z" class="bg-warn" stroke-width="10" stroke-linejoin="round"></path>
-        <rect x="64" y="42" width="12" height="44" rx="6" class="bg-warn-fill"></rect>
-        <circle cx="70" cy="102" r="7" class="bg-warn-fill"></circle>
-      </g>
-    </svg>
-  </div>
-
   <div id="app" class="app">
     <!-- ============================== START ============================== -->
     <section id="screen-start" class="screen start-screen" aria-labelledby="start-title">
@@ -67,7 +21,7 @@
         <div class="lang-switch" role="group" aria-label="Language / 语言">
           <button type="button" class="lang-option js-lang-option" data-lang-option="auto" aria-pressed="true">Auto</button>
           <button type="button" class="lang-option js-lang-option" data-lang-option="zh" aria-pressed="false">Chinese</button>
-          <button type="button" class="lang-option js-lang-option" data-lang-option="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-option js-lang-option" data-lang-option="en" aria-pressed="false">English</button>
         </div>
         <button type="button" class="theme-toggle js-theme-toggle" aria-label="深色模式" aria-pressed="false">
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"></circle><path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M18.9 5.1l-1.7 1.7M6.8 17.2l-1.7 1.7"></path></svg>
@@ -76,6 +30,7 @@
       </div>
 
       <div class="start-copy">
+        <img class="hero-icon" src="icon.svg" width="76" height="76" alt="">
         <p class="eyebrow" data-i18n="startEyebrow"></p>
         <h1 id="start-title" class="hero-title">
           <span class="hero-kicker">UNLUCKY</span>
@@ -122,6 +77,7 @@
     <section id="screen-select" class="screen select-screen" aria-labelledby="select-title" hidden>
       <header class="select-top">
         <div class="brand">
+          <img class="brand-mark" src="icon.svg" width="44" height="44" alt="">
           <span class="brand-text">
             <strong>UNLUCKY RUST</strong>
             <small data-i18n="brandSub"></small>
@@ -131,7 +87,7 @@
           <div class="lang-switch" role="group" aria-label="Language / 语言">
             <button type="button" class="lang-option js-lang-option" data-lang-option="auto" aria-pressed="true">Auto</button>
             <button type="button" class="lang-option js-lang-option" data-lang-option="zh" aria-pressed="false">Chinese</button>
-            <button type="button" class="lang-option js-lang-option" data-lang-option="en" aria-pressed="false">EN</button>
+            <button type="button" class="lang-option js-lang-option" data-lang-option="en" aria-pressed="false">English</button>
           </div>
           <button type="button" class="theme-toggle js-theme-toggle" aria-label="深色模式" aria-pressed="false">
             <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"></circle><path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M18.9 5.1l-1.7 1.7M6.8 17.2l-1.7 1.7"></path></svg>
@@ -168,6 +124,7 @@
     <section id="screen-game" class="screen game-screen" hidden>
       <header class="topbar">
         <a class="brand" id="brand-home" href="#" aria-label="Back to title">
+          <img class="brand-mark" src="icon.svg" width="44" height="44" alt="">
           <span class="brand-text">
             <strong>UNLUCKY RUST</strong>
             <small data-i18n="brandSub"></small>
@@ -191,7 +148,7 @@
           <div class="lang-switch" role="group" aria-label="Language / 语言">
             <button type="button" class="lang-option js-lang-option" data-lang-option="auto" aria-pressed="true">Auto</button>
             <button type="button" class="lang-option js-lang-option" data-lang-option="zh" aria-pressed="false">Chinese</button>
-            <button type="button" class="lang-option js-lang-option" data-lang-option="en" aria-pressed="false">EN</button>
+            <button type="button" class="lang-option js-lang-option" data-lang-option="en" aria-pressed="false">English</button>
           </div>
 
           <button type="button" class="theme-toggle js-theme-toggle" aria-label="深色模式" aria-pressed="false">
@@ -222,6 +179,16 @@
           </div>
 
           <div class="stage-body">
+            <div id="sim" class="sim" hidden>
+              <div class="sim-bar">
+                <span class="sim-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span id="sim-title" class="sim-title"></span>
+                <span id="sim-badge" class="sim-badge"></span>
+              </div>
+              <div id="sim-url" class="sim-url" hidden></div>
+              <div id="sim-body" class="sim-body"></div>
+            </div>
+
             <div id="speaker" class="speaker"></div>
             <div id="dialogue" class="dialogue"></div>
             <div id="choices" class="choices"></div>
@@ -268,7 +235,7 @@
         <div class="lang-switch" role="group" aria-label="Language / 语言">
           <button type="button" class="lang-option js-lang-option" data-lang-option="auto" aria-pressed="true">Auto</button>
           <button type="button" class="lang-option js-lang-option" data-lang-option="zh" aria-pressed="false">Chinese</button>
-          <button type="button" class="lang-option js-lang-option" data-lang-option="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-option js-lang-option" data-lang-option="en" aria-pressed="false">English</button>
         </div>
         <button type="button" class="theme-toggle js-theme-toggle" aria-label="深色模式" aria-pressed="false">
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"></circle><path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M18.9 5.1l-1.7 1.7M6.8 17.2l-1.7 1.7"></path></svg>
@@ -305,7 +272,17 @@
     <p class="noscript">这个游戏需要启用 JavaScript。 / This game needs JavaScript enabled.</p>
   </noscript>
 
-  <script src="story.js"></script>
-  <script src="game.js"></script>
+  <script src="data/story.zh.js"></script>
+  <script src="data/story.en.js"></script>
+  <script src="js/core/state.js"></script>
+  <script src="js/core/dom.js"></script>
+  <script src="js/story.js"></script>
+  <script src="js/core/i18n.js"></script>
+  <script src="js/core/theme.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/ui/sim.js"></script>
+  <script src="js/ui/render.js"></script>
+  <script src="js/flow.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

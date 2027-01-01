@@ -1,0 +1,263 @@
+/* ==========================================================================
+   UNLUCKY RUST — responsive rules
+   ========================================================================== */
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .game-layout {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+
+  .chapter-chip {
+    max-width: 230px;
+  }
+}
+
+@media (max-width: 980px) {
+  .start-screen {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    padding-top: 96px;
+  }
+
+  .start-visual {
+    min-height: 340px;
+  }
+
+  .error-card {
+    width: min(100%, 600px);
+  }
+
+  .select-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .select-progress-card {
+    width: 100%;
+  }
+
+  .game-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .autosave-note {
+    grid-column: 1 / -1;
+  }
+
+  .log-list {
+    max-height: 250px;
+  }
+}
+
+@media (max-width: 760px) {
+  .start-screen {
+    padding: 84px 22px 44px;
+  }
+
+  .start-lang,
+  .ending-lang {
+    top: 20px;
+    right: 22px;
+  }
+
+  .select-screen {
+    padding: 20px 18px 44px;
+  }
+
+  .chapter-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .game-screen {
+    padding: 16px 16px 32px;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .topbar-meta {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .menu-panel {
+    top: calc(100% - 2px);
+    right: auto;
+    left: 0;
+  }
+
+  .ending-screen {
+    padding: 88px 16px 40px;
+  }
+
+  .ending-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ending-card {
+    padding: 28px 20px 22px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+  }
+
+  .hero-kicker {
+    font-size: clamp(2.6rem, 14vw, 4rem);
+  }
+
+  .hero-main {
+    font-size: clamp(4rem, 21vw, 6.4rem);
+  }
+
+  .start-visual {
+    min-height: 300px;
+  }
+
+  .float-tag {
+    display: none;
+  }
+
+  .error-card {
+    transform: none;
+  }
+
+  .error-body {
+    padding: 16px 13px 20px;
+    font-size: 0.68rem;
+  }
+
+  .stage-body {
+    min-height: 440px;
+    padding: 22px 18px;
+  }
+
+  .dialogue {
+    font-size: 1.04rem;
+    line-height: 1.75;
+  }
+
+  .choice {
+    grid-template-columns: 28px minmax(0, 1fr) 14px;
+    gap: 10px;
+    padding: 12px;
+    font-size: 0.93rem;
+  }
+
+  .window-badge {
+    display: none;
+  }
+
+  .sidebar {
+    grid-template-columns: 1fr;
+  }
+
+  .mini-stats {
+    gap: 8px;
+  }
+
+  .mini-stats div {
+    padding: 10px;
+  }
+
+  .mini-stats b {
+    font-size: 0.84rem;
+  }
+
+  .overlay {
+    padding: 14px;
+  }
+
+  .overlay-card {
+    padding: 24px 20px;
+    border-radius: 20px;
+  }
+
+  .overlay-actions .btn,
+  .ending-actions .btn {
+    width: 100%;
+  }
+
+  .brand-text small {
+    display: none;
+  }
+
+  .chip-sanity .meter {
+    width: 32px;
+  }
+
+  .chapter-chip {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 400px) {
+  .topbar-meta {
+    gap: 6px;
+  }
+
+  .chip {
+    padding: 6px 9px;
+  }
+
+  .lang-option {
+    padding: 6px 8px;
+  }
+
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+  }
+
+  .ending-terminal {
+    padding: 14px;
+    font-size: 0.72rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .typed {
+    width: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .sim-body {
+    max-height: 168px;
+    padding: 10px 11px;
+    font-size: 0.68rem;
+    line-height: 1.7;
+  }
+
+  .sim-title {
+    font-size: 0.66rem;
+  }
+}

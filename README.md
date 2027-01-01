@@ -17,18 +17,26 @@ No install, no build step, no dependencies. Open `index.html` and play.
 3. Pick a chapter on the chapter select screen. Chapter 02 unlocks after you finish Chapter 01, even if you failed it.
 4. Read the dialogue, pick an option, and try to get every choice right.
 
-The whole game is just these files:
+As you play, a **simulated screen** shows what is on the monitor at that moment — PowerShell, Command Prompt, VS Code, a browser, an installer, a security scan, and so on. It stays visible until a later scene replaces it, so terminal output and code live on the screen while the dialogue reacts to them.
+
+The whole game is these files:
 
 ```text
-index.html      page shell
-styles.css      visual design (white theme + dark theme)
-story.js        all dialogue, choices, correct answers, endings
-game.js         the small engine that runs story.js
-icon.svg        the SVG app icon (favicon, brand mark)
-README.md       this file
-README.zh.md    Chinese README
-LICENSE         The Unlicense
+index.html          page shell
+css/                tokens.css · base.css · screens.css · responsive.css
+data/               story.zh.js · story.en.js (JSON data for both languages)
+js/core/            state.js · dom.js · i18n.js · theme.js · storage.js
+js/ui/              render.js · sim.js (the simulated screen)
+js/story.js         merges the two data files into one story object
+js/flow.js          game flow: choices, chapters, endings
+js/main.js          boot and event wiring
+icon.svg            the SVG app icon (favicon, brand mark)
+README.md           this file
+README.zh.md        Chinese README
+LICENSE             The Unlicense
 ```
+
+All scripts are classic `<script>` files sharing the `window.UR` namespace, so the game runs straight from `file://` with no server and no build tool.
 
 ---
 
@@ -39,15 +47,15 @@ The default language setting is **Auto**. It follows your browser / system langu
 - browser language starts with `zh` → Chinese
 - anything else → English
 
-At any time, use the `Auto · Chinese · EN` buttons (on the start screen, on the chapter select screen, in the game top bar, and on the ending screen) to switch to Chinese or English immediately. Your choice is remembered in `localStorage`. Choosing `Auto` again returns control to the browser language.
+At any time, use the `Auto · Chinese · English` buttons (on the start screen, on the chapter select screen, in the game top bar, and on the ending screen) to switch to Chinese or English immediately. Your choice is remembered in `localStorage`. Choosing `Auto` again returns control to the browser language.
 
-Every piece of UI and story text exists in both Chinese and English.
+Every piece of UI, story text and simulated-screen text exists in both Chinese and English.
 
 ---
 
 ## Theme: white by default
 
-The game opens in the **pure white** theme. Click the moon / sun button next to the language switch (on every screen) to toggle the **dark** theme; the choice is remembered in `localStorage` (`unlucky-rust-theme-v1`). Both themes share one stylesheet: the colours are CSS variables in `:root` (light) and `[data-theme="dark"]` (dark).
+The game opens in the **pure white** theme. Click the moon / sun button next to the language switch (on every screen) to toggle the **dark** theme; the choice is remembered in `localStorage` (`unlucky-rust-theme-v1`). Both themes share one set of stylesheets: the colours are CSS variables in `css/tokens.css` — `:root` for the white theme, `[data-theme="dark"]` for the dark one.
 
 ---
 
@@ -98,46 +106,51 @@ Keyboard shortcuts:
 
 ## Editing the story
 
-All content lives in `story.js`. No engine changes are needed to add dialogue or change which option is correct.
+All content lives in the two data files:
 
-Bilingual helper:
+- `data/story.zh.js` — Chinese text (and the structural fields: ids, `next`, `correct`, `minutes`, …)
+- `data/story.en.js` — English text under the same keys
+
+Each file is a **plain JSON payload wrapped in one JavaScript assignment**:
 
 ```js
-const L = (zh, en) => ({ zh, en });
+window.UNLUCKY_DATA_ZH = { ... };
 ```
+
+The wrapper exists because browsers block `fetch()` and ES modules on `file://`; `js/story.js` reads both globals and merges them into one bilingual `window.UR.story` object. Edit only the JSON inside the two files, and keep their keys and structure identical — every Chinese text field needs its English counterpart at the same path.
 
 A dialogue node:
 
-```js
+```json
 "ch2-001": {
-  speaker: "narrator",              // key from story.cast
-  text: L("中文文本", "English text"),
-  next: "ch2-002"
+  "speaker": "narrator",
+  "text": "中文文本",
+  "next": "ch2-002"
 }
 ```
 
 A choice node:
 
-```js
+```json
 "ch2-009": {
-  speaker: "narrator",
-  text: L("……", "……"),
-  choices: [
+  "speaker": "narrator",
+  "text": "……",
+  "choices": [
     {
-      text: L("正确选项", "Correct option"),
-      next: "ch2-010a",
-      correct: true,
-      effects: { sanity: 3 },
-      log: L("记录到折腾记录里的文字", "Text for the Chaos Log"),
-      why: L("为什么这样做是对的", "Why this is the right move")
+      "text": "正确选项",
+      "next": "ch2-010a",
+      "correct": true,
+      "effects": { "sanity": 3 },
+      "log": "记录到折腾记录里的文字",
+      "why": "为什么这样做是对的"
     },
     {
-      text: L("错误选项", "Wrong option"),
-      next: "ch2-010b",
-      correct: false,
-      effects: { sanity: -6 },
-      log: L("……", "……"),
-      why: L("为什么这样是错的", "Why this is wrong")
+      "text": "错误选项",
+      "next": "ch2-010b",
+      "correct": false,
+      "effects": { "sanity": -6 },
+      "log": "……",
+      "why": "为什么这样是错的"
     }
   ]
 }
@@ -145,24 +158,47 @@ A choice node:
 
 A chapter ending marker:
 
-```js
-"ch2-end": { type: "chapterEnd" }
+```json
+"ch2-end": { "type": "chapterEnd" }
 ```
+
+A simulated screen (`chapter.screens`, keyed by the node id where it appears):
+
+```json
+"screens": {
+  "ch2-003": {
+    "app": "claude",
+    "badge": "CLI",
+    "title": "Claude Code",
+    "url": "",
+    "lines": [
+      ["cmd", "> 帮我装 Rust。要能跑 cargo 的那种。"],
+      ["out", "模型: claude-legacy-2y"],
+      ["warn", "claude-next   ★ 最新"]
+    ]
+  }
+}
+```
+
+- Line kinds: `cmd`, `out`, `ok`, `err`, `warn`, `dim`, `bar`.
+- `cmd` lines are split at the first `>` or `$ ` into a prompt and the command; `bar` lines start with `NN% label` and render a progress bar.
+- `app` picks the terminal palette (`powershell`, `cmd`, `bash`, `vscode`, `browser`, `claude`, `installer`, `uac`, `security`, `explorer`, `log`, ...).
+- A screen stays on the monitor until a later node defines its own screen. The current screen is saved with the run.
 
 Useful details:
 
-- `speaker` is a key in `story.cast` (`narrator`, `you`, `system`, `claude`, `kaspersky`, `fake`), or an inline `{ zh, en, tone }` object.
+- `speaker` is a key in `cast` (`narrator`, `you`, `system`, `claude`, `kaspersky`, `fake`), or an inline `{ "zh", "en", "tone" }` object.
 - `effects.time` is in **minutes** and is applied once when the node is entered.
 - `effects.sanity` is clamped to `0–100`.
 - Inline formatting in text: `` `code` `` and `**bold**`; new lines use `\n`.
 - Every choice node must have exactly one `correct: true` option. Every option (correct or wrong) must have a bilingual `why`; it is shown in the chapter result and at the ending. The validator below checks both.
 - Every chapter is tuned so that every path takes the same total time (see its `minutes`). The ten chapters add up to `5095` minutes (≈ 85 hours).
-- Endings are in `story.endings.good` and `story.endings.bad`. The good ending body supports `{hours}` (total cleared time); the bad ending body supports `{reason}`, which is filled with the mistakes made in the run and/or the chapters not cleared yet.
+- Endings are in `endings.good` and `endings.bad`. The good ending body supports `{hours}` (total cleared time); the bad ending body supports `{reason}`, which is filled with the mistakes made in the run and/or the chapters not cleared yet.
 
 A quick structural check (Node.js, optional):
 
 ```bash
-node -e "const fs=require('fs'),vm=require('vm');const c={window:{}};vm.createContext(c);vm.runInContext(fs.readFileSync('story.js','utf8'),c);const s=c.window.UNLUCKY_STORY;console.log(s.chapters.length,'chapters',s.chapters.map(x=>Object.keys(x.nodes).length),'nodes');"
+node -e "const fs=require('fs'),vm=require('vm');const c={window:{}};vm.createContext(c);for(const f of ['data/story.zh.js','data/story.en.js','js/story.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c);const s=c.window.UR.story;console.log(s.chapters.length,'chapters',s.chapters.map(x=>Object.keys(x.nodes).length),'nodes');"
 ```
 
 ---
@@ -172,7 +208,7 @@ node -e "const fs=require('fs'),vm=require('vm');const c={window:{}};vm.createCo
 - Runs directly from `file://`; no server is required. If your browser restricts `localStorage` for local files, the game still runs, but progress will not persist. Clearing your browser's site data also resets progress.
 - The game is intentionally offline: no external fonts, images, analytics, or network calls.
 - The story is a comedy; the "correct" choices are the ones that keep the canonical, very unlucky path on track. Wrong choices are tempting detours that still unlock the next chapter but prevent a clear — and each one explains itself.
-- All artwork is SVG: the background is inline SVG in `index.html` (recoloured by CSS variables), and the app icon is `icon.svg` (also used as the favicon and brand mark). No raster images, no network.
+- The page background is plain white (or dark) via CSS variables — no background images. The app icon is `icon.svg` (favicon and brand mark). No raster images, no network.
 - Chinese README: [README.zh.md](README.zh.md)
 
 ## License
