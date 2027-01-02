@@ -1,217 +1,1413 @@
 {
   "chapters": [
     {
-      "id": "ch291", "num": "291",
-      "title": ["清理 Rust 代码", "Clean Up Rust"],
-      "tagline": ["你开始删 Rust 代码，发现构建脚本、CI 配置、文档和发布流程里到处都有它的痕迹。", "You start deleting Rust code and find traces in build scripts, CI, docs, and release flows."],
-      "goal": ["彻底清理 Rust 相关资产，避免残留问题。", "Thoroughly remove Rust-related assets to avoid leftovers."],
+      "id": "ch291",
+      "num": "291",
+      "title": [
+        "清理 Rust 代码",
+        "Clean Up Rust"
+      ],
+      "tagline": [
+        "你开始删 Rust 代码，发现构建脚本、CI 配置、文档和发布流程里到处都有它的痕迹。",
+        "You start deleting Rust code and find traces in build scripts, CI, docs, and release flows."
+      ],
+      "goal": [
+        "彻底清理 Rust 相关资产，避免残留问题。",
+        "Thoroughly remove Rust-related assets to avoid leftovers."
+      ],
       "steps": [
-        {"prompt": ["怎么清理残留，你决定——", "How do you clean leftovers? You decide —"],
-         "correct": {"text": ["全局搜索 JNI、native、cargo 引用，逐个移除构建步骤、依赖和文档说明", "Search for JNI, native, and cargo references and remove build steps, dependencies, and docs one by one"], "why": ["残留引用会让构建变慢或失败，彻底清理才能回到干净状态。", "Leftover references slow or break builds; full cleanup restores a clean state."]},
-         "wrong": [{"text": ["只删 Rust 源码目录，其他不管", "Delete only the Rust source dir"], "why": ["CI 还会尝试编译 native 库，构建直接失败。", "CI still tries to build native libs and fails."]},
-                  {"text": ["保留构建脚本，万一以后用", "Keep build scripts just in case"], "why": ["保留的东西会腐烂，还会继续拖慢构建。", "Kept scripts rot and keep slowing builds."]}]},
-        {"prompt": ["怎么验证清理干净，你决定——", "How do you verify cleanup? You decide —"],
-         "correct": {"text": ["在干净环境完整构建、安装和启动游戏，确认没有 native 库也能正常运行", "Do a full build, install, and game launch in a clean environment to confirm it runs without native libs"], "why": ["干净环境验证能发现残留依赖和文档不一致。", "Clean-environment testing catches leftover deps and doc mismatches."]},
-         "wrong": [{"text": ["在本地直接跑，能启动就行", "Run locally and see if it starts"], "why": ["本地缓存可能掩盖缺失文件。", "Local caches can hide missing files."]},
-                  {"text": ["不验证，相信删干净了", "Trust that deletion was complete"], "why": ["遗漏很常见，用户会第一个遇到问题。", "Omissions are common and users hit them first."]}]}
+        {
+          "prompt": [
+            "怎么清理残留，你决定——",
+            "How do you clean leftovers? You decide —"
+          ],
+          "correct": {
+            "text": [
+              "全局搜索 JNI、native、cargo 引用，逐个移除构建步骤、依赖和文档说明",
+              "Search for JNI, native, and cargo references and remove build steps, dependencies, and docs one by one"
+            ],
+            "why": [
+              "残留引用会让构建变慢或失败，彻底清理才能回到干净状态。",
+              "Leftover references slow or break builds; full cleanup restores a clean state."
+            ]
+          },
+          "wrong": [
+            {
+              "text": [
+                "只删 Rust 源码目录，其他不管",
+                "Delete only the Rust source dir"
+              ],
+              "why": [
+                "CI 还会尝试编译 native 库，构建直接失败。",
+                "CI still tries to build native libs and fails."
+              ]
+            },
+            {
+              "text": [
+                "保留构建脚本，万一以后用",
+                "Keep build scripts just in case"
+              ],
+              "why": [
+                "保留的东西会腐烂，还会继续拖慢构建。",
+                "Kept scripts rot and keep slowing builds."
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": [
+            "怎么验证清理干净，你决定——",
+            "How do you verify cleanup? You decide —"
+          ],
+          "correct": {
+            "text": [
+              "在干净环境完整构建、安装和启动游戏，确认没有 native 库也能正常运行",
+              "Do a full build, install, and game launch in a clean environment to confirm it runs without native libs"
+            ],
+            "why": [
+              "干净环境验证能发现残留依赖和文档不一致。",
+              "Clean-environment testing catches leftover deps and doc mismatches."
+            ]
+          },
+          "wrong": [
+            {
+              "text": [
+                "在本地直接跑，能启动就行",
+                "Run locally and see if it starts"
+              ],
+              "why": [
+                "本地缓存可能掩盖缺失文件。",
+                "Local caches can hide missing files."
+              ]
+            },
+            {
+              "text": [
+                "不验证，相信删干净了",
+                "Trust that deletion was complete"
+              ],
+              "why": [
+                "遗漏很常见，用户会第一个遇到问题。",
+                "Omissions are common and users hit them first."
+              ]
+            }
+          ]
+        }
       ],
       "screens": [
-        {"app": "bash", "lines": [["cmd", "D:/MC/mod$ rg -i \"jni|native|cargo\" --glob '!*.md'", "D:/MC/mod$ rg -i \"jni|native|cargo\" --glob '!*.md'"], ["warn", "12 leftover references", "12 leftover references"]]},
-        {"app": "vscode", "lines": [["ok", "removed: native/, jni/, rust-core/, build.rs", "removed: native/, jni/, rust-core/, build.rs"], ["dim", "（清理干净）", "(clean)"]]},
-        {"app": "cmd", "lines": [["cmd", "D:/MC/mod>gradlew clean build", "D:/MC/mod>gradlew clean build"], ["ok", "BUILD SUCCESSFUL", "BUILD SUCCESSFUL"]]}
+        {
+          "app": "bash",
+          "lines": [
+            [
+              "cmd",
+              "D:/MC/mod$ rg -i \"jni|native|cargo\" --glob '!*.md'",
+              "D:/MC/mod$ rg -i \"jni|native|cargo\" --glob '!*.md'"
+            ],
+            [
+              "warn",
+              "12 leftover references",
+              "12 leftover references"
+            ]
+          ]
+        },
+        {
+          "app": "vscode",
+          "lines": [
+            [
+              "ok",
+              "removed: native/, jni/, rust-core/, build.rs",
+              "removed: native/, jni/, rust-core/, build.rs"
+            ],
+            [
+              "dim",
+              "（清理干净）",
+              "(clean)"
+            ]
+          ]
+        },
+        {
+          "app": "cmd",
+          "lines": [
+            [
+              "cmd",
+              "D:/MC/mod>gradlew clean build",
+              "D:/MC/mod>gradlew clean build"
+            ],
+            [
+              "ok",
+              "BUILD SUCCESSFUL",
+              "BUILD SUCCESSFUL"
+            ]
+          ]
+        }
       ]
     },
     {
-      "id": "ch292", "num": "292",
-      "title": ["归档仓库", "Archive Repo"],
-      "tagline": ["你给 Rust 分支打了个标签，准备写一份归档说明，告诉后来的人为什么这里有个死掉的分支。", "You tag the Rust branch and write an archive note telling future readers why this dead branch exists."],
-      "goal": ["妥善归档失败尝试，保留经验但避免误导。", "Archive the failed attempt, keeping lessons without misleading anyone."],
+      "id": "ch292",
+      "num": "292",
+      "title": [
+        "归档仓库",
+        "Archive Repo"
+      ],
+      "tagline": [
+        "你给 Rust 分支打了个标签，准备写一份归档说明，告诉后来的人为什么这里有个死掉的分支。",
+        "You tag the Rust branch and write an archive note telling future readers why this dead branch exists."
+      ],
+      "goal": [
+        "妥善归档失败尝试，保留经验但避免误导。",
+        "Archive the failed attempt, keeping lessons without misleading anyone."
+      ],
       "steps": [
-        {"prompt": ["怎么归档，你决定——", "How do you archive it? You decide —"],
-         "correct": {"text": ["保留分支和标签，写清实验目的、结论和为什么停止，避免继续开发", "Keep the branch and tag, document purpose, conclusions, and why it stopped, and avoid further work"], "why": ["归档保留历史和经验，说明防止后来者误以为还在开发。", "Archives preserve history and lessons, and notes prevent people thinking it's active."]},
-         "wrong": [{"text": ["直接删分支和标签", "Delete branch and tags"], "why": ["历史记录丢失，以后无法参考当时的尝试。", "History is lost and the attempt can't be referenced later."]},
-                  {"text": ["保留但不写说明", "Keep it with no explanation"], "why": ["后来者可能花时间继续开发这个失败方向。", "Others may waste time continuing a failed direction."]}]},
-        {"prompt": ["归档后还要做什么，你决定——", "What else after archiving? You decide —"],
-         "correct": {"text": ["在 README 和文档里说明只支持纯 Java 版本，把性能数据链接到归档说明", "State in README and docs that only the pure Java build is supported and link performance data"], "why": ["让用户和贡献者一眼知道现状，减少无效问题和 PR。", "Users and contributors see the status immediately, reducing noise and bad PRs."]},
-         "wrong": [{"text": ["在 README 里还提 Rust 功能", "Keep mentioning Rust features in the README"], "why": ["用户会寻找不存在的功能，产生困惑和差评。", "Users look for features that don't exist, causing confusion and bad reviews."]},
-                  {"text": ["把归档说明藏在内部文档", "Hide the archive note in internal docs"], "why": ["外部贡献者看不到，仍会提相关 PR。", "External contributors can't see it and still open related PRs."]}]}
+        {
+          "prompt": [
+            "怎么归档，你决定——",
+            "How do you archive it? You decide —"
+          ],
+          "correct": {
+            "text": [
+              "保留分支和标签，写清实验目的、结论和为什么停止，避免继续开发",
+              "Keep the branch and tag, document purpose, conclusions, and why it stopped, and avoid further work"
+            ],
+            "why": [
+              "归档保留历史和经验，说明防止后来者误以为还在开发。",
+              "Archives preserve history and lessons, and notes prevent people thinking it's active."
+            ]
+          },
+          "wrong": [
+            {
+              "text": [
+                "直接删分支和标签",
+                "Delete branch and tags"
+              ],
+              "why": [
+                "历史记录丢失，以后无法参考当时的尝试。",
+                "History is lost and the attempt can't be referenced later."
+              ]
+            },
+            {
+              "text": [
+                "保留但不写说明",
+                "Keep it with no explanation"
+              ],
+              "why": [
+                "后来者可能花时间继续开发这个失败方向。",
+                "Others may waste time continuing a failed direction."
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": [
+            "归档后还要做什么，你决定——",
+            "What else after archiving? You decide —"
+          ],
+          "correct": {
+            "text": [
+              "在 README 和文档里说明只支持纯 Java 版本，把性能数据链接到归档说明",
+              "State in README and docs that only the pure Java build is supported and link performance data"
+            ],
+            "why": [
+              "让用户和贡献者一眼知道现状，减少无效问题和 PR。",
+              "Users and contributors see the status immediately, reducing noise and bad PRs."
+            ]
+          },
+          "wrong": [
+            {
+              "text": [
+                "在 README 里还提 Rust 功能",
+                "Keep mentioning Rust features in the README"
+              ],
+              "why": [
+                "用户会寻找不存在的功能，产生困惑和差评。",
+                "Users look for features that don't exist, causing confusion and bad reviews."
+              ]
+            },
+            {
+              "text": [
+                "把归档说明藏在内部文档",
+                "Hide the archive note in internal docs"
+              ],
+              "why": [
+                "外部贡献者看不到，仍会提相关 PR。",
+                "External contributors can't see it and still open related PRs."
+              ]
+            }
+          ]
+        }
       ],
       "screens": [
-        {"app": "bash", "lines": [["cmd", "D:/MC/mod$ git tag archive/rust-rewrite", "D:/MC/mod$ git tag archive/rust-rewrite"], ["ok", "tag created on experimental branch", "tag created on experimental branch"]]},
-        {"app": "vscode", "lines": [["out", "## Archived: Rust rewrite (2026-03-15)", "## Archived: Rust rewrite (2026-03-15)"], ["ok", "Conclusion: JNI overhead > gains. Do not continue.", "Conclusion: JNI overhead > gains. Do not continue."]]},
-        {"app": "log", "lines": [["ok", "README updated: Java only", "README updated: Java only"], ["dim", "（说明清楚）", "(clear docs)"]]}
+        {
+          "app": "bash",
+          "lines": [
+            [
+              "cmd",
+              "D:/MC/mod$ git tag archive/rust-rewrite",
+              "D:/MC/mod$ git tag archive/rust-rewrite"
+            ],
+            [
+              "ok",
+              "tag created on experimental branch",
+              "tag created on experimental branch"
+            ]
+          ]
+        },
+        {
+          "app": "vscode",
+          "lines": [
+            [
+              "out",
+              "## Archived: Rust rewrite (2026-03-15)",
+              "## Archived: Rust rewrite (2026-03-15)"
+            ],
+            [
+              "ok",
+              "Conclusion: JNI overhead > gains. Do not continue.",
+              "Conclusion: JNI overhead > gains. Do not continue."
+            ]
+          ]
+        },
+        {
+          "app": "log",
+          "lines": [
+            [
+              "ok",
+              "README updated: Java only",
+              "README updated: Java only"
+            ],
+            [
+              "dim",
+              "（说明清楚）",
+              "(clear docs)"
+            ]
+          ]
+        }
       ]
     },
     {
-      "id": "ch293", "num": "293",
-      "title": ["最后的 Java 补丁", "Final Java Patch"],
-      "tagline": ["你回到 Java 版，花了一个晚上修好自动画质的卡顿问题，改动不到 30 行。", "Back in Java, you fix auto quality's stutter in one evening with under 30 lines."],
-      "goal": ["用简单可靠的方案修复核心问题，回归务实。", "Fix the core issue simply and reliably, returning to pragmatism."],
+      "id": "ch293",
+      "num": "293",
+      "title": [
+        "最后的 Java 补丁",
+        "Final Java Patch"
+      ],
+      "tagline": [
+        "你回到 Java 版，花了一个晚上修好自动画质的卡顿问题，改动不到 30 行。",
+        "Back in Java, you fix auto quality's stutter in one evening with under 30 lines."
+      ],
+      "goal": [
+        "用简单可靠的方案修复核心问题，回归务实。",
+        "Fix the core issue simply and reliably, returning to pragmatism."
+      ],
       "steps": [
-        {"prompt": ["Java 版怎么改，你决定——", "How do you change the Java version? You decide —"],
-         "correct": {"text": ["定位卡顿原因后只做最小修复，补测试并在常见配置下验证", "Find the cause, make the minimal fix, add tests, and verify across common setups"], "why": ["最小修复风险低、易评审，验证确保不会引入新问题。", "Minimal fixes are low risk and easy to review, and verification avoids new issues."]},
-         "wrong": [{"text": ["趁机大改架构，把问题一起解决", "Rewrite the architecture while fixing it"], "why": ["改动过大引入新风险，且难以定位问题来源。", "Large changes add risk and make causes hard to trace."]},
-                  {"text": ["随便改改，能跑就行", "Patch it until it runs"], "why": ["没有验证的修复可能在其他场景失败。", "Unverified fixes fail in other scenarios."]}]},
-        {"prompt": ["怎么确认修好了，你决定——", "How do you confirm the fix? You decide —"],
-         "correct": {"text": ["让反馈卡顿的玩家参与测试，对比修复前后的帧时间", "Have players who reported lag test and compare frame times before and after"], "why": ["真实用户环境是最终验证，参与感也能挽回信任。", "Real user environments are the final test, and involvement rebuilds trust."]},
-         "wrong": [{"text": ["自己测一下就算完", "Test it yourself and call it done"], "why": ["你的环境和玩家差异大，可能漏掉问题。", "Your setup differs from players' and may miss issues."]},
-                  {"text": ["直接全量发布，不管反馈", "Ship to everyone without feedback"], "why": ["如果没修好，用户会再次失望。", "If it's not fixed, users are disappointed again."]}]}
+        {
+          "prompt": [
+            "Java 版怎么改，你决定——",
+            "How do you change the Java version? You decide —"
+          ],
+          "correct": {
+            "text": [
+              "定位卡顿原因后只做最小修复，补测试并在常见配置下验证",
+              "Find the cause, make the minimal fix, add tests, and verify across common setups"
+            ],
+            "why": [
+              "最小修复风险低、易评审，验证确保不会引入新问题。",
+              "Minimal fixes are low risk and easy to review, and verification avoids new issues."
+            ]
+          },
+          "wrong": [
+            {
+              "text": [
+                "趁机大改架构，把问题一起解决",
+                "Rewrite the architecture while fixing it"
+              ],
+              "why": [
+                "改动过大引入新风险，且难以定位问题来源。",
+                "Large changes add risk and make causes hard to trace."
+              ]
+            },
+            {
+              "text": [
+                "随便改改，能跑就行",
+                "Patch it until it runs"
+              ],
+              "why": [
+                "没有验证的修复可能在其他场景失败。",
+                "Unverified fixes fail in other scenarios."
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": [
+            "怎么确认修好了，你决定——",
+            "How do you confirm the fix? You decide —"
+          ],
+          "correct": {
+            "text": [
+              "让反馈卡顿的玩家参与测试，对比修复前后的帧时间",
+              "Have players who reported lag test and compare frame times before and after"
+            ],
+            "why": [
+              "真实用户环境是最终验证，参与感也能挽回信任。",
+              "Real user environments are the final test, and involvement rebuilds trust."
+            ]
+          },
+          "wrong": [
+            {
+              "text": [
+                "自己测一下就算完",
+                "Test it yourself and call it done"
+              ],
+              "why": [
+                "你的环境和玩家差异大，可能漏掉问题。",
+                "Your setup differs from players' and may miss issues."
+              ]
+            },
+            {
+              "text": [
+                "直接全量发布，不管反馈",
+                "Ship to everyone without feedback"
+              ],
+              "why": [
+                "如果没修好，用户会再次失望。",
+                "If it's not fixed, users are disappointed again."
+              ]
+            }
+          ]
+        }
       ],
       "screens": [
-        {"app": "vscode", "lines": [["ok", "// 24 lines changed in AutoQuality.java", "// 24 lines changed in AutoQuality.java"], ["dim", "（最小修复）", "(minimal fix)"]]},
-        {"app": "log", "lines": [["ok", "testers: frame time 22ms -> 14ms", "testers: frame time 22ms -> 14ms"], ["dim", "（用户验证）", "(user verified)"]]},
-        {"app": "browser", "lines": [["ok", "v1.1.2 released: smooth auto quality", "v1.1.2 released: smooth auto quality"], ["dim", "（稳定版）", "(stable)"]]}
+        {
+          "app": "vscode",
+          "lines": [
+            [
+              "ok",
+              "// 24 lines changed in AutoQuality.java",
+              "// 24 lines changed in AutoQuality.java"
+            ],
+            [
+              "dim",
+              "（最小修复）",
+              "(minimal fix)"
+            ]
+          ]
+        },
+        {
+          "app": "log",
+          "lines": [
+            [
+              "ok",
+              "testers: frame time 22ms -> 14ms",
+              "testers: frame time 22ms -> 14ms"
+            ],
+            [
+              "dim",
+              "（用户验证）",
+              "(user verified)"
+            ]
+          ]
+        },
+        {
+          "app": "browser",
+          "lines": [
+            [
+              "ok",
+              "v1.1.2 released: smooth auto quality",
+              "v1.1.2 released: smooth auto quality"
+            ],
+            [
+              "dim",
+              "（稳定版）",
+              "(stable)"
+            ]
+          ]
+        }
       ]
     },
     {
-      "id": "ch294", "num": "294",
-      "title": ["放弃公告", "Sunset Notice"],
-      "tagline": ["你写了一份公告：《关于停止 Rust 重写并回归纯 Java 的说明》。", "You write an announcement: 'Stopping the Rust rewrite and returning to pure Java'."],
-      "goal": ["清晰、诚实地向社区说明决定和后续计划。", "Clearly and honestly explain the decision and next steps to the community."],
+      "id": "ch294",
+      "num": "294",
+      "title": [
+        "放弃公告",
+        "Sunset Notice"
+      ],
+      "tagline": [
+        "你写了一份公告：《关于停止 Rust 重写并回归纯 Java 的说明》。",
+        "You write an announcement: 'Stopping the Rust rewrite and returning to pure Java'."
+      ],
+      "goal": [
+        "清晰、诚实地向社区说明决定和后续计划。",
+        "Clearly and honestly explain the decision and next steps to the community."
+      ],
       "steps": [
-        {"prompt": ["公告怎么写，你决定——", "How do you write the announcement? You decide —"],
-         "correct": {"text": ["说明做了什么、数据结果、为什么停止，以及 Java 版的后续计划和时间表", "Explain what was tried, the data, why it stopped, and the Java roadmap and timeline"], "why": ["完整背景让用户理解决定，清晰计划让用户愿意留下。", "Full context helps users understand, and a clear plan keeps them around."]},
-         "wrong": [{"text": ["只写一句“Rust 版不做了”", "Write one line: 'Rust version is cancelled'"], "why": ["用户不理解原因，会产生猜测和不满。", "Users don't understand and speculate or complain."]},
-                  {"text": ["把原因归咎于用户环境差", "Blame users' environments"], "why": ["推卸责任会激怒社区。", "Shifting blame angers the community."]}]},
-        {"prompt": ["公告发在哪里，你决定——", "Where do you post it? You decide —"],
-         "correct": {"text": ["在发布页、Mod 页面和社区同时发布，并更新 README 和下载说明", "Post on release page, mod page, and community, and update README and download notes"], "why": ["多渠道触达确保用户能看到，避免下载到错误版本。", "Multiple channels ensure visibility and prevent wrong downloads."]},
-         "wrong": [{"text": ["只在内部群里说", "Mention it only in internal chat"], "why": ["用户看不到，仍会来问或下载旧版本。", "Users don't see it and keep asking or downloading old builds."]},
-                  {"text": ["不公告，直接换版本", "Swap versions silently"], "why": ["用户困惑，信任受损。", "Users are confused and trust drops."]}]}
+        {
+          "prompt": [
+            "公告怎么写，你决定——",
+            "How do you write the announcement? You decide —"
+          ],
+          "correct": {
+            "text": [
+              "说明做了什么、数据结果、为什么停止，以及 Java 版的后续计划和时间表",
+              "Explain what was tried, the data, why it stopped, and the Java roadmap and timeline"
+            ],
+            "why": [
+              "完整背景让用户理解决定，清晰计划让用户愿意留下。",
+              "Full context helps users understand, and a clear plan keeps them around."
+            ]
+          },
+          "wrong": [
+            {
+              "text": [
+                "只写一句“Rust 版不做了”",
+                "Write one line: 'Rust version is cancelled'"
+              ],
+              "why": [
+                "用户不理解原因，会产生猜测和不满。",
+                "Users don't understand and speculate or complain."
+              ]
+            },
+            {
+              "text": [
+                "把原因归咎于用户环境差",
+                "Blame users' environments"
+              ],
+              "why": [
+                "推卸责任会激怒社区。",
+                "Shifting blame angers the community."
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": [
+            "公告发在哪里，你决定——",
+            "Where do you post it? You decide —"
+          ],
+          "correct": {
+            "text": [
+              "在发布页、Mod 页面和社区同时发布，并更新 README 和下载说明",
+              "Post on release page, mod page, and community, and update README and download notes"
+            ],
+            "why": [
+              "多渠道触达确保用户能看到，避免下载到错误版本。",
+              "Multiple channels ensure visibility and prevent wrong downloads."
+            ]
+          },
+          "wrong": [
+            {
+              "text": [
+                "只在内部群里说",
+                "Mention it only in internal chat"
+              ],
+              "why": [
+                "用户看不到，仍会来问或下载旧版本。",
+                "Users don't see it and keep asking or downloading old builds."
+              ]
+            },
+            {
+              "text": [
+                "不公告，直接换版本",
+                "Swap versions silently"
+              ],
+              "why": [
+                "用户困惑，信任受损。",
+                "Users are confused and trust drops."
+              ]
+            }
+          ]
+        }
       ],
       "screens": [
-        {"app": "browser", "lines": [["out", "Sunset notice: Rust rewrite stopped", "Sunset notice: Rust rewrite stopped"], ["ok", "Next: Java stability updates monthly", "Next: Java stability updates monthly"]]},
-        {"app": "log", "lines": [["ok", "notice posted on 3 channels", "notice posted on 3 channels"], ["dim", "（多渠道）", "(multi-channel)"]]},
-        {"app": "vscode", "lines": [["ok", "README updated with status and FAQ", "README updated with status and FAQ"], ["dim", "（文档同步）", "(docs synced)"]]}
+        {
+          "app": "browser",
+          "lines": [
+            [
+              "out",
+              "Sunset notice: Rust rewrite stopped",
+              "Sunset notice: Rust rewrite stopped"
+            ],
+            [
+              "ok",
+              "Next: Java stability updates monthly",
+              "Next: Java stability updates monthly"
+            ]
+          ]
+        },
+        {
+          "app": "log",
+          "lines": [
+            [
+              "ok",
+              "notice posted on 3 channels",
+              "notice posted on 3 channels"
+            ],
+            [
+              "dim",
+              "（多渠道）",
+              "(multi-channel)"
+            ]
+          ]
+        },
+        {
+          "app": "vscode",
+          "lines": [
+            [
+              "ok",
+              "README updated with status and FAQ",
+              "README updated with status and FAQ"
+            ],
+            [
+              "dim",
+              "（文档同步）",
+              "(docs synced)"
+            ]
+          ]
+        }
       ]
     },
     {
-      "id": "ch295", "num": "295",
-      "title": ["社区反应", "Community Reaction"],
-      "tagline": ["公告下面评论两极：有人说“早该如此”，有人说“我就想要 Rust 版，能不能继续做”。", "Comments split: some say 'about time', others say 'I wanted the Rust version, can you continue?'"],
-      "goal": ["理性回应社区反馈，坚持正确决定同时保留用户。", "Respond to community feedback rationally, holding the right decision while keeping users."],
+      "id": "ch295",
+      "num": "295",
+      "title": [
+        "社区反应",
+        "Community Reaction"
+      ],
+      "tagline": [
+        "公告下面评论两极：有人说“早该如此”，有人说“我就想要 Rust 版，能不能继续做”。",
+        "Comments split: some say 'about time', others say 'I wanted the Rust version, can you continue?'"
+      ],
+      "goal": [
+        "理性回应社区反馈，坚持正确决定同时保留用户。",
+        "Respond to community feedback rationally, holding the right decision while keeping users."
+      ],
       "steps": [
-        {"prompt": ["面对不同声音，你决定——", "Facing mixed voices. You decide —"],
-         "correct": {"text": ["感谢支持，对失望的用户说明数据和原因，邀请他们参与 Java 版改进", "Thank supporters, explain data and reasons to disappointed users, and invite them to improve the Java version"], "why": ["理性沟通能化解不满，参与感让用户留下来。", "Rational communication eases frustration, and involvement keeps users."]},
-         "wrong": [{"text": ["和反对者争吵", "Argue with critics"], "why": ["争吵只会扩大负面情绪，损害项目形象。", "Arguing amplifies negativity and harms the project."]},
-                  {"text": ["无视所有负面评论", "Ignore all negative comments"], "why": ["用户觉得不被尊重，进一步流失。", "Users feel disrespected and leave."]}]},
-        {"prompt": ["有人提出愿意接手 Rust 版，你决定——", "Someone offers to take over the Rust version. You decide —"],
-         "correct": {"text": ["开放归档分支和文档，明确说明限制，让对方自主维护", "Open the archived branch and docs, explain limits clearly, and let them maintain independently"], "why": ["社区接手可以延续尝试，明确边界避免责任不清。", "Community takeover continues the attempt; clear boundaries avoid confusion."]},
-         "wrong": [{"text": ["直接拒绝，不给任何资料", "Refuse and share nothing"], "why": ["封闭资料会伤害社区协作氛围。", "Withholding info hurts community collaboration."]},
-                  {"text": ["把维护责任全部推给对方", "Push all responsibility onto them"], "why": ["没有交接说明，接手者会重复踩坑。", "Without handover docs, they repeat the pitfalls."]}]}
+        {
+          "prompt": [
+            "面对不同声音，你决定——",
+            "Facing mixed voices. You decide —"
+          ],
+          "correct": {
+            "text": [
+              "感谢支持，对失望的用户说明数据和原因，邀请他们参与 Java 版改进",
+              "Thank supporters, explain data and reasons to disappointed users, and invite them to improve the Java version"
+            ],
+            "why": [
+              "理性沟通能化解不满，参与感让用户留下来。",
+              "Rational communication eases frustration, and involvement keeps users."
+            ]
+          },
+          "wrong": [
+            {
+              "text": [
+                "和反对者争吵",
+                "Argue with critics"
+              ],
+              "why": [
+                "争吵只会扩大负面情绪，损害项目形象。",
+                "Arguing amplifies negativity and harms the project."
+              ]
+            },
+            {
+              "text": [
+                "无视所有负面评论",
+                "Ignore all negative comments"
+              ],
+              "why": [
+                "用户觉得不被尊重，进一步流失。",
+                "Users feel disrespected and leave."
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": [
+            "有人提出愿意接手 Rust 版，你决定——",
+            "Someone offers to take over the Rust version. You decide —"
+          ],
+          "correct": {
+            "text": [
+              "开放归档分支和文档，明确说明限制，让对方自主维护",
+              "Open the archived branch and docs, explain limits clearly, and let them maintain independently"
+            ],
+            "why": [
+              "社区接手可以延续尝试，明确边界避免责任不清。",
+              "Community takeover continues the attempt; clear boundaries avoid confusion."
+            ]
+          },
+          "wrong": [
+            {
+              "text": [
+                "直接拒绝，不给任何资料",
+                "Refuse and share nothing"
+              ],
+              "why": [
+                "封闭资料会伤害社区协作氛围。",
+                "Withholding info hurts community collaboration."
+              ]
+            },
+            {
+              "text": [
+                "把维护责任全部推给对方",
+                "Push all responsibility onto them"
+              ],
+              "why": [
+                "没有交接说明，接手者会重复踩坑。",
+                "Without handover docs, they repeat the pitfalls."
+              ]
+            }
+          ]
+        }
       ],
       "screens": [
-        {"app": "browser", "lines": [["out", "Comments: 'finally, Java is faster'", "Comments: 'finally, Java is faster'"], ["warn", "Comments: 'can Rust continue?'", "Comments: 'can Rust continue?'"]]},
-        {"app": "log", "lines": [["ok", "reply posted with data and roadmap", "reply posted with data and roadmap"], ["dim", "（理性回应）", "(measured reply)"]]},
-        {"app": "vscode", "lines": [["ok", "archive branch opened for community", "archive branch opened for community"], ["dim", "（开放接手）", "(open to takeover)"]]}
+        {
+          "app": "browser",
+          "lines": [
+            [
+              "out",
+              "Comments: 'finally, Java is faster'",
+              "Comments: 'finally, Java is faster'"
+            ],
+            [
+              "warn",
+              "Comments: 'can Rust continue?'",
+              "Comments: 'can Rust continue?'"
+            ]
+          ]
+        },
+        {
+          "app": "log",
+          "lines": [
+            [
+              "ok",
+              "reply posted with data and roadmap",
+              "reply posted with data and roadmap"
+            ],
+            [
+              "dim",
+              "（理性回应）",
+              "(measured reply)"
+            ]
+          ]
+        },
+        {
+          "app": "vscode",
+          "lines": [
+            [
+              "ok",
+              "archive branch opened for community",
+              "archive branch opened for community"
+            ],
+            [
+              "dim",
+              "（开放接手）",
+              "(open to takeover)"
+            ]
+          ]
+        }
       ]
     },
     {
-      "id": "ch296", "num": "296",
-      "title": ["回应用户", "Answering Users"],
-      "tagline": ["私信里有玩家问：“我装了 Rust 版结果崩溃了，怎么恢复？”你意识到还有用户在用旧版。", "A player DMs: 'I installed the Rust build and it crashes, how do I recover?' You realize users still run old builds."],
-      "goal": ["帮助用户安全迁移回稳定版。", "Help users migrate safely back to the stable build."],
+      "id": "ch296",
+      "num": "296",
+      "title": [
+        "回应用户",
+        "Answering Users"
+      ],
+      "tagline": [
+        "私信里有玩家问：“我装了 Rust 版结果崩溃了，怎么恢复？”你意识到还有用户在用旧版。",
+        "A player DMs: 'I installed the Rust build and it crashes, how do I recover?' You realize users still run old builds."
+      ],
+      "goal": [
+        "帮助用户安全迁移回稳定版。",
+        "Help users migrate safely back to the stable build."
+      ],
       "steps": [
-        {"prompt": ["旧版用户求助，你决定——", "Old-version users need help. You decide —"],
-         "correct": {"text": ["提供明确的卸载和回退步骤，提醒备份存档，并给出稳定版下载链接", "Provide clear uninstall and rollback steps, remind them to back up saves, and link the stable build"], "why": ["具体步骤能帮用户快速恢复，备份避免数据丢失。", "Concrete steps restore quickly, and backups prevent data loss."]},
-         "wrong": [{"text": ["回复“自己看公告”", "Reply 'read the announcement'"], "why": ["用户找不到具体步骤，会觉得被敷衍。", "Users can't find steps and feel brushed off."]},
-                  {"text": ["让用户删除整个游戏目录重装", "Tell users to delete the whole game and reinstall"], "why": ["会丢失存档和配置，损失太大。", "It loses saves and configs, a huge loss."]}]},
-        {"prompt": ["怎么减少旧版残留，你决定——", "How do you reduce old-version leftovers? You decide —"],
-         "correct": {"text": ["在下载页标注稳定版，旧版链接指向迁移说明，更新器自动提示切换到稳定版", "Label the stable build on download pages, point old links to migration docs, and have the updater suggest switching"], "why": ["入口引导比逐个回复更高效，能覆盖更多用户。", "Entry-point guidance is more efficient than individual replies."]},
-         "wrong": [{"text": ["删除旧版所有下载链接，不留说明", "Delete all old links with no explanation"], "why": ["用户找不到来源，可能去第三方站点下到恶意版本。", "Users may download malicious copies from third-party sites."]},
-                  {"text": ["不管旧版，反正会自然淘汰", "Ignore old builds; they'll fade"], "why": ["期间用户会持续遇到崩溃，口碑受损。", "Users keep crashing meanwhile, hurting reputation."]}]}
+        {
+          "prompt": [
+            "旧版用户求助，你决定——",
+            "Old-version users need help. You decide —"
+          ],
+          "correct": {
+            "text": [
+              "提供明确的卸载和回退步骤，提醒备份存档，并给出稳定版下载链接",
+              "Provide clear uninstall and rollback steps, remind them to back up saves, and link the stable build"
+            ],
+            "why": [
+              "具体步骤能帮用户快速恢复，备份避免数据丢失。",
+              "Concrete steps restore quickly, and backups prevent data loss."
+            ]
+          },
+          "wrong": [
+            {
+              "text": [
+                "回复“自己看公告”",
+                "Reply 'read the announcement'"
+              ],
+              "why": [
+                "用户找不到具体步骤，会觉得被敷衍。",
+                "Users can't find steps and feel brushed off."
+              ]
+            },
+            {
+              "text": [
+                "让用户删除整个游戏目录重装",
+                "Tell users to delete the whole game and reinstall"
+              ],
+              "why": [
+                "会丢失存档和配置，损失太大。",
+                "It loses saves and configs, a huge loss."
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": [
+            "怎么减少旧版残留，你决定——",
+            "How do you reduce old-version leftovers? You decide —"
+          ],
+          "correct": {
+            "text": [
+              "在下载页标注稳定版，旧版链接指向迁移说明，更新器自动提示切换到稳定版",
+              "Label the stable build on download pages, point old links to migration docs, and have the updater suggest switching"
+            ],
+            "why": [
+              "入口引导比逐个回复更高效，能覆盖更多用户。",
+              "Entry-point guidance is more efficient than individual replies."
+            ]
+          },
+          "wrong": [
+            {
+              "text": [
+                "删除旧版所有下载链接，不留说明",
+                "Delete all old links with no explanation"
+              ],
+              "why": [
+                "用户找不到来源，可能去第三方站点下到恶意版本。",
+                "Users may download malicious copies from third-party sites."
+              ]
+            },
+            {
+              "text": [
+                "不管旧版，反正会自然淘汰",
+                "Ignore old builds; they'll fade"
+              ],
+              "why": [
+                "期间用户会持续遇到崩溃，口碑受损。",
+                "Users keep crashing meanwhile, hurting reputation."
+              ]
+            }
+          ]
+        }
       ],
       "screens": [
-        {"app": "browser", "lines": [["warn", "DM: Rust build crashes, how to recover?", "DM: Rust build crashes, how to recover?"], ["dim", "（用户求助）", "(user asking)"]]},
-        {"app": "vscode", "lines": [["ok", "Migration guide: backup saves, remove old jar, install 1.1.2", "Migration guide: backup saves, remove old jar, install 1.1.2"], ["dim", "（清晰步骤）", "(clear steps)"]]},
-        {"app": "log", "lines": [["ok", "old links redirect to migration guide", "old links redirect to migration guide"], ["dim", "（入口引导）", "(entry guidance)"]]}
+        {
+          "app": "browser",
+          "lines": [
+            [
+              "warn",
+              "DM: Rust build crashes, how to recover?",
+              "DM: Rust build crashes, how to recover?"
+            ],
+            [
+              "dim",
+              "（用户求助）",
+              "(user asking)"
+            ]
+          ]
+        },
+        {
+          "app": "vscode",
+          "lines": [
+            [
+              "ok",
+              "Migration guide: backup saves, remove old jar, install 1.1.2",
+              "Migration guide: backup saves, remove old jar, install 1.1.2"
+            ],
+            [
+              "dim",
+              "（清晰步骤）",
+              "(clear steps)"
+            ]
+          ]
+        },
+        {
+          "app": "log",
+          "lines": [
+            [
+              "ok",
+              "old links redirect to migration guide",
+              "old links redirect to migration guide"
+            ],
+            [
+              "dim",
+              "（入口引导）",
+              "(entry guidance)"
+            ]
+          ]
+        }
       ]
     },
     {
-      "id": "ch297", "num": "297",
-      "title": ["经验总结", "Lessons Learned"],
-      "tagline": ["从 100 章到 300 章，你终于明白：不是所有性能问题都值得用 Rust 解决。", "From chapter 100 to 300, you finally learn: not every performance problem is worth solving with Rust."],
-      "goal": ["总结这段失败经历的经验，形成可复用的判断标准。", "Summarize lessons from this failure into reusable criteria."],
+      "id": "ch297",
+      "num": "297",
+      "title": [
+        "经验总结",
+        "Lessons Learned"
+      ],
+      "tagline": [
+        "从 100 章到 300 章，你终于明白：不是所有性能问题都值得用 Rust 解决。",
+        "From chapter 100 to 300, you finally learn: not every performance problem is worth solving with Rust."
+      ],
+      "goal": [
+        "总结这段失败经历的经验，形成可复用的判断标准。",
+        "Summarize lessons from this failure into reusable criteria."
+      ],
       "steps": [
-        {"prompt": ["这段经历最该记住什么，你决定——", "What should you remember most? You decide —"],
-         "correct": {"text": ["先测量瓶颈再选方案，跨语言调用的开销和架构约束往往比语言本身更重要", "Measure bottlenecks before choosing, and cross-language overhead and architecture constraints often matter more than the language"], "why": ["失败不是因为 Rust 不好，而是忽略了调用边界和真实瓶颈。", "The failure wasn't Rust being bad; it was ignoring boundaries and real bottlenecks."]},
-         "wrong": [{"text": ["结论是“Rust 不如 Java”", "Conclude that Rust is worse than Java"], "why": ["结论过度泛化，Rust 在合适场景仍然有优势。", "That overgeneralizes; Rust still shines in the right contexts."]},
-                  {"text": ["觉得失败是运气不好", "Blame bad luck"], "why": ["没有方法上的反思，下次还会重蹈覆辙。", "Without method reflection, the same mistakes repeat."]}]},
-        {"prompt": ["怎么把这些经验用起来，你决定——", "How do you apply these lessons? You decide —"],
-         "correct": {"text": ["把“先测量、再优化、设止损”写成团队清单，做任何优化前先过一遍", "Write 'measure, optimize, set stop conditions' into a team checklist used before any optimization"], "why": ["清单把经验变成流程，避免情绪化决策。", "Checklists turn lessons into process and prevent emotional decisions."]},
-         "wrong": [{"text": ["只写一篇总结文章就结束", "Write one article and stop"], "why": ["文章很快被遗忘，团队行为不会改变。", "Articles are forgotten and behavior doesn't change."]},
-                  {"text": ["认为以后不需要做优化", "Decide optimization is never needed again"], "why": ["走向另一个极端，同样不理性。", "The opposite extreme is equally irrational."]}]}
+        {
+          "prompt": [
+            "这段经历最该记住什么，你决定——",
+            "What should you remember most? You decide —"
+          ],
+          "correct": {
+            "text": [
+              "先测量瓶颈再选方案，跨语言调用的开销和架构约束往往比语言本身更重要",
+              "Measure bottlenecks before choosing, and cross-language overhead and architecture constraints often matter more than the language"
+            ],
+            "why": [
+              "失败不是因为 Rust 不好，而是忽略了调用边界和真实瓶颈。",
+              "The failure wasn't Rust being bad; it was ignoring boundaries and real bottlenecks."
+            ]
+          },
+          "wrong": [
+            {
+              "text": [
+                "结论是“Rust 不如 Java”",
+                "Conclude that Rust is worse than Java"
+              ],
+              "why": [
+                "结论过度泛化，Rust 在合适场景仍然有优势。",
+                "That overgeneralizes; Rust still shines in the right contexts."
+              ]
+            },
+            {
+              "text": [
+                "觉得失败是运气不好",
+                "Blame bad luck"
+              ],
+              "why": [
+                "没有方法上的反思，下次还会重蹈覆辙。",
+                "Without method reflection, the same mistakes repeat."
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": [
+            "怎么把这些经验用起来，你决定——",
+            "How do you apply these lessons? You decide —"
+          ],
+          "correct": {
+            "text": [
+              "把“先测量、再优化、设止损”写成团队清单，做任何优化前先过一遍",
+              "Write 'measure, optimize, set stop conditions' into a team checklist used before any optimization"
+            ],
+            "why": [
+              "清单把经验变成流程，避免情绪化决策。",
+              "Checklists turn lessons into process and prevent emotional decisions."
+            ]
+          },
+          "wrong": [
+            {
+              "text": [
+                "只写一篇总结文章就结束",
+                "Write one article and stop"
+              ],
+              "why": [
+                "文章很快被遗忘，团队行为不会改变。",
+                "Articles are forgotten and behavior doesn't change."
+              ]
+            },
+            {
+              "text": [
+                "认为以后不需要做优化",
+                "Decide optimization is never needed again"
+              ],
+              "why": [
+                "走向另一个极端，同样不理性。",
+                "The opposite extreme is equally irrational."
+              ]
+            }
+          ]
+        }
       ],
       "screens": [
-        {"app": "vscode", "lines": [["out", "## Lessons from the Rust detour", "## Lessons from the Rust detour"], ["ok", "1. Measure first 2. Respect boundaries 3. Set stop conditions", "1. Measure first 2. Respect boundaries 3. Set stop conditions"]]},
-        {"app": "log", "lines": [["ok", "checklist added to team docs", "checklist added to team docs"], ["dim", "（变成流程）", "(turned into process)"]]},
-        {"app": "browser", "lines": [["ok", "Java build: stable and faster", "Java build: stable and faster"], ["dim", "（结果说话）", "(results speak)"]]}
+        {
+          "app": "vscode",
+          "lines": [
+            [
+              "out",
+              "## Lessons from the Rust detour",
+              "## Lessons from the Rust detour"
+            ],
+            [
+              "ok",
+              "1. Measure first 2. Respect boundaries 3. Set stop conditions",
+              "1. Measure first 2. Respect boundaries 3. Set stop conditions"
+            ]
+          ]
+        },
+        {
+          "app": "log",
+          "lines": [
+            [
+              "ok",
+              "checklist added to team docs",
+              "checklist added to team docs"
+            ],
+            [
+              "dim",
+              "（变成流程）",
+              "(turned into process)"
+            ]
+          ]
+        },
+        {
+          "app": "browser",
+          "lines": [
+            [
+              "ok",
+              "Java build: stable and faster",
+              "Java build: stable and faster"
+            ],
+            [
+              "dim",
+              "（结果说话）",
+              "(results speak)"
+            ]
+          ]
+        }
       ]
     },
     {
-      "id": "ch298", "num": "298",
-      "title": ["如果重来", "If I Restart"],
-      "tagline": ["你问自己：“如果一开始就知道这些，还会用 Rust 重写 Mod 吗？”", "You ask yourself: 'If I'd known all this, would I still rewrite the mod in Rust?'"],
-      "goal": ["正确看待失败尝试的价值和边界。", "See the value and limits of failed attempts correctly."],
+      "id": "ch298",
+      "num": "298",
+      "title": [
+        "如果重来",
+        "If I Restart"
+      ],
+      "tagline": [
+        "你问自己：“如果一开始就知道这些，还会用 Rust 重写 Mod 吗？”",
+        "You ask yourself: 'If I'd known all this, would I still rewrite the mod in Rust?'"
+      ],
+      "goal": [
+        "正确看待失败尝试的价值和边界。",
+        "See the value and limits of failed attempts correctly."
+      ],
       "steps": [
-        {"prompt": ["如果重来会怎么做，你决定——", "What would you do differently? You decide —"],
-         "correct": {"text": ["仍然可以先做最小原型验证，但设定明确的时间盒和止损条件，数据不达标就停", "Still validate with a minimal prototype, but with a strict timebox and stop conditions"], "why": ["小实验有价值，关键是有边界，不让兴趣变成无底洞。", "Small experiments have value when bounded so interest doesn't become a sinkhole."]},
-         "wrong": [{"text": ["永远不再尝试任何跨语言方案", "Never try cross-language approaches again"], "why": ["有些场景跨语言确实有巨大收益，不能因一次失败否定。", "Some scenarios benefit hugely; one failure shouldn't rule them out."]},
-                  {"text": ["一开始就全量投入，不做原型", "Commit fully without a prototype"], "why": ["风险最大，失败成本最高。", "That maximizes risk and failure cost."]}]},
-        {"prompt": ["怎么看待这次“失败”，你决定——", "How do you view this 'failure'? You decide —"],
-         "correct": {"text": ["这是一次有产出的失败：验证了假设、留下了数据和文章、修好了 Java 版问题", "It's a productive failure: hypotheses tested, data and articles left, Java issues fixed"], "why": ["失败尝试带来的认知和用户价值是真实的，不只是浪费时间。", "The knowledge and user value are real, not just wasted time."]},
-         "wrong": [{"text": ["完全否定，觉得是黑历史", "Deny it as an embarrassing history"], "why": ["否定经历会丢掉最有价值的教训。", "Denying the experience discards its most valuable lessons."]},
-                  {"text": ["美化成巨大成功", "Dress it up as a huge success"], "why": ["自欺欺人会阻碍真实反思。", "Self-deception blocks honest reflection."]}]}
+        {
+          "prompt": [
+            "如果重来会怎么做，你决定——",
+            "What would you do differently? You decide —"
+          ],
+          "correct": {
+            "text": [
+              "仍然可以先做最小原型验证，但设定明确的时间盒和止损条件，数据不达标就停",
+              "Still validate with a minimal prototype, but with a strict timebox and stop conditions"
+            ],
+            "why": [
+              "小实验有价值，关键是有边界，不让兴趣变成无底洞。",
+              "Small experiments have value when bounded so interest doesn't become a sinkhole."
+            ]
+          },
+          "wrong": [
+            {
+              "text": [
+                "永远不再尝试任何跨语言方案",
+                "Never try cross-language approaches again"
+              ],
+              "why": [
+                "有些场景跨语言确实有巨大收益，不能因一次失败否定。",
+                "Some scenarios benefit hugely; one failure shouldn't rule them out."
+              ]
+            },
+            {
+              "text": [
+                "一开始就全量投入，不做原型",
+                "Commit fully without a prototype"
+              ],
+              "why": [
+                "风险最大，失败成本最高。",
+                "That maximizes risk and failure cost."
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": [
+            "怎么看待这次“失败”，你决定——",
+            "How do you view this 'failure'? You decide —"
+          ],
+          "correct": {
+            "text": [
+              "这是一次有产出的失败：验证了假设、留下了数据和文章、修好了 Java 版问题",
+              "It's a productive failure: hypotheses tested, data and articles left, Java issues fixed"
+            ],
+            "why": [
+              "失败尝试带来的认知和用户价值是真实的，不只是浪费时间。",
+              "The knowledge and user value are real, not just wasted time."
+            ]
+          },
+          "wrong": [
+            {
+              "text": [
+                "完全否定，觉得是黑历史",
+                "Deny it as an embarrassing history"
+              ],
+              "why": [
+                "否定经历会丢掉最有价值的教训。",
+                "Denying the experience discards its most valuable lessons."
+              ]
+            },
+            {
+              "text": [
+                "美化成巨大成功",
+                "Dress it up as a huge success"
+              ],
+              "why": [
+                "自欺欺人会阻碍真实反思。",
+                "Self-deception blocks honest reflection."
+              ]
+            }
+          ]
+        }
       ],
       "screens": [
-        {"app": "vscode", "lines": [["out", "If I restart: prototype + timebox + stop rule", "If I restart: prototype + timebox + stop rule"], ["dim", "（有边界的尝试）", "(bounded experiment)"]]},
-        {"app": "log", "lines": [["ok", "productive failure: data + Java fixes", "productive failure: data + Java fixes"], ["dim", "（有产出）", "(productive)"]]},
-        {"app": "browser", "lines": [["ok", "users happy with stable Java build", "users happy with stable Java build"], ["dim", "（用户受益）", "(users benefit)"]]}
+        {
+          "app": "vscode",
+          "lines": [
+            [
+              "out",
+              "If I restart: prototype + timebox + stop rule",
+              "If I restart: prototype + timebox + stop rule"
+            ],
+            [
+              "dim",
+              "（有边界的尝试）",
+              "(bounded experiment)"
+            ]
+          ]
+        },
+        {
+          "app": "log",
+          "lines": [
+            [
+              "ok",
+              "productive failure: data + Java fixes",
+              "productive failure: data + Java fixes"
+            ],
+            [
+              "dim",
+              "（有产出）",
+              "(productive)"
+            ]
+          ]
+        },
+        {
+          "app": "browser",
+          "lines": [
+            [
+              "ok",
+              "users happy with stable Java build",
+              "users happy with stable Java build"
+            ],
+            [
+              "dim",
+              "（用户受益）",
+              "(users benefit)"
+            ]
+          ]
+        }
       ]
     },
     {
-      "id": "ch299", "num": "299",
-      "title": ["卸载 Rust", "Uninstall Rust"],
-      "tagline": ["你打开“应用和功能”，看着 Rust 工具链，犹豫了一下，还是点了卸载。", "You open Apps & Features, look at the Rust toolchain, hesitate, and click uninstall."],
-      "goal": ["清理开发环境，回到专注和务实的状态。", "Clean the dev environment and return to focus and pragmatism."],
+      "id": "ch299",
+      "num": "299",
+      "title": [
+        "卸载 Rust",
+        "Uninstall Rust"
+      ],
+      "tagline": [
+        "你打开“应用和功能”，看着 Rust 工具链，犹豫了一下，还是点了卸载。",
+        "You open Apps & Features, look at the Rust toolchain, hesitate, and click uninstall."
+      ],
+      "goal": [
+        "清理开发环境，回到专注和务实的状态。",
+        "Clean the dev environment and return to focus and pragmatism."
+      ],
       "steps": [
-        {"prompt": ["要不要卸载 Rust 工具链，你决定——", "Should you uninstall the Rust toolchain? You decide —"],
-         "correct": {"text": ["保留工具链但清理项目里的残留依赖，把精力放回 Java 版维护", "Keep the toolchain but clean leftover project deps, and refocus on Java maintenance"], "why": ["工具本身没有问题，失败的是方案；保留工具不妨碍未来在合适场景使用。", "The tool isn't the problem; the approach was. Keeping it allows future use in suitable cases."]},
-         "wrong": [{"text": ["一怒之下卸载所有相关工具", "Uninstall everything in frustration"], "why": ["情绪化决定可能影响其他项目，也可能后悔。", "An emotional decision may affect other projects and cause regret."]},
-                  {"text": ["继续留着所有实验代码", "Keep all experiment code"], "why": ["环境越来越乱，构建和排查成本上升。", "The environment gets messy and build/debug costs rise."]}]},
-        {"prompt": ["怎么调整心态，你决定——", "How do you reset your mindset? You decide —"],
-         "correct": {"text": ["接受技术探索有失败，把注意力放回用户价值和稳定交付", "Accept that exploration fails sometimes and refocus on user value and reliable delivery"], "why": ["成熟来自承认失败并继续前进，而不是证明自己没错。", "Maturity comes from admitting failure and moving on, not proving you were right."]},
-         "wrong": [{"text": ["继续纠结，反复想如果当初", "Ruminate on what ifs"], "why": ["消耗精力，对现在和未来没有帮助。", "It drains energy and helps neither present nor future."]},
-                  {"text": ["再也不碰新工具", "Never touch new tools again"], "why": ["拒绝学习会失去成长机会。", "Refusing to learn forfeits growth."]}]}
+        {
+          "prompt": [
+            "要不要卸载 Rust 工具链，你决定——",
+            "Should you uninstall the Rust toolchain? You decide —"
+          ],
+          "correct": {
+            "text": [
+              "保留工具链但清理项目里的残留依赖，把精力放回 Java 版维护",
+              "Keep the toolchain but clean leftover project deps, and refocus on Java maintenance"
+            ],
+            "why": [
+              "工具本身没有问题，失败的是方案；保留工具不妨碍未来在合适场景使用。",
+              "The tool isn't the problem; the approach was. Keeping it allows future use in suitable cases."
+            ]
+          },
+          "wrong": [
+            {
+              "text": [
+                "一怒之下卸载所有相关工具",
+                "Uninstall everything in frustration"
+              ],
+              "why": [
+                "情绪化决定可能影响其他项目，也可能后悔。",
+                "An emotional decision may affect other projects and cause regret."
+              ]
+            },
+            {
+              "text": [
+                "继续留着所有实验代码",
+                "Keep all experiment code"
+              ],
+              "why": [
+                "环境越来越乱，构建和排查成本上升。",
+                "The environment gets messy and build/debug costs rise."
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": [
+            "怎么调整心态，你决定——",
+            "How do you reset your mindset? You decide —"
+          ],
+          "correct": {
+            "text": [
+              "接受技术探索有失败，把注意力放回用户价值和稳定交付",
+              "Accept that exploration fails sometimes and refocus on user value and reliable delivery"
+            ],
+            "why": [
+              "成熟来自承认失败并继续前进，而不是证明自己没错。",
+              "Maturity comes from admitting failure and moving on, not proving you were right."
+            ]
+          },
+          "wrong": [
+            {
+              "text": [
+                "继续纠结，反复想如果当初",
+                "Ruminate on what ifs"
+              ],
+              "why": [
+                "消耗精力，对现在和未来没有帮助。",
+                "It drains energy and helps neither present nor future."
+              ]
+            },
+            {
+              "text": [
+                "再也不碰新工具",
+                "Never touch new tools again"
+              ],
+              "why": [
+                "拒绝学习会失去成长机会。",
+                "Refusing to learn forfeits growth."
+              ]
+            }
+          ]
+        }
       ],
       "screens": [
-        {"app": "bash", "lines": [["cmd", "D:/MC/mod$ rustc --version", "D:/MC/mod$ rustc --version"], ["ok", "rustc 1.80.0 (kept for other projects)", "rustc 1.80.0 (kept for other projects)"]]},
-        {"app": "vscode", "lines": [["ok", "project: pure Java, no native deps", "project: pure Java, no native deps"], ["dim", "（项目干净）", "(clean project)"]]},
-        {"app": "log", "lines": [["ok", "focus: user value and stability", "focus: user value and stability"], ["dim", "（回到务实）", "(back to pragmatism)"]]}
+        {
+          "app": "bash",
+          "lines": [
+            [
+              "cmd",
+              "D:/MC/mod$ rustc --version",
+              "D:/MC/mod$ rustc --version"
+            ],
+            [
+              "ok",
+              "rustc 1.80.0 (kept for other projects)",
+              "rustc 1.80.0 (kept for other projects)"
+            ]
+          ]
+        },
+        {
+          "app": "vscode",
+          "lines": [
+            [
+              "ok",
+              "project: pure Java, no native deps",
+              "project: pure Java, no native deps"
+            ],
+            [
+              "dim",
+              "（项目干净）",
+              "(clean project)"
+            ]
+          ]
+        },
+        {
+          "app": "log",
+          "lines": [
+            [
+              "ok",
+              "focus: user value and stability",
+              "focus: user value and stability"
+            ],
+            [
+              "dim",
+              "（回到务实）",
+              "(back to pragmatism)"
+            ]
+          ]
+        }
       ]
     },
     {
-      "id": "ch300", "num": "300",
-      "title": ["终章：回到 Java", "Finale: Back to Java"],
-      "tagline": ["三百章走到最后。你坐在电脑前，Minecraft 1.8.9 的界面亮着，纯 Java 版 Mod 稳定运行。", "Three hundred chapters later, you sit at your desk with Minecraft 1.8.9 open and the pure Java mod running steadily."],
-      "goal": ["给这段漫长的折腾画上句号，带着经验继续前行。", "Close this long journey and move forward with what you've learned."],
+      "id": "ch300",
+      "num": "300",
+      "title": [
+        "回到 Java",
+        "Back to Java"
+      ],
+      "tagline": [
+        "你把精力放回纯 Java 版 Mod，先把被实验分支拖累的稳定性补回来。",
+        "You focus back on the pure Java mod and first restore the stability the experimental branch cost you."
+      ],
+      "goal": [
+        "修好纯 Java 版的遗留问题，让 Mod 回到稳定可用，并给后续更新留出空间。",
+        "Fix the Java build's leftover issues, get it stable, and leave room for future updates."
+      ],
       "steps": [
-        {"prompt": ["发布最终版前，你决定——", "Before the final release. You decide —"],
-         "correct": {"text": ["确认纯 Java 版功能完整、稳定，没有残留 native 依赖，文档说明清晰", "Confirm the Java build is complete, stable, free of native leftovers, and clearly documented"], "why": ["最终版要给用户一个稳定可用的结果，而不是半成品。", "The final release should be stable and complete, not half-finished."]},
-         "wrong": [{"text": ["再塞一个没做完的实验功能", "Squeeze in another unfinished experiment"], "why": ["实验功能会破坏稳定性，违背这次教训。", "Experimental features break stability, repeating the lesson."]},
-                  {"text": ["直接发布，不做检查", "Ship without checks"], "why": ["之前的反复问题正是缺少验证导致的。", "Earlier issues came from missing verification."]}]},
-        {"prompt": ["面对社区，你决定——", "Facing the community. You decide —"],
-         "correct": {"text": ["发布最终版并附上完整的折腾记录，感谢玩家反馈和参与", "Release the final build with the full journey write-up, thanking players for feedback"], "why": ["透明的过程和真诚的感谢能赢得尊重，也给后来者参考。", "Transparent process and sincere thanks earn respect and help others."]},
-         "wrong": [{"text": ["悄悄发布，不解释", "Ship quietly without explanation"], "why": ["用户不知道发生了什么，也难以信任版本。", "Users don't know what happened and may not trust the build."]},
-                  {"text": ["把折腾记录删掉，只留结果", "Delete the journey notes and keep only results"], "why": ["失败过程是最有价值的部分，删掉可惜。", "The failed journey is the most valuable part; deleting it is a waste."]}]},
-        {"prompt": ["最后一个问题：以后还会再折腾吗？你决定——", "One last question: will you tinker again? You decide —"],
-         "correct": {"text": ["会，但会先测量、设边界、及时止损；折腾本身没错，盲目才是", "Yes, but with measurement, boundaries, and stop conditions; tinkering is fine, blindness isn't"], "why": ["保持好奇和务实并不矛盾，这才是三百章真正的收获。", "Curiosity and pragmatism aren't opposites; that's the real lesson of 300 chapters."]},
-         "wrong": [{"text": ["再也不折腾，老老实实写业务", "Never tinker again; only write business code"], "why": ["失去探索欲，成长也会停滞。", "Losing curiosity stalls growth."]},
-                  {"text": ["马上再开一个重写项目", "Start another rewrite project immediately"], "why": ["没有消化经验就重复冲动，容易再次失败。", "Acting on impulse without digesting lessons risks failing again."]}]}
+        {
+          "prompt": [
+            "回到纯 Java 后第一步，你决定——",
+            "First step after returning to pure Java. You decide —"
+          ],
+          "correct": {
+            "text": [
+              "按社区反馈修复卡顿和兼容性，补上回归测试",
+              "Fix lag and compatibility based on community feedback and add regression tests"
+            ],
+            "why": [
+              "先解决用户真正遇到的问题，稳定后再考虑新功能。",
+              "Solve real user pain first; consider new features after stability."
+            ]
+          },
+          "wrong": [
+            {
+              "text": [
+                "马上再加一个没做完的实验功能",
+                "Add another unfinished experiment right away"
+              ],
+              "why": [
+                "实验功能会破坏稳定性，重蹈覆辙。",
+                "Experimental features break stability and repeat the cycle."
+              ]
+            },
+            {
+              "text": [
+                "不测试直接发布，相信改动很小",
+                "Ship without testing since the change is small"
+              ],
+              "why": [
+                "之前的问题正是缺少验证导致的。",
+                "Earlier issues came from missing verification."
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": [
+            "稳定版更新发布后，你决定——",
+            "After the stable update ships. You decide —"
+          ],
+          "correct": {
+            "text": [
+              "在更新日志里说明改动和已知问题，收集反馈排进下一轮迭代",
+              "Document changes and known issues in the changelog, and feed reports into the next iteration"
+            ],
+            "why": [
+              "透明的沟通和持续迭代能留住用户。",
+              "Transparent communication and steady iteration keep users."
+            ]
+          },
+          "wrong": [
+            {
+              "text": [
+                "宣布项目完结，以后不再更新",
+                "Declare the project finished with no more updates"
+              ],
+              "why": [
+                "问题还会出现，停止更新会让用户流失。",
+                "Issues keep appearing; stopping updates loses users."
+              ]
+            },
+            {
+              "text": [
+                "把折腾记录删掉，只留结果",
+                "Delete the journey notes and keep only results"
+              ],
+              "why": [
+                "失败过程是最有价值的部分，删掉可惜。",
+                "The failed journey is the most valuable part; deleting it is a waste."
+              ]
+            }
+          ]
+        }
       ],
       "screens": [
-        {"app": "browser", "lines": [["ok", "PVP Tweaks v1.2.0 - pure Java, stable", "PVP Tweaks v1.2.0 - pure Java, stable"], ["dim", "（最终版）", "(final build)"]]},
-        {"app": "log", "lines": [["ok", "auto quality + texture market working", "auto quality + texture market working"], ["ok", "no native deps, crash rate 0.1%", "no native deps, crash rate 0.1%"]]},
-        {"app": "vscode", "lines": [["out", "300 chapters, one lesson: measure first", "300 chapters, one lesson: measure first"], ["ok", "Thanks for playing.", "Thanks for playing."]]}
+        {
+          "app": "vscode",
+          "lines": [
+            [
+              "ok",
+              "project: pure Java, no native deps",
+              "project: pure Java, no native deps"
+            ],
+            [
+              "ok",
+              "AutoQuality fix + regression tests",
+              "AutoQuality fix + regression tests"
+            ]
+          ]
+        },
+        {
+          "app": "log",
+          "lines": [
+            [
+              "ok",
+              "crash rate 0.9% -> 0.1%",
+              "crash rate 0.9% -> 0.1%"
+            ],
+            [
+              "dim",
+              "（稳定版）",
+              "(stable build)"
+            ]
+          ]
+        },
+        {
+          "app": "browser",
+          "lines": [
+            [
+              "ok",
+              "PVP Tweaks v1.2.0 released",
+              "PVP Tweaks v1.2.0 released"
+            ],
+            [
+              "dim",
+              "（后续还会继续更新）",
+              "(more updates to come)"
+            ]
+          ]
+        }
       ]
     }
   ]

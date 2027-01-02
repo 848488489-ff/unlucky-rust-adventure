@@ -4,7 +4,7 @@
 
 A bilingual, browser-only dialogue game about a brand-new computer, a very small task ("install Git"), and the unreasonable amount of time it takes to get from there to rewriting your own web backend in Rust.
 
-**Three hundred chapters, and it is very long.** The standard playthrough totals 37,460 minutes (about 624h 20m), and every chapter hides tempting traps that are easy to fall into.
+**Three hundred chapters, and it is very long.** Every chapter hides tempting traps that are easy to fall into.
 
 The first 15 chapters: install Git → install Rust → `cargo new` → configure the editor → fight the borrow checker → survive dependencies → find `link.exe` → tame async → ship it → go live → logs and monitoring → database trouble → login and secrets → the performance wall → release on autopilot. Then 85 chapters of production pitfalls (Cargo, Rust, HTTP, databases, ops, security) up to the v2.0 launch; 100 chapters of full rewrite, a GPL-3.0 license scare, Claude Code and AGENTS.md; and a final 100 chapters chronicling a failed attempt to rewrite part of a Minecraft Forge 1.8.9 PVP mod (auto quality + texture market) in Rust before giving up.
 
@@ -67,7 +67,7 @@ The game opens in the **pure white** theme. Click the moon / sun button next to 
 
 ## Game rules
 
-- There are **300 chapters** (chapters 01–15 as listed below, then 16–299 at 1h 50m each; chapters 16, 100, and 300 are 2h 20m):
+- There are **300 chapters** (chapters 01–15 as listed below):
 
   | # | Chapter | About | Canonical time |
   |---|---------|-------|----------------|
@@ -87,7 +87,6 @@ The game opens in the **pure white** theme. Click the moon / sun button next to 
   | 14 | `The Performance Wall` | blocking IO, clones, profiling | 2h 40m |
   | 15 | `Release on Autopilot` | GitHub Actions, tests, atomic deploy | 2h 40m |
 
-  Total: **37460 minutes ≈ 624h 20m**.
 - **Chapter Select** lets you start any unlocked chapter at any time. Each chapter unlocks as soon as you reach the end of the previous one, even if you failed it.
 - Choice points have exactly **one correct option** and one or more wrong options.
 - **One wrong choice fails the chapter.** A failed chapter can never clear in that run.
@@ -203,7 +202,7 @@ Useful details:
 - `effects.sanity` is clamped to `0–100`.
 - Inline formatting in text: `` `code` `` and `**bold**`; new lines use `\n`.
 - Every choice node must have exactly one `correct: true` option. Every option (correct or wrong) must have a bilingual `why`; it is shown in the chapter result and at the ending. The validator below checks both.
-- Every chapter is tuned so that every path takes the same total time (see its `minutes`). The three hundred chapters add up to `37460` minutes (≈ 624h 20m).
+- Every chapter is tuned so that every path takes the same total time (see its `minutes`).
 - Endings are in `endings.good` and `endings.bad`. The good ending body supports `{hours}` (total cleared time); the bad ending body supports `{reason}`, which is filled with the mistakes made in the run and/or the chapters not cleared yet.
 
 A quick structural check (Node.js, optional):

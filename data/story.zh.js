@@ -29735,21 +29735,21 @@ window.UNLUCKY_DATA_ZH = {
     {
       "id": "ch100",
       "number": "100",
-      "title": "终章：v2.0 发布",
+      "title": "v2.0 发布",
       "tagline": "一百章的坑都绕过来了。今天是 v2.0 发布日，你站在发布前最后一道关口。",
       "goal": "把学到的一切用上，稳稳把 v2.0 发出去。",
       "status": "ready",
       "minutes": 140,
       "start": "ch100-001",
       "complete": {
-        "title": "过关：终章：v2.0 发布",
+        "title": "过关：v2.0 发布",
         "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
       },
       "screens": {
         "ch100-001": {
           "app": "bash",
           "badge": "SH",
-          "title": "终章：v2.0 发布",
+          "title": "v2.0 发布",
           "lines": [
             [
               "cmd",
@@ -29764,7 +29764,7 @@ window.UNLUCKY_DATA_ZH = {
         "ch100-004": {
           "app": "log",
           "badge": "LOG",
-          "title": "终章：v2.0 发布",
+          "title": "v2.0 发布",
           "lines": [
             [
               "ok",
@@ -29779,7 +29779,7 @@ window.UNLUCKY_DATA_ZH = {
         "ch100-010": {
           "app": "browser",
           "badge": "WEB",
-          "title": "终章：v2.0 发布",
+          "title": "v2.0 发布",
           "lines": [
             [
               "ok",
@@ -76409,59 +76409,59 @@ window.UNLUCKY_DATA_ZH = {
     {
       "id": "ch300",
       "number": "300",
-      "title": "终章：回到 Java",
-      "tagline": "三百章走到最后。你坐在电脑前，Minecraft 1.8.9 的界面亮着，纯 Java 版 Mod 稳定运行。",
-      "goal": "给这段漫长的折腾画上句号，带着经验继续前行。",
+      "title": "回到 Java",
+      "tagline": "你把精力放回纯 Java 版 Mod，先把被实验分支拖累的稳定性补回来。",
+      "goal": "修好纯 Java 版的遗留问题，让 Mod 回到稳定可用，并给后续更新留出空间。",
       "status": "ready",
-      "minutes": 140,
+      "minutes": 110,
       "start": "ch300-001",
       "complete": {
-        "title": "过关：终章：回到 Java",
+        "title": "过关：回到 Java",
         "text": "坑绕过去了，服务继续运行。\n下一章，新的坑已经在路上。"
       },
       "screens": {
         "ch300-001": {
-          "app": "browser",
-          "badge": "WEB",
-          "title": "终章：回到 Java",
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "回到 Java",
           "lines": [
             [
               "ok",
-              "PVP Tweaks v1.2.0 - pure Java, stable"
+              "project: pure Java, no native deps"
             ],
             [
-              "dim",
-              "（最终版）"
+              "ok",
+              "AutoQuality fix + regression tests"
             ]
           ]
         },
         "ch300-004": {
           "app": "log",
           "badge": "LOG",
-          "title": "终章：回到 Java",
+          "title": "回到 Java",
           "lines": [
             [
               "ok",
-              "auto quality + texture market working"
+              "crash rate 0.9% -> 0.1%"
             ],
             [
-              "ok",
-              "no native deps, crash rate 0.1%"
+              "dim",
+              "（稳定版）"
             ]
           ]
         },
-        "ch300-010": {
-          "app": "vscode",
-          "badge": "CODE",
-          "title": "终章：回到 Java",
+        "ch300-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "回到 Java",
           "lines": [
             [
-              "out",
-              "300 chapters, one lesson: measure first"
+              "ok",
+              "PVP Tweaks v1.2.0 released"
             ],
             [
-              "ok",
-              "Thanks for playing."
+              "dim",
+              "（后续还会继续更新）"
             ]
           ]
         }
@@ -76469,7 +76469,7 @@ window.UNLUCKY_DATA_ZH = {
       "nodes": {
         "ch300-001": {
           "speaker": "narrator",
-          "text": "三百章走到最后。你坐在电脑前，Minecraft 1.8.9 的界面亮着，纯 Java 版 Mod 稳定运行。\n问题就摆在眼前。",
+          "text": "你把精力放回纯 Java 版 Mod，先把被实验分支拖累的稳定性补回来。\n问题就摆在眼前。",
           "next": "ch300-002",
           "effects": {
             "time": 10
@@ -76477,7 +76477,7 @@ window.UNLUCKY_DATA_ZH = {
         },
         "ch300-002": {
           "speaker": "narrator",
-          "text": "这一章的目标很简单：给这段漫长的折腾画上句号，带着经验继续前行。",
+          "text": "这一章的目标很简单：修好纯 Java 版的遗留问题，让 Mod 回到稳定可用，并给后续更新留出空间。",
           "next": "ch300-003",
           "effects": {
             "time": 10
@@ -76493,7 +76493,7 @@ window.UNLUCKY_DATA_ZH = {
         },
         "ch300-005a": {
           "speaker": "narrator",
-          "text": "你选了：确认纯 Java 版功能完整、稳定，没有残留 native 依赖，文档说明清晰。\n这一步稳住了。",
+          "text": "你选了：按社区反馈修复卡顿和兼容性，补上回归测试。\n这一步稳住了。",
           "next": "ch300-007",
           "effects": {
             "time": 10
@@ -76501,7 +76501,7 @@ window.UNLUCKY_DATA_ZH = {
         },
         "ch300-005b": {
           "speaker": "narrator",
-          "text": "你选了：再塞一个没做完的实验功能。\n当时看着挺合理，代价很快就来了。",
+          "text": "你选了：马上再加一个没做完的实验功能。\n当时看着挺合理，代价很快就来了。",
           "next": "ch300-007",
           "effects": {
             "time": 10
@@ -76509,7 +76509,7 @@ window.UNLUCKY_DATA_ZH = {
         },
         "ch300-005c": {
           "speaker": "narrator",
-          "text": "你选了：直接发布，不做检查。\n当时看着挺合理，代价很快就来了。",
+          "text": "你选了：不测试直接发布，相信改动很小。\n当时看着挺合理，代价很快就来了。",
           "next": "ch300-007",
           "effects": {
             "time": 10
@@ -76517,40 +76517,40 @@ window.UNLUCKY_DATA_ZH = {
         },
         "ch300-004": {
           "speaker": "narrator",
-          "text": "发布最终版前，你决定——",
+          "text": "回到纯 Java 后第一步，你决定——",
           "choices": [
             {
-              "text": "确认纯 Java 版功能完整、稳定，没有残留 native 依赖，文档说明清晰",
+              "text": "按社区反馈修复卡顿和兼容性，补上回归测试",
               "next": "ch300-005a",
               "correct": true,
               "effects": {
                 "sanity": 2,
                 "time": 10
               },
-              "log": "你选了：确认纯 Java 版功能完整、稳定，没有残留 native 依赖，文档说明清晰",
-              "why": "最终版要给用户一个稳定可用的结果，而不是半成品。"
+              "log": "你选了：按社区反馈修复卡顿和兼容性，补上回归测试",
+              "why": "先解决用户真正遇到的问题，稳定后再考虑新功能。"
             },
             {
-              "text": "再塞一个没做完的实验功能",
+              "text": "马上再加一个没做完的实验功能",
               "next": "ch300-005b",
               "correct": false,
               "effects": {
                 "sanity": -5,
                 "time": 10
               },
-              "log": "你选了：再塞一个没做完的实验功能",
-              "why": "实验功能会破坏稳定性，违背这次教训。"
+              "log": "你选了：马上再加一个没做完的实验功能",
+              "why": "实验功能会破坏稳定性，重蹈覆辙。"
             },
             {
-              "text": "直接发布，不做检查",
+              "text": "不测试直接发布，相信改动很小",
               "next": "ch300-005c",
               "correct": false,
               "effects": {
                 "sanity": -6,
                 "time": 10
               },
-              "log": "你选了：直接发布，不做检查",
-              "why": "之前的反复问题正是缺少验证导致的。"
+              "log": "你选了：不测试直接发布，相信改动很小",
+              "why": "之前的问题正是缺少验证导致的。"
             }
           ],
           "effects": {
@@ -76559,7 +76559,7 @@ window.UNLUCKY_DATA_ZH = {
         },
         "ch300-008a": {
           "speaker": "narrator",
-          "text": "你选了：发布最终版并附上完整的折腾记录，感谢玩家反馈和参与。\n这一步稳住了。",
+          "text": "你选了：在更新日志里说明改动和已知问题，收集反馈排进下一轮迭代。\n这一步稳住了。",
           "next": "ch300-010",
           "effects": {
             "time": 10
@@ -76567,7 +76567,7 @@ window.UNLUCKY_DATA_ZH = {
         },
         "ch300-008b": {
           "speaker": "narrator",
-          "text": "你选了：悄悄发布，不解释。\n当时看着挺合理，代价很快就来了。",
+          "text": "你选了：宣布项目完结，以后不再更新。\n当时看着挺合理，代价很快就来了。",
           "next": "ch300-010",
           "effects": {
             "time": 10
@@ -76583,29 +76583,29 @@ window.UNLUCKY_DATA_ZH = {
         },
         "ch300-007": {
           "speaker": "narrator",
-          "text": "面对社区，你决定——",
+          "text": "稳定版更新发布后，你决定——",
           "choices": [
             {
-              "text": "发布最终版并附上完整的折腾记录，感谢玩家反馈和参与",
+              "text": "在更新日志里说明改动和已知问题，收集反馈排进下一轮迭代",
               "next": "ch300-008a",
               "correct": true,
               "effects": {
                 "sanity": 2,
                 "time": 10
               },
-              "log": "你选了：发布最终版并附上完整的折腾记录，感谢玩家反馈和参与",
-              "why": "透明的过程和真诚的感谢能赢得尊重，也给后来者参考。"
+              "log": "你选了：在更新日志里说明改动和已知问题，收集反馈排进下一轮迭代",
+              "why": "透明的沟通和持续迭代能留住用户。"
             },
             {
-              "text": "悄悄发布，不解释",
+              "text": "宣布项目完结，以后不再更新",
               "next": "ch300-008b",
               "correct": false,
               "effects": {
                 "sanity": -5,
                 "time": 10
               },
-              "log": "你选了：悄悄发布，不解释",
-              "why": "用户不知道发生了什么，也难以信任版本。"
+              "log": "你选了：宣布项目完结，以后不再更新",
+              "why": "问题还会出现，停止更新会让用户流失。"
             },
             {
               "text": "把折腾记录删掉，只留结果",
@@ -76623,73 +76623,7 @@ window.UNLUCKY_DATA_ZH = {
             "time": 10
           }
         },
-        "ch300-011a": {
-          "speaker": "narrator",
-          "text": "你选了：会，但会先测量、设边界、及时止损；折腾本身没错，盲目才是。\n这一步稳住了。",
-          "next": "ch300-013",
-          "effects": {
-            "time": 10
-          }
-        },
-        "ch300-011b": {
-          "speaker": "narrator",
-          "text": "你选了：再也不折腾，老老实实写业务。\n当时看着挺合理，代价很快就来了。",
-          "next": "ch300-013",
-          "effects": {
-            "time": 10
-          }
-        },
-        "ch300-011c": {
-          "speaker": "narrator",
-          "text": "你选了：马上再开一个重写项目。\n当时看着挺合理，代价很快就来了。",
-          "next": "ch300-013",
-          "effects": {
-            "time": 10
-          }
-        },
         "ch300-010": {
-          "speaker": "narrator",
-          "text": "最后一个问题：以后还会再折腾吗？你决定——",
-          "choices": [
-            {
-              "text": "会，但会先测量、设边界、及时止损；折腾本身没错，盲目才是",
-              "next": "ch300-011a",
-              "correct": true,
-              "effects": {
-                "sanity": 2,
-                "time": 10
-              },
-              "log": "你选了：会，但会先测量、设边界、及时止损；折腾本身没错，盲目才是",
-              "why": "保持好奇和务实并不矛盾，这才是三百章真正的收获。"
-            },
-            {
-              "text": "再也不折腾，老老实实写业务",
-              "next": "ch300-011b",
-              "correct": false,
-              "effects": {
-                "sanity": -5,
-                "time": 10
-              },
-              "log": "你选了：再也不折腾，老老实实写业务",
-              "why": "失去探索欲，成长也会停滞。"
-            },
-            {
-              "text": "马上再开一个重写项目",
-              "next": "ch300-011c",
-              "correct": false,
-              "effects": {
-                "sanity": -6,
-                "time": 10
-              },
-              "log": "你选了：马上再开一个重写项目",
-              "why": "没有消化经验就重复冲动，容易再次失败。"
-            }
-          ],
-          "effects": {
-            "time": 10
-          }
-        },
-        "ch300-013": {
           "speaker": "narrator",
           "text": "问题暂时压下去了。\n下一章，另一个坑已经在等你。",
           "next": "ch300-end",

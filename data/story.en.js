@@ -29735,21 +29735,21 @@ window.UNLUCKY_DATA_EN = {
     {
       "id": "ch100",
       "number": "100",
-      "title": "Finale: v2.0 Launch",
+      "title": "v2.0 Launch",
       "tagline": "A hundred chapters of traps dodged. It's v2.0 launch day and you stand at the final gate.",
       "goal": "Put everything you've learned to work and ship v2.0 cleanly.",
       "status": "ready",
       "minutes": 140,
       "start": "ch100-001",
       "complete": {
-        "title": "Cleared: Finale: v2.0 Launch",
+        "title": "Cleared: v2.0 Launch",
         "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
       },
       "screens": {
         "ch100-001": {
           "app": "bash",
           "badge": "SH",
-          "title": "Finale: v2.0 Launch",
+          "title": "v2.0 Launch",
           "lines": [
             [
               "cmd",
@@ -29764,7 +29764,7 @@ window.UNLUCKY_DATA_EN = {
         "ch100-004": {
           "app": "log",
           "badge": "LOG",
-          "title": "Finale: v2.0 Launch",
+          "title": "v2.0 Launch",
           "lines": [
             [
               "ok",
@@ -29779,7 +29779,7 @@ window.UNLUCKY_DATA_EN = {
         "ch100-010": {
           "app": "browser",
           "badge": "WEB",
-          "title": "Finale: v2.0 Launch",
+          "title": "v2.0 Launch",
           "lines": [
             [
               "ok",
@@ -76409,59 +76409,59 @@ window.UNLUCKY_DATA_EN = {
     {
       "id": "ch300",
       "number": "300",
-      "title": "Finale: Back to Java",
-      "tagline": "Three hundred chapters later, you sit at your desk with Minecraft 1.8.9 open and the pure Java mod running steadily.",
-      "goal": "Close this long journey and move forward with what you've learned.",
+      "title": "Back to Java",
+      "tagline": "You focus back on the pure Java mod and first restore the stability the experimental branch cost you.",
+      "goal": "Fix the Java build's leftover issues, get it stable, and leave room for future updates.",
       "status": "ready",
-      "minutes": 140,
+      "minutes": 110,
       "start": "ch300-001",
       "complete": {
-        "title": "Cleared: Finale: Back to Java",
+        "title": "Cleared: Back to Java",
         "text": "Trap dodged and the service keeps running.\nNext chapter, a new trap is already on its way."
       },
       "screens": {
         "ch300-001": {
-          "app": "browser",
-          "badge": "WEB",
-          "title": "Finale: Back to Java",
+          "app": "vscode",
+          "badge": "CODE",
+          "title": "Back to Java",
           "lines": [
             [
               "ok",
-              "PVP Tweaks v1.2.0 - pure Java, stable"
+              "project: pure Java, no native deps"
             ],
             [
-              "dim",
-              "(final build)"
+              "ok",
+              "AutoQuality fix + regression tests"
             ]
           ]
         },
         "ch300-004": {
           "app": "log",
           "badge": "LOG",
-          "title": "Finale: Back to Java",
+          "title": "Back to Java",
           "lines": [
             [
               "ok",
-              "auto quality + texture market working"
+              "crash rate 0.9% -> 0.1%"
             ],
             [
-              "ok",
-              "no native deps, crash rate 0.1%"
+              "dim",
+              "(stable build)"
             ]
           ]
         },
-        "ch300-010": {
-          "app": "vscode",
-          "badge": "CODE",
-          "title": "Finale: Back to Java",
+        "ch300-007": {
+          "app": "browser",
+          "badge": "WEB",
+          "title": "Back to Java",
           "lines": [
             [
-              "out",
-              "300 chapters, one lesson: measure first"
+              "ok",
+              "PVP Tweaks v1.2.0 released"
             ],
             [
-              "ok",
-              "Thanks for playing."
+              "dim",
+              "(more updates to come)"
             ]
           ]
         }
@@ -76469,7 +76469,7 @@ window.UNLUCKY_DATA_EN = {
       "nodes": {
         "ch300-001": {
           "speaker": "narrator",
-          "text": "Three hundred chapters later, you sit at your desk with Minecraft 1.8.9 open and the pure Java mod running steadily.\nThe problem is right in front of you.",
+          "text": "You focus back on the pure Java mod and first restore the stability the experimental branch cost you.\nThe problem is right in front of you.",
           "next": "ch300-002",
           "effects": {
             "time": 10
@@ -76477,7 +76477,7 @@ window.UNLUCKY_DATA_EN = {
         },
         "ch300-002": {
           "speaker": "narrator",
-          "text": "The goal of this chapter is simple: Close this long journey and move forward with what you've learned.",
+          "text": "The goal of this chapter is simple: Fix the Java build's leftover issues, get it stable, and leave room for future updates.",
           "next": "ch300-003",
           "effects": {
             "time": 10
@@ -76493,7 +76493,7 @@ window.UNLUCKY_DATA_EN = {
         },
         "ch300-005a": {
           "speaker": "narrator",
-          "text": "You pick: Confirm the Java build is complete, stable, free of native leftovers, and clearly documented.\nThis holds.",
+          "text": "You pick: Fix lag and compatibility based on community feedback and add regression tests.\nThis holds.",
           "next": "ch300-007",
           "effects": {
             "time": 10
@@ -76501,7 +76501,7 @@ window.UNLUCKY_DATA_EN = {
         },
         "ch300-005b": {
           "speaker": "narrator",
-          "text": "You pick: Squeeze in another unfinished experiment.\nIt looked reasonable at the time; the bill arrives soon.",
+          "text": "You pick: Add another unfinished experiment right away.\nIt looked reasonable at the time; the bill arrives soon.",
           "next": "ch300-007",
           "effects": {
             "time": 10
@@ -76509,7 +76509,7 @@ window.UNLUCKY_DATA_EN = {
         },
         "ch300-005c": {
           "speaker": "narrator",
-          "text": "You pick: Ship without checks.\nIt looked reasonable at the time; the bill arrives soon.",
+          "text": "You pick: Ship without testing since the change is small.\nIt looked reasonable at the time; the bill arrives soon.",
           "next": "ch300-007",
           "effects": {
             "time": 10
@@ -76517,39 +76517,39 @@ window.UNLUCKY_DATA_EN = {
         },
         "ch300-004": {
           "speaker": "narrator",
-          "text": "Before the final release. You decide —",
+          "text": "First step after returning to pure Java. You decide —",
           "choices": [
             {
-              "text": "Confirm the Java build is complete, stable, free of native leftovers, and clearly documented",
+              "text": "Fix lag and compatibility based on community feedback and add regression tests",
               "next": "ch300-005a",
               "correct": true,
               "effects": {
                 "sanity": 2,
                 "time": 10
               },
-              "log": "You picked: Confirm the Java build is complete, stable, free of native leftovers, and clearly documented",
-              "why": "The final release should be stable and complete, not half-finished."
+              "log": "You picked: Fix lag and compatibility based on community feedback and add regression tests",
+              "why": "Solve real user pain first; consider new features after stability."
             },
             {
-              "text": "Squeeze in another unfinished experiment",
+              "text": "Add another unfinished experiment right away",
               "next": "ch300-005b",
               "correct": false,
               "effects": {
                 "sanity": -5,
                 "time": 10
               },
-              "log": "You picked: Squeeze in another unfinished experiment",
-              "why": "Experimental features break stability, repeating the lesson."
+              "log": "You picked: Add another unfinished experiment right away",
+              "why": "Experimental features break stability and repeat the cycle."
             },
             {
-              "text": "Ship without checks",
+              "text": "Ship without testing since the change is small",
               "next": "ch300-005c",
               "correct": false,
               "effects": {
                 "sanity": -6,
                 "time": 10
               },
-              "log": "You picked: Ship without checks",
+              "log": "You picked: Ship without testing since the change is small",
               "why": "Earlier issues came from missing verification."
             }
           ],
@@ -76559,7 +76559,7 @@ window.UNLUCKY_DATA_EN = {
         },
         "ch300-008a": {
           "speaker": "narrator",
-          "text": "You pick: Release the final build with the full journey write-up, thanking players for feedback.\nThis holds.",
+          "text": "You pick: Document changes and known issues in the changelog, and feed reports into the next iteration.\nThis holds.",
           "next": "ch300-010",
           "effects": {
             "time": 10
@@ -76567,7 +76567,7 @@ window.UNLUCKY_DATA_EN = {
         },
         "ch300-008b": {
           "speaker": "narrator",
-          "text": "You pick: Ship quietly without explanation.\nIt looked reasonable at the time; the bill arrives soon.",
+          "text": "You pick: Declare the project finished with no more updates.\nIt looked reasonable at the time; the bill arrives soon.",
           "next": "ch300-010",
           "effects": {
             "time": 10
@@ -76583,29 +76583,29 @@ window.UNLUCKY_DATA_EN = {
         },
         "ch300-007": {
           "speaker": "narrator",
-          "text": "Facing the community. You decide —",
+          "text": "After the stable update ships. You decide —",
           "choices": [
             {
-              "text": "Release the final build with the full journey write-up, thanking players for feedback",
+              "text": "Document changes and known issues in the changelog, and feed reports into the next iteration",
               "next": "ch300-008a",
               "correct": true,
               "effects": {
                 "sanity": 2,
                 "time": 10
               },
-              "log": "You picked: Release the final build with the full journey write-up, thanking players for feedback",
-              "why": "Transparent process and sincere thanks earn respect and help others."
+              "log": "You picked: Document changes and known issues in the changelog, and feed reports into the next iteration",
+              "why": "Transparent communication and steady iteration keep users."
             },
             {
-              "text": "Ship quietly without explanation",
+              "text": "Declare the project finished with no more updates",
               "next": "ch300-008b",
               "correct": false,
               "effects": {
                 "sanity": -5,
                 "time": 10
               },
-              "log": "You picked: Ship quietly without explanation",
-              "why": "Users don't know what happened and may not trust the build."
+              "log": "You picked: Declare the project finished with no more updates",
+              "why": "Issues keep appearing; stopping updates loses users."
             },
             {
               "text": "Delete the journey notes and keep only results",
@@ -76623,73 +76623,7 @@ window.UNLUCKY_DATA_EN = {
             "time": 10
           }
         },
-        "ch300-011a": {
-          "speaker": "narrator",
-          "text": "You pick: Yes, but with measurement, boundaries, and stop conditions; tinkering is fine, blindness isn't.\nThis holds.",
-          "next": "ch300-013",
-          "effects": {
-            "time": 10
-          }
-        },
-        "ch300-011b": {
-          "speaker": "narrator",
-          "text": "You pick: Never tinker again; only write business code.\nIt looked reasonable at the time; the bill arrives soon.",
-          "next": "ch300-013",
-          "effects": {
-            "time": 10
-          }
-        },
-        "ch300-011c": {
-          "speaker": "narrator",
-          "text": "You pick: Start another rewrite project immediately.\nIt looked reasonable at the time; the bill arrives soon.",
-          "next": "ch300-013",
-          "effects": {
-            "time": 10
-          }
-        },
         "ch300-010": {
-          "speaker": "narrator",
-          "text": "One last question: will you tinker again? You decide —",
-          "choices": [
-            {
-              "text": "Yes, but with measurement, boundaries, and stop conditions; tinkering is fine, blindness isn't",
-              "next": "ch300-011a",
-              "correct": true,
-              "effects": {
-                "sanity": 2,
-                "time": 10
-              },
-              "log": "You picked: Yes, but with measurement, boundaries, and stop conditions; tinkering is fine, blindness isn't",
-              "why": "Curiosity and pragmatism aren't opposites; that's the real lesson of 300 chapters."
-            },
-            {
-              "text": "Never tinker again; only write business code",
-              "next": "ch300-011b",
-              "correct": false,
-              "effects": {
-                "sanity": -5,
-                "time": 10
-              },
-              "log": "You picked: Never tinker again; only write business code",
-              "why": "Losing curiosity stalls growth."
-            },
-            {
-              "text": "Start another rewrite project immediately",
-              "next": "ch300-011c",
-              "correct": false,
-              "effects": {
-                "sanity": -6,
-                "time": 10
-              },
-              "log": "You picked: Start another rewrite project immediately",
-              "why": "Acting on impulse without digesting lessons risks failing again."
-            }
-          ],
-          "effects": {
-            "time": 10
-          }
-        },
-        "ch300-013": {
           "speaker": "narrator",
           "text": "The problem is contained for now.\nNext chapter, another trap is waiting.",
           "next": "ch300-end",
